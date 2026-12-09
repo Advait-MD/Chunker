@@ -1,0 +1,234 @@
+{
+  "trace_id": "e57614dd7a76466e",
+  "created_at": "2026-12-09T04:52:51.263930+00:00",
+  "query": "Why does Turner become afraid of the psychiatrist?\n\nOptions:\n(A) He realizes he is actually the police officer who beat him up. \n(B) He pulls a gun on him. \n(C) He knows things about his childhood that he never told anyone. \n(D) He kidnapped the Dr. Rickenbacker. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 24.77
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 25.52
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 16307.8
+    },
+    {
+      "state": "DONE",
+      "t_ms": 29004.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.12,
+      "bm25_ms": 20.03,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 19
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "2ecd3be7264ff150:L0:000011",
+          "score": -2.1538426876068115,
+          "fused": 0.9773110251847932,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.1538426876068115
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000010",
+          "score": -3.3106298446655273,
+          "fused": 0.50232294752483,
+          "dense_rank": 8,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.3106298446655273
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000012",
+          "score": -3.478447437286377,
+          "fused": 0.6343606273475867,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.478447437286377
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000008",
+          "score": -4.014008045196533,
+          "fused": 0.5832287867155992,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -4.014008045196533
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000015",
+          "score": -4.881528854370117,
+          "fused": 0.2715379092276277,
+          "dense_rank": 7,
+          "bm25_rank": 9,
+          "fused_rank": 8,
+          "rerank": -4.881528854370117
+        }
+      ],
+      "latency_ms": 24.75
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1971,
+      "dropped_threshold": [
+        "2ecd3be7264ff150:L0:000008",
+        "2ecd3be7264ff150:L0:000015"
+      ],
+      "dropped_dedup": [],
+      "n_out": 3,
+      "tokens_out": 1172,
+      "ms": 0.7,
+      "latency_ms": 0.73
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -2.1538426876068115,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16282.25
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 12696.13
+    }
+  },
+  "retrieved_ids": [
+    "2ecd3be7264ff150:L0:000011",
+    "2ecd3be7264ff150:L0:000010",
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000008",
+    "2ecd3be7264ff150:L0:000015"
+  ],
+  "filtered_ids": [
+    "2ecd3be7264ff150:L0:000011",
+    "2ecd3be7264ff150:L0:000010",
+    "2ecd3be7264ff150:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:52:51.264927+00:00",
+      "call_id": "7f685e3405c4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8f8d777222e8993e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e57614dd7a76466e"
+    },
+    {
+      "ts": "2026-12-09T04:53:07.570564+00:00",
+      "call_id": "23ea04c85b8e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e2a64291a971a580",
+      "prompt_tokens": 1683,
+      "completion_tokens": 71,
+      "latency_ms": 16281.24,
+      "server_ms": 16234.66,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e57614dd7a76466e"
+    },
+    {
+      "ts": "2026-12-09T04:53:19.604141+00:00",
+      "call_id": "1d18151a4cc7",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d1d6f25b5f92f001",
+      "prompt_tokens": 1747,
+      "completion_tokens": 73,
+      "latency_ms": 8904.64,
+      "server_ms": 8872.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e57614dd7a76466e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 1,
+    "prompt_tokens": 3430,
+    "generator_prompt_tokens": 1683,
+    "completion_tokens": 144,
+    "total_ms": 29009.31
+  },
+  "config_hash": "96b02f1a1962",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

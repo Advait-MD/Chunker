@@ -1,0 +1,232 @@
+{
+  "trace_id": "ef2584a94bf94216",
+  "created_at": "2026-12-09T04:39:27.587674+00:00",
+  "query": "How are similarities and differences between the texts from violent and non-violent religious groups analyzed?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 47.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 50.47
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 53.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20101.18
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 22.65,
+      "bm25_ms": 18.95,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 16
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "349db79fe5f93e86:L0:000000",
+          "score": 3.158193588256836,
+          "fused": 0.8755656575355619,
+          "dense_rank": 5,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 3.158193588256836
+        },
+        {
+          "id": "349db79fe5f93e86:L0:000019",
+          "score": 2.9823951721191406,
+          "fused": 0.9089015322943678,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank": 2.9823951721191406
+        },
+        {
+          "id": "349db79fe5f93e86:L0:000001",
+          "score": 0.30846378207206726,
+          "fused": 0.8561714346660929,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": 0.30846378207206726
+        },
+        {
+          "id": "349db79fe5f93e86:L0:000006",
+          "score": -0.8306547403335571,
+          "fused": 0.5107766681700738,
+          "dense_rank": 10,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -0.8306547403335571
+        },
+        {
+          "id": "349db79fe5f93e86:L0:000011",
+          "score": -1.0506435632705688,
+          "fused": 0.8382725081723033,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -1.0506435632705688
+        }
+      ],
+      "latency_ms": 47.82
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1191,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "n_out": 5,
+      "tokens_out": 1191,
+      "ms": 2.5,
+      "latency_ms": 2.54
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.158193588256836,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.15
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 3,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 20047.35
+    }
+  },
+  "retrieved_ids": [
+    "349db79fe5f93e86:L0:000000",
+    "349db79fe5f93e86:L0:000019",
+    "349db79fe5f93e86:L0:000001",
+    "349db79fe5f93e86:L0:000006",
+    "349db79fe5f93e86:L0:000011"
+  ],
+  "filtered_ids": [
+    "349db79fe5f93e86:L0:000000",
+    "349db79fe5f93e86:L0:000019",
+    "349db79fe5f93e86:L0:000001",
+    "349db79fe5f93e86:L0:000006",
+    "349db79fe5f93e86:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:39:27.593673+00:00",
+      "call_id": "292f7d9d7065",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9ce8cc44dbcd670e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ef2584a94bf94216"
+    },
+    {
+      "ts": "2026-12-09T04:39:27.641073+00:00",
+      "call_id": "1e0fc1dd3f01",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8ad48107893fdf9c",
+      "prompt_tokens": 1772,
+      "completion_tokens": 177,
+      "latency_ms": 2.12,
+      "server_ms": 29365.05,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ef2584a94bf94216"
+    },
+    {
+      "ts": "2026-12-09T04:39:47.074938+00:00",
+      "call_id": "2e2324b4bacd",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "432ef93d633b3650",
+      "prompt_tokens": 1901,
+      "completion_tokens": 90,
+      "latency_ms": 19430.84,
+      "server_ms": 19407.4,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ef2584a94bf94216"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 3673,
+    "generator_prompt_tokens": 1772,
+    "completion_tokens": 267,
+    "total_ms": 20102.52
+  },
+  "config_hash": "86128fc0808f",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
