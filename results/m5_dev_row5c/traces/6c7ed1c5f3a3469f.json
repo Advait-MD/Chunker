@@ -1,0 +1,269 @@
+{
+  "trace_id": "6c7ed1c5f3a3469f",
+  "created_at": "2026-12-09T04:13:06.080338+00:00",
+  "query": "Who released the song \"With or Without You\" first, Jai McDowall or U2?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 24.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 40.2
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 42.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8610.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.56,
+      "bm25_ms": 13.48,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "634431bb1e27714f:L0:000071",
+          "score": -3.8970260620117188,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.8970260620117188
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000128",
+          "score": -4.213143825531006,
+          "fused": 0.4770558607644565,
+          "dense_rank": 49,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": -4.213143825531006
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000094",
+          "score": -5.027035713195801,
+          "fused": 0.5430158598160835,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -5.027035713195801
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000131",
+          "score": -5.130112648010254,
+          "fused": 0.22317663768683263,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -5.130112648010254
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000082",
+          "score": -5.625791072845459,
+          "fused": 0.18739231747862217,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -5.625791072845459
+        }
+      ],
+      "latency_ms": 24.91
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 582,
+      "dropped_threshold": [
+        "ba3cd068cf9ac2e4:L0:000094",
+        "c8fd2b3ea47eb07f:L0:000131",
+        "838c0e0106e6f015:L0:000082"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 5,
+      "n_out": 2,
+      "tokens_out": 129,
+      "ms": 15.1,
+      "latency_ms": 15.18
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.8970260620117188,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.13
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 8567.63
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000071",
+    "c8fd2b3ea47eb07f:L0:000128",
+    "ba3cd068cf9ac2e4:L0:000094",
+    "c8fd2b3ea47eb07f:L0:000131",
+    "838c0e0106e6f015:L0:000082"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000071",
+    "c8fd2b3ea47eb07f:L0:000128"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:13:06.082341+00:00",
+      "call_id": "1bccc360de48",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b7fd32031cd436f8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c7ed1c5f3a3469f"
+    },
+    {
+      "ts": "2026-12-09T04:13:06.106340+00:00",
+      "call_id": "fb8250c5ee50",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b7fd32031cd436f8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c7ed1c5f3a3469f"
+    },
+    {
+      "ts": "2026-12-09T04:13:06.119337+00:00",
+      "call_id": "6f3edc25aaf4",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a226e1cb7a8b5211",
+      "n_inputs": 9,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c7ed1c5f3a3469f"
+    },
+    {
+      "ts": "2026-12-09T04:13:06.122338+00:00",
+      "call_id": "84e1bd3c0e74",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "07b79d5e4f1fe963",
+      "prompt_tokens": 570,
+      "completion_tokens": 99,
+      "latency_ms": 1.22,
+      "server_ms": 10107.11,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c7ed1c5f3a3469f"
+    },
+    {
+      "ts": "2026-12-09T04:13:13.894906+00:00",
+      "call_id": "27c8760128e9",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5469ac327555c67a",
+      "prompt_tokens": 652,
+      "completion_tokens": 67,
+      "latency_ms": 7769.94,
+      "server_ms": 7713.45,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c7ed1c5f3a3469f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1222,
+    "generator_prompt_tokens": 570,
+    "completion_tokens": 166,
+    "total_ms": 8612.83
+  },
+  "config_hash": "85c775b6bd3b",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

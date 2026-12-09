@@ -1,0 +1,268 @@
+{
+  "trace_id": "64304bcfee0a4421",
+  "created_at": "2026-12-09T06:31:55.426134+00:00",
+  "query": "Which was built first Woolworth Building or 1 New York Plaza?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 987.06
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11587.43
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20218.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.41,
+      "bm25_ms": 5.46,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "20496f59538deb41:L0:000061",
+          "score": 8.388941764831543,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.388941764831543
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000139",
+          "score": 6.903336524963379,
+          "fused": 0.6550412190560878,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 2,
+          "rerank": 6.903336524963379
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000032",
+          "score": -0.8378158807754517,
+          "fused": 0.5670791058829204,
+          "dense_rank": 25,
+          "bm25_rank": 2,
+          "fused_rank": 4,
+          "rerank": -0.8378158807754517
+        },
+        {
+          "id": "b120b09075017d08:L0:000052",
+          "score": -1.517429232597351,
+          "fused": 0.3848105811075047,
+          "dense_rank": 7,
+          "bm25_rank": 8,
+          "fused_rank": 7,
+          "rerank": -1.517429232597351
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000097",
+          "score": -2.0611093044281006,
+          "fused": 0.5898746761459187,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -2.0611093044281006
+        }
+      ],
+      "latency_ms": 8.97
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 589,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 30,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 328,
+      "ms": 978.0,
+      "latency_ms": 978.03
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.388941764831543,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10600.35
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 8630.78
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:31:55.428276+00:00",
+      "call_id": "33a7df0c77ef",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2e68f50b77d4fd85",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64304bcfee0a4421"
+    },
+    {
+      "ts": "2026-12-09T06:31:55.436498+00:00",
+      "call_id": "03b7df42b909",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2e68f50b77d4fd85",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64304bcfee0a4421"
+    },
+    {
+      "ts": "2026-12-09T06:31:56.411444+00:00",
+      "call_id": "efa3f6e3120e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aeb472bc919c6123",
+      "n_inputs": 30,
+      "n_computed": 28,
+      "prompt_tokens": 780,
+      "completion_tokens": 0,
+      "latency_ms": 970.86,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "64304bcfee0a4421"
+    },
+    {
+      "ts": "2026-12-09T06:32:07.013520+00:00",
+      "call_id": "abe7fd67e97f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cc1fe3c7766c5a24",
+      "prompt_tokens": 913,
+      "completion_tokens": 88,
+      "latency_ms": 10599.82,
+      "server_ms": 10581.74,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "64304bcfee0a4421"
+    },
+    {
+      "ts": "2026-12-09T06:32:15.643835+00:00",
+      "call_id": "6d8826e4ac12",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7824b6e6f1ca0861",
+      "prompt_tokens": 965,
+      "completion_tokens": 87,
+      "latency_ms": 7799.24,
+      "server_ms": 7780.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "64304bcfee0a4421"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1878,
+    "generator_prompt_tokens": 913,
+    "completion_tokens": 175,
+    "total_ms": 20219.03
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

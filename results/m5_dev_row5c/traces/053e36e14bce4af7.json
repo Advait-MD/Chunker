@@ -1,0 +1,272 @@
+{
+  "trace_id": "053e36e14bce4af7",
+  "created_at": "2026-12-09T04:34:00.637963+00:00",
+  "query": "What word best describes Mr. Turner?\n\nOptions:\n(A) Practical\n(B) Trusting\n(C) Paranoid\n(D) Wealthy\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 25.89
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 27.11
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10913.51
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.17,
+      "bm25_ms": 7.24,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 14
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "2ecd3be7264ff150:L0:000012",
+          "score": -2.488279104232788,
+          "fused": 0.8466671526873021,
+          "dense_rank": 10,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.488279104232788
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000013",
+          "score": -3.071988582611084,
+          "fused": 0.6199888670437539,
+          "dense_rank": 9,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.071988582611084
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000011",
+          "score": -3.5494251251220703,
+          "fused": 0.7919700424764519,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.5494251251220703
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000008",
+          "score": -4.819031715393066,
+          "fused": 0.4939182853404359,
+          "dense_rank": 11,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -4.819031715393066
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000007",
+          "score": -5.154094219207764,
+          "fused": 0.22937147837861507,
+          "dense_rank": 20,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -5.154094219207764
+        }
+      ],
+      "latency_ms": 8.97
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1984,
+      "dropped_threshold": [
+        "2ecd3be7264ff150:L0:000008",
+        "2ecd3be7264ff150:L0:000007"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 87,
+      "sentences_kept": 41,
+      "n_out": 3,
+      "tokens_out": 544,
+      "ms": 16.8,
+      "latency_ms": 16.84
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -2.488279104232788,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.2
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 10886.34
+    }
+  },
+  "retrieved_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013",
+    "2ecd3be7264ff150:L0:000011",
+    "2ecd3be7264ff150:L0:000008",
+    "2ecd3be7264ff150:L0:000007"
+  ],
+  "filtered_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013",
+    "2ecd3be7264ff150:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:34:00.639075+00:00",
+      "call_id": "45644de1dd59",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "676bdcf5db609356",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "053e36e14bce4af7"
+    },
+    {
+      "ts": "2026-12-09T04:34:00.648494+00:00",
+      "call_id": "3966e64df2d6",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "676bdcf5db609356",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "053e36e14bce4af7"
+    },
+    {
+      "ts": "2026-12-09T04:34:00.661489+00:00",
+      "call_id": "492de006ddc2",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "116f95791a116fda",
+      "n_inputs": 87,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "053e36e14bce4af7"
+    },
+    {
+      "ts": "2026-12-09T04:34:00.665488+00:00",
+      "call_id": "12e4f0128dbf",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "59f02fac95d79b3c",
+      "prompt_tokens": 1013,
+      "completion_tokens": 59,
+      "latency_ms": 0.47,
+      "server_ms": 9484.84,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "053e36e14bce4af7"
+    },
+    {
+      "ts": "2026-12-09T04:34:11.551243+00:00",
+      "call_id": "bf19fb1c1230",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0dd08ed79c09c43a",
+      "prompt_tokens": 1073,
+      "completion_tokens": 59,
+      "latency_ms": 10884.82,
+      "server_ms": 10860.58,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "053e36e14bce4af7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 2086,
+    "generator_prompt_tokens": 1013,
+    "completion_tokens": 118,
+    "total_ms": 10914.08
+  },
+  "config_hash": "151d440813e7",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(C) Paranoid best describes Mr."
+      ]
+    }
+  }
+}

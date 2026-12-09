@@ -1,0 +1,300 @@
+{
+  "trace_id": "45f7b86bb0e44da8",
+  "created_at": "2026-12-09T04:07:42.525831+00:00",
+  "query": "What does Mr. Turner do for a job?\n\nOptions:\n(A) He directs war films.\n(B) He is a mechanic. \n(C) He writes comics.\n(D) He works in advertising. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.3
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 79.7
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 79.81
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.61,
+      "bm25_ms": 12.49,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 16
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "2ecd3be7264ff150:L0:000012",
+          "score": -5.266574382781982,
+          "fused": 0.8235288059998295,
+          "dense_rank": 16,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -5.266574382781982
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000013",
+          "score": -5.569194316864014,
+          "fused": 0.5699684823913027,
+          "dense_rank": 17,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -5.569194316864014
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000015",
+          "score": -5.608006477355957,
+          "fused": 0.4981404668758234,
+          "dense_rank": 2,
+          "bm25_rank": 9,
+          "fused_rank": 8,
+          "rerank": -5.608006477355957
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000008",
+          "score": -6.169060707092285,
+          "fused": 0.5270998643365394,
+          "dense_rank": 11,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": -6.169060707092285
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000007",
+          "score": -6.2383713722229,
+          "fused": 0.22937147837861507,
+          "dense_rank": 20,
+          "bm25_rank": 10,
+          "fused_rank": 14,
+          "rerank": -6.2383713722229
+        }
+      ],
+      "latency_ms": 16.27
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1989,
+      "dropped_threshold": [
+        "2ecd3be7264ff150:L0:000015",
+        "2ecd3be7264ff150:L0:000008",
+        "2ecd3be7264ff150:L0:000007"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 59,
+      "sentences_kept": 40,
+      "n_out": 2,
+      "tokens_out": 578,
+      "ms": 21.8,
+      "latency_ms": 21.88
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.266574382781982,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "What is Mr. Turner's occupation?",
+      "n_new": 1,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 1989,
+        "dropped_threshold": [
+          "2ecd3be7264ff150:L0:000015",
+          "2ecd3be7264ff150:L0:000008",
+          "2ecd3be7264ff150:L0:000007"
+        ],
+        "dropped_dedup": [],
+        "sentences_in": 59,
+        "sentences_kept": 40,
+        "n_out": 2,
+        "tokens_out": 578,
+        "ms": 26.6
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.266574382781982
+      },
+      "latency_ms": 41.4
+    }
+  },
+  "retrieved_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013",
+    "2ecd3be7264ff150:L0:000015",
+    "2ecd3be7264ff150:L0:000008",
+    "2ecd3be7264ff150:L0:000007"
+  ],
+  "filtered_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:07:42.527830+00:00",
+      "call_id": "90538485a2ed",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6de2dfaf0e8cf6c6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.543462+00:00",
+      "call_id": "375e0085016e",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6de2dfaf0e8cf6c6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.561677+00:00",
+      "call_id": "7cc47974d8c1",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "33a80b326c7fa872",
+      "n_inputs": 59,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.565677+00:00",
+      "call_id": "24189925dfe6",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2c26efdd5071121f",
+      "prompt_tokens": 160,
+      "completion_tokens": 14,
+      "latency_ms": 1.1,
+      "server_ms": 15545.01,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.567680+00:00",
+      "call_id": "deeaca3ac16e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4bbdab837649b4b4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.580863+00:00",
+      "call_id": "5668a49c6631",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6de2dfaf0e8cf6c6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    },
+    {
+      "ts": "2026-12-09T04:07:42.600787+00:00",
+      "call_id": "1b20dc50370f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "33a80b326c7fa872",
+      "n_inputs": 59,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "45f7b86bb0e44da8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 160,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 14,
+    "total_ms": 81.06
+  },
+  "config_hash": "dcbca93e41de",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

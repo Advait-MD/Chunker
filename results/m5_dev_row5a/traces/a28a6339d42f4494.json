@@ -1,0 +1,249 @@
+{
+  "trace_id": "a28a6339d42f4494",
+  "created_at": "2026-12-09T02:09:46.594440+00:00",
+  "query": "Who would benefit most from a distributed collective decision process?\n\nOptions:\n(A) The 40% of North Americans without smartphones\n(B) Busy voters\n(C) Silicon Valley\n(D) Politicians\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.0
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 50.87
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 27063.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 56343.52
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.51,
+      "bm25_ms": 11.52,
+      "n_candidates": {
+        "dense": 10,
+        "bm25": 10
+      },
+      "n_fused": 10,
+      "rerank": {
+        "n": 10,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "02facda9aeb8e139:L0:000009",
+          "score": -3.931880474090576,
+          "fused": 0.5856840645734508,
+          "dense_rank": 9,
+          "bm25_rank": 4,
+          "fused_rank": 6,
+          "rerank": -3.931880474090576
+        },
+        {
+          "id": "02facda9aeb8e139:L0:000006",
+          "score": -3.9610519409179688,
+          "fused": 0.6042989782259408,
+          "dense_rank": 10,
+          "bm25_rank": 2,
+          "fused_rank": 4,
+          "rerank": -3.9610519409179688
+        },
+        {
+          "id": "02facda9aeb8e139:L0:000008",
+          "score": -4.272358417510986,
+          "fused": 0.6172253989689018,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": -4.272358417510986
+        },
+        {
+          "id": "02facda9aeb8e139:L0:000007",
+          "score": -4.499234199523926,
+          "fused": 0.2055355010874492,
+          "dense_rank": 7,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -4.499234199523926
+        },
+        {
+          "id": "02facda9aeb8e139:L0:000004",
+          "score": -4.863948345184326,
+          "fused": 0.952120485789338,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -4.863948345184326
+        }
+      ],
+      "latency_ms": 21.97
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1933,
+      "dropped_threshold": [
+        "02facda9aeb8e139:L0:000008",
+        "02facda9aeb8e139:L0:000007",
+        "02facda9aeb8e139:L0:000004"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 23,
+      "sentences_kept": 18,
+      "n_out": 2,
+      "tokens_out": 695,
+      "ms": 28.8,
+      "latency_ms": 28.84
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.931880474090576,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 27012.72
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 29279.77
+    }
+  },
+  "retrieved_ids": [
+    "02facda9aeb8e139:L0:000009",
+    "02facda9aeb8e139:L0:000006",
+    "02facda9aeb8e139:L0:000008",
+    "02facda9aeb8e139:L0:000007",
+    "02facda9aeb8e139:L0:000004"
+  ],
+  "filtered_ids": [
+    "02facda9aeb8e139:L0:000009",
+    "02facda9aeb8e139:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T02:09:46.598198+00:00",
+      "call_id": "877fcd497163",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1d306db1cf3a55fd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a28a6339d42f4494"
+    },
+    {
+      "ts": "2026-12-09T02:09:46.617196+00:00",
+      "call_id": "61698b0967e1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1d306db1cf3a55fd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a28a6339d42f4494"
+    },
+    {
+      "ts": "2026-12-09T02:09:46.643029+00:00",
+      "call_id": "71bce29bb63d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c63b726dc592a64d",
+      "n_inputs": 23,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a28a6339d42f4494"
+    },
+    {
+      "ts": "2026-12-09T02:10:13.656838+00:00",
+      "call_id": "470a4feb41b8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c5811aef3677d106",
+      "prompt_tokens": 1150,
+      "completion_tokens": 100,
+      "latency_ms": 26984.62,
+      "server_ms": 26948.85,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a28a6339d42f4494"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1150,
+    "generator_prompt_tokens": 1150,
+    "completion_tokens": 100,
+    "total_ms": 56344.51
+  },
+  "config_hash": "f7a0e431f489",
+  "git_sha": "c24a41af9b721d15eec27c9da51b220ae4701cc4-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(C) The profoundly murky quality of blockchain technology – and the relative lack of accessible but technically sophisticated resources that might explain it – thus causes some of us to endorse a set of propositions we'd otherwise recoil from."
+      ]
+    }
+  }
+}

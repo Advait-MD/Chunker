@@ -1,0 +1,270 @@
+{
+  "trace_id": "fc058214ca134fec",
+  "created_at": "2026-12-09T06:51:00.805382+00:00",
+  "query": "The actor who plays the father in I Can Only Imagine has a wife played by who in another film?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 415.47
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 8494.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13774.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.61,
+      "bm25_ms": 16.16,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4b634e52029ddab4:L0:000131",
+          "score": 6.995493412017822,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.995493412017822
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000112",
+          "score": -4.593390941619873,
+          "fused": 0.33349660802942926,
+          "dense_rank": 1,
+          "bm25_rank": 38,
+          "fused_rank": 6,
+          "rerank": -4.593390941619873
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000071",
+          "score": -4.619907379150391,
+          "fused": 0.2907217470113162,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 8,
+          "rerank": -4.619907379150391
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000040",
+          "score": -4.6864333152771,
+          "fused": 0.2203365965737351,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 16,
+          "rerank": -4.6864333152771
+        },
+        {
+          "id": "dd498e0082847164:L0:000082",
+          "score": -4.694350242614746,
+          "fused": 0.25178343225198163,
+          "dense_rank": 6,
+          "bm25_rank": 36,
+          "fused_rank": 11,
+          "rerank": -4.694350242614746
+        }
+      ],
+      "latency_ms": 22.21
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 561,
+      "dropped_threshold": [
+        "73dfa6a9bfcab050:L0:000071",
+        "8b31d5859eb3d77a:L0:000040",
+        "dd498e0082847164:L0:000082"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 8,
+      "sentences_kept": 6,
+      "n_out": 2,
+      "tokens_out": 141,
+      "ms": 393.1,
+      "latency_ms": 393.16
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.995493412017822,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8078.65
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 5279.86
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "ad4ace752e719bab:L0:000112",
+    "73dfa6a9bfcab050:L0:000071",
+    "8b31d5859eb3d77a:L0:000040",
+    "dd498e0082847164:L0:000082"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "ad4ace752e719bab:L0:000112"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:51:00.806383+00:00",
+      "call_id": "423bf0211ab3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81f120fb3f7e1022",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc058214ca134fec"
+    },
+    {
+      "ts": "2026-12-09T06:51:00.828388+00:00",
+      "call_id": "4510b884d685",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81f120fb3f7e1022",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc058214ca134fec"
+    },
+    {
+      "ts": "2026-12-09T06:51:01.219193+00:00",
+      "call_id": "48a6612c0e42",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2ec8d3813af5eafb",
+      "n_inputs": 8,
+      "n_computed": 8,
+      "prompt_tokens": 247,
+      "completion_tokens": 0,
+      "latency_ms": 387.83,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fc058214ca134fec"
+    },
+    {
+      "ts": "2026-12-09T06:51:09.298034+00:00",
+      "call_id": "b85bb04d387a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bb90ff8357f611a1",
+      "prompt_tokens": 593,
+      "completion_tokens": 74,
+      "latency_ms": 8077.85,
+      "server_ms": 8058.25,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fc058214ca134fec"
+    },
+    {
+      "ts": "2026-12-09T06:51:14.578808+00:00",
+      "call_id": "84ebb4a379d0",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d64a5e34c1701d92",
+      "prompt_tokens": 652,
+      "completion_tokens": 50,
+      "latency_ms": 4878.75,
+      "server_ms": 4861.52,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fc058214ca134fec"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1245,
+    "generator_prompt_tokens": 593,
+    "completion_tokens": 124,
+    "total_ms": 13774.56
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": []
+    }
+  }
+}
