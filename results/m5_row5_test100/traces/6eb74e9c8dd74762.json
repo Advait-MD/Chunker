@@ -1,0 +1,295 @@
+{
+  "trace_id": "6eb74e9c8dd74762",
+  "created_at": "2026-12-09T09:03:01.490135+00:00",
+  "query": "What are the gender roles like in this community?\n\nOptions:\n(A) The women hunt and the men watch the children\n(B) Men and women do an equal amount of raising the kids\n(C) Women do a lot of the business on behalf of each family\n(D) Men have to protect the group regularly\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 123.1
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 39922.02
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 39922.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 31.09,
+      "bm25_ms": 80.78,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 18
+      },
+      "n_fused": 18,
+      "rerank": {
+        "n": 18,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "520c73060ae60cb1:L0:000006",
+          "score": -6.047002792358398,
+          "fused": 0.6487699027555957,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -6.047002792358398
+        },
+        {
+          "id": "520c73060ae60cb1:L0:000000",
+          "score": -6.593616008758545,
+          "fused": 0.08747089487078058,
+          "dense_rank": 16,
+          "bm25_rank": 17,
+          "fused_rank": 18,
+          "rerank": -6.593616008758545
+        },
+        {
+          "id": "520c73060ae60cb1:L0:000013",
+          "score": -7.148521423339844,
+          "fused": 0.19721484530362854,
+          "dense_rank": 8,
+          "bm25_rank": 16,
+          "fused_rank": 16,
+          "rerank": -7.148521423339844
+        },
+        {
+          "id": "520c73060ae60cb1:L0:000007",
+          "score": -7.164210319519043,
+          "fused": 0.39490637790900945,
+          "dense_rank": 13,
+          "bm25_rank": 9,
+          "fused_rank": 10,
+          "rerank": -7.164210319519043
+        },
+        {
+          "id": "520c73060ae60cb1:L0:000002",
+          "score": -7.19159460067749,
+          "fused": 0.23912921554616268,
+          "dense_rank": 7,
+          "bm25_rank": 15,
+          "fused_rank": 15,
+          "rerank": -7.19159460067749
+        }
+      ],
+      "latency_ms": 122.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1986,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 122,
+      "sentences_kept": 23,
+      "n_out": 5,
+      "tokens_out": 382,
+      "ms": 4884.1,
+      "latency_ms": 4884.26
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -6.047002792358398,
+      "latency_ms": 0.1
+    },
+    "rewrite_retry": {
+      "query": "What are the gender roles in this community like?",
+      "n_new": 3,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 1986,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 122,
+        "sentences_kept": 23,
+        "n_out": 5,
+        "tokens_out": 382,
+        "ms": 121.6
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -6.047002792358398
+      },
+      "latency_ms": 34914.28
+    }
+  },
+  "retrieved_ids": [
+    "520c73060ae60cb1:L0:000006",
+    "520c73060ae60cb1:L0:000000",
+    "520c73060ae60cb1:L0:000013",
+    "520c73060ae60cb1:L0:000007",
+    "520c73060ae60cb1:L0:000002"
+  ],
+  "filtered_ids": [
+    "520c73060ae60cb1:L0:000006",
+    "520c73060ae60cb1:L0:000000",
+    "520c73060ae60cb1:L0:000013",
+    "520c73060ae60cb1:L0:000007",
+    "520c73060ae60cb1:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T09:03:01.496133+00:00",
+      "call_id": "04f51e6de45f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cf273ebfbc6d4901",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:01.620152+00:00",
+      "call_id": "57fdd4b539b1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cf273ebfbc6d4901",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:06.493105+00:00",
+      "call_id": "ed9e6145f84f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e8ba19c3f81548a",
+      "n_inputs": 122,
+      "n_computed": 122,
+      "prompt_tokens": 2807,
+      "completion_tokens": 0,
+      "latency_ms": 4827.41,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:18.575995+00:00",
+      "call_id": "6eaee9514d66",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f9acca0462c3cd9a",
+      "prompt_tokens": 182,
+      "completion_tokens": 16,
+      "latency_ms": 12077.31,
+      "server_ms": 12062.25,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:20.014950+00:00",
+      "call_id": "0c783e8f45d4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b20dabf5cf8e64c1",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 16,
+      "completion_tokens": 0,
+      "latency_ms": 1436.94,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:41.298856+00:00",
+      "call_id": "d6b48205b585",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cf273ebfbc6d4901",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    },
+    {
+      "ts": "2026-12-09T09:03:41.400339+00:00",
+      "call_id": "7ea7e9b52aad",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e8ba19c3f81548a",
+      "n_inputs": 122,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6eb74e9c8dd74762"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 6,
+    "prompt_tokens": 182,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "total_ms": 39927.5
+  },
+  "config_hash": "c5e947739f6b",
+  "git_sha": "a5e2c5be54ddb8d58c6b594c70152b3e3d6c1303-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

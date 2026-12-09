@@ -2,7 +2,7 @@
 
 Spec §2.6 (evidence filtering before generation) and the citation verifier of §2.7; ablation row 5 = row 4 (M3: hybrid weighted fusion 0.3/0.7 + cross-encoder rerank, no tree) + filter + verifier. Built 22 Nov and 9 Dec 2026 on the laptop (Intel Arc iGPU, Ollama 0.40.16 on Vulkan), branched from `m4-raptor` (RAPTOR stays off, owner 17 Nov).
 
-**Headline: (test results pending, see the end).** On dev the filter cuts the tokens sent to the generator by 18–46% and lifts context precision 10–23 points on the multi-hop sets; the verifier in regenerate mode lifts NLI citation recall 13–28 points on every dataset; F1 does not move significantly except on QASPER, where a fixed relevance threshold cost 7–10 points until it was given a relative margin (row 5e).
+**Headline.** On test (100 questions per dataset, custom 32) the filter + verifier (row 5e) leaves answer quality statistically unchanged against M3 row 4 (F1 −3.5 to +2.1, no p < 0.05; QuALITY multiple-choice 60 vs 67, p = 0.16), cuts the generator's input by 20–42%, raises context precision by 8–19 points on the multi-hop sets (p < 0.001) and NLI citation recall by 8–23 points on every dataset (p ≤ 0.003). The spec's ≥ 30% token cut is met on 2Wiki and custom only, total LLM input per question goes *up* on HotpotQA, QASPER and QuALITY because of the regeneration calls, and the citation gains are measured with the same NLI model the verifier uses (circular, see deviations). The sufficiency check adds false abstentions on QASPER (+6) and QuALITY (+3) and catches no extra unanswerable question.
 
 ## What was built
 
@@ -72,20 +72,34 @@ Findings:
 
 ## Results: test (first 100 questions per dataset plus custom 32)
 
-Row 5 = row 5e (`configs/ablations/row5e_margin.yaml`), run `results/m5_row5_test100`, against M3 row 4 (`results/m3_row4_rerank_test100`). **Partial (9 Dec):** QuALITY has 16 of 100 questions; NLI metrics not yet run on either run.
+Row 5 = row 5e (`configs/ablations/row5e_margin.yaml`), run `results/m5_row5_test100`, against M3 row 4 (`results/m3_row4_rerank_test100`); paired deltas in `results/m5_row5_test100/compare_vs_row4.md`. Context precision for both runs was computed afterwards from the saved evidence with the eval's own `context_precision` (row 4 predates it). QuALITY was finished on 9 Dec in fresh processes of ≈30 questions (engineering notes).
 
-| Dataset | n | F1 row 5 / row 4 | Δ (95% CI), p | Generator input tokens | LLM calls/q | Abstained (unanswerable caught) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 2Wiki | 100 | 34.4 / 32.2 | +2.1 (−2.8, +7.4), 0.41 | 1,421 → 867 (−39%) | 1.38 | 41 → 39 (8 → 8 of 11) |
-| custom | 32 | 38.0 / 39.4 | −1.5 (−6.7, +2.2), 0.60 | 2,195 → 1,274 (−42%) | 1.41 | 5 → 6 (5 → 5 of 5) |
-| HotpotQA | 100 | 62.5 / 65.9 | −3.5 (−8.6, +1.4), 0.17 | 1,173 → 935 (−20%) | 1.56 | 9 → 9 (5 → 5 of 9) |
-| MuSiQue | 100 | 27.6 / 27.4 | +0.2 (−5.3, +5.7), 0.94 | 1,207 → 937 (−22%) | 1.33 | 43 → 37 (5 → 7 of 10) |
-| QASPER | 100 | 48.7 / 50.0 | −1.3 (−5.6, +2.9), 0.58 | 1,894 → 1,383 (−27%) | 1.43 | 4 → 10 (0 → 0 of 4) |
-| QuALITY | 16 | MC 56 / 69 | partial | 2,459 → 1,905 (−23%) | 1.69 | 0 → 1 |
+| Dataset | n | F1 row 5 / row 4 | Δ (95% CI), p | Generator input tokens | All LLM input tokens | LLM calls/q | Abstained (unanswerable caught) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 100 | 34.4 / 32.2 | +2.1 (−2.8, +7.4), 0.41 | 1,421 → 867 (−39%) | 1,421 → 1,242 (−13%) | 1.38 | 41 → 39 (8 → 8 of 11) |
+| custom | 32 | 38.0 / 39.4 | −1.5 (−6.7, +2.2), 0.60 | 2,195 → 1,274 (−42%) | 2,195 → 1,873 (−15%) | 1.41 | 5 → 6 (5 → 5 of 5) |
+| HotpotQA | 100 | 62.5 / 65.9 | −3.5 (−8.6, +1.4), 0.17 | 1,173 → 935 (−20%) | 1,173 → 1,511 (+29%) | 1.56 | 9 → 9 (5 → 5 of 9) |
+| MuSiQue | 100 | 27.6 / 27.4 | +0.2 (−5.3, +5.7), 0.94 | 1,207 → 937 (−22%) | 1,207 → 1,280 (+6%) | 1.33 | 43 → 37 (5 → 7 of 10) |
+| QASPER | 100 | 48.7 / 50.0 | −1.3 (−5.6, +2.9), 0.58 | 1,894 → 1,383 (−27%) | 1,894 → 2,070 (+9%) | 1.43 | 4 → 10 (0 → 0 of 4) |
+| QuALITY | 100 | MC 60 / 67 | −7.0 (−16, +2), 0.16 | 2,507 → 1,952 (−22%) | 2,507 → 3,480 (+39%) | 1.72 | 0 → 3 (all answerable) |
 
-- F1: no significant change on any complete dataset. The QASPER loss seen on dev before the margin (−9.8) does not appear on test (−1.3).
-- Tokens: the spec's ≥ 30% cut holds on 2Wiki and custom only; HotpotQA, MuSiQue and QASPER are at 20–27%.
-- QASPER abstains on 6 more answerable questions than row 4 (10 vs 4) and catches none of its 4 unanswerable ones. All 6 are sufficiency-check abstentions: the best reranker logit was −5.1 to −7.3, just under the −5 band tuned on dev (where it flagged 0% of answerable questions). Row 4 scored F1 > 0 on 4 of them (≈2 F1 points on QASPER). Same cause as the relevance threshold — QASPER logits sit low, and yes/no questions about a paper score low against any single passage — but the band was not retuned on test. A per-corpus calibration of the sufficiency band (or a relative test such as "best logit vs the corpus's own score distribution") is the fix to try in a later milestone.
+Evidence and citation metrics (row 5 / row 4, Δ with 95% CI and paired-bootstrap p; NLI metrics over answered questions):
+
+| Dataset | Context precision | NLI faithfulness | NLI citation precision | NLI citation recall |
+| --- | --- | --- | --- | --- |
+| 2Wiki | 54.5 / 35.7, +18.7 (+14.0, +23.7), < 0.001 | 69.6 / 62.8, +6.8, 0.23 | 70.0 / 63.0, +7.0, 0.30 | 92.6 / 76.5, +16.1 (+6.3, +25.9), 0.002 |
+| custom | 8.9 / 11.1, −2.2, 0.18 | 85.9 / 80.5, +5.4, 0.47 | 76.0 / 77.7, −1.7, 0.93 | 98.1 / 74.9, +23.2 (+10.9, +36.5), < 0.001 |
+| HotpotQA | 46.5 / 38.0, +8.4 (+5.1, +12.1), < 0.001 | 72.2 / 66.7, +5.6, 0.26 | 70.6 / 65.9, +4.7, 0.40 | 99.4 / 84.6, +14.8 (+9.3, +20.9), < 0.001 |
+| MuSiQue | 40.4 / 29.8, +10.6 (+7.4, +13.8), < 0.001 | 73.1 / 64.7, +8.3, 0.25 | 70.8 / 62.5, +8.3, 0.21 | 98.1 / 89.9, +8.1 (+2.2, +15.6), 0.003 |
+| QASPER | 19.2 / 18.1, +1.1, 0.24 | 82.8 / 83.5, −0.7, 0.86 | 82.3 / 79.6, +2.6, 0.56 | 98.3 / 76.9, +21.4 (+14.6, +28.8), < 0.001 |
+| QuALITY | — (no gold passages) | 60.8 / 53.1, +7.6 (−0.9, +16.2), 0.08 | 53.6 / 58.0, −4.3, 0.56 | 91.0 / 69.8, +21.2 (+11.2, +31.4), < 0.001 |
+
+- **Answer quality:** no significant F1 change on any dataset. The QASPER loss seen on dev before the margin (−9.8) shrinks to −1.3 on test. QuALITY multiple-choice is 7 points lower (60 vs 67, p = 0.16), the same direction as on dev (66 vs 72): a consistent but not significant loss on long narrative documents, where pruning removes context the question needs indirectly. QASPER "acc" (gold alias in the answer) is −7 (p = 0.002), driven by the extra abstentions below.
+- **Cost:** the generator's own input falls 20–42%, so the spec's ≥ 30% cut is met on 2Wiki and custom only (HotpotQA, MuSiQue, QASPER and QuALITY are at 20–27%). Counting every LLM call (regeneration and query rewrite), input per question is lower only on 2Wiki (−13%) and custom (−15%) and higher elsewhere (+6% to +39%): the verifier's regenerate action costs more tokens than the filter saves. In flag mode (row 5b, one call per question) the full saving would stand, but citation recall would lose the 13–28 points regeneration adds (dev, 5c vs 5b).
+- **Evidence:** context precision rises 8–19 points on the three multi-hop sets (p < 0.001) and is flat on QASPER and custom. Answer-in-context (a short gold answer appears in the evidence) falls 2–5 points on the four sets where it is defined for more than 2 questions (significant on MuSiQue only, −4.5, p = 0.04), most likely because pruning or the threshold occasionally drops the sentence holding the answer.
+- **Citations:** NLI citation recall rises 8–23 points on every dataset (p ≤ 0.003); faithfulness rises 5–8 points on five datasets (not significant on test, unlike HotpotQA on dev) and citation precision moves −4 to +8 (n.s.). The verifier and the metric use the same NLI model, so these gains overstate what an independent judge would see.
+- **Abstention:** QASPER abstains on 6 more answerable questions than row 4 (10 vs 4) and catches none of its 4 unanswerable ones; QuALITY abstains on 3 answerable questions (row 4: 0). All 9 are sufficiency-check abstentions: the best reranker logit was −5.0 to −7.3, just under the −5 band tuned on dev (where it flagged 0% of answerable questions). Row 4 scored F1 > 0 on 4 of the 6 QASPER ones (≈2 F1 points). The rewrite-and-retry rarely helps: across 15 test retries the rewrite brought in 1–5 new passages, but in 13 none outscored the original best against the question. QASPER and QuALITY logits sit low, and yes/no or inference questions about a long document score low against any single passage. The band was not retuned on test. Per-corpus calibration of the band (or a relative test against the corpus's own score distribution) is the fix to try later.
+- MuSiQue catches 2 more unanswerable questions (7 vs 5 of 10) and abstains less overall (37 vs 43): the thinner, cleaner evidence makes the generator refuse less often on answerable questions.
 
 ## Engineering notes
 

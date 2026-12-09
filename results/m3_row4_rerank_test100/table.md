@@ -29,6 +29,19 @@ Recall/MRR/nDCG: the top 20 from the run's retriever, scored against gold eviden
 | musique | 90 | 57.1 (52.5–62.1) | 61.8 (57.0–67.2) | 64.1 (58.9–69.6) | 86.5 (80.3–92.2) | 62.5 (57.9–66.9) | 50.0 (38.6–60.2) (88) |
 | qasper | 95 | 76.3 (67.9–84.7) | 87.8 (80.9–93.7) | 95.8 (91.8–99.1) | 55.1 (47.3–62.7) | 59.4 (52.0–66.4) | 52.3 (38.6–68.2) (44) |
 
+## Evidence and citations (M5, NLI)
+
+*Context precision*: share of the passages given to the generator that cover a gold evidence passage. NLI columns (answered questions only, local DeBERTa-v3 NLI): *faithfulness* = share of answer sentences entailed by some evidence passage; *citation precision* = share of cited sentences entailed by their cited passages; *citation recall* = share of sentences with a valid citation. *Gen. input tokens*: the answer call's prompt.
+
+| Dataset | Context precision | NLI n | Faithfulness | Citation precision | Citation recall | Gen. input tokens/q |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2wiki | — | 59 | 63.0 (53.1–72.9) | 63.6 (51.8–75.5) | 76.8 (68.9–84.2) | — |
+| custom | — | 27 | 80.3 (66.7–91.5) | 78.5 (61.5–92.3) | 73.1 (60.4–85.7) | — |
+| hotpotqa | — | 91 | 65.9 (57.1–74.7) | 65.1 (54.7–75.0) | 84.8 (78.9–90.8) | — |
+| musique | — | 57 | 60.8 (48.5–71.9) | 58.5 (46.2–71.7) | 90.8 (83.3–97.0) | — |
+| qasper | — | 96 | 83.0 (75.6–89.8) | 78.5 (69.6–86.6) | 76.3 (68.7–82.9) | — |
+| quality | — | 100 | 52.5 (43.2–61.8) | 56.0 (44.0–68.0) | 70.2 (61.8–78.3) | — |
+
 ## Abstention and cost
 
 | Dataset | Unanswerable | Abstain precision | Abstain recall | False-abstain rate | LLM calls/q | Tokens/q | Latency p50 | Latency p95 |

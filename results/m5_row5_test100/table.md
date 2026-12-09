@@ -1,6 +1,6 @@
 # Run `m5_row5_test100`
 
-split **test** · git `4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty` · config `0a72cf826bf0` · generator `qwen2.5:7b` · Ollama 0.40.16 (vulkan)
+split **test** · git `a5e2c5be54ddb8d58c6b594c70152b3e3d6c1303-dirty` · config `0a72cf826bf0` · generator `qwen2.5:7b` · Ollama 0.40.16 (vulkan)
 
 Scores are % with 95% bootstrap CIs. Answer metrics cover all questions, with an abstention scored as the answer "Unanswerable". Retrieval metrics cover answerable questions with gold evidence.
 
@@ -15,6 +15,7 @@ EM and F1 use the `short_answer` field; *F1 long* scores the full cited answer (
 | hotpotqa | 100 | 47.0 (37.0–57.0) | 62.5 (53.7–71.0) | 68.0 (58.0–77.0) | 63.2 (54.5–70.5) | 21.9 (17.3–26.7) | — | 0 |
 | musique | 100 | 22.0 (14.0–31.0) | 27.6 (19.5–36.3) | 30.0 (21.0–40.0) | 22.9 (15.5–31.1) | 15.4 (9.9–21.4) | — | 0 |
 | qasper | 100 | 26.0 (17.0–35.0) | 48.7 (41.5–56.6) | 33.0 (24.0–42.0) | 50.8 (43.2–58.3) | 28.8 (24.3–33.5) | — | 0 |
+| quality | 100 | 37.0 (27.0–47.0) | 40.8 (31.1–50.3) | 62.0 (53.0–72.0) | 40.8 (31.1–50.3) | 55.3 (47.3–63.0) | 60.0 (51.0–70.0) | 0 |
 
 ## Retrieval
 
@@ -34,11 +35,12 @@ Recall/MRR/nDCG: the top 20 from the run's retriever, scored against gold eviden
 
 | Dataset | Context precision | NLI n | Faithfulness | Citation precision | Citation recall | Gen. input tokens/q |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2wiki | 54.5 (48.6–60.9) | 0 | — | — | — | 867 |
-| custom | 8.9 (5.2–13.3) | 0 | — | — | — | 1274 |
-| hotpotqa | 46.5 (42.9–50.3) | 0 | — | — | — | 935 |
-| musique | 40.4 (36.2–44.9) | 0 | — | — | — | 937 |
-| qasper | 19.2 (16.0–22.2) | 0 | — | — | — | 1383 |
+| 2wiki | 54.5 (48.6–60.9) | 61 | 69.3 (57.8–80.3) | 65.5 (53.4–77.6) | 91.5 (85.2–97.3) | 867 |
+| custom | 8.9 (5.2–13.3) | 26 | 85.9 (73.7–96.2) | 76.9 (57.7–92.3) | 98.1 (94.2–100.0) | 1274 |
+| hotpotqa | 46.5 (42.9–50.3) | 91 | 72.5 (63.7–81.3) | 70.3 (60.4–80.2) | 99.5 (98.4–100.0) | 935 |
+| musique | 40.4 (36.2–44.9) | 63 | 71.4 (58.7–82.5) | 69.4 (58.1–80.6) | 98.4 (95.2–100.0) | 937 |
+| qasper | 19.2 (16.0–22.2) | 90 | 82.8 (74.4–90.0) | 80.9 (73.0–88.8) | 98.3 (95.6–100.0) | 1383 |
+| quality | — | 97 | 60.8 (51.3–69.6) | 50.0 (40.2–60.9) | 91.0 (85.6–95.6) | 1952 |
 
 ## Evidence filter and verifier (M5)
 
@@ -49,6 +51,7 @@ Recall/MRR/nDCG: the top 20 from the run's retriever, scored against gold eviden
 | hotpotqa | 541 → 372 | 4.4 | 2% | 2% | 2% | 44% → 62% | 62% | 15% |
 | musique | 590 → 383 | 4.1 | 0% | 0% | 0% | 52% → 62% | 52% | 10% |
 | qasper | 1247 → 870 | 4.7 | 7% | 7% | 7% | 50% → 72% | 48% | 11% |
+| quality | 1887 → 1390 | 4.9 | 3% | 3% | 3% | 24% → 35% | 74% | 8% |
 
 ## Abstention and cost
 
@@ -59,6 +62,7 @@ Recall/MRR/nDCG: the top 20 from the run's retriever, scored against gold eviden
 | hotpotqa | 9 | 56% | 56% | 4% | 1.56 | 1625 | 16.4 s | 24.0 s |
 | musique | 10 | 19% | 70% | 33% | 1.33 | 1382 | 12.5 s | 23.9 s |
 | qasper | 4 | 0% | 0% | 10% | 1.43 | 2193 | 20.6 s | 41.0 s |
+| quality | 0 | 0% | — | 3% | 1.72 | 3600 | 29.7 s | 39.7 s |
 
 ## F1 by hop count
 
