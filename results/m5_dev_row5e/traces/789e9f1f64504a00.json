@@ -1,0 +1,227 @@
+{
+  "trace_id": "789e9f1f64504a00",
+  "created_at": "2026-12-09T05:21:00.024098+00:00",
+  "query": "Who is the sibling of the actress who played Susan Walker in Miracle on 34th street?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.2
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 22.5
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 23.58
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.78,
+      "bm25_ms": 6.84,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "dbcbda865eee9c7b:L0:000096",
+          "score": 5.80214262008667,
+          "fused": 0.912311203681762,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.80214262008667
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000169",
+          "score": 4.14436149597168,
+          "fused": 0.38248667728270896,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": 4.14436149597168
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000122",
+          "score": 2.7330245971679688,
+          "fused": 0.627086936705402,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 2.7330245971679688
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000131",
+          "score": 1.3771456480026245,
+          "fused": 0.33544052652972656,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 7,
+          "rerank": 1.3771456480026245
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000118",
+          "score": 0.35574543476104736,
+          "fused": 0.5162173644318817,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.35574543476104736
+        }
+      ],
+      "latency_ms": 9.17
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 436,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 13,
+      "n_out": 5,
+      "tokens_out": 310,
+      "ms": 13.3,
+      "latency_ms": 13.27
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.80214262008667,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.04
+    }
+  },
+  "retrieved_ids": [
+    "dbcbda865eee9c7b:L0:000096",
+    "cc1bdb3bf430bd0d:L0:000169",
+    "e182527d2b1ecac3:L0:000122",
+    "66f5caec1369ebaf:L0:000131",
+    "e182527d2b1ecac3:L0:000118"
+  ],
+  "filtered_ids": [
+    "dbcbda865eee9c7b:L0:000096",
+    "cc1bdb3bf430bd0d:L0:000169",
+    "e182527d2b1ecac3:L0:000122",
+    "66f5caec1369ebaf:L0:000131",
+    "e182527d2b1ecac3:L0:000118"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:21:00.025098+00:00",
+      "call_id": "ec50c6cfc833",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "207fef439a004433",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "789e9f1f64504a00"
+    },
+    {
+      "ts": "2026-12-09T05:21:00.033321+00:00",
+      "call_id": "2e24b219ead6",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "207fef439a004433",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "789e9f1f64504a00"
+    },
+    {
+      "ts": "2026-12-09T05:21:00.044881+00:00",
+      "call_id": "fd0eabfb939a",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e7d6e5ef9f0e9722",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "789e9f1f64504a00"
+    },
+    {
+      "ts": "2026-12-09T05:21:00.047124+00:00",
+      "call_id": "ebf1c245fcd8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d2fcd6a5d637b59d",
+      "prompt_tokens": 914,
+      "completion_tokens": 45,
+      "latency_ms": 0.67,
+      "server_ms": 7158.08,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "789e9f1f64504a00"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 914,
+    "generator_prompt_tokens": 914,
+    "completion_tokens": 45,
+    "total_ms": 24.3
+  },
+  "config_hash": "f33de5197eb0",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

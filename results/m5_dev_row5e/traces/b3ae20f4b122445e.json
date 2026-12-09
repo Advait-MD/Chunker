@@ -1,0 +1,268 @@
+{
+  "trace_id": "b3ae20f4b122445e",
+  "created_at": "2026-12-09T05:21:59.855413+00:00",
+  "query": "Which affiliate left the owner of Canadian Broadcasting Centre due to an agreement with CHBC?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.74
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.12
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 15.87
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.12,
+      "bm25_ms": 5.14,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000147",
+          "score": 2.1677439212799072,
+          "fused": 0.9892369956694282,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 2.1677439212799072
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000009",
+          "score": -5.56594705581665,
+          "fused": 0.5692340554421484,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -5.56594705581665
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000091",
+          "score": -5.868553161621094,
+          "fused": 0.6522406634180583,
+          "dense_rank": 4,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": -5.868553161621094
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000040",
+          "score": -6.136964797973633,
+          "fused": 0.8976115862413383,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": -6.136964797973633
+        },
+        {
+          "id": "15abb5e49dced915:L0:000057",
+          "score": -6.39001989364624,
+          "fused": 0.6243833621572961,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -6.39001989364624
+        }
+      ],
+      "latency_ms": 7.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 638,
+      "dropped_threshold": [
+        "4fcce431f5d22d1d:L0:000091",
+        "5a1a5bbda9db013e:L0:000040",
+        "15abb5e49dced915:L0:000057"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 9,
+      "n_out": 2,
+      "tokens_out": 282,
+      "ms": 7.3,
+      "latency_ms": 7.36
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.1677439212799072,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.73
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.96
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000147",
+    "e182527d2b1ecac3:L0:000009",
+    "4fcce431f5d22d1d:L0:000091",
+    "5a1a5bbda9db013e:L0:000040",
+    "15abb5e49dced915:L0:000057"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000147",
+    "e182527d2b1ecac3:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:21:59.857562+00:00",
+      "call_id": "5e7f3779dcf0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "65ec7337568893f6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3ae20f4b122445e"
+    },
+    {
+      "ts": "2026-12-09T05:21:59.863566+00:00",
+      "call_id": "4d9814d14171",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "65ec7337568893f6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3ae20f4b122445e"
+    },
+    {
+      "ts": "2026-12-09T05:21:59.870500+00:00",
+      "call_id": "edde25e7ebfd",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "069b7a06bec7d02d",
+      "n_inputs": 8,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3ae20f4b122445e"
+    },
+    {
+      "ts": "2026-12-09T05:21:59.871503+00:00",
+      "call_id": "68d26ff09b66",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "13061fc17d407282",
+      "prompt_tokens": 739,
+      "completion_tokens": 57,
+      "latency_ms": 0.36,
+      "server_ms": 7471.66,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b3ae20f4b122445e"
+    },
+    {
+      "ts": "2026-12-09T05:21:59.872502+00:00",
+      "call_id": "5dc9f4e761e9",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "796bd0cfcc8a39e4",
+      "prompt_tokens": 802,
+      "completion_tokens": 61,
+      "latency_ms": 0.41,
+      "server_ms": 9995.99,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b3ae20f4b122445e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1541,
+    "generator_prompt_tokens": 739,
+    "completion_tokens": 118,
+    "total_ms": 17.31
+  },
+  "config_hash": "f33de5197eb0",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

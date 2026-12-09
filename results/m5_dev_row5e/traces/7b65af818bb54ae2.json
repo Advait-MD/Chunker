@@ -1,0 +1,227 @@
+{
+  "trace_id": "7b65af818bb54ae2",
+  "created_at": "2026-12-09T05:20:29.768355+00:00",
+  "query": "Who is Wisigard's father-in-law?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 4.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 28.53
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8490.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.04,
+      "bm25_ms": 1.56,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000040",
+          "score": -3.517717123031616,
+          "fused": 0.670989912544446,
+          "dense_rank": 13,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -3.517717123031616
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000149",
+          "score": -3.759835958480835,
+          "fused": 0.7072584791860846,
+          "dense_rank": 11,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.759835958480835
+        },
+        {
+          "id": "abe982d210232c3f:L0:000081",
+          "score": -4.178084850311279,
+          "fused": 0.698697245080343,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": -4.178084850311279
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000037",
+          "score": -4.236544609069824,
+          "fused": 0.5903493997435845,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 10,
+          "rerank": -4.236544609069824
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000136",
+          "score": -4.81114387512207,
+          "fused": 0.2512731788790949,
+          "dense_rank": 35,
+          "bm25_rank": 16,
+          "fused_rank": 17,
+          "rerank": -4.81114387512207
+        }
+      ],
+      "latency_ms": 4.56
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 568,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 30,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 336,
+      "ms": 23.9,
+      "latency_ms": 23.93
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.517717123031616,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8462.35
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000040",
+    "317e12ccd417c0d7:L0:000149",
+    "abe982d210232c3f:L0:000081",
+    "6af2db6cb86d77e2:L0:000037",
+    "c73b757f0eb66f37:L0:000136"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000040",
+    "317e12ccd417c0d7:L0:000149",
+    "abe982d210232c3f:L0:000081",
+    "6af2db6cb86d77e2:L0:000037",
+    "c73b757f0eb66f37:L0:000136"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:20:29.769352+00:00",
+      "call_id": "3c6256c42f9f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81322e78dca1c6c3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7b65af818bb54ae2"
+    },
+    {
+      "ts": "2026-12-09T05:20:29.773364+00:00",
+      "call_id": "e74f23d3e3f7",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81322e78dca1c6c3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7b65af818bb54ae2"
+    },
+    {
+      "ts": "2026-12-09T05:20:29.795042+00:00",
+      "call_id": "17d06531e8d6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d08a9c80e1945764",
+      "n_inputs": 30,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7b65af818bb54ae2"
+    },
+    {
+      "ts": "2026-12-09T05:20:38.258689+00:00",
+      "call_id": "7ad6893fbf9d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4f9c1c7bca95a107",
+      "prompt_tokens": 944,
+      "completion_tokens": 45,
+      "latency_ms": 8461.84,
+      "server_ms": 8418.21,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7b65af818bb54ae2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 944,
+    "generator_prompt_tokens": 944,
+    "completion_tokens": 45,
+    "total_ms": 8491.44
+  },
+  "config_hash": "2b374c45f86e",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

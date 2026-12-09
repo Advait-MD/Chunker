@@ -63,6 +63,13 @@ def test_threshold_drops_low_scores_but_keeps_min_keep():
     assert [h.node.id for h in kept] == ["n1", "n2"]
     kept, dropped = relevance_threshold(hs, threshold=None, min_keep=2)  # stage off
     assert len(kept) == 4 and not dropped
+    low = [hit(1, "a", 0.2), hit(2, "b", -3.0), hit(3, "c", -4.5), hit(4, "d", -9.0)]  # a low-scoring corpus
+    kept, _ = relevance_threshold(low, threshold=-4.0, min_keep=2)
+    assert [h.node.id for h in kept] == ["n1", "n2"]
+    kept, dropped = relevance_threshold(low, threshold=-4.0, min_keep=2, margin=5.0)  # floor = min(-4, 0.2-5)
+    assert [h.node.id for h in kept] == ["n1", "n2", "n3"] and [h.node.id for h in dropped] == ["n4"]
+    kept, _ = relevance_threshold(hs, threshold=-2.0, min_keep=2, margin=4.0)  # high best: absolute floor rules
+    assert [h.node.id for h in kept] == ["n1", "n2"]
 
 
 # ---- stage 2: dedup --------------------------------------------------------------
