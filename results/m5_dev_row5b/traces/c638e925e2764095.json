@@ -1,0 +1,248 @@
+{
+  "trace_id": "c638e925e2764095",
+  "created_at": "2026-12-09T03:30:20.121717+00:00",
+  "query": "Which of the four US Presidents who have been assinated was shot on the grounds of the Pan-American Exposition at the Temple of Music in Buffalo, New York?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.3
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.98
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10900.81
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10901.19
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.04,
+      "bm25_ms": 6.53,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "9794e842cc9565f0:L0:000178",
+          "score": 7.0455498695373535,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.0455498695373535
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000063",
+          "score": 4.318497657775879,
+          "fused": 0.8275245967609051,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.318497657775879
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000131",
+          "score": 2.185903310775757,
+          "fused": 0.5203767973509739,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 2.185903310775757
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000115",
+          "score": 0.6174725294113159,
+          "fused": 0.33798557104538324,
+          "dense_rank": 4,
+          "bm25_rank": 10,
+          "fused_rank": 4,
+          "rerank": 0.6174725294113159
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000035",
+          "score": -0.12777970731258392,
+          "fused": 0.2525539263225474,
+          "dense_rank": 18,
+          "bm25_rank": 9,
+          "fused_rank": 8,
+          "rerank": -0.12777970731258392
+        }
+      ],
+      "latency_ms": 9.26
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 583,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 27,
+      "sentences_kept": 23,
+      "n_out": 5,
+      "tokens_out": 523,
+      "ms": 23.6,
+      "latency_ms": 23.63
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.0455498695373535,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10867.82
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.32
+    }
+  },
+  "retrieved_ids": [
+    "9794e842cc9565f0:L0:000178",
+    "cb96563b0747a6ba:L0:000063",
+    "838c0e0106e6f015:L0:000131",
+    "ec3410ef955c5c93:L0:000115",
+    "9794e842cc9565f0:L0:000035"
+  ],
+  "filtered_ids": [
+    "9794e842cc9565f0:L0:000178",
+    "cb96563b0747a6ba:L0:000063",
+    "838c0e0106e6f015:L0:000131",
+    "ec3410ef955c5c93:L0:000115",
+    "9794e842cc9565f0:L0:000035"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:30:20.122717+00:00",
+      "call_id": "519c6658ec1d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f88b0c5da370aedc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c638e925e2764095"
+    },
+    {
+      "ts": "2026-12-09T03:30:20.131896+00:00",
+      "call_id": "7c6f6faa1a9b",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f88b0c5da370aedc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c638e925e2764095"
+    },
+    {
+      "ts": "2026-12-09T03:30:20.152274+00:00",
+      "call_id": "2d167e8f364e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "270ccf6089a5b361",
+      "n_inputs": 27,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c638e925e2764095"
+    },
+    {
+      "ts": "2026-12-09T03:30:31.022581+00:00",
+      "call_id": "5f8980d4f639",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d24c36a0cf2dc6e8",
+      "prompt_tokens": 1156,
+      "completion_tokens": 72,
+      "latency_ms": 10867.24,
+      "server_ms": 10844.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c638e925e2764095"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1156,
+    "generator_prompt_tokens": 1156,
+    "completion_tokens": 72,
+    "total_ms": 10901.69
+  },
+  "config_hash": "a21816891f78",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

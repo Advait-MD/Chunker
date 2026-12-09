@@ -1,0 +1,249 @@
+{
+  "trace_id": "3334c392f0744378",
+  "created_at": "2026-12-09T04:01:24.012058+00:00",
+  "query": "Which answer does the quote from The Lancet best match up with?\n\nOptions:\n(A) 8\n(B) 3\n(C) 6\n(D) 10\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.82
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 77.31
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 7113.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7309.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.84,
+      "bm25_ms": 22.12,
+      "n_candidates": {
+        "dense": 9,
+        "bm25": 8
+      },
+      "n_fused": 9,
+      "rerank": {
+        "n": 9,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000006",
+          "score": -3.552471399307251,
+          "fused": 0.4080272193515617,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.552471399307251
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000001",
+          "score": -4.765377998352051,
+          "fused": 0.20465818772483782,
+          "dense_rank": 2,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -4.765377998352051
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000007",
+          "score": -5.426164150238037,
+          "fused": 0.808757679027579,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.426164150238037
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000000",
+          "score": -5.664328575134277,
+          "fused": 0.8732919640779268,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -5.664328575134277
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000005",
+          "score": -5.728387832641602,
+          "fused": 0.14582200274803223,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": -5.728387832641602
+        }
+      ],
+      "latency_ms": 30.73
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1930,
+      "dropped_threshold": [
+        "6a7f3433b6bd8dc9:L0:000007",
+        "6a7f3433b6bd8dc9:L0:000000",
+        "6a7f3433b6bd8dc9:L0:000005"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 35,
+      "sentences_kept": 10,
+      "n_out": 2,
+      "tokens_out": 121,
+      "ms": 46.4,
+      "latency_ms": 46.4
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.552471399307251,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7035.93
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 195.91
+    }
+  },
+  "retrieved_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001",
+    "6a7f3433b6bd8dc9:L0:000007",
+    "6a7f3433b6bd8dc9:L0:000000",
+    "6a7f3433b6bd8dc9:L0:000005"
+  ],
+  "filtered_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:01:24.014058+00:00",
+      "call_id": "032bbd04a8b0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543688391d1dc1b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3334c392f0744378"
+    },
+    {
+      "ts": "2026-12-09T04:01:24.044473+00:00",
+      "call_id": "74b949f9e7c4",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543688391d1dc1b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3334c392f0744378"
+    },
+    {
+      "ts": "2026-12-09T04:01:24.086982+00:00",
+      "call_id": "494e2d25892a",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8b62723dc33ae3a4",
+      "n_inputs": 35,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3334c392f0744378"
+    },
+    {
+      "ts": "2026-12-09T04:01:31.124402+00:00",
+      "call_id": "c25dbf800c97",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0f3121b00888cdcd",
+      "prompt_tokens": 578,
+      "completion_tokens": 60,
+      "latency_ms": 7034.44,
+      "server_ms": 6997.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3334c392f0744378"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 578,
+    "generator_prompt_tokens": 578,
+    "completion_tokens": 60,
+    "total_ms": 7315.92
+  },
+  "config_hash": "dcbca93e41de",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(B) The evidence from physics is the most relevant."
+      ]
+    }
+  }
+}

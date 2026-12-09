@@ -1,0 +1,228 @@
+{
+  "trace_id": "9d914de5b6f5461f",
+  "created_at": "2026-12-09T03:55:43.966933+00:00",
+  "query": "How many electrodes were used on the subject in EEG sessions?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.96
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 41.19
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9368.13
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.9,
+      "bm25_ms": 14.57,
+      "n_candidates": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "n_fused": 16,
+      "rerank": {
+        "n": 16,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0384a8c28c5c11f0:L0:000005",
+          "score": -2.818211317062378,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.818211317062378
+        },
+        {
+          "id": "0384a8c28c5c11f0:L0:000000",
+          "score": -3.160108804702759,
+          "fused": 0.9602584197917092,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.160108804702759
+        },
+        {
+          "id": "0384a8c28c5c11f0:L0:000012",
+          "score": -3.6246790885925293,
+          "fused": 0.544194015533193,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -3.6246790885925293
+        },
+        {
+          "id": "0384a8c28c5c11f0:L0:000013",
+          "score": -4.285344123840332,
+          "fused": 0.6661077662474266,
+          "dense_rank": 9,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -4.285344123840332
+        },
+        {
+          "id": "0384a8c28c5c11f0:L0:000010",
+          "score": -4.75452184677124,
+          "fused": 0.46945360259248803,
+          "dense_rank": 5,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -4.75452184677124
+        }
+      ],
+      "latency_ms": 17.93
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1197,
+      "dropped_threshold": [
+        "0384a8c28c5c11f0:L0:000013",
+        "0384a8c28c5c11f0:L0:000010"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 27,
+      "sentences_kept": 19,
+      "n_out": 3,
+      "tokens_out": 539,
+      "ms": 23.2,
+      "latency_ms": 23.19
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -2.818211317062378,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9326.89
+    }
+  },
+  "retrieved_ids": [
+    "0384a8c28c5c11f0:L0:000005",
+    "0384a8c28c5c11f0:L0:000000",
+    "0384a8c28c5c11f0:L0:000012",
+    "0384a8c28c5c11f0:L0:000013",
+    "0384a8c28c5c11f0:L0:000010"
+  ],
+  "filtered_ids": [
+    "0384a8c28c5c11f0:L0:000005",
+    "0384a8c28c5c11f0:L0:000000",
+    "0384a8c28c5c11f0:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:55:43.967968+00:00",
+      "call_id": "40301b718164",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f00de0966795820",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9d914de5b6f5461f"
+    },
+    {
+      "ts": "2026-12-09T03:55:43.985497+00:00",
+      "call_id": "d9c8dffccce4",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f00de0966795820",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9d914de5b6f5461f"
+    },
+    {
+      "ts": "2026-12-09T03:55:44.005882+00:00",
+      "call_id": "63bbb4c5093b",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09a7c435c79cd501",
+      "n_inputs": 27,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9d914de5b6f5461f"
+    },
+    {
+      "ts": "2026-12-09T03:55:53.334156+00:00",
+      "call_id": "1a75ec577e82",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1b0a4351107f2a6e",
+      "prompt_tokens": 1055,
+      "completion_tokens": 53,
+      "latency_ms": 9326.19,
+      "server_ms": 9271.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9d914de5b6f5461f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1055,
+    "generator_prompt_tokens": 1055,
+    "completion_tokens": 53,
+    "total_ms": 9369.19
+  },
+  "config_hash": "737eb7a60faa",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The number of electrodes used on the subject in EEG sessions is not specified in the provided passages."
+      ]
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "trace_id": "4321671c70544f45",
+  "created_at": "2026-12-09T02:24:18.048141+00:00",
+  "query": "Why is Mr. Turner so observant of cars?\n\nOptions:\n(A) He is a car mechanic. \n(B) He was a car thief in a past life. \n(C) He loves cars.\n(D) The car models tell him what era he is in at the moment. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 107.84
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 211.99
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 12152.66
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14166.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 16.09,
+      "bm25_ms": 84.72,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 19
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "2ecd3be7264ff150:L0:000012",
+          "score": -2.504079580307007,
+          "fused": 0.7048830188830693,
+          "dense_rank": 9,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.504079580307007
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000013",
+          "score": -3.9979910850524902,
+          "fused": 0.38876470244727046,
+          "dense_rank": 19,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -3.9979910850524902
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000008",
+          "score": -5.179562091827393,
+          "fused": 0.6622547412788394,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -5.179562091827393
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000004",
+          "score": -5.380358695983887,
+          "fused": 0.2538209403708587,
+          "dense_rank": 13,
+          "bm25_rank": 16,
+          "fused_rank": 16,
+          "rerank": -5.380358695983887
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000017",
+          "score": -5.453770160675049,
+          "fused": 0.3791648277434519,
+          "dense_rank": 1,
+          "bm25_rank": 17,
+          "fused_rank": 13,
+          "rerank": -5.453770160675049
+        }
+      ],
+      "latency_ms": 107.75
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1986,
+      "dropped_threshold": [
+        "2ecd3be7264ff150:L0:000008",
+        "2ecd3be7264ff150:L0:000004",
+        "2ecd3be7264ff150:L0:000017"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 59,
+      "sentences_kept": 44,
+      "n_out": 2,
+      "tokens_out": 647,
+      "ms": 104.0,
+      "latency_ms": 104.05
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -2.504079580307007,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11940.47
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 2013.08
+    }
+  },
+  "retrieved_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013",
+    "2ecd3be7264ff150:L0:000008",
+    "2ecd3be7264ff150:L0:000004",
+    "2ecd3be7264ff150:L0:000017"
+  ],
+  "filtered_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T02:24:18.051141+00:00",
+      "call_id": "d6541a1d0fc0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "389a27d6d816f6d2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4321671c70544f45"
+    },
+    {
+      "ts": "2026-12-09T02:24:18.158988+00:00",
+      "call_id": "68679ef68d1a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "389a27d6d816f6d2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4321671c70544f45"
+    },
+    {
+      "ts": "2026-12-09T02:24:18.256601+00:00",
+      "call_id": "93bf4fda5cf3",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "33a80b326c7fa872",
+      "n_inputs": 59,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4321671c70544f45"
+    },
+    {
+      "ts": "2026-12-09T02:24:30.198129+00:00",
+      "call_id": "0261028b04f6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6a5fdb4ae4115e34",
+      "prompt_tokens": 1095,
+      "completion_tokens": 70,
+      "latency_ms": 11937.41,
+      "server_ms": 11866.29,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4321671c70544f45"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1095,
+    "generator_prompt_tokens": 1095,
+    "completion_tokens": 70,
+    "total_ms": 14172.72
+  },
+  "config_hash": "f7a0e431f489",
+  "git_sha": "c24a41af9b721d15eec27c9da51b220ae4701cc4-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

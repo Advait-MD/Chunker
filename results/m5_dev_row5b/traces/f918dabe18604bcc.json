@@ -1,0 +1,248 @@
+{
+  "trace_id": "f918dabe18604bcc",
+  "created_at": "2026-12-09T03:53:04.474070+00:00",
+  "query": "How large is the Twitter dataset?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 25.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 74.43
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 8910.42
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8910.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.75,
+      "bm25_ms": 20.18,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 12
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "7742a549aaf71411:L0:000009",
+          "score": -1.0244196653366089,
+          "fused": 0.8840486951971296,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.0244196653366089
+        },
+        {
+          "id": "7742a549aaf71411:L0:000018",
+          "score": -2.128751754760742,
+          "fused": 0.37074460689173533,
+          "dense_rank": 6,
+          "bm25_rank": 10,
+          "fused_rank": 8,
+          "rerank": -2.128751754760742
+        },
+        {
+          "id": "7742a549aaf71411:L0:000010",
+          "score": -2.7678146362304688,
+          "fused": 0.2702926238628858,
+          "dense_rank": 3,
+          "bm25_rank": 11,
+          "fused_rank": 11,
+          "rerank": -2.7678146362304688
+        },
+        {
+          "id": "7742a549aaf71411:L0:000008",
+          "score": -3.1610913276672363,
+          "fused": 0.9732135328431761,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.1610913276672363
+        },
+        {
+          "id": "7742a549aaf71411:L0:000015",
+          "score": -3.7425711154937744,
+          "fused": 0.3831547451319508,
+          "dense_rank": 4,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -3.7425711154937744
+        }
+      ],
+      "latency_ms": 25.61
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1081,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 52,
+      "sentences_kept": 19,
+      "n_out": 5,
+      "tokens_out": 404,
+      "ms": 48.6,
+      "latency_ms": 48.68
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.0244196653366089,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8835.89
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 0.2
+    }
+  },
+  "retrieved_ids": [
+    "7742a549aaf71411:L0:000009",
+    "7742a549aaf71411:L0:000018",
+    "7742a549aaf71411:L0:000010",
+    "7742a549aaf71411:L0:000008",
+    "7742a549aaf71411:L0:000015"
+  ],
+  "filtered_ids": [
+    "7742a549aaf71411:L0:000009",
+    "7742a549aaf71411:L0:000018",
+    "7742a549aaf71411:L0:000010",
+    "7742a549aaf71411:L0:000008",
+    "7742a549aaf71411:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:53:04.476070+00:00",
+      "call_id": "90bc510e9a08",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "05a019069b52ac08",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f918dabe18604bcc"
+    },
+    {
+      "ts": "2026-12-09T03:53:04.500375+00:00",
+      "call_id": "33013a970d96",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "05a019069b52ac08",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f918dabe18604bcc"
+    },
+    {
+      "ts": "2026-12-09T03:53:04.544832+00:00",
+      "call_id": "b62124c3edf6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6e9267f6ddca955",
+      "n_inputs": 52,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f918dabe18604bcc"
+    },
+    {
+      "ts": "2026-12-09T03:53:13.383761+00:00",
+      "call_id": "b8b1cea186f6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "985cc5655bc1473b",
+      "prompt_tokens": 944,
+      "completion_tokens": 58,
+      "latency_ms": 8834.89,
+      "server_ms": 8781.53,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f918dabe18604bcc"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 944,
+    "generator_prompt_tokens": 944,
+    "completion_tokens": 58,
+    "total_ms": 8911.94
+  },
+  "config_hash": "737eb7a60faa",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The Twitter dataset consists of roughly 14k tweets from 1,873 conversation threads."
+      ]
+    }
+  }
+}

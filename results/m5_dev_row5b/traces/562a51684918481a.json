@@ -1,0 +1,252 @@
+{
+  "trace_id": "562a51684918481a",
+  "created_at": "2026-12-09T03:38:17.515222+00:00",
+  "query": "Who does the narrator on How I Met Your Mother end up with?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 26.72
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10344.24
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11278.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.14,
+      "bm25_ms": 4.31,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000135",
+          "score": 5.37208890914917,
+          "fused": 0.5935823338742522,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": 5.37208890914917
+        },
+        {
+          "id": "a168352d83e925b5:L0:000181",
+          "score": 4.869834899902344,
+          "fused": 0.4367317502790401,
+          "dense_rank": 2,
+          "bm25_rank": 21,
+          "fused_rank": 7,
+          "rerank": 4.869834899902344
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000185",
+          "score": 3.5107691287994385,
+          "fused": 0.426989469113081,
+          "dense_rank": 23,
+          "bm25_rank": 6,
+          "fused_rank": 8,
+          "rerank": 3.5107691287994385
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000057",
+          "score": 3.4691648483276367,
+          "fused": 0.37999961160796697,
+          "dense_rank": 36,
+          "bm25_rank": 5,
+          "fused_rank": 10,
+          "rerank": 3.4691648483276367
+        },
+        {
+          "id": "a168352d83e925b5:L0:000157",
+          "score": 2.8672962188720703,
+          "fused": 0.40000083003304426,
+          "dense_rank": 31,
+          "bm25_rank": 4,
+          "fused_rank": 9,
+          "rerank": 2.8672962188720703
+        }
+      ],
+      "latency_ms": 7.92
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 742,
+      "dropped_threshold": [],
+      "dropped_dedup": [
+        [
+          "a168352d83e925b5:L0:000157",
+          "f3503d3d186f0f90:L0:000057",
+          0.86
+        ]
+      ],
+      "sentences_in": 22,
+      "sentences_kept": 15,
+      "n_out": 4,
+      "tokens_out": 484,
+      "ms": 18.7,
+      "latency_ms": 18.73
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.37208890914917,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10317.51
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 934.57
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000135",
+    "a168352d83e925b5:L0:000181",
+    "5a1a5bbda9db013e:L0:000185",
+    "f3503d3d186f0f90:L0:000057",
+    "a168352d83e925b5:L0:000157"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000135",
+    "a168352d83e925b5:L0:000181",
+    "5a1a5bbda9db013e:L0:000185",
+    "f3503d3d186f0f90:L0:000057"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:38:17.517663+00:00",
+      "call_id": "b2824a470cfa",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f15a5a49df92244",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "562a51684918481a"
+    },
+    {
+      "ts": "2026-12-09T03:38:17.523661+00:00",
+      "call_id": "ae4660ec550c",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f15a5a49df92244",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "562a51684918481a"
+    },
+    {
+      "ts": "2026-12-09T03:38:17.540793+00:00",
+      "call_id": "257ac6c25c06",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e450114dcbfb9230",
+      "n_inputs": 22,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "562a51684918481a"
+    },
+    {
+      "ts": "2026-12-09T03:38:27.858783+00:00",
+      "call_id": "78f663ab2c73",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6ad51e3bc498b97a",
+      "prompt_tokens": 994,
+      "completion_tokens": 76,
+      "latency_ms": 10314.17,
+      "server_ms": 10277.47,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "562a51684918481a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 994,
+    "generator_prompt_tokens": 994,
+    "completion_tokens": 76,
+    "total_ms": 11279.99
+  },
+  "config_hash": "f1e33b39eba1",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

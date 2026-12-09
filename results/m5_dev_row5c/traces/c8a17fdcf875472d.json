@@ -1,0 +1,269 @@
+{
+  "trace_id": "c8a17fdcf875472d",
+  "created_at": "2026-12-09T04:16:41.028192+00:00",
+  "query": "Which film has the director born later, Brutti Di Notte or Bir Türk'E Gönül Verdim?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 21.01
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 22.96
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13867.16
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.63,
+      "bm25_ms": 9.8,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000178",
+          "score": 8.019879341125488,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.019879341125488
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000033",
+          "score": 7.707293510437012,
+          "fused": 0.554413902646271,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.707293510437012
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000086",
+          "score": -4.767368316650391,
+          "fused": 0.055697822468456344,
+          "dense_rank": 19,
+          "bm25_rank": 31,
+          "fused_rank": 15,
+          "rerank": -4.767368316650391
+        },
+        {
+          "id": "43d5059060d4defa:L0:000003",
+          "score": -6.918822765350342,
+          "fused": 0.08635584957293738,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 7,
+          "rerank": -6.918822765350342
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000064",
+          "score": -7.646817684173584,
+          "fused": 0.5038290083222805,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -7.646817684173584
+        }
+      ],
+      "latency_ms": 16.32
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 395,
+      "dropped_threshold": [
+        "6af2db6cb86d77e2:L0:000086",
+        "43d5059060d4defa:L0:000003",
+        "53c7288bdcd3837a:L0:000064"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 3,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 87,
+      "ms": 4.6,
+      "latency_ms": 4.59
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.019879341125488,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.92
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 13843.27
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000178",
+    "53c7288bdcd3837a:L0:000033",
+    "6af2db6cb86d77e2:L0:000086",
+    "43d5059060d4defa:L0:000003",
+    "53c7288bdcd3837a:L0:000064"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000178",
+    "53c7288bdcd3837a:L0:000033"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:16:41.029191+00:00",
+      "call_id": "131a5458fefb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "94e2bd8ba2d03673",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c8a17fdcf875472d"
+    },
+    {
+      "ts": "2026-12-09T04:16:41.044809+00:00",
+      "call_id": "6dad587b62bc",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "94e2bd8ba2d03673",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c8a17fdcf875472d"
+    },
+    {
+      "ts": "2026-12-09T04:16:41.047998+00:00",
+      "call_id": "6074f254da6c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "965ea8e91a251948",
+      "n_inputs": 2,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c8a17fdcf875472d"
+    },
+    {
+      "ts": "2026-12-09T04:16:41.049996+00:00",
+      "call_id": "7ea4da2aafd8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e9cee88ec7797d3b",
+      "prompt_tokens": 553,
+      "completion_tokens": 120,
+      "latency_ms": 1.06,
+      "server_ms": 11717.74,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c8a17fdcf875472d"
+    },
+    {
+      "ts": "2026-12-09T04:16:53.641774+00:00",
+      "call_id": "ca4cecc8af01",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8d875b913da80fce",
+      "prompt_tokens": 633,
+      "completion_tokens": 119,
+      "latency_ms": 12589.07,
+      "server_ms": 12547.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c8a17fdcf875472d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1186,
+    "generator_prompt_tokens": 553,
+    "completion_tokens": 239,
+    "total_ms": 13871.09
+  },
+  "config_hash": "3c78e36ae5c2",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

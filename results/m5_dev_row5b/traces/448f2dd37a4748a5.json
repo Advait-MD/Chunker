@@ -1,0 +1,251 @@
+{
+  "trace_id": "448f2dd37a4748a5",
+  "created_at": "2026-12-09T03:42:16.492083+00:00",
+  "query": "Who does the performer of Don't Be Cruel play in the wire?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.06
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 27.86
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 9063.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9063.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.16,
+      "bm25_ms": 9.8,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000088",
+          "score": -0.8448328971862793,
+          "fused": 0.6699743598756445,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -0.8448328971862793
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000044",
+          "score": -4.2042646408081055,
+          "fused": 0.5827898634134021,
+          "dense_rank": 2,
+          "bm25_rank": 22,
+          "fused_rank": 5,
+          "rerank": -4.2042646408081055
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000003",
+          "score": -4.607832431793213,
+          "fused": 0.5903407339969099,
+          "dense_rank": 1,
+          "bm25_rank": 24,
+          "fused_rank": 4,
+          "rerank": -4.607832431793213
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000167",
+          "score": -5.883279800415039,
+          "fused": 0.41563617093804595,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 15,
+          "rerank": -5.883279800415039
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000143",
+          "score": -6.772180080413818,
+          "fused": 0.3441221944132591,
+          "dense_rank": null,
+          "bm25_rank": 18,
+          "fused_rank": 20,
+          "rerank": -6.772180080413818
+        }
+      ],
+      "latency_ms": 14.02
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 801,
+      "dropped_threshold": [
+        "f59bbbdacaf7ffe4:L0:000003",
+        "ad4ace752e719bab:L0:000167",
+        "ce290c1e5d5c6641:L0:000143"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 10,
+      "sentences_kept": 6,
+      "n_out": 2,
+      "tokens_out": 250,
+      "ms": 13.7,
+      "latency_ms": 13.75
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -0.8448328971862793,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9035.77
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 0.05
+    }
+  },
+  "retrieved_ids": [
+    "f59bbbdacaf7ffe4:L0:000088",
+    "4fcce431f5d22d1d:L0:000044",
+    "f59bbbdacaf7ffe4:L0:000003",
+    "ad4ace752e719bab:L0:000167",
+    "ce290c1e5d5c6641:L0:000143"
+  ],
+  "filtered_ids": [
+    "f59bbbdacaf7ffe4:L0:000088",
+    "4fcce431f5d22d1d:L0:000044"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:42:16.494083+00:00",
+      "call_id": "3f6fcd38fda3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2231e6e4a4961e2c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "448f2dd37a4748a5"
+    },
+    {
+      "ts": "2026-12-09T03:42:16.507083+00:00",
+      "call_id": "22846bb93103",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2231e6e4a4961e2c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "448f2dd37a4748a5"
+    },
+    {
+      "ts": "2026-12-09T03:42:16.519083+00:00",
+      "call_id": "6f74428a63ee",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4aec72dd7fc82a5b",
+      "n_inputs": 10,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "448f2dd37a4748a5"
+    },
+    {
+      "ts": "2026-12-09T03:42:25.555630+00:00",
+      "call_id": "52639e18ada8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dc63e783f0294c1b",
+      "prompt_tokens": 701,
+      "completion_tokens": 84,
+      "latency_ms": 9035.2,
+      "server_ms": 9019.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "448f2dd37a4748a5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 701,
+    "generator_prompt_tokens": 701,
+    "completion_tokens": 84,
+    "total_ms": 9064.35
+  },
+  "config_hash": "f1e33b39eba1",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "Bobby Brown does not play in the wire.",
+        "Philippe Petit is a French high-wire artist who performed wire walks, such as between the Twin Towers of the World Trade Center."
+      ]
+    }
+  }
+}
