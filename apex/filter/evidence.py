@@ -1,7 +1,9 @@
 """Evidence filter between the reranker and the generator (spec §2.6, M5).
 
 Stages, in order (each one is switchable in `filter:` in the config, so each can be ablated):
-  1. relevance threshold  drop hits whose reranker score is below `rel_threshold`; always keep `min_keep`
+  1. relevance threshold  drop hits whose reranker score is below `rel_threshold` and (when `rel_margin` is
+                          set) more than `rel_margin` below the query's best hit; always keep `min_keep`.
+                          The margin protects corpora whose reranker scores sit low overall (QASPER, M5 dev)
   2. dedup                collapse near-duplicates (word-shingle Jaccard > `dedup.jaccard`); keep the leaf
                           over a summary (a leaf cites a precise span), otherwise the higher score
   3. sentence pruning     keep the sentences whose embedding similarity to the query passes
@@ -44,12 +46,15 @@ def jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
-def relevance_threshold(hits: Sequence[Hit], threshold: Optional[float], min_keep: int) -> Tuple[List[Hit], List[Hit]]:
-    """Hits at or above `threshold` (None = stage off), topped up to `min_keep` by score. Returns (kept, dropped)."""
+def relevance_threshold(hits: Sequence[Hit], threshold: Optional[float], min_keep: int,
+                        margin: Optional[float] = None) -> Tuple[List[Hit], List[Hit]]:
+    """Hits at or above `threshold` (None = stage off), or within `margin` of the best hit's score when a margin
+    is given, topped up to `min_keep` by score. Returns (kept, dropped)."""
     ranked = sorted(hits, key=lambda h: -h.score)
     if threshold is None:
         return list(ranked), []
-    kept = [h for h in ranked if h.score >= threshold]
+    floor = threshold if margin is None or not ranked else min(threshold, ranked[0].score - margin)
+    kept = [h for h in ranked if h.score >= floor]
     if len(kept) < min_keep:
         kept = ranked[:min(min_keep, len(ranked))]
     ids = {h.node.id for h in kept}
@@ -109,6 +114,7 @@ class EvidenceFilter:
         f = cfg["filter"]
         self.min_keep = int(f["min_keep"])
         self.rel_threshold = None if f.get("rel_threshold") is None else float(f["rel_threshold"])
+        self.rel_margin = None if f.get("rel_margin") is None else float(f["rel_margin"])
         self.dedup_cfg, self.prune_cfg, self.conf_cfg = f["dedup"], f["prune"], f["conflicts"]
         self.budget = int(cfg["generation"]["context_token_budget"])
         self.embedder, self.nli = embedder, nli
@@ -160,7 +166,7 @@ class EvidenceFilter:
     def run(self, query: str, hits: Sequence[Hit]) -> FilterResult:
         t0 = time.perf_counter()
         st: Dict[str, Any] = {"n_in": len(hits), "tokens_in": sum(h.node.token_count or count_tokens(h.node.text) for h in hits)}
-        kept, dropped = relevance_threshold(hits, self.rel_threshold, self.min_keep)
+        kept, dropped = relevance_threshold(hits, self.rel_threshold, self.min_keep, self.rel_margin)
         st["dropped_threshold"] = [h.node.id for h in dropped]
         if self.dedup_cfg["enabled"]:
             kept, dups = dedup(kept, float(self.dedup_cfg["jaccard"]), int(self.dedup_cfg["shingle"]))

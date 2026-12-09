@@ -1,0 +1,227 @@
+{
+  "trace_id": "fc031e2b548d4d3c",
+  "created_at": "2026-12-09T05:19:52.166808+00:00",
+  "query": "Isabella Kelly was born at a ruined castle characterized as one of the most isolated fortifications in Britain by who?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.77
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.69
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 21.59
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.61,
+      "bm25_ms": 4.75,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "81fc433d55d23b4c:L0:000093",
+          "score": -1.4032074213027954,
+          "fused": 0.9479655633370605,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -1.4032074213027954
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000056",
+          "score": -1.689077377319336,
+          "fused": 0.5851914122282493,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "fused_rank": 7,
+          "rerank": -1.689077377319336
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000105",
+          "score": -2.8399369716644287,
+          "fused": 0.5597284355690669,
+          "dense_rank": 15,
+          "bm25_rank": 4,
+          "fused_rank": 8,
+          "rerank": -2.8399369716644287
+        },
+        {
+          "id": "b120b09075017d08:L0:000176",
+          "score": -3.6252999305725098,
+          "fused": 0.7816284074893459,
+          "dense_rank": 1,
+          "bm25_rank": 5,
+          "fused_rank": 3,
+          "rerank": -3.6252999305725098
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000154",
+          "score": -3.965243101119995,
+          "fused": 0.679054051063916,
+          "dense_rank": 11,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.965243101119995
+        }
+      ],
+      "latency_ms": 7.76
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 444,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 10,
+      "n_out": 5,
+      "tokens_out": 254,
+      "ms": 12.9,
+      "latency_ms": 12.89
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.4032074213027954,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.86
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000093",
+    "ec3410ef955c5c93:L0:000056",
+    "cc2399aca11eb631:L0:000105",
+    "b120b09075017d08:L0:000176",
+    "8e50522b7cb636d8:L0:000154"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000093",
+    "ec3410ef955c5c93:L0:000056",
+    "cc2399aca11eb631:L0:000105",
+    "b120b09075017d08:L0:000176",
+    "8e50522b7cb636d8:L0:000154"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:19:52.167840+00:00",
+      "call_id": "440ea1129857",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28bbbe88be4be9fa",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc031e2b548d4d3c"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.174843+00:00",
+      "call_id": "b57647abc28e",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28bbbe88be4be9fa",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc031e2b548d4d3c"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.186304+00:00",
+      "call_id": "131742dac5bb",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "65229b89441a9272",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc031e2b548d4d3c"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.188299+00:00",
+      "call_id": "62a036f47727",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0fc9182e5e41eb34",
+      "prompt_tokens": 843,
+      "completion_tokens": 62,
+      "latency_ms": 0.48,
+      "server_ms": 8314.78,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fc031e2b548d4d3c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 843,
+    "generator_prompt_tokens": 843,
+    "completion_tokens": 62,
+    "total_ms": 22.22
+  },
+  "config_hash": "c79a45dafb7a",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "There is no information in the provided passages about Isabella Kelly or any ruined castle characterized as the most isolated in Britain by a specific person."
+      ]
+    }
+  }
+}
