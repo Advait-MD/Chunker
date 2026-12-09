@@ -1,0 +1,248 @@
+{
+  "trace_id": "56468ca44b8f4624",
+  "created_at": "2026-12-09T06:45:43.130124+00:00",
+  "query": "What is the distance in miles from Nashville to the place where Hemlock Semiconductor produces electronic components?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 18.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 744.7
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 13605.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14740.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.06,
+      "bm25_ms": 12.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ce290c1e5d5c6641:L0:000121",
+          "score": 0.18730796873569489,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.18730796873569489
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000163",
+          "score": -0.9222909212112427,
+          "fused": 0.37677735516651417,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.9222909212112427
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000145",
+          "score": -2.9927406311035156,
+          "fused": 0.23455585337149673,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 8,
+          "rerank": -2.9927406311035156
+        },
+        {
+          "id": "15abb5e49dced915:L0:000162",
+          "score": -3.686664581298828,
+          "fused": 0.32272561014390866,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.686664581298828
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000186",
+          "score": -5.914506912231445,
+          "fused": 0.18175697833677623,
+          "dense_rank": 15,
+          "bm25_rank": 24,
+          "fused_rank": 18,
+          "rerank": -5.914506912231445
+        }
+      ],
+      "latency_ms": 18.61
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 465,
+      "dropped_threshold": [
+        "e182527d2b1ecac3:L0:000186"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 15,
+      "n_out": 4,
+      "tokens_out": 322,
+      "ms": 726.0,
+      "latency_ms": 726.01
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.18730796873569489,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12861.22
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1133.88
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "ad4ace752e719bab:L0:000163",
+    "ce290c1e5d5c6641:L0:000145",
+    "15abb5e49dced915:L0:000162",
+    "e182527d2b1ecac3:L0:000186"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "ad4ace752e719bab:L0:000163",
+    "ce290c1e5d5c6641:L0:000145",
+    "15abb5e49dced915:L0:000162"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:45:43.132124+00:00",
+      "call_id": "d0f1ac099687",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2b41fa7ac1635b2e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "56468ca44b8f4624"
+    },
+    {
+      "ts": "2026-12-09T06:45:43.149529+00:00",
+      "call_id": "6984ec131e7b",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2b41fa7ac1635b2e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "56468ca44b8f4624"
+    },
+    {
+      "ts": "2026-12-09T06:45:43.873488+00:00",
+      "call_id": "41c16600d41d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d78a5672211abcab",
+      "n_inputs": 20,
+      "n_computed": 19,
+      "prompt_tokens": 534,
+      "completion_tokens": 0,
+      "latency_ms": 716.37,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "56468ca44b8f4624"
+    },
+    {
+      "ts": "2026-12-09T06:45:56.735318+00:00",
+      "call_id": "6cf51b508484",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f0511c49cec2d0d5",
+      "prompt_tokens": 853,
+      "completion_tokens": 113,
+      "latency_ms": 12860.22,
+      "server_ms": 12837.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "56468ca44b8f4624"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 853,
+    "generator_prompt_tokens": 853,
+    "completion_tokens": 113,
+    "total_ms": 14741.92
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

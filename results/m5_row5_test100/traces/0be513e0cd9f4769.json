@@ -1,0 +1,228 @@
+{
+  "trace_id": "0be513e0cd9f4769",
+  "created_at": "2026-12-09T06:57:00.928783+00:00",
+  "query": "How many refugees emigrated to the participant of Battle of Kentish Knock?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.18
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 876.76
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11321.4
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.0,
+      "bm25_ms": 15.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000175",
+          "score": 1.4478250741958618,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.4478250741958618
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000135",
+          "score": -2.7264151573181152,
+          "fused": 0.33571285309554794,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -2.7264151573181152
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000181",
+          "score": -3.2071306705474854,
+          "fused": 0.4323389038159686,
+          "dense_rank": 1,
+          "bm25_rank": 5,
+          "fused_rank": 2,
+          "rerank": -3.2071306705474854
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000003",
+          "score": -3.438251495361328,
+          "fused": 0.36737892537671524,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "fused_rank": 3,
+          "rerank": -3.438251495361328
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000139",
+          "score": -4.0369415283203125,
+          "fused": 0.2738342187813647,
+          "dense_rank": 15,
+          "bm25_rank": 4,
+          "fused_rank": 8,
+          "rerank": -4.0369415283203125
+        }
+      ],
+      "latency_ms": 22.12
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 711,
+      "dropped_threshold": [
+        "ce57fdde2baaba9c:L0:000139"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 21,
+      "sentences_kept": 12,
+      "n_out": 4,
+      "tokens_out": 392,
+      "ms": 854.5,
+      "latency_ms": 854.52
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.4478250741958618,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10444.47
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "f3503d3d186f0f90:L0:000135",
+    "dbcbda865eee9c7b:L0:000181",
+    "f109b032e24ab27a:L0:000003",
+    "ce57fdde2baaba9c:L0:000139"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "f3503d3d186f0f90:L0:000135",
+    "dbcbda865eee9c7b:L0:000181",
+    "f109b032e24ab27a:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:57:00.931116+00:00",
+      "call_id": "8a5170bf24e1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e1ab231730493c6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0be513e0cd9f4769"
+    },
+    {
+      "ts": "2026-12-09T06:57:00.953699+00:00",
+      "call_id": "2227d7b574c1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e1ab231730493c6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0be513e0cd9f4769"
+    },
+    {
+      "ts": "2026-12-09T06:57:01.804115+00:00",
+      "call_id": "c3bfa0e8a718",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "86025c824ab62e3f",
+      "n_inputs": 21,
+      "n_computed": 21,
+      "prompt_tokens": 738,
+      "completion_tokens": 0,
+      "latency_ms": 839.34,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "0be513e0cd9f4769"
+    },
+    {
+      "ts": "2026-12-09T06:57:12.249401+00:00",
+      "call_id": "49decb0f437e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b2bfe300a49d01a4",
+      "prompt_tokens": 933,
+      "completion_tokens": 73,
+      "latency_ms": 10443.49,
+      "server_ms": 10411.88,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0be513e0cd9f4769"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 933,
+    "generator_prompt_tokens": 933,
+    "completion_tokens": 73,
+    "total_ms": 11322.7
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

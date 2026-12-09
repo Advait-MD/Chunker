@@ -1,0 +1,267 @@
+{
+  "trace_id": "713637fad5154385",
+  "created_at": "2026-12-09T06:23:26.743712+00:00",
+  "query": "The Airport located next to the A13 handled how many passengers in 2016 ?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 460.92
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11326.22
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18374.89
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.19,
+      "bm25_ms": 9.11,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000005",
+          "score": 5.304454326629639,
+          "fused": 0.7128559088310379,
+          "dense_rank": 8,
+          "bm25_rank": 7,
+          "fused_rank": 6,
+          "rerank": 5.304454326629639
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000082",
+          "score": 4.544707298278809,
+          "fused": 0.8389136152785671,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": 4.544707298278809
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000088",
+          "score": 4.401656627655029,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 8,
+          "rerank": 4.401656627655029
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000038",
+          "score": 3.954165458679199,
+          "fused": 0.6796299619702948,
+          "dense_rank": 6,
+          "bm25_rank": 11,
+          "fused_rank": 9,
+          "rerank": 3.954165458679199
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000147",
+          "score": 3.742572784423828,
+          "fused": 0.8467102304088427,
+          "dense_rank": 10,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 3.742572784423828
+        }
+      ],
+      "latency_ms": 14.87
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 493,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 477,
+      "ms": 445.9,
+      "latency_ms": 445.95
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.304454326629639,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10865.26
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 7048.46
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000005",
+    "cb96563b0747a6ba:L0:000082",
+    "cc2399aca11eb631:L0:000088",
+    "9794e842cc9565f0:L0:000038",
+    "cb96563b0747a6ba:L0:000147"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000005",
+    "cb96563b0747a6ba:L0:000082",
+    "cc2399aca11eb631:L0:000088",
+    "9794e842cc9565f0:L0:000038",
+    "cb96563b0747a6ba:L0:000147"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:23:26.746350+00:00",
+      "call_id": "5d141e1c8748",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1a9a716ac53ffb76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "713637fad5154385"
+    },
+    {
+      "ts": "2026-12-09T06:23:26.759405+00:00",
+      "call_id": "0a53a1cdedf0",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1a9a716ac53ffb76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "713637fad5154385"
+    },
+    {
+      "ts": "2026-12-09T06:23:27.201728+00:00",
+      "call_id": "a22aa41649cf",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "31e6215d20aae25b",
+      "n_inputs": 17,
+      "n_computed": 9,
+      "prompt_tokens": 345,
+      "completion_tokens": 0,
+      "latency_ms": 429.72,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "713637fad5154385"
+    },
+    {
+      "ts": "2026-12-09T06:23:38.068164+00:00",
+      "call_id": "02274e31483f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d36962014d94a706",
+      "prompt_tokens": 1113,
+      "completion_tokens": 62,
+      "latency_ms": 10863.97,
+      "server_ms": 10803.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "713637fad5154385"
+    },
+    {
+      "ts": "2026-12-09T06:23:44.683046+00:00",
+      "call_id": "29a84988f009",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "06e757dc21fc105e",
+      "prompt_tokens": 1177,
+      "completion_tokens": 60,
+      "latency_ms": 6371.52,
+      "server_ms": 6337.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "713637fad5154385"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 2290,
+    "generator_prompt_tokens": 1113,
+    "completion_tokens": 122,
+    "total_ms": 18377.46
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

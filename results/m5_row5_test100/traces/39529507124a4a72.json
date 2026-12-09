@@ -1,0 +1,268 @@
+{
+  "trace_id": "39529507124a4a72",
+  "created_at": "2026-12-09T06:24:55.619339+00:00",
+  "query": "Which dog is believed to dispel ghosts and evil spirits, Segugio Italiano or Sapsali?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.92
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 337.28
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 5932.94
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10908.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.6,
+      "bm25_ms": 10.8,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000166",
+          "score": 7.439018726348877,
+          "fused": 0.5382883103807072,
+          "dense_rank": 5,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.439018726348877
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000070",
+          "score": 7.314824104309082,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.314824104309082
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000115",
+          "score": -5.344306468963623,
+          "fused": 0.15926846994061997,
+          "dense_rank": 15,
+          "bm25_rank": 22,
+          "fused_rank": 20,
+          "rerank": -5.344306468963623
+        },
+        {
+          "id": "b120b09075017d08:L0:000153",
+          "score": -6.141816139221191,
+          "fused": 0.4427902687754837,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -6.141816139221191
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000104",
+          "score": -6.29510498046875,
+          "fused": 0.27606621673631443,
+          "dense_rank": 2,
+          "bm25_rank": 50,
+          "fused_rank": 5,
+          "rerank": -6.29510498046875
+        }
+      ],
+      "latency_ms": 15.86
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 859,
+      "dropped_threshold": [
+        "bc1dba3471045f02:L0:000115",
+        "b120b09075017d08:L0:000153",
+        "81fc433d55d23b4c:L0:000104"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 7,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 82,
+      "ms": 321.3,
+      "latency_ms": 321.31
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.439018726348877,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 5595.64
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 4975.72
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000166",
+    "838c0e0106e6f015:L0:000070",
+    "bc1dba3471045f02:L0:000115",
+    "b120b09075017d08:L0:000153",
+    "81fc433d55d23b4c:L0:000104"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000166",
+    "838c0e0106e6f015:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:24:55.621339+00:00",
+      "call_id": "591c446446c0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "11f644b14aed56c2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "39529507124a4a72"
+    },
+    {
+      "ts": "2026-12-09T06:24:55.635787+00:00",
+      "call_id": "0e7bb87ebdf5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "11f644b14aed56c2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "39529507124a4a72"
+    },
+    {
+      "ts": "2026-12-09T06:24:55.954990+00:00",
+      "call_id": "362b2b63fd7e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543bccc59ba6fe80",
+      "n_inputs": 7,
+      "n_computed": 7,
+      "prompt_tokens": 224,
+      "completion_tokens": 0,
+      "latency_ms": 316.81,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "39529507124a4a72"
+    },
+    {
+      "ts": "2026-12-09T06:25:01.551492+00:00",
+      "call_id": "d2923982cb51",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f1bf50763d53434d",
+      "prompt_tokens": 520,
+      "completion_tokens": 52,
+      "latency_ms": 5595.13,
+      "server_ms": 5575.77,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "39529507124a4a72"
+    },
+    {
+      "ts": "2026-12-09T06:25:06.527100+00:00",
+      "call_id": "7f76d0a141d9",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "22aa09d337ad426b",
+      "prompt_tokens": 577,
+      "completion_tokens": 50,
+      "latency_ms": 4763.97,
+      "server_ms": 4746.74,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "39529507124a4a72"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1097,
+    "generator_prompt_tokens": 520,
+    "completion_tokens": 102,
+    "total_ms": 10909.24
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

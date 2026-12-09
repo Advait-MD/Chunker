@@ -1,0 +1,227 @@
+{
+  "trace_id": "5b598796fb8748ed",
+  "created_at": "2026-12-09T06:41:25.725236+00:00",
+  "query": "When is the next episode of the series that Steven the Sword Fighter is a part of being released?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 813.34
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8646.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.83,
+      "bm25_ms": 19.46,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "15abb5e49dced915:L0:000019",
+          "score": -4.1051554679870605,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -4.1051554679870605
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000142",
+          "score": -4.910339832305908,
+          "fused": 0.4313871398739734,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 10,
+          "rerank": -4.910339832305908
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000153",
+          "score": -4.991985321044922,
+          "fused": 0.5868179669572454,
+          "dense_rank": 6,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": -4.991985321044922
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000045",
+          "score": -5.580582618713379,
+          "fused": 0.2854203956606204,
+          "dense_rank": 5,
+          "bm25_rank": 31,
+          "fused_rank": 16,
+          "rerank": -5.580582618713379
+        },
+        {
+          "id": "dd498e0082847164:L0:000075",
+          "score": -5.725073337554932,
+          "fused": 0.621328380139012,
+          "dense_rank": 3,
+          "bm25_rank": 9,
+          "fused_rank": 2,
+          "rerank": -5.725073337554932
+        }
+      ],
+      "latency_ms": 30.75
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 396,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 362,
+      "ms": 782.4,
+      "latency_ms": 782.49
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -4.1051554679870605,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7833.22
+    }
+  },
+  "retrieved_ids": [
+    "15abb5e49dced915:L0:000019",
+    "cc1bdb3bf430bd0d:L0:000142",
+    "73dfa6a9bfcab050:L0:000153",
+    "e182527d2b1ecac3:L0:000045",
+    "dd498e0082847164:L0:000075"
+  ],
+  "filtered_ids": [
+    "15abb5e49dced915:L0:000019",
+    "cc1bdb3bf430bd0d:L0:000142",
+    "73dfa6a9bfcab050:L0:000153",
+    "e182527d2b1ecac3:L0:000045",
+    "dd498e0082847164:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:41:25.726721+00:00",
+      "call_id": "30a904494bdc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7dee1d6798d97840",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b598796fb8748ed"
+    },
+    {
+      "ts": "2026-12-09T06:41:25.757271+00:00",
+      "call_id": "fe2f60eb5663",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7dee1d6798d97840",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b598796fb8748ed"
+    },
+    {
+      "ts": "2026-12-09T06:41:26.534292+00:00",
+      "call_id": "a54e4e9d0308",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a861aa70de984da6",
+      "n_inputs": 17,
+      "n_computed": 17,
+      "prompt_tokens": 517,
+      "completion_tokens": 0,
+      "latency_ms": 769.17,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "5b598796fb8748ed"
+    },
+    {
+      "ts": "2026-12-09T06:41:34.371182+00:00",
+      "call_id": "76212d609ffa",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "01971931782cf169",
+      "prompt_tokens": 941,
+      "completion_tokens": 45,
+      "latency_ms": 7832.42,
+      "server_ms": 7808.79,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5b598796fb8748ed"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 941,
+    "generator_prompt_tokens": 941,
+    "completion_tokens": 45,
+    "total_ms": 8647.32
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

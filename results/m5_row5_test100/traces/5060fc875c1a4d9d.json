@@ -1,0 +1,271 @@
+{
+  "trace_id": "5060fc875c1a4d9d",
+  "created_at": "2026-12-09T05:51:33.413647+00:00",
+  "query": "Do both films, Humko Deewana Kar Gaye and Dozakh In Search Of Heaven, have the directors who are from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.18
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 656.72
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11004.5
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21740.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.08,
+      "bm25_ms": 4.09,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000005",
+          "score": 8.257173538208008,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.257173538208008
+        },
+        {
+          "id": "abe982d210232c3f:L0:000033",
+          "score": 7.465521812438965,
+          "fused": 0.6139682915848292,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.465521812438965
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000178",
+          "score": 3.356874465942383,
+          "fused": 0.41920527612453945,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 3.356874465942383
+        },
+        {
+          "id": "0eac870d43736f51:L0:000075",
+          "score": -0.5899820327758789,
+          "fused": 0.5904792985873893,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -0.5899820327758789
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -5.517870903015137,
+          "fused": 0.22429621799414895,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -5.517870903015137
+        }
+      ],
+      "latency_ms": 8.14
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 720,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000152"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 16,
+      "sentences_kept": 10,
+      "n_out": 4,
+      "tokens_out": 260,
+      "ms": 648.4,
+      "latency_ms": 648.51
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.257173538208008,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10347.76
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 10736.13
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000005",
+    "abe982d210232c3f:L0:000033",
+    "6af2db6cb86d77e2:L0:000178",
+    "0eac870d43736f51:L0:000075",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000005",
+    "abe982d210232c3f:L0:000033",
+    "6af2db6cb86d77e2:L0:000178",
+    "0eac870d43736f51:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:51:33.414647+00:00",
+      "call_id": "cc298a8dd471",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d539f555413d1317",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5060fc875c1a4d9d"
+    },
+    {
+      "ts": "2026-12-09T05:51:33.422647+00:00",
+      "call_id": "e3718965fcc3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d539f555413d1317",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5060fc875c1a4d9d"
+    },
+    {
+      "ts": "2026-12-09T05:51:34.069273+00:00",
+      "call_id": "e40f97d9b5ba",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9988edb476fc18ab",
+      "n_inputs": 16,
+      "n_computed": 16,
+      "prompt_tokens": 508,
+      "completion_tokens": 0,
+      "latency_ms": 640.89,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "5060fc875c1a4d9d"
+    },
+    {
+      "ts": "2026-12-09T05:51:44.417639+00:00",
+      "call_id": "db0b1325bac8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e202955f1a7b46f3",
+      "prompt_tokens": 843,
+      "completion_tokens": 85,
+      "latency_ms": 10346.99,
+      "server_ms": 10310.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5060fc875c1a4d9d"
+    },
+    {
+      "ts": "2026-12-09T05:51:54.037939+00:00",
+      "call_id": "96e3d802e471",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ac73865ba77ca609",
+      "prompt_tokens": 898,
+      "completion_tokens": 93,
+      "latency_ms": 8956.8,
+      "server_ms": 8937.24,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5060fc875c1a4d9d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1741,
+    "generator_prompt_tokens": 843,
+    "completion_tokens": 178,
+    "total_ms": 21742.5
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
