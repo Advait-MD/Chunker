@@ -1,0 +1,228 @@
+{
+  "trace_id": "dbe586416c434c07",
+  "created_at": "2026-12-09T05:47:53.930312+00:00",
+  "query": "Which film has the director died earlier, Crime Against Joe or Vagabonderne På Bakkegården?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 173.81
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 6034.41
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.12,
+      "bm25_ms": 4.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000109",
+          "score": 8.641152381896973,
+          "fused": 0.33794989408352977,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.641152381896973
+        },
+        {
+          "id": "460e441179bec402:L0:000088",
+          "score": 8.222834587097168,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.222834587097168
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -4.916739463806152,
+          "fused": 0.07929090325397666,
+          "dense_rank": 16,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -4.916739463806152
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -5.266637802124023,
+          "fused": 0.19496888126742712,
+          "dense_rank": 2,
+          "bm25_rank": 24,
+          "fused_rank": 4,
+          "rerank": -5.266637802124023
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000106",
+          "score": -5.4878435134887695,
+          "fused": 0.11028771873035238,
+          "dense_rank": 12,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -5.4878435134887695
+        }
+      ],
+      "latency_ms": 8.47
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 893,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000054",
+        "b04ce6dd2d95fb80:L0:000152",
+        "6af2db6cb86d77e2:L0:000106"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 48,
+      "ms": 165.3,
+      "latency_ms": 165.28
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.641152381896973,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 5860.55
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000109",
+    "460e441179bec402:L0:000088",
+    "b04ce6dd2d95fb80:L0:000054",
+    "b04ce6dd2d95fb80:L0:000152",
+    "6af2db6cb86d77e2:L0:000106"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000109",
+    "460e441179bec402:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:47:53.931312+00:00",
+      "call_id": "3c265761d77a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "520d2f953ae8cf8b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dbe586416c434c07"
+    },
+    {
+      "ts": "2026-12-09T05:47:53.939325+00:00",
+      "call_id": "6217fdd2541c",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "520d2f953ae8cf8b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dbe586416c434c07"
+    },
+    {
+      "ts": "2026-12-09T05:47:54.103079+00:00",
+      "call_id": "17b0f7e091df",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "79cff99bbc7475dd",
+      "n_inputs": 3,
+      "n_computed": 3,
+      "prompt_tokens": 68,
+      "completion_tokens": 0,
+      "latency_ms": 162.35,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "dbe586416c434c07"
+    },
+    {
+      "ts": "2026-12-09T05:47:59.963742+00:00",
+      "call_id": "2711993fdef2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4552ccc0f4c46eee",
+      "prompt_tokens": 509,
+      "completion_tokens": 45,
+      "latency_ms": 5860.08,
+      "server_ms": 5838.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dbe586416c434c07"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 509,
+    "generator_prompt_tokens": 509,
+    "completion_tokens": 45,
+    "total_ms": 6034.98
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

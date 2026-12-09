@@ -1,0 +1,272 @@
+{
+  "trace_id": "a3b47bc248394788",
+  "created_at": "2026-12-09T05:43:45.125830+00:00",
+  "query": "Which film whose director is younger, A Social Celebrity or A Sound Of Trumpets?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.65
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 194.99
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11124.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22264.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.7,
+      "bm25_ms": 13.53,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000081",
+          "score": 8.277242660522461,
+          "fused": 0.5366583480851738,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.277242660522461
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000135",
+          "score": 7.935848236083984,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.935848236083984
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -4.477293014526367,
+          "fused": 0.15529142344428967,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -4.477293014526367
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000014",
+          "score": -5.226302623748779,
+          "fused": 0.18069609853049343,
+          "dense_rank": 10,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -5.226302623748779
+        },
+        {
+          "id": "0eac870d43736f51:L0:000159",
+          "score": -5.790619850158691,
+          "fused": 0.3403656708534727,
+          "dense_rank": 1,
+          "bm25_rank": 22,
+          "fused_rank": 3,
+          "rerank": -5.790619850158691
+        }
+      ],
+      "latency_ms": 23.57
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 901,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000152",
+        "c73b757f0eb66f37:L0:000014",
+        "0eac870d43736f51:L0:000159"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 71,
+      "ms": 170.9,
+      "latency_ms": 171.01
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.277242660522461,
+      "latency_ms": 0.21
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10929.47
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 3,
+        "n_supported": 0
+      },
+      "latency_ms": 11137.93
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000081",
+    "4a757779abfb4ba1:L0:000135",
+    "b04ce6dd2d95fb80:L0:000152",
+    "c73b757f0eb66f37:L0:000014",
+    "0eac870d43736f51:L0:000159"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000081",
+    "4a757779abfb4ba1:L0:000135"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:43:45.127835+00:00",
+      "call_id": "3a9f0b6a4bde",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28d913ef5a0765e2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a3b47bc248394788"
+    },
+    {
+      "ts": "2026-12-09T05:43:45.149908+00:00",
+      "call_id": "1b32ae9e2e38",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28d913ef5a0765e2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a3b47bc248394788"
+    },
+    {
+      "ts": "2026-12-09T05:43:45.319132+00:00",
+      "call_id": "5a2d688f6a05",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09cfb33dc20b485f",
+      "n_inputs": 3,
+      "n_computed": 3,
+      "prompt_tokens": 82,
+      "completion_tokens": 0,
+      "latency_ms": 166.47,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a3b47bc248394788"
+    },
+    {
+      "ts": "2026-12-09T05:43:56.248443+00:00",
+      "call_id": "8aaeeeee7ee9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d587e0f93fa67544",
+      "prompt_tokens": 507,
+      "completion_tokens": 89,
+      "latency_ms": 10927.35,
+      "server_ms": 10902.6,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a3b47bc248394788"
+    },
+    {
+      "ts": "2026-12-09T05:44:06.672207+00:00",
+      "call_id": "3a7c211724ee",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d98c8b35ddab4868",
+      "prompt_tokens": 598,
+      "completion_tokens": 92,
+      "latency_ms": 10421.11,
+      "server_ms": 10385.5,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a3b47bc248394788"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1105,
+    "generator_prompt_tokens": 507,
+    "completion_tokens": 181,
+    "total_ms": 22270.36
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "A Sound of Trumpets was directed by Henri Safran in 1964, while A Social Celebrity was directed by Malcolm St.",
+        "Therefore, A Sound of Trumpets has a younger director."
+      ]
+    }
+  }
+}

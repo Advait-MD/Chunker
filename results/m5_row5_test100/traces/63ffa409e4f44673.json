@@ -1,0 +1,228 @@
+{
+  "trace_id": "63ffa409e4f44673",
+  "created_at": "2026-12-09T05:37:48.620141+00:00",
+  "query": "What is the place of birth of Henrik Selberg's father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.77
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 793.11
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12149.5
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 23.74,
+      "bm25_ms": 10.16,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.01
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000053",
+          "score": 6.186046600341797,
+          "fused": 0.7,
+          "dense_rank": 50,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.186046600341797
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000045",
+          "score": 2.540597677230835,
+          "fused": 0.6144477134762879,
+          "dense_rank": 41,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 2.540597677230835
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000037",
+          "score": 1.4574017524719238,
+          "fused": 0.6187329349249747,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.4574017524719238
+        },
+        {
+          "id": "460e441179bec402:L0:000070",
+          "score": -3.85438871383667,
+          "fused": 0.2575804655773137,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 11,
+          "rerank": -3.85438871383667
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000052",
+          "score": -4.18403434753418,
+          "fused": 0.584534912839683,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -4.18403434753418
+        }
+      ],
+      "latency_ms": 38.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 966,
+      "dropped_threshold": [
+        "6af2db6cb86d77e2:L0:000052"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 33,
+      "sentences_kept": 29,
+      "n_out": 4,
+      "tokens_out": 547,
+      "ms": 754.2,
+      "latency_ms": 754.27
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.186046600341797,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11356.13
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070",
+    "6af2db6cb86d77e2:L0:000052"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:37:48.624141+00:00",
+      "call_id": "976695ac9d19",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "63ffa409e4f44673"
+    },
+    {
+      "ts": "2026-12-09T05:37:48.659807+00:00",
+      "call_id": "c413ef839a54",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "63ffa409e4f44673"
+    },
+    {
+      "ts": "2026-12-09T05:37:49.409372+00:00",
+      "call_id": "2d502c567027",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fb3c8770578b7979",
+      "n_inputs": 33,
+      "n_computed": 17,
+      "prompt_tokens": 447,
+      "completion_tokens": 0,
+      "latency_ms": 728.84,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "63ffa409e4f44673"
+    },
+    {
+      "ts": "2026-12-09T05:38:00.767623+00:00",
+      "call_id": "f1b506e39b4e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "31dfcee047964bea",
+      "prompt_tokens": 1214,
+      "completion_tokens": 53,
+      "latency_ms": 11354.08,
+      "server_ms": 11298.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "63ffa409e4f44673"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1214,
+    "generator_prompt_tokens": 1214,
+    "completion_tokens": 53,
+    "total_ms": 12151.02
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The place of birth of Henrik Selberg's father is not explicitly stated in the provided passages."
+      ]
+    }
+  }
+}
