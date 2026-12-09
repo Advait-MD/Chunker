@@ -1,0 +1,252 @@
+{
+  "trace_id": "fffdf60ddb824907",
+  "created_at": "2026-12-09T06:01:17.782151+00:00",
+  "query": "Who is Eleanor Of Aragon, Countess Of Toulouse's paternal grandfather?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.98
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 215.25
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 7607.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7874.76
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.24,
+      "bm25_ms": 8.44,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000100",
+          "score": 4.497794151306152,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.497794151306152
+        },
+        {
+          "id": "99628090500247e3:L0:000134",
+          "score": 4.327115058898926,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.327115058898926
+        },
+        {
+          "id": "460e441179bec402:L0:000089",
+          "score": -3.082810878753662,
+          "fused": 0.47280601982567744,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.082810878753662
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000187",
+          "score": -4.108856678009033,
+          "fused": 0.42232757420168365,
+          "dense_rank": 4,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -4.108856678009033
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000195",
+          "score": -4.781163215637207,
+          "fused": 0.1875785415231823,
+          "dense_rank": 40,
+          "bm25_rank": 7,
+          "fused_rank": 20,
+          "rerank": -4.781163215637207
+        }
+      ],
+      "latency_ms": 15.91
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 535,
+      "dropped_threshold": [
+        "317e12ccd417c0d7:L0:000187",
+        "b04ce6dd2d95fb80:L0:000195"
+      ],
+      "dropped_dedup": [
+        [
+          "99628090500247e3:L0:000134",
+          "c73b757f0eb66f37:L0:000100",
+          1.0
+        ]
+      ],
+      "sentences_in": 4,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 100,
+      "ms": 199.2,
+      "latency_ms": 199.2
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.497794151306152,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7392.29
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 267.01
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000100",
+    "99628090500247e3:L0:000134",
+    "460e441179bec402:L0:000089",
+    "317e12ccd417c0d7:L0:000187",
+    "b04ce6dd2d95fb80:L0:000195"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000100",
+    "460e441179bec402:L0:000089"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:01:17.784151+00:00",
+      "call_id": "58d346b7cd48",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0264437b67666251",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fffdf60ddb824907"
+    },
+    {
+      "ts": "2026-12-09T06:01:17.798722+00:00",
+      "call_id": "70b3ef9d2950",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0264437b67666251",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fffdf60ddb824907"
+    },
+    {
+      "ts": "2026-12-09T06:01:17.995571+00:00",
+      "call_id": "8eab53d65eaa",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9c4b8e53e5a0db0",
+      "n_inputs": 4,
+      "n_computed": 4,
+      "prompt_tokens": 134,
+      "completion_tokens": 0,
+      "latency_ms": 193.27,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fffdf60ddb824907"
+    },
+    {
+      "ts": "2026-12-09T06:01:25.389156+00:00",
+      "call_id": "993a908c308e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "92d534c14d6367c8",
+      "prompt_tokens": 573,
+      "completion_tokens": 66,
+      "latency_ms": 7391.35,
+      "server_ms": 7372.48,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fffdf60ddb824907"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 573,
+    "generator_prompt_tokens": 573,
+    "completion_tokens": 66,
+    "total_ms": 7876.1
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

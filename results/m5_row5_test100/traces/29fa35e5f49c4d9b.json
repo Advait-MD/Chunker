@@ -1,0 +1,248 @@
+{
+  "trace_id": "29fa35e5f49c4d9b",
+  "created_at": "2026-12-09T06:00:21.033259+00:00",
+  "query": "Which school was founded first, Colegio Israelita De México or Waldorf University?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 706.12
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11217.25
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12180.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.71,
+      "bm25_ms": 4.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000001",
+          "score": 8.668755531311035,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.668755531311035
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000153",
+          "score": 7.777763843536377,
+          "fused": 0.5849593819392975,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.777763843536377
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000115",
+          "score": -6.536050319671631,
+          "fused": 0.2692455077989553,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 7,
+          "rerank": -6.536050319671631
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000136",
+          "score": -8.241681098937988,
+          "fused": 0.10761905007886512,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 16,
+          "rerank": -8.241681098937988
+        },
+        {
+          "id": "0eac870d43736f51:L0:000065",
+          "score": -8.723899841308594,
+          "fused": 0.11407605740273274,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 14,
+          "rerank": -8.723899841308594
+        }
+      ],
+      "latency_ms": 9.36
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 580,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000115",
+        "4a757779abfb4ba1:L0:000136",
+        "0eac870d43736f51:L0:000065"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 110,
+      "ms": 696.7,
+      "latency_ms": 696.68
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.668755531311035,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10511.11
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 962.99
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153",
+    "b04ce6dd2d95fb80:L0:000115",
+    "4a757779abfb4ba1:L0:000136",
+    "0eac870d43736f51:L0:000065"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:00:21.035431+00:00",
+      "call_id": "92a1c02da245",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d5fcf35ce749e51",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "29fa35e5f49c4d9b"
+    },
+    {
+      "ts": "2026-12-09T06:00:21.043428+00:00",
+      "call_id": "4cfcba5457a0",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d5fcf35ce749e51",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "29fa35e5f49c4d9b"
+    },
+    {
+      "ts": "2026-12-09T06:00:21.737871+00:00",
+      "call_id": "af8e7ad73464",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5b8f54708a45e14a",
+      "n_inputs": 18,
+      "n_computed": 18,
+      "prompt_tokens": 451,
+      "completion_tokens": 0,
+      "latency_ms": 688.86,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "29fa35e5f49c4d9b"
+    },
+    {
+      "ts": "2026-12-09T06:00:32.250681+00:00",
+      "call_id": "0fe7a706d987",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "75e9cc88b3d48673",
+      "prompt_tokens": 552,
+      "completion_tokens": 101,
+      "latency_ms": 10510.48,
+      "server_ms": 10494.15,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "29fa35e5f49c4d9b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 552,
+    "generator_prompt_tokens": 552,
+    "completion_tokens": 101,
+    "total_ms": 12181.69
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

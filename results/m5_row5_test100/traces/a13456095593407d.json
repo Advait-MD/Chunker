@@ -1,0 +1,247 @@
+{
+  "trace_id": "a13456095593407d",
+  "created_at": "2026-12-09T06:22:33.665444+00:00",
+  "query": "What genre is the novel from which the fast-food restaurant specializing in seafood derives its name?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 565.86
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 7992.26
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8384.09
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.98,
+      "bm25_ms": 11.44,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "81fc433d55d23b4c:L0:000021",
+          "score": 5.618835926055908,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.618835926055908
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000141",
+          "score": 0.7257313132286072,
+          "fused": 0.8810202380242351,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.7257313132286072
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000021",
+          "score": -3.9475514888763428,
+          "fused": 0.6202101682519674,
+          "dense_rank": 3,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -3.9475514888763428
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000073",
+          "score": -4.191704273223877,
+          "fused": 0.09263421061649811,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.191704273223877
+        },
+        {
+          "id": "634431bb1e27714f:L0:000095",
+          "score": -4.933011054992676,
+          "fused": 0.16616231393909445,
+          "dense_rank": 18,
+          "bm25_rank": 14,
+          "fused_rank": 12,
+          "rerank": -4.933011054992676
+        }
+      ],
+      "latency_ms": 16.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 468,
+      "dropped_threshold": [
+        "bc1dba3471045f02:L0:000073",
+        "634431bb1e27714f:L0:000095"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 12,
+      "sentences_kept": 8,
+      "n_out": 3,
+      "tokens_out": 178,
+      "ms": 549.0,
+      "latency_ms": 549.01
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.618835926055908,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7426.37
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 391.53
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000021",
+    "81fc433d55d23b4c:L0:000141",
+    "8e50522b7cb636d8:L0:000021",
+    "bc1dba3471045f02:L0:000073",
+    "634431bb1e27714f:L0:000095"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000021",
+    "81fc433d55d23b4c:L0:000141",
+    "8e50522b7cb636d8:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:22:33.667444+00:00",
+      "call_id": "afa2d5b8347b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "25fd0af4f1d6eb5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a13456095593407d"
+    },
+    {
+      "ts": "2026-12-09T06:22:33.683445+00:00",
+      "call_id": "63d205392b16",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "25fd0af4f1d6eb5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a13456095593407d"
+    },
+    {
+      "ts": "2026-12-09T06:22:34.229047+00:00",
+      "call_id": "d505c164d5b6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b26dce0f1f9e49c4",
+      "n_inputs": 12,
+      "n_computed": 12,
+      "prompt_tokens": 339,
+      "completion_tokens": 0,
+      "latency_ms": 539.49,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a13456095593407d"
+    },
+    {
+      "ts": "2026-12-09T06:22:41.657042+00:00",
+      "call_id": "2c307f5c28d7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fc7d67ffb9e169be",
+      "prompt_tokens": 639,
+      "completion_tokens": 56,
+      "latency_ms": 7425.49,
+      "server_ms": 7399.97,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a13456095593407d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 639,
+    "generator_prompt_tokens": 639,
+    "completion_tokens": 56,
+    "total_ms": 8386.96
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "trace_id": "d97b56cfbaab44f6",
+  "created_at": "2026-12-09T05:47:16.682586+00:00",
+  "query": "Which film has the director died later, The Man From Lost River or Mcveagh Of The South Seas?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.26
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 236.45
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13280.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.48,
+      "bm25_ms": 9.82,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000171",
+          "score": 9.052983283996582,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 9.052983283996582
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000128",
+          "score": 8.434568405151367,
+          "fused": 0.5393056900002255,
+          "dense_rank": 38,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.434568405151367
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -3.7861881256103516,
+          "fused": 0.26554371030896196,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -3.7861881256103516
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -3.9072821140289307,
+          "fused": 0.19644631360262252,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -3.9072821140289307
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000069",
+          "score": -5.331871509552002,
+          "fused": 0.4199378824268072,
+          "dense_rank": 39,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -5.331871509552002
+        }
+      ],
+      "latency_ms": 17.19
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 799,
+      "dropped_threshold": [
+        "c73b757f0eb66f37:L0:000069"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 8,
+      "n_out": 4,
+      "tokens_out": 202,
+      "ms": 219.1,
+      "latency_ms": 219.14
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.052983283996582,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13043.54
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "4a757779abfb4ba1:L0:000176",
+    "b04ce6dd2d95fb80:L0:000152",
+    "c73b757f0eb66f37:L0:000069"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "4a757779abfb4ba1:L0:000176",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:47:16.685853+00:00",
+      "call_id": "0dc18735e0f5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7b2e5fb25cbebd50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d97b56cfbaab44f6"
+    },
+    {
+      "ts": "2026-12-09T05:47:16.701210+00:00",
+      "call_id": "6bbb8e87cfe1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7b2e5fb25cbebd50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d97b56cfbaab44f6"
+    },
+    {
+      "ts": "2026-12-09T05:47:16.916654+00:00",
+      "call_id": "f1b98261e64e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3f04959ae02e575f",
+      "n_inputs": 20,
+      "n_computed": 4,
+      "prompt_tokens": 111,
+      "completion_tokens": 0,
+      "latency_ms": 190.9,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "d97b56cfbaab44f6"
+    },
+    {
+      "ts": "2026-12-09T05:47:29.961201+00:00",
+      "call_id": "8a038863f2dd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b3abcd38db012fa8",
+      "prompt_tokens": 749,
+      "completion_tokens": 99,
+      "latency_ms": 13041.47,
+      "server_ms": 13016.07,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d97b56cfbaab44f6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 749,
+    "generator_prompt_tokens": 749,
+    "completion_tokens": 99,
+    "total_ms": 13282.61
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

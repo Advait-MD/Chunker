@@ -1,0 +1,248 @@
+{
+  "trace_id": "0bf1d54aa03c4589",
+  "created_at": "2026-12-09T05:51:55.175049+00:00",
+  "query": "Who lived longer, Neil Lloyd Macky or Domenico Cosselli?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.68
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1060.01
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11455.66
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12210.3
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.77,
+      "bm25_ms": 7.28,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000145",
+          "score": 6.77524995803833,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.77524995803833
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000069",
+          "score": 5.559709072113037,
+          "fused": 0.4878333101886748,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 5.559709072113037
+        },
+        {
+          "id": "460e441179bec402:L0:000038",
+          "score": 1.2447893619537354,
+          "fused": 0.6904510612363594,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.2447893619537354
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000185",
+          "score": -6.295029163360596,
+          "fused": 0.236897529686791,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 11,
+          "rerank": -6.295029163360596
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000193",
+          "score": -8.109310150146484,
+          "fused": 0.503284757387478,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -8.109310150146484
+        }
+      ],
+      "latency_ms": 14.62
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 640,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000185",
+        "6af2db6cb86d77e2:L0:000193"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 22,
+      "sentences_kept": 6,
+      "n_out": 3,
+      "tokens_out": 131,
+      "ms": 1045.2,
+      "latency_ms": 1045.24
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.77524995803833,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10395.63
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 754.38
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000145",
+    "6af2db6cb86d77e2:L0:000069",
+    "460e441179bec402:L0:000038",
+    "4a757779abfb4ba1:L0:000185",
+    "6af2db6cb86d77e2:L0:000193"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000145",
+    "6af2db6cb86d77e2:L0:000069",
+    "460e441179bec402:L0:000038"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:51:55.177217+00:00",
+      "call_id": "d788ad9c1ac2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7878f17b114874c1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0bf1d54aa03c4589"
+    },
+    {
+      "ts": "2026-12-09T05:51:55.190460+00:00",
+      "call_id": "339bffde298e",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7878f17b114874c1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0bf1d54aa03c4589"
+    },
+    {
+      "ts": "2026-12-09T05:51:56.232045+00:00",
+      "call_id": "c41c7be2fef0",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ab21cf9fc0447d71",
+      "n_inputs": 22,
+      "n_computed": 22,
+      "prompt_tokens": 733,
+      "completion_tokens": 0,
+      "latency_ms": 1031.77,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "0bf1d54aa03c4589"
+    },
+    {
+      "ts": "2026-12-09T05:52:06.629353+00:00",
+      "call_id": "9e7817a72d52",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3724617ba9550a35",
+      "prompt_tokens": 641,
+      "completion_tokens": 93,
+      "latency_ms": 10394.62,
+      "server_ms": 10372.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0bf1d54aa03c4589"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 641,
+    "generator_prompt_tokens": 641,
+    "completion_tokens": 93,
+    "total_ms": 12212.16
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "trace_id": "c09d70b804ed449a",
+  "created_at": "2026-12-09T06:16:54.484397+00:00",
+  "query": "Who was the great grandfather of Franklin Seaver Pratt's wife?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.96
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 396.21
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8413.95
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.72,
+      "bm25_ms": 9.62,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000097",
+          "score": 4.578013896942139,
+          "fused": 0.9383674634495307,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.578013896942139
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000062",
+          "score": -3.48835825920105,
+          "fused": 0.4136001424917228,
+          "dense_rank": 16,
+          "bm25_rank": 2,
+          "fused_rank": 5,
+          "rerank": -3.48835825920105
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000003",
+          "score": -3.832946538925171,
+          "fused": 0.2337984282930684,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 11,
+          "rerank": -3.832946538925171
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000077",
+          "score": -5.080124378204346,
+          "fused": 0.4595347642225416,
+          "dense_rank": 10,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -5.080124378204346
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000052",
+          "score": -5.210519313812256,
+          "fused": 0.3129009495869151,
+          "dense_rank": 29,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -5.210519313812256
+        }
+      ],
+      "latency_ms": 14.91
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 509,
+      "dropped_threshold": [
+        "ec3410ef955c5c93:L0:000077",
+        "cc2399aca11eb631:L0:000052"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 9,
+      "n_out": 3,
+      "tokens_out": 248,
+      "ms": 381.2,
+      "latency_ms": 381.2
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.578013896942139,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8017.67
+    }
+  },
+  "retrieved_ids": [
+    "c8fd2b3ea47eb07f:L0:000097",
+    "9794e842cc9565f0:L0:000062",
+    "bc1dba3471045f02:L0:000003",
+    "ec3410ef955c5c93:L0:000077",
+    "cc2399aca11eb631:L0:000052"
+  ],
+  "filtered_ids": [
+    "c8fd2b3ea47eb07f:L0:000097",
+    "9794e842cc9565f0:L0:000062",
+    "bc1dba3471045f02:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:16:54.485512+00:00",
+      "call_id": "a60158ba1bf6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2483b0c183c2d2f5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c09d70b804ed449a"
+    },
+    {
+      "ts": "2026-12-09T06:16:54.499638+00:00",
+      "call_id": "1bfa0541c6fa",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2483b0c183c2d2f5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c09d70b804ed449a"
+    },
+    {
+      "ts": "2026-12-09T06:16:54.879620+00:00",
+      "call_id": "6cbd8244a1ad",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "350ee8f80840c709",
+      "n_inputs": 9,
+      "n_computed": 9,
+      "prompt_tokens": 349,
+      "completion_tokens": 0,
+      "latency_ms": 376.25,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "c09d70b804ed449a"
+    },
+    {
+      "ts": "2026-12-09T06:17:02.897550+00:00",
+      "call_id": "0ecf3d7afa53",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b3f1c12bc65692af",
+      "prompt_tokens": 781,
+      "completion_tokens": 52,
+      "latency_ms": 8016.82,
+      "server_ms": 7993.99,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c09d70b804ed449a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 781,
+    "generator_prompt_tokens": 781,
+    "completion_tokens": 52,
+    "total_ms": 8415.19
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The evidence does not provide information about the great grandfather of Franklin Seaver Pratt's wife."
+      ]
+    }
+  }
+}

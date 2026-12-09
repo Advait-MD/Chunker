@@ -1,0 +1,273 @@
+{
+  "trace_id": "b277b8bec61046a9",
+  "created_at": "2026-12-09T05:38:00.782937+00:00",
+  "query": "Where did M. K. Muthu's father die?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.56
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 647.59
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11935.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18130.89
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 14.14,
+      "bm25_ms": 4.59,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000056",
+          "score": 1.5729631185531616,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.5729631185531616
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000137",
+          "score": -5.393348693847656,
+          "fused": 0.12826498896682872,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -5.393348693847656
+        },
+        {
+          "id": "460e441179bec402:L0:000105",
+          "score": -5.914353370666504,
+          "fused": 0.10650844979458567,
+          "dense_rank": 12,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -5.914353370666504
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000049",
+          "score": -5.9543328285217285,
+          "fused": 0.31031490513346016,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.9543328285217285
+        },
+        {
+          "id": "0eac870d43736f51:L0:000047",
+          "score": -6.7293381690979,
+          "fused": 0.18194002170754023,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 8,
+          "rerank": -6.7293381690979
+        }
+      ],
+      "latency_ms": 22.52
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 597,
+      "dropped_threshold": [
+        "460e441179bec402:L0:000105",
+        "c73b757f0eb66f37:L0:000049",
+        "0eac870d43736f51:L0:000047"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 15,
+      "sentences_kept": 12,
+      "n_out": 2,
+      "tokens_out": 149,
+      "ms": 624.9,
+      "latency_ms": 624.92
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.5729631185531616,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11287.33
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 4,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 4,
+        "n_supported": 0
+      },
+      "latency_ms": 6195.43
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000056",
+    "6af2db6cb86d77e2:L0:000137",
+    "460e441179bec402:L0:000105",
+    "c73b757f0eb66f37:L0:000049",
+    "0eac870d43736f51:L0:000047"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000056",
+    "6af2db6cb86d77e2:L0:000137"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:38:00.787226+00:00",
+      "call_id": "deb6b49ef91e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bcf9b308afca53b1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b277b8bec61046a9"
+    },
+    {
+      "ts": "2026-12-09T05:38:00.806407+00:00",
+      "call_id": "bb1491975458",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bcf9b308afca53b1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b277b8bec61046a9"
+    },
+    {
+      "ts": "2026-12-09T05:38:01.426723+00:00",
+      "call_id": "c94c78297e89",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "910b5c1f1d5d4fd1",
+      "n_inputs": 15,
+      "n_computed": 13,
+      "prompt_tokens": 372,
+      "completion_tokens": 0,
+      "latency_ms": 614.18,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "b277b8bec61046a9"
+    },
+    {
+      "ts": "2026-12-09T05:38:12.713735+00:00",
+      "call_id": "7ad0a082819f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "392736365db15fe9",
+      "prompt_tokens": 623,
+      "completion_tokens": 81,
+      "latency_ms": 11283.29,
+      "server_ms": 11187.02,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b277b8bec61046a9"
+    },
+    {
+      "ts": "2026-12-09T05:38:18.911992+00:00",
+      "call_id": "06750d7fb943",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6dd1566e6e9a504e",
+      "prompt_tokens": 712,
+      "completion_tokens": 45,
+      "latency_ms": 6189.12,
+      "server_ms": 6145.56,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b277b8bec61046a9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1335,
+    "generator_prompt_tokens": 623,
+    "completion_tokens": 126,
+    "total_ms": 18137.98
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "M.",
+        "K.",
+        "Muthu's father died in Chennai, India, as he is the eldest son of late former Tamil Nadu chief minister M.",
+        "Karunanidhi, and Tamil Nadu is a state in India."
+      ]
+    }
+  }
+}

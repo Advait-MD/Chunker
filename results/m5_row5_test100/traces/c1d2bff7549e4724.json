@@ -1,0 +1,295 @@
+{
+  "trace_id": "c1d2bff7549e4724",
+  "created_at": "2026-12-09T05:50:10.314606+00:00",
+  "query": "Which film has the director died later, The Big Cube or Rangila Ratan?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.86
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8620.11
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8620.17
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.64,
+      "bm25_ms": 11.2,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000086",
+          "score": -5.15067195892334,
+          "fused": 0.5513118643948797,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -5.15067195892334
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -5.305491924285889,
+          "fused": 0.2585827281883685,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -5.305491924285889
+        },
+        {
+          "id": "99628090500247e3:L0:000128",
+          "score": -6.035426616668701,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -6.035426616668701
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000079",
+          "score": -6.0588483810424805,
+          "fused": 0.41643499603529616,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 7,
+          "rerank": -6.0588483810424805
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000145",
+          "score": -6.154592037200928,
+          "fused": 0.26177379853306265,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 17,
+          "rerank": -6.154592037200928
+        }
+      ],
+      "latency_ms": 16.81
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 924,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 38,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 375,
+      "ms": 282.0,
+      "latency_ms": 282.03
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.15067195892334,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "director death film The Big Cube Rangila Ratan",
+      "n_new": 1,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 924,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 38,
+        "sentences_kept": 14,
+        "n_out": 5,
+        "tokens_out": 375,
+        "ms": 23.7
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.15067195892334
+      },
+      "latency_ms": 8321.17
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000086",
+    "4a757779abfb4ba1:L0:000176",
+    "99628090500247e3:L0:000128",
+    "c73b757f0eb66f37:L0:000079",
+    "6af2db6cb86d77e2:L0:000145"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000086",
+    "4a757779abfb4ba1:L0:000176",
+    "99628090500247e3:L0:000128",
+    "c73b757f0eb66f37:L0:000079",
+    "6af2db6cb86d77e2:L0:000145"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:50:10.315793+00:00",
+      "call_id": "f1a0341ebee2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "70725156ed099630",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:10.332789+00:00",
+      "call_id": "94c54e14a729",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "70725156ed099630",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:10.610868+00:00",
+      "call_id": "ccaa127ba9de",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "89a246f4cb250c56",
+      "n_inputs": 38,
+      "n_computed": 5,
+      "prompt_tokens": 127,
+      "completion_tokens": 0,
+      "latency_ms": 240.8,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:12.722481+00:00",
+      "call_id": "6f4ab09135d7",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fe5fcaeafd1837eb",
+      "prompt_tokens": 118,
+      "completion_tokens": 17,
+      "latency_ms": 2108.74,
+      "server_ms": 2085.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:12.773596+00:00",
+      "call_id": "081131528532",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7297108b6cd84c2e",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 16,
+      "completion_tokens": 0,
+      "latency_ms": 50.17,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:18.913395+00:00",
+      "call_id": "8a92eed01c0c",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "70725156ed099630",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    },
+    {
+      "ts": "2026-12-09T05:50:18.929814+00:00",
+      "call_id": "398e470521f5",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "89a246f4cb250c56",
+      "n_inputs": 38,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c1d2bff7549e4724"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 6,
+    "prompt_tokens": 118,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 17,
+    "total_ms": 8621.36
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

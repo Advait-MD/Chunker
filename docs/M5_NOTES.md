@@ -72,9 +72,23 @@ Findings:
 
 ## Results: test (first 100 questions per dataset plus custom 32)
 
-TBD.
+Row 5 = row 5e (`configs/ablations/row5e_margin.yaml`), run `results/m5_row5_test100`, against M3 row 4 (`results/m3_row4_rerank_test100`). **Partial (9 Dec):** QuALITY has 16 of 100 questions; NLI metrics not yet run on either run.
+
+| Dataset | n | F1 row 5 / row 4 | Δ (95% CI), p | Generator input tokens | LLM calls/q | Abstained (unanswerable caught) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2Wiki | 100 | 34.4 / 32.2 | +2.1 (−2.8, +7.4), 0.41 | 1,421 → 867 (−39%) | 1.38 | 41 → 39 (8 → 8 of 11) |
+| custom | 32 | 38.0 / 39.4 | −1.5 (−6.7, +2.2), 0.60 | 2,195 → 1,274 (−42%) | 1.41 | 5 → 6 (5 → 5 of 5) |
+| HotpotQA | 100 | 62.5 / 65.9 | −3.5 (−8.6, +1.4), 0.17 | 1,173 → 935 (−20%) | 1.56 | 9 → 9 (5 → 5 of 9) |
+| MuSiQue | 100 | 27.6 / 27.4 | +0.2 (−5.3, +5.7), 0.94 | 1,207 → 937 (−22%) | 1.33 | 43 → 37 (5 → 7 of 10) |
+| QASPER | 100 | 48.7 / 50.0 | −1.3 (−5.6, +2.9), 0.58 | 1,894 → 1,383 (−27%) | 1.43 | 4 → 10 (0 → 0 of 4) |
+| QuALITY | 16 | MC 56 / 69 | partial | 2,459 → 1,905 (−23%) | 1.69 | 0 → 1 |
+
+- F1: no significant change on any complete dataset. The QASPER loss seen on dev before the margin (−9.8) does not appear on test (−1.3).
+- Tokens: the spec's ≥ 30% cut holds on 2Wiki and custom only; HotpotQA, MuSiQue and QASPER are at 20–27%.
+- QASPER abstains on 6 more answerable questions than row 4 (10 vs 4), with no unanswerable caught; to be looked at.
 
 ## Engineering notes
 
 - int8 NLI is unusable (above); fp32 NLI plus the reranker plus the eval peak at ≈5.6 GB in the eval process after the shared-reranker fix.
 - At 09:52 on 9 Dec the Ollama llama-server process held 13.7 GB private while only qwen2.5:7b (5.1 GB) was loaded; unloading and reloading brought it back to 5.6 GB. Not yet explained.
+- The eval process still grows inside a run: 8.0 GB after three datasets in one process, and 10.6 GB after 16 QuALITY questions in a fresh per-dataset process (9 Dec). It is not the per-dataset components (one process per dataset still grew) and not an obvious Python-level cache; suspects are the torch CPU allocator with variable-length fp32 NLI/reranker batches on long QuALITY passages. To profile (RSS per question) before the QuALITY test questions are finished.

@@ -1,0 +1,268 @@
+{
+  "trace_id": "3b482a5fbc5f4c34",
+  "created_at": "2026-12-09T07:03:11.618762+00:00",
+  "query": "Who brought the language Hokkien to the country on the natural boundary between the country that hosted the tournament and the country where A Don is from?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 26.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 682.15
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 13850.96
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21275.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.94,
+      "bm25_ms": 20.88,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4b634e52029ddab4:L0:000071",
+          "score": 1.344607949256897,
+          "fused": 0.5979417732224906,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 1.344607949256897
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000170",
+          "score": -1.5298038721084595,
+          "fused": 0.3356565704862584,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 11,
+          "rerank": -1.5298038721084595
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000002",
+          "score": -3.111112594604492,
+          "fused": 0.30009285101210026,
+          "dense_rank": 11,
+          "bm25_rank": 25,
+          "fused_rank": 14,
+          "rerank": -3.111112594604492
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000095",
+          "score": -3.201340436935425,
+          "fused": 0.5515075674530974,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.201340436935425
+        },
+        {
+          "id": "15abb5e49dced915:L0:000170",
+          "score": -4.358990669250488,
+          "fused": 0.47851307289622724,
+          "dense_rank": 27,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -4.358990669250488
+        }
+      ],
+      "latency_ms": 26.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 647,
+      "dropped_threshold": [
+        "15abb5e49dced915:L0:000170"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 18,
+      "n_out": 4,
+      "tokens_out": 538,
+      "ms": 655.3,
+      "latency_ms": 655.33
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.344607949256897,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13168.78
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 7424.7
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000071",
+    "dbcbda865eee9c7b:L0:000170",
+    "178c7e3e6ef6ae87:L0:000002",
+    "178c7e3e6ef6ae87:L0:000095",
+    "15abb5e49dced915:L0:000170"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000071",
+    "dbcbda865eee9c7b:L0:000170",
+    "178c7e3e6ef6ae87:L0:000002",
+    "178c7e3e6ef6ae87:L0:000095"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T07:03:11.620760+00:00",
+      "call_id": "bd741bdb7377",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "553b7ad2a4638dba",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3b482a5fbc5f4c34"
+    },
+    {
+      "ts": "2026-12-09T07:03:11.649113+00:00",
+      "call_id": "14b3986400c8",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "553b7ad2a4638dba",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3b482a5fbc5f4c34"
+    },
+    {
+      "ts": "2026-12-09T07:03:12.297862+00:00",
+      "call_id": "47c5b8606424",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "069ed07ad246f1c7",
+      "n_inputs": 18,
+      "n_computed": 15,
+      "prompt_tokens": 577,
+      "completion_tokens": 0,
+      "latency_ms": 637.61,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "3b482a5fbc5f4c34"
+    },
+    {
+      "ts": "2026-12-09T07:03:25.469124+00:00",
+      "call_id": "9d1fa3edc9fd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b281ae515337fed4",
+      "prompt_tokens": 1126,
+      "completion_tokens": 89,
+      "latency_ms": 13167.85,
+      "server_ms": 13143.99,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3b482a5fbc5f4c34"
+    },
+    {
+      "ts": "2026-12-09T07:03:32.416890+00:00",
+      "call_id": "cf14acd0394d",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6d73f61058ff04a1",
+      "prompt_tokens": 1216,
+      "completion_tokens": 62,
+      "latency_ms": 6451.71,
+      "server_ms": 6425.23,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3b482a5fbc5f4c34"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 2342,
+    "generator_prompt_tokens": 1126,
+    "completion_tokens": 151,
+    "total_ms": 21278.62
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
