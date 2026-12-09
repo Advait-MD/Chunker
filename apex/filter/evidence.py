@@ -5,7 +5,8 @@ Stages, in order (each one is switchable in `filter:` in the config, so each can
   2. dedup                collapse near-duplicates (word-shingle Jaccard > `dedup.jaccard`); keep the leaf
                           over a summary (a leaf cites a precise span), otherwise the higher score
   3. sentence pruning     keep the sentences whose embedding similarity to the query passes
-                          `prune.threshold`, plus `prune.neighbors` sentences on each side; a passage with
+                          `prune.threshold`, plus `prune.neighbors` sentences on each side (and the first
+                          sentence with `prune.keep_lead`); a passage with
                           no passing sentence keeps its best one (it already passed the relevance stage)
   4. contradictions       optional NLI over passage pairs; contradicting pairs go to `EvidenceSet.conflicts`
   5. sufficiency          `apex.filter.sufficiency` (separate, because a failure triggers a retry)
@@ -72,13 +73,14 @@ def dedup(hits: Sequence[Hit], threshold: float, n: int) -> Tuple[List[Hit], Lis
     return [h for h in hits if h.node.id in ids], dropped
 
 
-def select_sentences(sims: Sequence[float], threshold: float, neighbors: int) -> List[int]:
-    """Indices of the sentences to keep: those passing `threshold` plus `neighbors` on each side.
-    With none passing, the best sentence and its neighbours."""
+def select_sentences(sims: Sequence[float], threshold: float, neighbors: int, keep_lead: bool = False) -> List[int]:
+    """Indices of the sentences to keep: those passing `threshold` plus `neighbors` on each side, and the
+    first sentence when `keep_lead` (in Wikipedia-style passages it names and defines the entity). With none
+    passing, the best sentence and its neighbours."""
     if not len(sims):
         return []
     core = [i for i, s in enumerate(sims) if s >= threshold] or [int(np.argmax(sims))]
-    keep = set()
+    keep = {0} if keep_lead else set()
     for i in core:
         keep.update(range(max(0, i - neighbors), min(len(sims), i + neighbors + 1)))
     return sorted(keep)
@@ -135,7 +137,7 @@ class EvidenceFilter:
             if len(ss) <= 1:
                 n_in += len(ss); n_kept += len(ss)
                 continue
-            keep = select_sentences(by_node[nid], float(p["threshold"]), int(p["neighbors"]))
+            keep = select_sentences(by_node[nid], float(p["threshold"]), int(p["neighbors"]), bool(p.get("keep_lead")))
             texts[nid] = join_kept(ss, keep)
             n_in += len(ss); n_kept += len(keep)
         return texts, {"sentences_in": n_in, "sentences_kept": n_kept}
