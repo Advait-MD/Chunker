@@ -100,5 +100,18 @@ class CrossEncoderReranker:
         return [got[k] for k in keys]
 
 
+_SHARED: Dict[tuple, CrossEncoderReranker] = {}
+
+
 def build_reranker(cfg: Dict[str, Any]) -> Optional[CrossEncoderReranker]:
-    return CrossEncoderReranker(cfg) if cfg.get("rerank", {}).get("enabled") else None
+    """One reranker per model, revision, settings and score cache per process. An eval run builds a pipeline per
+    dataset; without sharing, each one loaded its own copy of the 568M-parameter model (M5: the eval process
+    grew to 7.7 GB over five datasets)."""
+    r = cfg.get("rerank", {})
+    if not r.get("enabled"):
+        return None
+    key = (r["model"], r.get("revision"), int(r["max_length"]), int(r["batch_size"]), r.get("quantize") or "none",
+           int(r.get("threads") or 0), str(resolve_path(r["cache_path"])))
+    if key not in _SHARED:
+        _SHARED[key] = CrossEncoderReranker(cfg)
+    return _SHARED[key]

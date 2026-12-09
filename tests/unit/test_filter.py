@@ -86,6 +86,7 @@ def test_select_sentences_neighbors_and_fallback():
     assert select_sentences([0.9, 0.1, 0.1, 0.1, 0.8], 0.5, 0) == [0, 4]
     assert select_sentences([0.1, 0.3, 0.2], 0.5, 1) == [0, 1, 2]  # none pass: best (1) and its neighbours
     assert select_sentences([], 0.5, 1) == []
+    assert select_sentences([0.1, 0.2, 0.9, 0.1], 0.5, 0, keep_lead=True) == [0, 2]
     assert join_kept(["A.", "B.", "C.", "D."], [0, 2, 3]) == "A. … C. D."
 
 
