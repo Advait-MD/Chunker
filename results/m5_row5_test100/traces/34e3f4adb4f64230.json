@@ -1,0 +1,249 @@
+{
+  "trace_id": "34e3f4adb4f64230",
+  "created_at": "2026-12-09T07:21:56.379254+00:00",
+  "query": "What is the problem of session segmentation?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.59
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1106.43
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 15016.4
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17490.11
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.11,
+      "bm25_ms": 10.0,
+      "n_candidates": {
+        "dense": 15,
+        "bm25": 13
+      },
+      "n_fused": 15,
+      "rerank": {
+        "n": 15,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c65c414c3e5ee33e:L0:000002",
+          "score": 3.05279541015625,
+          "fused": 0.9561788399495632,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 3.05279541015625
+        },
+        {
+          "id": "c65c414c3e5ee33e:L0:000003",
+          "score": 2.6894047260284424,
+          "fused": 0.7998749882729741,
+          "dense_rank": 9,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": 2.6894047260284424
+        },
+        {
+          "id": "c65c414c3e5ee33e:L0:000000",
+          "score": 2.6102089881896973,
+          "fused": 0.9856557531443124,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.6102089881896973
+        },
+        {
+          "id": "c65c414c3e5ee33e:L0:000013",
+          "score": 2.5534050464630127,
+          "fused": 0.8717824232782134,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": 2.5534050464630127
+        },
+        {
+          "id": "c65c414c3e5ee33e:L0:000001",
+          "score": 0.9725691676139832,
+          "fused": 0.40948827007627553,
+          "dense_rank": 12,
+          "bm25_rank": 11,
+          "fused_rank": 11,
+          "rerank": 0.9725691676139832
+        }
+      ],
+      "latency_ms": 14.54
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1351,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 61,
+      "sentences_kept": 37,
+      "n_out": 5,
+      "tokens_out": 804,
+      "ms": 1091.8,
+      "latency_ms": 1091.8
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.05279541015625,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13909.95
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 2473.35
+    }
+  },
+  "retrieved_ids": [
+    "c65c414c3e5ee33e:L0:000002",
+    "c65c414c3e5ee33e:L0:000003",
+    "c65c414c3e5ee33e:L0:000000",
+    "c65c414c3e5ee33e:L0:000013",
+    "c65c414c3e5ee33e:L0:000001"
+  ],
+  "filtered_ids": [
+    "c65c414c3e5ee33e:L0:000002",
+    "c65c414c3e5ee33e:L0:000003",
+    "c65c414c3e5ee33e:L0:000000",
+    "c65c414c3e5ee33e:L0:000013",
+    "c65c414c3e5ee33e:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T07:21:56.380255+00:00",
+      "call_id": "263d3e9e52e6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9718b0871c945e4b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "34e3f4adb4f64230"
+    },
+    {
+      "ts": "2026-12-09T07:21:56.395929+00:00",
+      "call_id": "2f0bb3e428eb",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9718b0871c945e4b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "34e3f4adb4f64230"
+    },
+    {
+      "ts": "2026-12-09T07:21:57.482787+00:00",
+      "call_id": "453649fdf2ab",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3645ff99e110bade",
+      "n_inputs": 61,
+      "n_computed": 29,
+      "prompt_tokens": 920,
+      "completion_tokens": 0,
+      "latency_ms": 1056.15,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "34e3f4adb4f64230"
+    },
+    {
+      "ts": "2026-12-09T07:22:11.394718+00:00",
+      "call_id": "dc72712c466c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0e2eff8600887185",
+      "prompt_tokens": 1366,
+      "completion_tokens": 100,
+      "latency_ms": 13909.18,
+      "server_ms": 13885.17,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "34e3f4adb4f64230"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1366,
+    "generator_prompt_tokens": 1366,
+    "completion_tokens": 100,
+    "total_ms": 17494.03
+  },
+  "config_hash": "1d54b3ee9860",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

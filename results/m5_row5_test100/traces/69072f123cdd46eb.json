@@ -1,0 +1,248 @@
+{
+  "trace_id": "69072f123cdd46eb",
+  "created_at": "2026-12-09T05:51:23.391841+00:00",
+  "query": "Which film was released more recently, Fine Dead Girls or Venussian Tabutasco?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 340.89
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 9116.11
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10005.79
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.76,
+      "bm25_ms": 3.38,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000155",
+          "score": 9.016154289245605,
+          "fused": 0.46050439592251935,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 9.016154289245605
+        },
+        {
+          "id": "99628090500247e3:L0:000109",
+          "score": 8.063026428222656,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.063026428222656
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000001",
+          "score": -7.246617317199707,
+          "fused": 0.19721831197101355,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -7.246617317199707
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000168",
+          "score": -7.918771743774414,
+          "fused": 0.17306883570947243,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -7.918771743774414
+        },
+        {
+          "id": "460e441179bec402:L0:000048",
+          "score": -8.177146911621094,
+          "fused": 0.32730702417311414,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -8.177146911621094
+        }
+      ],
+      "latency_ms": 5.95
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 540,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000001",
+        "53c7288bdcd3837a:L0:000168",
+        "460e441179bec402:L0:000048"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 82,
+      "ms": 334.9,
+      "latency_ms": 334.88
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.016154289245605,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8775.2
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 889.56
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000155",
+    "99628090500247e3:L0:000109",
+    "4a757779abfb4ba1:L0:000001",
+    "53c7288bdcd3837a:L0:000168",
+    "460e441179bec402:L0:000048"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000155",
+    "99628090500247e3:L0:000109"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:51:23.392837+00:00",
+      "call_id": "0a230d788994",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "eb40dd025847abf7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "69072f123cdd46eb"
+    },
+    {
+      "ts": "2026-12-09T05:51:23.397999+00:00",
+      "call_id": "4540bc685ebf",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "eb40dd025847abf7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "69072f123cdd46eb"
+    },
+    {
+      "ts": "2026-12-09T05:51:23.730938+00:00",
+      "call_id": "00b3dc5cc145",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "97ae5c39eee9eb77",
+      "n_inputs": 9,
+      "n_computed": 9,
+      "prompt_tokens": 260,
+      "completion_tokens": 0,
+      "latency_ms": 330.78,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "69072f123cdd46eb"
+    },
+    {
+      "ts": "2026-12-09T05:51:32.507454+00:00",
+      "call_id": "23b60b44f7c7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "89d07bd90f2f5286",
+      "prompt_tokens": 526,
+      "completion_tokens": 83,
+      "latency_ms": 8774.65,
+      "server_ms": 8761.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "69072f123cdd46eb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 526,
+    "generator_prompt_tokens": 526,
+    "completion_tokens": 83,
+    "total_ms": 10012.92
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

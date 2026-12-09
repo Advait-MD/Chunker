@@ -1,0 +1,10 @@
+# Row 5, dev setting E (9 Dec): setting C (gentler pruning + verifier regenerate) with a relative relevance
+# margin. A passage survives the relevance stage if its reranker logit is >= -4 OR within 5 of the query's best.
+# Under C/D the absolute -4 alone dropped 2-3 of 5 passages on 6 of the 8 QASPER questions that lost F1 vs row 4
+# (QASPER reranker scores sit low: median best 0.19). On row 4's dev pools the margin keeps 96% of QASPER gold
+# passages (82% before) and leaves the multi-hop sets almost unchanged (gold kept 98-100%, non-gold dropped 16-41%).
+extends: row5c_regenerate.yaml
+run:
+  name: row5e_margin
+filter:
+  rel_margin: 5.0

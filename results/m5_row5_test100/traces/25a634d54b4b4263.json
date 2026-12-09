@@ -1,0 +1,250 @@
+{
+  "trace_id": "25a634d54b4b4263",
+  "created_at": "2026-12-09T08:54:41.099869+00:00",
+  "query": "What is the language spoken on Saturn?\n\nOptions:\n(A) Martian\n(B) English\n(C) Binary\n(D) Saturnese\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 54.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2201.86
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 17069.9
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19609.95
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 8.26,
+      "bm25_ms": 36.63,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 15
+      },
+      "n_fused": 18,
+      "rerank": {
+        "n": 18,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "d0e00aef59ec5db1:L0:000016",
+          "score": -4.852983474731445,
+          "fused": 0.9249382481588635,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -4.852983474731445
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000001",
+          "score": -4.892662525177002,
+          "fused": 0.881356375202478,
+          "dense_rank": 8,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -4.892662525177002
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000012",
+          "score": -5.570552349090576,
+          "fused": 0.790136994146651,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -5.570552349090576
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000004",
+          "score": -5.753361225128174,
+          "fused": 0.8489774007455675,
+          "dense_rank": 1,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -5.753361225128174
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000002",
+          "score": -6.017683982849121,
+          "fused": 0.4989893106335618,
+          "dense_rank": 15,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": -6.017683982849121
+        }
+      ],
+      "latency_ms": 54.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1944,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 119,
+      "sentences_kept": 40,
+      "n_out": 5,
+      "tokens_out": 672,
+      "ms": 2146.9,
+      "latency_ms": 2147.06
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -4.852983474731445,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14867.7
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 2538.47
+    }
+  },
+  "retrieved_ids": [
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000001",
+    "d0e00aef59ec5db1:L0:000012",
+    "d0e00aef59ec5db1:L0:000004",
+    "d0e00aef59ec5db1:L0:000002"
+  ],
+  "filtered_ids": [
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000001",
+    "d0e00aef59ec5db1:L0:000012",
+    "d0e00aef59ec5db1:L0:000004",
+    "d0e00aef59ec5db1:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T08:54:41.103290+00:00",
+      "call_id": "a62367f77c46",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f5c18b9a9b860a28",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "25a634d54b4b4263"
+    },
+    {
+      "ts": "2026-12-09T08:54:41.158627+00:00",
+      "call_id": "4bb1b7d40941",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f5c18b9a9b860a28",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "25a634d54b4b4263"
+    },
+    {
+      "ts": "2026-12-09T08:54:43.288116+00:00",
+      "call_id": "8abde4f91b69",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5ab50a73b3f134b9",
+      "n_inputs": 119,
+      "n_computed": 44,
+      "prompt_tokens": 963,
+      "completion_tokens": 0,
+      "latency_ms": 2032.88,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "25a634d54b4b4263"
+    },
+    {
+      "ts": "2026-12-09T08:54:58.163171+00:00",
+      "call_id": "f7815ab14f77",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3b7c9328592caae7",
+      "prompt_tokens": 1250,
+      "completion_tokens": 65,
+      "latency_ms": 14860.18,
+      "server_ms": 14738.66,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "25a634d54b4b4263"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1250,
+    "generator_prompt_tokens": 1250,
+    "completion_tokens": 65,
+    "total_ms": 19621.32
+  },
+  "config_hash": "c5e947739f6b",
+  "git_sha": "a5e2c5be54ddb8d58c6b594c70152b3e3d6c1303-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "trace_id": "32d506cda6044c57",
+  "created_at": "2026-12-09T04:18:12.739926+00:00",
+  "query": "Which film has the director who died later, The Death Kiss or Her Luck In London?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.17
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 28.84
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 30.47
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11574.69
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.24,
+      "bm25_ms": 5.88,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000153",
+          "score": 8.661784172058105,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.661784172058105
+        },
+        {
+          "id": "99628090500247e3:L0:000070",
+          "score": 7.648602485656738,
+          "fused": 0.347307693286984,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": 7.648602485656738
+        },
+        {
+          "id": "99628090500247e3:L0:000204",
+          "score": -4.238908290863037,
+          "fused": 0.22983472311102282,
+          "dense_rank": 21,
+          "bm25_rank": 15,
+          "fused_rank": 12,
+          "rerank": -4.238908290863037
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000019",
+          "score": -4.505490779876709,
+          "fused": 0.18752644653435266,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -4.505490779876709
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000144",
+          "score": -4.940969944000244,
+          "fused": 0.22983472311102282,
+          "dense_rank": 20,
+          "bm25_rank": 16,
+          "fused_rank": 13,
+          "rerank": -4.940969944000244
+        }
+      ],
+      "latency_ms": 13.12
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 683,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000204",
+        "53c7288bdcd3837a:L0:000019",
+        "c73b757f0eb66f37:L0:000144"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 10,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 106,
+      "ms": 15.5,
+      "latency_ms": 15.58
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.661784172058105,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.61
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 4,
+        "n_supported": 0
+      },
+      "latency_ms": 11544.01
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000153",
+    "99628090500247e3:L0:000070",
+    "99628090500247e3:L0:000204",
+    "53c7288bdcd3837a:L0:000019",
+    "c73b757f0eb66f37:L0:000144"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000153",
+    "99628090500247e3:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:18:12.741926+00:00",
+      "call_id": "cb64ebf25bb7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c7bb8a56f4963896",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "32d506cda6044c57"
+    },
+    {
+      "ts": "2026-12-09T04:18:12.754533+00:00",
+      "call_id": "756aa7939fdc",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c7bb8a56f4963896",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "32d506cda6044c57"
+    },
+    {
+      "ts": "2026-12-09T04:18:12.766335+00:00",
+      "call_id": "9eeb6600d73c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "13e7e9eea5da301f",
+      "n_inputs": 10,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "32d506cda6044c57"
+    },
+    {
+      "ts": "2026-12-09T04:18:12.770339+00:00",
+      "call_id": "6a1afedf6dfa",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "902071cdff7016c9",
+      "prompt_tokens": 540,
+      "completion_tokens": 93,
+      "latency_ms": 0.72,
+      "server_ms": 9568.87,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "32d506cda6044c57"
+    },
+    {
+      "ts": "2026-12-09T04:18:23.113562+00:00",
+      "call_id": "baf3c8bdd308",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "28d4ef117411ece7",
+      "prompt_tokens": 635,
+      "completion_tokens": 97,
+      "latency_ms": 10342.53,
+      "server_ms": 10325.95,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "32d506cda6044c57"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1175,
+    "generator_prompt_tokens": 540,
+    "completion_tokens": 190,
+    "total_ms": 11576.32
+  },
+  "config_hash": "3c78e36ae5c2",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Edwin L.",
+        "Therefore, the director who died later was Edwin L."
+      ]
+    }
+  }
+}

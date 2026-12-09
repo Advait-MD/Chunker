@@ -1,0 +1,248 @@
+{
+  "trace_id": "eb09f1e71fb3425c",
+  "created_at": "2026-12-09T06:56:48.926663+00:00",
+  "query": "Who is the child of the Italian navigator who sailed for England and explored the eastern coast of the continent Francisco Bojado's birthplace is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.14
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 485.82
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11014.9
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11979.18
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.01,
+      "bm25_ms": 18.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000006",
+          "score": 3.99707293510437,
+          "fused": 0.6872490278958008,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 6,
+          "rerank": 3.99707293510437
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000186",
+          "score": -0.9226500391960144,
+          "fused": 0.7610437003875667,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": -0.9226500391960144
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000092",
+          "score": -1.121836543083191,
+          "fused": 0.6006462379058699,
+          "dense_rank": 5,
+          "bm25_rank": 9,
+          "fused_rank": 7,
+          "rerank": -1.121836543083191
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000173",
+          "score": -3.206949234008789,
+          "fused": 0.3801140621849033,
+          "dense_rank": 31,
+          "bm25_rank": 11,
+          "fused_rank": 15,
+          "rerank": -3.206949234008789
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000190",
+          "score": -4.388885021209717,
+          "fused": 0.38288637623722904,
+          "dense_rank": 24,
+          "bm25_rank": 13,
+          "fused_rank": 14,
+          "rerank": -4.388885021209717
+        }
+      ],
+      "latency_ms": 23.1
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 554,
+      "dropped_threshold": [
+        "73dfa6a9bfcab050:L0:000190"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 15,
+      "sentences_kept": 14,
+      "n_out": 4,
+      "tokens_out": 422,
+      "ms": 462.6,
+      "latency_ms": 462.62
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.99707293510437,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10529.05
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 964.05
+    }
+  },
+  "retrieved_ids": [
+    "f59bbbdacaf7ffe4:L0:000006",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000092",
+    "e182527d2b1ecac3:L0:000173",
+    "73dfa6a9bfcab050:L0:000190"
+  ],
+  "filtered_ids": [
+    "f59bbbdacaf7ffe4:L0:000006",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000092",
+    "e182527d2b1ecac3:L0:000173"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:56:48.928663+00:00",
+      "call_id": "fb745b55eccd",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b8b5c232de24af3b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "eb09f1e71fb3425c"
+    },
+    {
+      "ts": "2026-12-09T06:56:48.951981+00:00",
+      "call_id": "b1deb2698cc5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b8b5c232de24af3b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "eb09f1e71fb3425c"
+    },
+    {
+      "ts": "2026-12-09T06:56:49.411021+00:00",
+      "call_id": "d9399ddf7d3c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fcaf07ae4f55ebb7",
+      "n_inputs": 15,
+      "n_computed": 10,
+      "prompt_tokens": 422,
+      "completion_tokens": 0,
+      "latency_ms": 440.42,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "eb09f1e71fb3425c"
+    },
+    {
+      "ts": "2026-12-09T06:56:59.941090+00:00",
+      "call_id": "7f757c598a9a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c6a1a77b37f93747",
+      "prompt_tokens": 997,
+      "completion_tokens": 70,
+      "latency_ms": 10528.1,
+      "server_ms": 10501.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "eb09f1e71fb3425c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 997,
+    "generator_prompt_tokens": 997,
+    "completion_tokens": 70,
+    "total_ms": 11981.3
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
