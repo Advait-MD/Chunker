@@ -1,0 +1,227 @@
+{
+  "trace_id": "d48179becd204e7c",
+  "created_at": "2026-12-09T06:36:15.476934+00:00",
+  "query": "At what height does State Route 160 start?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.59
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 748.98
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9571.97
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.87,
+      "bm25_ms": 3.13,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000177",
+          "score": 1.6022471189498901,
+          "fused": 0.921961054529703,
+          "dense_rank": 1,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": 1.6022471189498901
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000191",
+          "score": 1.4369187355041504,
+          "fused": 0.9898965904840784,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.4369187355041504
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000005",
+          "score": 0.936976969242096,
+          "fused": 0.9268350360764318,
+          "dense_rank": 4,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": 0.936976969242096
+        },
+        {
+          "id": "20496f59538deb41:L0:000115",
+          "score": 0.536290168762207,
+          "fused": 0.9834986083276839,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.536290168762207
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000051",
+          "score": -0.47369128465652466,
+          "fused": 0.9643127522080248,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -0.47369128465652466
+        }
+      ],
+      "latency_ms": 5.57
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 486,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 18,
+      "n_out": 5,
+      "tokens_out": 481,
+      "ms": 743.3,
+      "latency_ms": 743.35
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.6022471189498901,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8822.94
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000177",
+    "90976421f3f2bea2:L0:000191",
+    "5d0f6cf59ee42566:L0:000005",
+    "20496f59538deb41:L0:000115",
+    "c8fd2b3ea47eb07f:L0:000051"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000177",
+    "90976421f3f2bea2:L0:000191",
+    "5d0f6cf59ee42566:L0:000005",
+    "20496f59538deb41:L0:000115",
+    "c8fd2b3ea47eb07f:L0:000051"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:36:15.477928+00:00",
+      "call_id": "07c999d6af6d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "babc613d9dbfd6ce",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d48179becd204e7c"
+    },
+    {
+      "ts": "2026-12-09T06:36:15.482928+00:00",
+      "call_id": "d54eeda99295",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "babc613d9dbfd6ce",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d48179becd204e7c"
+    },
+    {
+      "ts": "2026-12-09T06:36:16.224002+00:00",
+      "call_id": "756bdbe66851",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e6d6b5ba0a6f8741",
+      "n_inputs": 19,
+      "n_computed": 19,
+      "prompt_tokens": 624,
+      "completion_tokens": 0,
+      "latency_ms": 738.58,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "d48179becd204e7c"
+    },
+    {
+      "ts": "2026-12-09T06:36:25.048493+00:00",
+      "call_id": "2d86dab9d2fa",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3af247ef72b535ed",
+      "prompt_tokens": 1133,
+      "completion_tokens": 53,
+      "latency_ms": 8822.39,
+      "server_ms": 8802.13,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d48179becd204e7c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1133,
+    "generator_prompt_tokens": 1133,
+    "completion_tokens": 53,
+    "total_ms": 9572.52
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The height at which State Route 160 starts is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

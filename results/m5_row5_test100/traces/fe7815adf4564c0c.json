@@ -1,0 +1,295 @@
+{
+  "trace_id": "fe7815adf4564c0c",
+  "created_at": "2026-12-09T06:37:38.591174+00:00",
+  "query": "What are some foods that may have been served at the Hawaiin Cottage?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.86
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 18569.66
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 18569.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.26,
+      "bm25_ms": 7.86,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000184",
+          "score": -7.280167102813721,
+          "fused": 0.9171476714189936,
+          "dense_rank": 6,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -7.280167102813721
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000149",
+          "score": -7.617534637451172,
+          "fused": 0.6220927162504092,
+          "dense_rank": 14,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -7.617534637451172
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000114",
+          "score": -8.485779762268066,
+          "fused": 0.2630355247909849,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -8.485779762268066
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000111",
+          "score": -8.662069320678711,
+          "fused": 0.1935881326507506,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -8.662069320678711
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000141",
+          "score": -8.800176620483398,
+          "fused": 0.18717315727079384,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -8.800176620483398
+        }
+      ],
+      "latency_ms": 12.82
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 583,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 28,
+      "sentences_kept": 20,
+      "n_out": 5,
+      "tokens_out": 442,
+      "ms": 936.6,
+      "latency_ms": 936.6
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -7.280167102813721,
+      "latency_ms": 0.02
+    },
+    "rewrite_retry": {
+      "query": "foods served at Hawaiian Cottage menu",
+      "n_new": 3,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 801,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 32,
+        "sentences_kept": 19,
+        "n_out": 5,
+        "tokens_out": 509,
+        "ms": 487.9
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -6.4778523445129395
+      },
+      "latency_ms": 17620.13
+    }
+  },
+  "retrieved_ids": [
+    "c8fd2b3ea47eb07f:L0:000184",
+    "90976421f3f2bea2:L0:000149",
+    "81fc433d55d23b4c:L0:000114",
+    "ba3cd068cf9ac2e4:L0:000111",
+    "81fc433d55d23b4c:L0:000141"
+  ],
+  "filtered_ids": [
+    "b120b09075017d08:L0:000056",
+    "c8fd2b3ea47eb07f:L0:000184",
+    "90976421f3f2bea2:L0:000149",
+    "b120b09075017d08:L0:000103",
+    "81fc433d55d23b4c:L0:000114"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:37:38.592173+00:00",
+      "call_id": "583fc45b50c7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:38.605179+00:00",
+      "call_id": "6daaacc3c31e",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:39.538507+00:00",
+      "call_id": "689b84913ec2",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "711533043ed8a59a",
+      "n_inputs": 28,
+      "n_computed": 25,
+      "prompt_tokens": 697,
+      "completion_tokens": 0,
+      "latency_ms": 922.63,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:48.318497+00:00",
+      "call_id": "f11f4608a7d7",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e6fa2b613ff5dd6a",
+      "prompt_tokens": 115,
+      "completion_tokens": 12,
+      "latency_ms": 8777.62,
+      "server_ms": 8761.24,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:50.219602+00:00",
+      "call_id": "5439147af145",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c4defd34c51a3dcc",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 12,
+      "completion_tokens": 0,
+      "latency_ms": 1899.09,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:56.674612+00:00",
+      "call_id": "d8dd7c050b48",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    },
+    {
+      "ts": "2026-12-09T06:37:57.158944+00:00",
+      "call_id": "3b10fbf1794b",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4fad097c5c517a88",
+      "n_inputs": 32,
+      "n_computed": 12,
+      "prompt_tokens": 464,
+      "completion_tokens": 0,
+      "latency_ms": 474.06,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fe7815adf4564c0c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 6,
+    "prompt_tokens": 115,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 12,
+    "total_ms": 18570.37
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

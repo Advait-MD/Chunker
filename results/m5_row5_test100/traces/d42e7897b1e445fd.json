@@ -1,0 +1,227 @@
+{
+  "trace_id": "d42e7897b1e445fd",
+  "created_at": "2026-12-09T06:44:03.181703+00:00",
+  "query": "Which city shares border with the area having Bella Vista High School?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 670.57
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10501.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.14,
+      "bm25_ms": 15.38,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "a168352d83e925b5:L0:000136",
+          "score": -1.2779428958892822,
+          "fused": 0.2663217309245056,
+          "dense_rank": 15,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -1.2779428958892822
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000126",
+          "score": -1.6294413805007935,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": -1.6294413805007935
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000153",
+          "score": -2.6914305686950684,
+          "fused": 0.19546272175193063,
+          "dense_rank": 20,
+          "bm25_rank": 24,
+          "fused_rank": 19,
+          "rerank": -2.6914305686950684
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000153",
+          "score": -2.9967200756073,
+          "fused": 0.773666003044576,
+          "dense_rank": 12,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": -2.9967200756073
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000177",
+          "score": -4.451400279998779,
+          "fused": 0.2433306075987484,
+          "dense_rank": 33,
+          "bm25_rank": 5,
+          "fused_rank": 11,
+          "rerank": -4.451400279998779
+        }
+      ],
+      "latency_ms": 23.82
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 375,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 16,
+      "sentences_kept": 11,
+      "n_out": 5,
+      "tokens_out": 289,
+      "ms": 646.6,
+      "latency_ms": 646.66
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.2779428958892822,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9830.97
+    }
+  },
+  "retrieved_ids": [
+    "a168352d83e925b5:L0:000136",
+    "ad11b6e85f908fb3:L0:000126",
+    "178c7e3e6ef6ae87:L0:000153",
+    "ad11b6e85f908fb3:L0:000153",
+    "ce57fdde2baaba9c:L0:000177"
+  ],
+  "filtered_ids": [
+    "a168352d83e925b5:L0:000136",
+    "ad11b6e85f908fb3:L0:000126",
+    "178c7e3e6ef6ae87:L0:000153",
+    "ad11b6e85f908fb3:L0:000153",
+    "ce57fdde2baaba9c:L0:000177"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:44:03.182700+00:00",
+      "call_id": "efe8eb7af95e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "df2f2e60187fb4af",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d42e7897b1e445fd"
+    },
+    {
+      "ts": "2026-12-09T06:44:03.206162+00:00",
+      "call_id": "0d77557151e3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "df2f2e60187fb4af",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d42e7897b1e445fd"
+    },
+    {
+      "ts": "2026-12-09T06:44:03.849697+00:00",
+      "call_id": "fa52dc3fed3b",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "80c90b5d737fdbbb",
+      "n_inputs": 15,
+      "n_computed": 15,
+      "prompt_tokens": 416,
+      "completion_tokens": 0,
+      "latency_ms": 637.23,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "d42e7897b1e445fd"
+    },
+    {
+      "ts": "2026-12-09T06:44:13.682007+00:00",
+      "call_id": "7eddf736edcd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "48dc133382fbc8af",
+      "prompt_tokens": 863,
+      "completion_tokens": 73,
+      "latency_ms": 9830.08,
+      "server_ms": 9806.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d42e7897b1e445fd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 863,
+    "generator_prompt_tokens": 863,
+    "completion_tokens": 73,
+    "total_ms": 10502.73
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

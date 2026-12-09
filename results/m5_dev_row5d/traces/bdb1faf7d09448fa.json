@@ -1,0 +1,233 @@
+{
+  "trace_id": "bdb1faf7d09448fa",
+  "created_at": "2026-12-09T05:00:40.356098+00:00",
+  "query": "Why is Mr. Turner so observant of cars?\n\nOptions:\n(A) He is a car mechanic. \n(B) He was a car thief in a past life. \n(C) He loves cars.\n(D) The car models tell him what era he is in at the moment. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 51.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 56.7
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10568.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19855.98
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.84,
+      "bm25_ms": 37.52,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 19
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "2ecd3be7264ff150:L0:000012",
+          "score": -2.504079580307007,
+          "fused": 0.7048830188830693,
+          "dense_rank": 9,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.504079580307007
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000013",
+          "score": -3.9979910850524902,
+          "fused": 0.38876470244727046,
+          "dense_rank": 19,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -3.9979910850524902
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000008",
+          "score": -5.179562091827393,
+          "fused": 0.6622547412788394,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -5.179562091827393
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000004",
+          "score": -5.380358695983887,
+          "fused": 0.2538209403708587,
+          "dense_rank": 13,
+          "bm25_rank": 16,
+          "fused_rank": 16,
+          "rerank": -5.380358695983887
+        },
+        {
+          "id": "2ecd3be7264ff150:L0:000017",
+          "score": -5.453770160675049,
+          "fused": 0.3791648277434519,
+          "dense_rank": 1,
+          "bm25_rank": 17,
+          "fused_rank": 13,
+          "rerank": -5.453770160675049
+        }
+      ],
+      "latency_ms": 51.66
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1986,
+      "dropped_threshold": [
+        "2ecd3be7264ff150:L0:000008",
+        "2ecd3be7264ff150:L0:000004",
+        "2ecd3be7264ff150:L0:000017"
+      ],
+      "dropped_dedup": [],
+      "n_out": 2,
+      "tokens_out": 790,
+      "ms": 4.4,
+      "latency_ms": 4.67
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -2.504079580307007,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10511.44
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 9287.66
+    }
+  },
+  "retrieved_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013",
+    "2ecd3be7264ff150:L0:000008",
+    "2ecd3be7264ff150:L0:000004",
+    "2ecd3be7264ff150:L0:000017"
+  ],
+  "filtered_ids": [
+    "2ecd3be7264ff150:L0:000012",
+    "2ecd3be7264ff150:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:00:40.358097+00:00",
+      "call_id": "99d4cf35b771",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "389a27d6d816f6d2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bdb1faf7d09448fa"
+    },
+    {
+      "ts": "2026-12-09T05:00:50.922864+00:00",
+      "call_id": "d3c66a4e3196",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0c54f621af36ef03",
+      "prompt_tokens": 1240,
+      "completion_tokens": 58,
+      "latency_ms": 10509.22,
+      "server_ms": 10472.83,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bdb1faf7d09448fa"
+    },
+    {
+      "ts": "2026-12-09T05:00:58.293429+00:00",
+      "call_id": "16b478ed0e71",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7116393fe7ba434d",
+      "prompt_tokens": 1304,
+      "completion_tokens": 54,
+      "latency_ms": 6636.88,
+      "server_ms": 6619.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bdb1faf7d09448fa"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 1,
+    "prompt_tokens": 2544,
+    "generator_prompt_tokens": 1240,
+    "completion_tokens": 112,
+    "total_ms": 19858.58
+  },
+  "config_hash": "96b02f1a1962",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "trace_id": "724d51da58b442b1",
+  "created_at": "2026-12-09T06:01:50.919973+00:00",
+  "query": "Who authored 'The Book of Five Rings'?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2022.18
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11699.89
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12574.18
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.75,
+      "bm25_ms": 5.76,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "54e450272e768455:L0:000000",
+          "score": 4.340742588043213,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.340742588043213
+        },
+        {
+          "id": "54e450272e768455:L0:000002",
+          "score": 3.2079951763153076,
+          "fused": 0.3552392133800612,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": 3.2079951763153076
+        },
+        {
+          "id": "54e450272e768455:L0:000024",
+          "score": 2.981355905532837,
+          "fused": 0.6310200339038531,
+          "dense_rank": 2,
+          "bm25_rank": 7,
+          "fused_rank": 2,
+          "rerank": 2.981355905532837
+        },
+        {
+          "id": "54e450272e768455:L0:000011",
+          "score": 2.2811479568481445,
+          "fused": 0.48507627255124963,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": 2.2811479568481445
+        },
+        {
+          "id": "54e450272e768455:L0:000021",
+          "score": 2.1701319217681885,
+          "fused": 0.617016569746734,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": 2.1701319217681885
+        }
+      ],
+      "latency_ms": 10.73
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1443,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 52,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 473,
+      "ms": 2011.3,
+      "latency_ms": 2011.36
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.340742588043213,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9677.69
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 874.07
+    }
+  },
+  "retrieved_ids": [
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000002",
+    "54e450272e768455:L0:000024",
+    "54e450272e768455:L0:000011",
+    "54e450272e768455:L0:000021"
+  ],
+  "filtered_ids": [
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000002",
+    "54e450272e768455:L0:000024",
+    "54e450272e768455:L0:000011",
+    "54e450272e768455:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:01:50.920973+00:00",
+      "call_id": "1b468fa1fba4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fd9beda8097c6389",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "724d51da58b442b1"
+    },
+    {
+      "ts": "2026-12-09T06:01:50.933341+00:00",
+      "call_id": "44d874f74618",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fd9beda8097c6389",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "724d51da58b442b1"
+    },
+    {
+      "ts": "2026-12-09T06:01:52.939613+00:00",
+      "call_id": "6495904a09d8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5c8762e19c10a38e",
+      "n_inputs": 52,
+      "n_computed": 51,
+      "prompt_tokens": 1944,
+      "completion_tokens": 0,
+      "latency_ms": 1982.63,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "724d51da58b442b1"
+    },
+    {
+      "ts": "2026-12-09T06:02:02.619109+00:00",
+      "call_id": "47c897081608",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "34fc610d213b461a",
+      "prompt_tokens": 981,
+      "completion_tokens": 60,
+      "latency_ms": 9676.88,
+      "server_ms": 9651.27,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "724d51da58b442b1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 981,
+    "generator_prompt_tokens": 981,
+    "completion_tokens": 60,
+    "total_ms": 12576.64
+  },
+  "config_hash": "5eb2a55b4935",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

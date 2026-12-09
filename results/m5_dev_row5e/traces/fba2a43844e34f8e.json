@@ -1,0 +1,270 @@
+{
+  "trace_id": "fba2a43844e34f8e",
+  "created_at": "2026-12-09T05:19:52.057513+00:00",
+  "query": "Did John Updike and Tom Clancy both publish more than 15 bestselling novels?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.89
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.44
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 18.28
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.49,
+      "bm25_ms": 4.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "90976421f3f2bea2:L0:000193",
+          "score": 4.969944953918457,
+          "fused": 0.8157791613851237,
+          "dense_rank": 7,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 4.969944953918457
+        },
+        {
+          "id": "20496f59538deb41:L0:000110",
+          "score": 3.9248507022857666,
+          "fused": 0.8412971645045915,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "fused_rank": 1,
+          "rerank": 3.9248507022857666
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000075",
+          "score": -3.582258462905884,
+          "fused": 0.12374189555394627,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -3.582258462905884
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000017",
+          "score": -5.263269424438477,
+          "fused": 0.4352481901204389,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -5.263269424438477
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000062",
+          "score": -6.44022274017334,
+          "fused": 0.2596821362690232,
+          "dense_rank": 3,
+          "bm25_rank": 29,
+          "fused_rank": 13,
+          "rerank": -6.44022274017334
+        }
+      ],
+      "latency_ms": 7.87
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 549,
+      "dropped_threshold": [
+        "cb96563b0747a6ba:L0:000017",
+        "90976421f3f2bea2:L0:000062"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 12,
+      "sentences_kept": 9,
+      "n_out": 3,
+      "tokens_out": 238,
+      "ms": 9.5,
+      "latency_ms": 9.53
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.969944953918457,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.83
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 1.45
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000193",
+    "20496f59538deb41:L0:000110",
+    "8e50522b7cb636d8:L0:000075",
+    "cb96563b0747a6ba:L0:000017",
+    "90976421f3f2bea2:L0:000062"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000193",
+    "20496f59538deb41:L0:000110",
+    "8e50522b7cb636d8:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:19:52.058512+00:00",
+      "call_id": "395946518617",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c272784a3170ad77",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fba2a43844e34f8e"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.065668+00:00",
+      "call_id": "d91a4f1183cb",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c272784a3170ad77",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fba2a43844e34f8e"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.074470+00:00",
+      "call_id": "19fa2d1ec7b8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "83441a88b07d7df9",
+      "n_inputs": 12,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fba2a43844e34f8e"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.076003+00:00",
+      "call_id": "fe3cf126eac1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "117819a63563b1ea",
+      "prompt_tokens": 730,
+      "completion_tokens": 72,
+      "latency_ms": 0.46,
+      "server_ms": 8404.48,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fba2a43844e34f8e"
+    },
+    {
+      "ts": "2026-12-09T05:19:52.077007+00:00",
+      "call_id": "0b51ac5d9163",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f22658f1e5bb60cf",
+      "prompt_tokens": 807,
+      "completion_tokens": 76,
+      "latency_ms": 0.47,
+      "server_ms": 9041.31,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fba2a43844e34f8e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1537,
+    "generator_prompt_tokens": 730,
+    "completion_tokens": 148,
+    "total_ms": 20.23
+  },
+  "config_hash": "c79a45dafb7a",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": []
+    }
+  }
+}

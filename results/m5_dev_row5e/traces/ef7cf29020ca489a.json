@@ -1,0 +1,269 @@
+{
+  "trace_id": "ef7cf29020ca489a",
+  "created_at": "2026-12-09T05:20:25.383841+00:00",
+  "query": "Which comic series involves characters such as Nick Fury and Baron von Strucker?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 21.79
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 22.78
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.49,
+      "bm25_ms": 4.3,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "81fc433d55d23b4c:L0:000075",
+          "score": 3.133359432220459,
+          "fused": 0.5479790415932211,
+          "dense_rank": 18,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 3.133359432220459
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000092",
+          "score": 2.9904284477233887,
+          "fused": 0.49301329165396285,
+          "dense_rank": 13,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": 2.9904284477233887
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000001",
+          "score": 2.6094489097595215,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.6094489097595215
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000144",
+          "score": 2.3220462799072266,
+          "fused": 0.41262060445801363,
+          "dense_rank": 8,
+          "bm25_rank": 7,
+          "fused_rank": 5,
+          "rerank": 2.3220462799072266
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000108",
+          "score": 1.574276089668274,
+          "fused": 0.3567546226052224,
+          "dense_rank": 9,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": 1.574276089668274
+        }
+      ],
+      "latency_ms": 6.8
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 502,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 478,
+      "ms": 14.9,
+      "latency_ms": 14.95
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.133359432220459,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.98
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 1.63
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000075",
+    "90976421f3f2bea2:L0:000092",
+    "81fc433d55d23b4c:L0:000001",
+    "ec3410ef955c5c93:L0:000144",
+    "bc1dba3471045f02:L0:000108"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000075",
+    "90976421f3f2bea2:L0:000092",
+    "81fc433d55d23b4c:L0:000001",
+    "ec3410ef955c5c93:L0:000144",
+    "bc1dba3471045f02:L0:000108"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:20:25.385257+00:00",
+      "call_id": "a83a4ed0b3a9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5338deddeb31d125",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ef7cf29020ca489a"
+    },
+    {
+      "ts": "2026-12-09T05:20:25.390992+00:00",
+      "call_id": "f358bca35e5d",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5338deddeb31d125",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ef7cf29020ca489a"
+    },
+    {
+      "ts": "2026-12-09T05:20:25.405000+00:00",
+      "call_id": "493394d58d00",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "393defeb19c128e3",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ef7cf29020ca489a"
+    },
+    {
+      "ts": "2026-12-09T05:20:25.406691+00:00",
+      "call_id": "3f5c150ed425",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "62682587a4963d04",
+      "prompt_tokens": 1021,
+      "completion_tokens": 75,
+      "latency_ms": 0.57,
+      "server_ms": 10339.17,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ef7cf29020ca489a"
+    },
+    {
+      "ts": "2026-12-09T05:20:25.407698+00:00",
+      "call_id": "08c8864350bf",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "82c6a624cf699301",
+      "prompt_tokens": 1093,
+      "completion_tokens": 75,
+      "latency_ms": 0.69,
+      "server_ms": 10806.77,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ef7cf29020ca489a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 2114,
+    "generator_prompt_tokens": 1021,
+    "completion_tokens": 150,
+    "total_ms": 25.33
+  },
+  "config_hash": "c79a45dafb7a",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Nick Fury, Agent of S.H.I.E.L.D."
+      ]
+    }
+  }
+}

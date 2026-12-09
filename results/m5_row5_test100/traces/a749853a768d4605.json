@@ -1,0 +1,250 @@
+{
+  "trace_id": "a749853a768d4605",
+  "created_at": "2026-12-09T06:27:27.564337+00:00",
+  "query": "Are the films Gasland from 2010 and Pumping Iron from 1977 both documentaries?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 828.54
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11693.86
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13561.17
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.85,
+      "bm25_ms": 16.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "cb96563b0747a6ba:L0:000085",
+          "score": 9.645684242248535,
+          "fused": 0.7408528591054566,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "fused_rank": 2,
+          "rerank": 9.645684242248535
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000095",
+          "score": 8.91407585144043,
+          "fused": 0.7673221555516244,
+          "dense_rank": 14,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 8.91407585144043
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000178",
+          "score": -0.2864091694355011,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 3,
+          "rerank": -0.2864091694355011
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000069",
+          "score": -0.3964989185333252,
+          "fused": 0.5619823204768021,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -0.3964989185333252
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000067",
+          "score": -1.1884671449661255,
+          "fused": 0.4570951117601551,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -1.1884671449661255
+        }
+      ],
+      "latency_ms": 23.26
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 523,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 12,
+      "n_out": 5,
+      "tokens_out": 334,
+      "ms": 805.1,
+      "latency_ms": 805.1
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.645684242248535,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10865.3
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1867.14
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000085",
+    "90976421f3f2bea2:L0:000095",
+    "bc1dba3471045f02:L0:000178",
+    "8e50522b7cb636d8:L0:000069",
+    "cc2399aca11eb631:L0:000067"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000085",
+    "90976421f3f2bea2:L0:000095",
+    "bc1dba3471045f02:L0:000178",
+    "8e50522b7cb636d8:L0:000069",
+    "cc2399aca11eb631:L0:000067"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:27:27.566624+00:00",
+      "call_id": "edcf5d304282",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a474f1cfc41d956c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a749853a768d4605"
+    },
+    {
+      "ts": "2026-12-09T06:27:27.589930+00:00",
+      "call_id": "35a2aef0f81c",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a474f1cfc41d956c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a749853a768d4605"
+    },
+    {
+      "ts": "2026-12-09T06:27:28.390534+00:00",
+      "call_id": "ba217d07ba01",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f2667e88a4af25cd",
+      "n_inputs": 19,
+      "n_computed": 19,
+      "prompt_tokens": 648,
+      "completion_tokens": 0,
+      "latency_ms": 792.81,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a749853a768d4605"
+    },
+    {
+      "ts": "2026-12-09T06:27:39.257443+00:00",
+      "call_id": "8bd9f6cc431c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c2db887a52c1e4be",
+      "prompt_tokens": 927,
+      "completion_tokens": 80,
+      "latency_ms": 10864.38,
+      "server_ms": 10838.6,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a749853a768d4605"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 927,
+    "generator_prompt_tokens": 927,
+    "completion_tokens": 80,
+    "total_ms": 13562.43
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "trace_id": "e023c4e3e3d340e7",
+  "created_at": "2026-12-09T06:53:46.472854+00:00",
+  "query": "Why is Common Sense, which was written by an author who encouraged revolt, an important work?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.13
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 466.39
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 13324.96
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14529.76
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.99,
+      "bm25_ms": 13.55,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ce57fdde2baaba9c:L0:000059",
+          "score": 5.763888835906982,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.763888835906982
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000126",
+          "score": 1.7828329801559448,
+          "fused": 0.7715138166428166,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.7828329801559448
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000197",
+          "score": -3.1736021041870117,
+          "fused": 0.6307190805530598,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -3.1736021041870117
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000039",
+          "score": -4.039314270019531,
+          "fused": 0.308108408108259,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 9,
+          "rerank": -4.039314270019531
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000131",
+          "score": -4.430628299713135,
+          "fused": 0.1932091318241842,
+          "dense_rank": 23,
+          "bm25_rank": 21,
+          "fused_rank": 16,
+          "rerank": -4.430628299713135
+        }
+      ],
+      "latency_ms": 20.06
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 486,
+      "dropped_threshold": [
+        "5a1a5bbda9db013e:L0:000039",
+        "ad11b6e85f908fb3:L0:000131"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 11,
+      "sentences_kept": 11,
+      "n_out": 3,
+      "tokens_out": 334,
+      "ms": 446.2,
+      "latency_ms": 446.19
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.763888835906982,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12858.54
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1204.57
+    }
+  },
+  "retrieved_ids": [
+    "ce57fdde2baaba9c:L0:000059",
+    "f3503d3d186f0f90:L0:000126",
+    "4b634e52029ddab4:L0:000197",
+    "5a1a5bbda9db013e:L0:000039",
+    "ad11b6e85f908fb3:L0:000131"
+  ],
+  "filtered_ids": [
+    "ce57fdde2baaba9c:L0:000059",
+    "f3503d3d186f0f90:L0:000126",
+    "4b634e52029ddab4:L0:000197"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:53:46.475854+00:00",
+      "call_id": "e3c4dc2d2dcb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1ce0b44d095a1bf9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e023c4e3e3d340e7"
+    },
+    {
+      "ts": "2026-12-09T06:53:46.495492+00:00",
+      "call_id": "6e184a1bef54",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1ce0b44d095a1bf9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e023c4e3e3d340e7"
+    },
+    {
+      "ts": "2026-12-09T06:53:46.937578+00:00",
+      "call_id": "8d3b0e70f5f8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "52c0a701faae113b",
+      "n_inputs": 11,
+      "n_computed": 11,
+      "prompt_tokens": 431,
+      "completion_tokens": 0,
+      "latency_ms": 436.2,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "e023c4e3e3d340e7"
+    },
+    {
+      "ts": "2026-12-09T06:53:59.797396+00:00",
+      "call_id": "d42b3ebc6de4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a0eca3bde923c745",
+      "prompt_tokens": 827,
+      "completion_tokens": 107,
+      "latency_ms": 12857.67,
+      "server_ms": 12832.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e023c4e3e3d340e7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 827,
+    "generator_prompt_tokens": 827,
+    "completion_tokens": 107,
+    "total_ms": 14531.43
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

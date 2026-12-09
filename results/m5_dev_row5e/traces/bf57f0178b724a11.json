@@ -1,0 +1,227 @@
+{
+  "trace_id": "bf57f0178b724a11",
+  "created_at": "2026-12-09T05:21:00.192380+00:00",
+  "query": "Who's the head of the owner of ThinThread?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.0
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.86
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.76
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10042.95
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.6,
+      "bm25_ms": 3.83,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000199",
+          "score": -1.141424298286438,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -1.141424298286438
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000031",
+          "score": -4.499612331390381,
+          "fused": 0.22892117442515336,
+          "dense_rank": 3,
+          "bm25_rank": 34,
+          "fused_rank": 9,
+          "rerank": -4.499612331390381
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000108",
+          "score": -4.528604507446289,
+          "fused": 0.1356817946267144,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -4.528604507446289
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000084",
+          "score": -5.002677917480469,
+          "fused": 0.1434873054441902,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -5.002677917480469
+        },
+        {
+          "id": "a168352d83e925b5:L0:000170",
+          "score": -5.29669713973999,
+          "fused": 0.36363839680749205,
+          "dense_rank": 12,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -5.29669713973999
+        }
+      ],
+      "latency_ms": 5.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 385,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 13,
+      "sentences_kept": 12,
+      "n_out": 5,
+      "tokens_out": 367,
+      "ms": 8.9,
+      "latency_ms": 8.88
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.141424298286438,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10028.1
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000199",
+    "6bddce8aaad42fea:L0:000031",
+    "ce290c1e5d5c6641:L0:000108",
+    "66f5caec1369ebaf:L0:000084",
+    "a168352d83e925b5:L0:000170"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000199",
+    "6bddce8aaad42fea:L0:000031",
+    "ce290c1e5d5c6641:L0:000108",
+    "66f5caec1369ebaf:L0:000084",
+    "a168352d83e925b5:L0:000170"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:21:00.193383+00:00",
+      "call_id": "b6d895e64a57",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b1a59c41b13cae27",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bf57f0178b724a11"
+    },
+    {
+      "ts": "2026-12-09T05:21:00.199383+00:00",
+      "call_id": "5df2a32a5772",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b1a59c41b13cae27",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bf57f0178b724a11"
+    },
+    {
+      "ts": "2026-12-09T05:21:00.206989+00:00",
+      "call_id": "60a3418dae72",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d330ead3c5cf2bc6",
+      "n_inputs": 13,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bf57f0178b724a11"
+    },
+    {
+      "ts": "2026-12-09T05:21:10.235226+00:00",
+      "call_id": "79e725c097eb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "11a4e44ba857d084",
+      "prompt_tokens": 956,
+      "completion_tokens": 58,
+      "latency_ms": 10027.53,
+      "server_ms": 9991.0,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bf57f0178b724a11"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 956,
+    "generator_prompt_tokens": 956,
+    "completion_tokens": 58,
+    "total_ms": 10043.72
+  },
+  "config_hash": "f33de5197eb0",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

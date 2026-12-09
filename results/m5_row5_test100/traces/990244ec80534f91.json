@@ -1,0 +1,227 @@
+{
+  "trace_id": "990244ec80534f91",
+  "created_at": "2026-12-09T06:04:29.282548+00:00",
+  "query": "In The Book of Five Rings, what are the names of the five books or scrolls?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.77
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 560.18
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 16248.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.08,
+      "bm25_ms": 8.06,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "54e450272e768455:L0:000011",
+          "score": -1.7965375185012817,
+          "fused": 0.47672396493239794,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -1.7965375185012817
+        },
+        {
+          "id": "54e450272e768455:L0:000009",
+          "score": -1.8590360879898071,
+          "fused": 0.9602081673362202,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": -1.8590360879898071
+        },
+        {
+          "id": "54e450272e768455:L0:000022",
+          "score": -1.935854434967041,
+          "fused": 0.4950244224798701,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -1.935854434967041
+        },
+        {
+          "id": "54e450272e768455:L0:000002",
+          "score": -2.0062832832336426,
+          "fused": 0.6369036540900461,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": -2.0062832832336426
+        },
+        {
+          "id": "54e450272e768455:L0:000021",
+          "score": -2.2377781867980957,
+          "fused": 0.6234054492746393,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -2.2377781867980957
+        }
+      ],
+      "latency_ms": 13.73
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1602,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 56,
+      "sentences_kept": 39,
+      "n_out": 5,
+      "tokens_out": 1283,
+      "ms": 546.3,
+      "latency_ms": 546.33
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.7965375185012817,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15688.63
+    }
+  },
+  "retrieved_ids": [
+    "54e450272e768455:L0:000011",
+    "54e450272e768455:L0:000009",
+    "54e450272e768455:L0:000022",
+    "54e450272e768455:L0:000002",
+    "54e450272e768455:L0:000021"
+  ],
+  "filtered_ids": [
+    "54e450272e768455:L0:000011",
+    "54e450272e768455:L0:000009",
+    "54e450272e768455:L0:000022",
+    "54e450272e768455:L0:000002",
+    "54e450272e768455:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:04:29.284546+00:00",
+      "call_id": "de8732768bdc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e8eb02ea2e3ef1ef",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "990244ec80534f91"
+    },
+    {
+      "ts": "2026-12-09T06:04:29.299051+00:00",
+      "call_id": "2f90508bfbc6",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e8eb02ea2e3ef1ef",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "990244ec80534f91"
+    },
+    {
+      "ts": "2026-12-09T06:04:29.836619+00:00",
+      "call_id": "85aa20c4fbc9",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "776f7853a716a132",
+      "n_inputs": 56,
+      "n_computed": 12,
+      "prompt_tokens": 434,
+      "completion_tokens": 0,
+      "latency_ms": 514.0,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "990244ec80534f91"
+    },
+    {
+      "ts": "2026-12-09T06:04:45.531297+00:00",
+      "call_id": "d7743f816979",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7072573c19deb618",
+      "prompt_tokens": 1942,
+      "completion_tokens": 57,
+      "latency_ms": 15687.8,
+      "server_ms": 15667.26,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "990244ec80534f91"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1942,
+    "generator_prompt_tokens": 1942,
+    "completion_tokens": 57,
+    "total_ms": 16249.41
+  },
+  "config_hash": "5eb2a55b4935",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The names of the five books or scrolls in The Book of Five Rings are not explicitly stated in the provided passages."
+      ]
+    }
+  }
+}

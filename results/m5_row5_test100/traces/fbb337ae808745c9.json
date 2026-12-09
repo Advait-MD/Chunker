@@ -1,0 +1,268 @@
+{
+  "trace_id": "fbb337ae808745c9",
+  "created_at": "2026-12-09T06:46:43.271424+00:00",
+  "query": "Who is the creator of Mickey Mouse's spouse?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.59
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 959.08
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14235.18
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24277.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.61,
+      "bm25_ms": 8.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "dbcbda865eee9c7b:L0:000026",
+          "score": 0.189183309674263,
+          "fused": 0.9098227379277068,
+          "dense_rank": 1,
+          "bm25_rank": 6,
+          "fused_rank": 2,
+          "rerank": 0.189183309674263
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000000",
+          "score": -0.10445206612348557,
+          "fused": 0.9597352615694753,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 1,
+          "rerank": -0.10445206612348557
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000058",
+          "score": -0.21914401650428772,
+          "fused": 0.6080177932194484,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -0.21914401650428772
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000006",
+          "score": -0.6489729881286621,
+          "fused": 0.49283834619758293,
+          "dense_rank": 17,
+          "bm25_rank": 14,
+          "fused_rank": 13,
+          "rerank": -0.6489729881286621
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000001",
+          "score": -1.5846775770187378,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 3,
+          "rerank": -1.5846775770187378
+        }
+      ],
+      "latency_ms": 13.56
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 690,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 23,
+      "sentences_kept": 21,
+      "n_out": 5,
+      "tokens_out": 672,
+      "ms": 945.4,
+      "latency_ms": 945.44
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.189183309674263,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13276.07
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 10042.42
+    }
+  },
+  "retrieved_ids": [
+    "dbcbda865eee9c7b:L0:000026",
+    "73dfa6a9bfcab050:L0:000000",
+    "5a1a5bbda9db013e:L0:000058",
+    "5a1a5bbda9db013e:L0:000006",
+    "f59bbbdacaf7ffe4:L0:000001"
+  ],
+  "filtered_ids": [
+    "dbcbda865eee9c7b:L0:000026",
+    "73dfa6a9bfcab050:L0:000000",
+    "5a1a5bbda9db013e:L0:000058",
+    "5a1a5bbda9db013e:L0:000006",
+    "f59bbbdacaf7ffe4:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:46:43.272424+00:00",
+      "call_id": "8e0a163c82f1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "20f0af907925d0c4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbb337ae808745c9"
+    },
+    {
+      "ts": "2026-12-09T06:46:43.285744+00:00",
+      "call_id": "7cfccb0257c5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "20f0af907925d0c4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbb337ae808745c9"
+    },
+    {
+      "ts": "2026-12-09T06:46:44.228001+00:00",
+      "call_id": "7704b8f8316c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bc3b2da31317836b",
+      "n_inputs": 23,
+      "n_computed": 23,
+      "prompt_tokens": 889,
+      "completion_tokens": 0,
+      "latency_ms": 934.62,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fbb337ae808745c9"
+    },
+    {
+      "ts": "2026-12-09T06:46:57.505380+00:00",
+      "call_id": "d81f3b214015",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7378eb3dd99db89f",
+      "prompt_tokens": 1276,
+      "completion_tokens": 78,
+      "latency_ms": 13275.12,
+      "server_ms": 13250.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbb337ae808745c9"
+    },
+    {
+      "ts": "2026-12-09T06:47:06.489294+00:00",
+      "call_id": "dd6d7d41de2c",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3a78fba072b28331",
+      "prompt_tokens": 1355,
+      "completion_tokens": 75,
+      "latency_ms": 7870.53,
+      "server_ms": 7836.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbb337ae808745c9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 2631,
+    "generator_prompt_tokens": 1276,
+    "completion_tokens": 153,
+    "total_ms": 24280.33
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

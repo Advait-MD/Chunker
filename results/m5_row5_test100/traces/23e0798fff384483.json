@@ -1,0 +1,269 @@
+{
+  "trace_id": "23e0798fff384483",
+  "created_at": "2026-12-09T07:21:14.944361+00:00",
+  "query": "How much time takes the training of DistilBERT?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 24.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1680.79
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 13837.9
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19496.01
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.1,
+      "bm25_ms": 19.12,
+      "n_candidates": {
+        "dense": 11,
+        "bm25": 10
+      },
+      "n_fused": 11,
+      "rerank": {
+        "n": 11,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "22ec7938ee2e7fff:L0:000004",
+          "score": 2.6301162242889404,
+          "fused": 0.6439407986351711,
+          "dense_rank": 10,
+          "bm25_rank": 2,
+          "fused_rank": 5,
+          "rerank": 2.6301162242889404
+        },
+        {
+          "id": "22ec7938ee2e7fff:L0:000006",
+          "score": -0.3996376395225525,
+          "fused": 0.8919039648707204,
+          "dense_rank": 6,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -0.3996376395225525
+        },
+        {
+          "id": "22ec7938ee2e7fff:L0:000000",
+          "score": -1.0926003456115723,
+          "fused": 0.7691573447987683,
+          "dense_rank": 1,
+          "bm25_rank": 6,
+          "fused_rank": 2,
+          "rerank": -1.0926003456115723
+        },
+        {
+          "id": "22ec7938ee2e7fff:L0:000009",
+          "score": -1.938265323638916,
+          "fused": 0.7672062659813823,
+          "dense_rank": 4,
+          "bm25_rank": 5,
+          "fused_rank": 3,
+          "rerank": -1.938265323638916
+        },
+        {
+          "id": "22ec7938ee2e7fff:L0:000010",
+          "score": -2.195146322250366,
+          "fused": 0.7080340567615063,
+          "dense_rank": 8,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -2.195146322250366
+        }
+      ],
+      "latency_ms": 24.29
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1083,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 40,
+      "sentences_kept": 32,
+      "n_out": 5,
+      "tokens_out": 877,
+      "ms": 1656.3,
+      "latency_ms": 1656.38
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.6301162242889404,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12157.09
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 5658.08
+    }
+  },
+  "retrieved_ids": [
+    "22ec7938ee2e7fff:L0:000004",
+    "22ec7938ee2e7fff:L0:000006",
+    "22ec7938ee2e7fff:L0:000000",
+    "22ec7938ee2e7fff:L0:000009",
+    "22ec7938ee2e7fff:L0:000010"
+  ],
+  "filtered_ids": [
+    "22ec7938ee2e7fff:L0:000004",
+    "22ec7938ee2e7fff:L0:000006",
+    "22ec7938ee2e7fff:L0:000000",
+    "22ec7938ee2e7fff:L0:000009",
+    "22ec7938ee2e7fff:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T07:21:14.946365+00:00",
+      "call_id": "7a5db38c3e7d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "99bf3de94f2d1b6f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "23e0798fff384483"
+    },
+    {
+      "ts": "2026-12-09T07:21:14.970722+00:00",
+      "call_id": "1bac821f6512",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "99bf3de94f2d1b6f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "23e0798fff384483"
+    },
+    {
+      "ts": "2026-12-09T07:21:16.621756+00:00",
+      "call_id": "7e751cbe45f8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "19df4524558e0814",
+      "n_inputs": 40,
+      "n_computed": 40,
+      "prompt_tokens": 1457,
+      "completion_tokens": 0,
+      "latency_ms": 1633.83,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "23e0798fff384483"
+    },
+    {
+      "ts": "2026-12-09T07:21:28.782444+00:00",
+      "call_id": "7609c5e6ea91",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7836ba405c1a245d",
+      "prompt_tokens": 1552,
+      "completion_tokens": 58,
+      "latency_ms": 12156.48,
+      "server_ms": 12138.43,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "23e0798fff384483"
+    },
+    {
+      "ts": "2026-12-09T07:21:34.439779+00:00",
+      "call_id": "ccf5ce3607b6",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4e3b1ed7672eec6a",
+      "prompt_tokens": 1618,
+      "completion_tokens": 58,
+      "latency_ms": 5657.43,
+      "server_ms": 5642.42,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "23e0798fff384483"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 3170,
+    "generator_prompt_tokens": 1552,
+    "completion_tokens": 116,
+    "total_ms": 19496.8
+  },
+  "config_hash": "1d54b3ee9860",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "DistilBERT was trained on 8 16GB V100 GPUs for approximately 90 hours."
+      ]
+    }
+  }
+}

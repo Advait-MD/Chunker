@@ -1,0 +1,253 @@
+{
+  "trace_id": "4b1101dbce844f93",
+  "created_at": "2026-12-09T02:16:31.174111+00:00",
+  "query": "Which answer does the quote from The Lancet best match up with?\n\nOptions:\n(A) 8\n(B) 3\n(C) 6\n(D) 10\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 36.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 85.97
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14117.85
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14118.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.63,
+      "bm25_ms": 27.99,
+      "n_candidates": {
+        "dense": 9,
+        "bm25": 8
+      },
+      "n_fused": 9,
+      "rerank": {
+        "n": 9,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000006",
+          "score": -3.552471399307251,
+          "fused": 0.4080272193515617,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.552471399307251
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000001",
+          "score": -4.765377998352051,
+          "fused": 0.20465818772483782,
+          "dense_rank": 2,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -4.765377998352051
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000007",
+          "score": -5.426164150238037,
+          "fused": 0.808757679027579,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.426164150238037
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000000",
+          "score": -5.664328575134277,
+          "fused": 0.8732919640779268,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -5.664328575134277
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000005",
+          "score": -5.728387832641602,
+          "fused": 0.14582200274803223,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": -5.728387832641602
+        }
+      ],
+      "latency_ms": 36.35
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1930,
+      "dropped_threshold": [
+        "6a7f3433b6bd8dc9:L0:000007",
+        "6a7f3433b6bd8dc9:L0:000000",
+        "6a7f3433b6bd8dc9:L0:000005"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 35,
+      "sentences_kept": 19,
+      "n_out": 2,
+      "tokens_out": 425,
+      "ms": 49.5,
+      "latency_ms": 49.5
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.552471399307251,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14031.86
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 4,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 4,
+        "n_supported": 0
+      },
+      "latency_ms": 0.41
+    }
+  },
+  "retrieved_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001",
+    "6a7f3433b6bd8dc9:L0:000007",
+    "6a7f3433b6bd8dc9:L0:000000",
+    "6a7f3433b6bd8dc9:L0:000005"
+  ],
+  "filtered_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T02:16:31.176111+00:00",
+      "call_id": "bd173e9a67a1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543688391d1dc1b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4b1101dbce844f93"
+    },
+    {
+      "ts": "2026-12-09T02:16:31.212791+00:00",
+      "call_id": "c3409f8057a2",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543688391d1dc1b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4b1101dbce844f93"
+    },
+    {
+      "ts": "2026-12-09T02:16:31.256341+00:00",
+      "call_id": "a446bcb7a1e6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8b62723dc33ae3a4",
+      "n_inputs": 35,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4b1101dbce844f93"
+    },
+    {
+      "ts": "2026-12-09T02:16:45.291471+00:00",
+      "call_id": "60e36829b694",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "477cb9ef604fe28c",
+      "prompt_tokens": 883,
+      "completion_tokens": 110,
+      "latency_ms": 14030.72,
+      "server_ms": 14011.64,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4b1101dbce844f93"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 883,
+    "generator_prompt_tokens": 883,
+    "completion_tokens": 110,
+    "total_ms": 14118.9
+  },
+  "config_hash": "f7a0e431f489",
+  "git_sha": "c24a41af9b721d15eec27c9da51b220ae4701cc4-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "(A) The evidence from physics is the most relevant.",
+        "Physics has the highest levels and longest history of green OA.",
+        "The evidence from physics to date is that high levels of green OA don’t cause journal cancellations.",
+        "On the contrary, the relationship between arXiv (the OA repository for physics) and toll-access physics journals is more symbiotic than antagonistic."
+      ]
+    }
+  }
+}

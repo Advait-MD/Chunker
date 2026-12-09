@@ -1,0 +1,228 @@
+{
+  "trace_id": "69bf9ad0de0247bc",
+  "created_at": "2026-12-09T05:21:29.388627+00:00",
+  "query": "Who wrote \"Turn Me On\" by performer of \"Happy Pills\"?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.83
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 16.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.34,
+      "bm25_ms": 5.65,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "5a1a5bbda9db013e:L0:000133",
+          "score": 4.602748870849609,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.602748870849609
+        },
+        {
+          "id": "dd498e0082847164:L0:000156",
+          "score": -2.7717294692993164,
+          "fused": 0.23629731958087397,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -2.7717294692993164
+        },
+        {
+          "id": "dd498e0082847164:L0:000056",
+          "score": -4.1098504066467285,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -4.1098504066467285
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000181",
+          "score": -4.892978191375732,
+          "fused": 0.27762134369274183,
+          "dense_rank": 16,
+          "bm25_rank": 14,
+          "fused_rank": 10,
+          "rerank": -4.892978191375732
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000084",
+          "score": -5.274747371673584,
+          "fused": 0.20047580306099602,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -5.274747371673584
+        }
+      ],
+      "latency_ms": 8.63
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 400,
+      "dropped_threshold": [
+        "dd498e0082847164:L0:000056",
+        "6bddce8aaad42fea:L0:000181",
+        "66f5caec1369ebaf:L0:000084"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 7,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 100,
+      "ms": 6.1,
+      "latency_ms": 6.14
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.602748870849609,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.12
+    }
+  },
+  "retrieved_ids": [
+    "5a1a5bbda9db013e:L0:000133",
+    "dd498e0082847164:L0:000156",
+    "dd498e0082847164:L0:000056",
+    "6bddce8aaad42fea:L0:000181",
+    "66f5caec1369ebaf:L0:000084"
+  ],
+  "filtered_ids": [
+    "5a1a5bbda9db013e:L0:000133",
+    "dd498e0082847164:L0:000156"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:21:29.389627+00:00",
+      "call_id": "ca1842207659",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a8fae3e95bda75e0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "69bf9ad0de0247bc"
+    },
+    {
+      "ts": "2026-12-09T05:21:29.397762+00:00",
+      "call_id": "6f8f4dc487af",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a8fae3e95bda75e0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "69bf9ad0de0247bc"
+    },
+    {
+      "ts": "2026-12-09T05:21:29.402763+00:00",
+      "call_id": "ffe51982ce1e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "14276d0922903f30",
+      "n_inputs": 7,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "69bf9ad0de0247bc"
+    },
+    {
+      "ts": "2026-12-09T05:21:29.403763+00:00",
+      "call_id": "1f850ce2d0a5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "90034d310693bdda",
+      "prompt_tokens": 531,
+      "completion_tokens": 45,
+      "latency_ms": 0.44,
+      "server_ms": 5135.3,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "69bf9ad0de0247bc"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 531,
+    "generator_prompt_tokens": 531,
+    "completion_tokens": 45,
+    "total_ms": 16.94
+  },
+  "config_hash": "f33de5197eb0",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

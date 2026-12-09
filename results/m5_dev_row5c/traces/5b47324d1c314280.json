@@ -1,0 +1,229 @@
+{
+  "trace_id": "5b47324d1c314280",
+  "created_at": "2026-12-09T04:23:54.123677+00:00",
+  "query": "Where did the author of A Lion's Tale: Around the World in Spandex win in 2008?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 31.01
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 32.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.99,
+      "bm25_ms": 16.21,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "dd498e0082847164:L0:000194",
+          "score": 4.7723164558410645,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.7723164558410645
+        },
+        {
+          "id": "a168352d83e925b5:L0:000105",
+          "score": -4.640342712402344,
+          "fused": 0.1950513155122786,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -4.640342712402344
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000044",
+          "score": -5.480689525604248,
+          "fused": 0.14872155784014662,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -5.480689525604248
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000124",
+          "score": -5.756394386291504,
+          "fused": 0.1524354931708992,
+          "dense_rank": 7,
+          "bm25_rank": 31,
+          "fused_rank": 15,
+          "rerank": -5.756394386291504
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000023",
+          "score": -6.262062072753906,
+          "fused": 0.23453014905645295,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 5,
+          "rerank": -6.262062072753906
+        }
+      ],
+      "latency_ms": 20.69
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 656,
+      "dropped_threshold": [
+        "4b634e52029ddab4:L0:000044",
+        "cc1bdb3bf430bd0d:L0:000124",
+        "ce290c1e5d5c6641:L0:000023"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 6,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 126,
+      "ms": 9.8,
+      "latency_ms": 9.82
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.7723164558410645,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.46
+    }
+  },
+  "retrieved_ids": [
+    "dd498e0082847164:L0:000194",
+    "a168352d83e925b5:L0:000105",
+    "4b634e52029ddab4:L0:000044",
+    "cc1bdb3bf430bd0d:L0:000124",
+    "ce290c1e5d5c6641:L0:000023"
+  ],
+  "filtered_ids": [
+    "dd498e0082847164:L0:000194",
+    "a168352d83e925b5:L0:000105"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:23:54.124677+00:00",
+      "call_id": "5a9f9020e47e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c3ee3cdf84ba4b7c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b47324d1c314280"
+    },
+    {
+      "ts": "2026-12-09T04:23:54.145904+00:00",
+      "call_id": "589a5de2dc6c",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c3ee3cdf84ba4b7c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b47324d1c314280"
+    },
+    {
+      "ts": "2026-12-09T04:23:54.152900+00:00",
+      "call_id": "2ca80bfdbc66",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e0f73e81059fe441",
+      "n_inputs": 6,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b47324d1c314280"
+    },
+    {
+      "ts": "2026-12-09T04:23:54.156135+00:00",
+      "call_id": "8ff763fd3e4a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5564bd770b8cef43",
+      "prompt_tokens": 580,
+      "completion_tokens": 95,
+      "latency_ms": 0.69,
+      "server_ms": 9876.31,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5b47324d1c314280"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 580,
+    "generator_prompt_tokens": 580,
+    "completion_tokens": 95,
+    "total_ms": 33.81
+  },
+  "config_hash": "55a1b5b338aa",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

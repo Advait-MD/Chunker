@@ -1,0 +1,248 @@
+{
+  "trace_id": "cf9f0a35b7a64ec8",
+  "created_at": "2026-12-09T03:54:26.695884+00:00",
+  "query": "How do they identify discussions of LGBTQ people in the New York Times?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 57.04
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 128.0
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 16934.72
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16935.5
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 8.07,
+      "bm25_ms": 44.82,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 45
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6945a67c2ea6d6e5:L0:000000",
+          "score": 2.8207857608795166,
+          "fused": 0.7765381486467008,
+          "dense_rank": 30,
+          "bm25_rank": 2,
+          "fused_rank": 7,
+          "rerank": 2.8207857608795166
+        },
+        {
+          "id": "6945a67c2ea6d6e5:L0:000046",
+          "score": 1.8535089492797852,
+          "fused": 0.7290803105485801,
+          "dense_rank": 34,
+          "bm25_rank": 6,
+          "fused_rank": 10,
+          "rerank": 1.8535089492797852
+        },
+        {
+          "id": "6945a67c2ea6d6e5:L0:000003",
+          "score": 1.7682722806930542,
+          "fused": 0.683473968315387,
+          "dense_rank": 31,
+          "bm25_rank": 10,
+          "fused_rank": 13,
+          "rerank": 1.7682722806930542
+        },
+        {
+          "id": "6945a67c2ea6d6e5:L0:000021",
+          "score": 1.6176135540008545,
+          "fused": 0.9200795404385145,
+          "dense_rank": 1,
+          "bm25_rank": 9,
+          "fused_rank": 1,
+          "rerank": 1.6176135540008545
+        },
+        {
+          "id": "6945a67c2ea6d6e5:L0:000027",
+          "score": 1.3498045206069946,
+          "fused": 0.8044947574594032,
+          "dense_rank": 14,
+          "bm25_rank": 8,
+          "fused_rank": 5,
+          "rerank": 1.3498045206069946
+        }
+      ],
+      "latency_ms": 56.83
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1507,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 51,
+      "sentences_kept": 42,
+      "n_out": 5,
+      "tokens_out": 1287,
+      "ms": 70.7,
+      "latency_ms": 70.82
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.8207857608795166,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16806.56
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 0.54
+    }
+  },
+  "retrieved_ids": [
+    "6945a67c2ea6d6e5:L0:000000",
+    "6945a67c2ea6d6e5:L0:000046",
+    "6945a67c2ea6d6e5:L0:000003",
+    "6945a67c2ea6d6e5:L0:000021",
+    "6945a67c2ea6d6e5:L0:000027"
+  ],
+  "filtered_ids": [
+    "6945a67c2ea6d6e5:L0:000000",
+    "6945a67c2ea6d6e5:L0:000046",
+    "6945a67c2ea6d6e5:L0:000003",
+    "6945a67c2ea6d6e5:L0:000021",
+    "6945a67c2ea6d6e5:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:54:26.698881+00:00",
+      "call_id": "a11b9579fd27",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a6d715494c340cd3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9f0a35b7a64ec8"
+    },
+    {
+      "ts": "2026-12-09T03:54:26.754880+00:00",
+      "call_id": "ad5a3d08a99d",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a6d715494c340cd3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9f0a35b7a64ec8"
+    },
+    {
+      "ts": "2026-12-09T03:54:26.819258+00:00",
+      "call_id": "b5d2ade9fcf5",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1c3c653997429fce",
+      "n_inputs": 51,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9f0a35b7a64ec8"
+    },
+    {
+      "ts": "2026-12-09T03:54:43.627806+00:00",
+      "call_id": "ea8b211b3dee",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0c73094b03503c1e",
+      "prompt_tokens": 1929,
+      "completion_tokens": 73,
+      "latency_ms": 16803.41,
+      "server_ms": 16668.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cf9f0a35b7a64ec8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1929,
+    "generator_prompt_tokens": 1929,
+    "completion_tokens": 73,
+    "total_ms": 16938.21
+  },
+  "config_hash": "737eb7a60faa",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        4
+      ],
+      "uncited_sentences": [
+        "They identify discussions of LGBTQ people in the New York Times by filtering out paragraphs from sections that typically do not pertain to news, such as “Arts"
+      ]
+    }
+  }
+}

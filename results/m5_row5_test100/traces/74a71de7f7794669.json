@@ -1,0 +1,269 @@
+{
+  "trace_id": "74a71de7f7794669",
+  "created_at": "2026-12-09T08:53:52.552596+00:00",
+  "query": "What is Serenus?\n\nOptions:\n(A) A galaxy\n(B) A planet\n(C) A spaceship\n(D) An alien race\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 27.48
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3854.22
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 12898.0
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16794.54
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.45,
+      "bm25_ms": 17.15,
+      "n_candidates": {
+        "dense": 16,
+        "bm25": 14
+      },
+      "n_fused": 16,
+      "rerank": {
+        "n": 16,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "000ccf97cce5a847:L0:000002",
+          "score": -1.151094913482666,
+          "fused": 0.8940400676351801,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.151094913482666
+        },
+        {
+          "id": "000ccf97cce5a847:L0:000015",
+          "score": -2.11379337310791,
+          "fused": 0.9012539222911045,
+          "dense_rank": 7,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.11379337310791
+        },
+        {
+          "id": "000ccf97cce5a847:L0:000014",
+          "score": -2.582576036453247,
+          "fused": 0.6425506586492692,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -2.582576036453247
+        },
+        {
+          "id": "000ccf97cce5a847:L0:000004",
+          "score": -2.695639133453369,
+          "fused": 0.5558167860022053,
+          "dense_rank": 12,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -2.695639133453369
+        },
+        {
+          "id": "000ccf97cce5a847:L0:000013",
+          "score": -3.0072789192199707,
+          "fused": 0.6681979707901536,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.0072789192199707
+        }
+      ],
+      "latency_ms": 27.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1826,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 105,
+      "sentences_kept": 31,
+      "n_out": 5,
+      "tokens_out": 611,
+      "ms": 3826.5,
+      "latency_ms": 3826.64
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.151094913482666,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9043.59
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 3896.18
+    }
+  },
+  "retrieved_ids": [
+    "000ccf97cce5a847:L0:000002",
+    "000ccf97cce5a847:L0:000015",
+    "000ccf97cce5a847:L0:000014",
+    "000ccf97cce5a847:L0:000004",
+    "000ccf97cce5a847:L0:000013"
+  ],
+  "filtered_ids": [
+    "000ccf97cce5a847:L0:000002",
+    "000ccf97cce5a847:L0:000015",
+    "000ccf97cce5a847:L0:000014",
+    "000ccf97cce5a847:L0:000004",
+    "000ccf97cce5a847:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T08:53:52.554598+00:00",
+      "call_id": "590179c6218e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0714eccb1faf8cd6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "74a71de7f7794669"
+    },
+    {
+      "ts": "2026-12-09T08:53:52.583020+00:00",
+      "call_id": "eba1a103f9ea",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0714eccb1faf8cd6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "74a71de7f7794669"
+    },
+    {
+      "ts": "2026-12-09T08:53:56.403039+00:00",
+      "call_id": "af60b2d8a2b9",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2b57e664b1dc5395",
+      "n_inputs": 105,
+      "n_computed": 101,
+      "prompt_tokens": 2490,
+      "completion_tokens": 0,
+      "latency_ms": 3779.33,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "74a71de7f7794669"
+    },
+    {
+      "ts": "2026-12-09T08:54:05.449238+00:00",
+      "call_id": "df21ae2644d8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "780c3dfeffd076c4",
+      "prompt_tokens": 1167,
+      "completion_tokens": 43,
+      "latency_ms": 9042.63,
+      "server_ms": 8996.08,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "74a71de7f7794669"
+    },
+    {
+      "ts": "2026-12-09T08:54:09.345833+00:00",
+      "call_id": "45989eb3575a",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dd60cb6d8315c839",
+      "prompt_tokens": 1218,
+      "completion_tokens": 40,
+      "latency_ms": 3894.41,
+      "server_ms": 3869.11,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "74a71de7f7794669"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 2385,
+    "generator_prompt_tokens": 1167,
+    "completion_tokens": 83,
+    "total_ms": 16799.06
+  },
+  "config_hash": "c5e947739f6b",
+  "git_sha": "a5e2c5be54ddb8d58c6b594c70152b3e3d6c1303-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "(C) Serenus is a spaceship."
+      ]
+    }
+  }
+}

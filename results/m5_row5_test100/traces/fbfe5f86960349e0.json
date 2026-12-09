@@ -1,0 +1,269 @@
+{
+  "trace_id": "fbfe5f86960349e0",
+  "created_at": "2026-12-09T05:56:19.824792+00:00",
+  "query": "Which film came out earlier, La Marca De Satanás or Sofia'S Last Ambulance?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.6
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 280.78
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 6985.16
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14083.6
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 7.88,
+      "bm25_ms": 13.11,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000051",
+          "score": 8.476902961730957,
+          "fused": 0.6927608111160178,
+          "dense_rank": 18,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.476902961730957
+        },
+        {
+          "id": "abe982d210232c3f:L0:000171",
+          "score": 8.339455604553223,
+          "fused": 0.9588523427191449,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.339455604553223
+        },
+        {
+          "id": "abe982d210232c3f:L0:000124",
+          "score": -5.235669136047363,
+          "fused": 0.1407853663708002,
+          "dense_rank": 32,
+          "bm25_rank": 9,
+          "fused_rank": 13,
+          "rerank": -5.235669136047363
+        },
+        {
+          "id": "abe982d210232c3f:L0:000136",
+          "score": -6.806619644165039,
+          "fused": 0.2230868497217077,
+          "dense_rank": 24,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -6.806619644165039
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000058",
+          "score": -7.162067890167236,
+          "fused": 0.17447084607564867,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -7.162067890167236
+        }
+      ],
+      "latency_ms": 23.55
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 421,
+      "dropped_threshold": [
+        "abe982d210232c3f:L0:000124",
+        "abe982d210232c3f:L0:000136",
+        "b04ce6dd2d95fb80:L0:000058"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 5,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 105,
+      "ms": 257.1,
+      "latency_ms": 257.11
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.476902961730957,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 6704.0
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 7098.17
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171",
+    "abe982d210232c3f:L0:000124",
+    "abe982d210232c3f:L0:000136",
+    "b04ce6dd2d95fb80:L0:000058"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:56:19.827037+00:00",
+      "call_id": "ffed854e6ca7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbfe5f86960349e0"
+    },
+    {
+      "ts": "2026-12-09T05:56:19.849395+00:00",
+      "call_id": "7131f1afa2f9",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbfe5f86960349e0"
+    },
+    {
+      "ts": "2026-12-09T05:56:20.105294+00:00",
+      "call_id": "d5089e667663",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5ccc6c88bb398585",
+      "n_inputs": 5,
+      "n_computed": 5,
+      "prompt_tokens": 165,
+      "completion_tokens": 0,
+      "latency_ms": 251.82,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fbfe5f86960349e0"
+    },
+    {
+      "ts": "2026-12-09T05:56:26.808159+00:00",
+      "call_id": "eaebc9ff5e92",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6e40a0c607f6b816",
+      "prompt_tokens": 550,
+      "completion_tokens": 61,
+      "latency_ms": 6702.37,
+      "server_ms": 6669.87,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbfe5f86960349e0"
+    },
+    {
+      "ts": "2026-12-09T05:56:33.906968+00:00",
+      "call_id": "46fae00efccb",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4aa857003e813cd5",
+      "prompt_tokens": 612,
+      "completion_tokens": 61,
+      "latency_ms": 6191.02,
+      "server_ms": 6169.89,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbfe5f86960349e0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1162,
+    "generator_prompt_tokens": 550,
+    "completion_tokens": 122,
+    "total_ms": 14084.78
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

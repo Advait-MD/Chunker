@@ -1,0 +1,250 @@
+{
+  "trace_id": "672337ad410943c6",
+  "created_at": "2026-12-09T03:24:43.145923+00:00",
+  "query": "Did John Updike and Tom Clancy both publish more than 15 bestselling novels?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 21.32
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 8452.66
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8452.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.76,
+      "bm25_ms": 6.05,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "90976421f3f2bea2:L0:000193",
+          "score": 4.969944953918457,
+          "fused": 0.8157791613851237,
+          "dense_rank": 7,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 4.969944953918457
+        },
+        {
+          "id": "20496f59538deb41:L0:000110",
+          "score": 3.9248507022857666,
+          "fused": 0.8412971645045915,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "fused_rank": 1,
+          "rerank": 3.9248507022857666
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000075",
+          "score": -3.582258462905884,
+          "fused": 0.12374189555394627,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -3.582258462905884
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000017",
+          "score": -5.263269424438477,
+          "fused": 0.4352481901204389,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -5.263269424438477
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000062",
+          "score": -6.44022274017334,
+          "fused": 0.2596821362690232,
+          "dense_rank": 3,
+          "bm25_rank": 29,
+          "fused_rank": 13,
+          "rerank": -6.44022274017334
+        }
+      ],
+      "latency_ms": 10.35
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 549,
+      "dropped_threshold": [
+        "cb96563b0747a6ba:L0:000017",
+        "90976421f3f2bea2:L0:000062"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 12,
+      "sentences_kept": 9,
+      "n_out": 3,
+      "tokens_out": 238,
+      "ms": 10.9,
+      "latency_ms": 10.92
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.969944953918457,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8431.33
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 0.04
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000193",
+    "20496f59538deb41:L0:000110",
+    "8e50522b7cb636d8:L0:000075",
+    "cb96563b0747a6ba:L0:000017",
+    "90976421f3f2bea2:L0:000062"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000193",
+    "20496f59538deb41:L0:000110",
+    "8e50522b7cb636d8:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:24:43.146924+00:00",
+      "call_id": "6e8798777f24",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c272784a3170ad77",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "672337ad410943c6"
+    },
+    {
+      "ts": "2026-12-09T03:24:43.157192+00:00",
+      "call_id": "7f341724a859",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c272784a3170ad77",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "672337ad410943c6"
+    },
+    {
+      "ts": "2026-12-09T03:24:43.166395+00:00",
+      "call_id": "7da6d5e9df75",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "83441a88b07d7df9",
+      "n_inputs": 12,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "672337ad410943c6"
+    },
+    {
+      "ts": "2026-12-09T03:24:51.598482+00:00",
+      "call_id": "c102c01e886d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "117819a63563b1ea",
+      "prompt_tokens": 730,
+      "completion_tokens": 72,
+      "latency_ms": 8430.83,
+      "server_ms": 8404.48,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "672337ad410943c6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 730,
+    "generator_prompt_tokens": 730,
+    "completion_tokens": 72,
+    "total_ms": 8453.27
+  },
+  "config_hash": "a21816891f78",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "No, John Updike did not publish more than 15 bestselling novels, but the evidence does not specify the exact number of bestselling novels published by Tom Clancy."
+      ]
+    }
+  }
+}

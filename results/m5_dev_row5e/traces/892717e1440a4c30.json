@@ -1,0 +1,271 @@
+{
+  "trace_id": "892717e1440a4c30",
+  "created_at": "2026-12-09T05:20:38.404450+00:00",
+  "query": "Which film has the director died later, The Life And Loves Of Tschaikovsky or Dokuz Dağın Efesi?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.67
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 12.5
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.54,
+      "bm25_ms": 3.24,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000009",
+          "score": 9.344802856445312,
+          "fused": 0.36928201541280153,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 9.344802856445312
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000087",
+          "score": 6.34674072265625,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.34674072265625
+        },
+        {
+          "id": "99628090500247e3:L0:000165",
+          "score": -5.2464423179626465,
+          "fused": 0.12979007740119913,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 16,
+          "rerank": -5.2464423179626465
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -5.885934829711914,
+          "fused": 0.13961587132713713,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -5.885934829711914
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -5.964726448059082,
+          "fused": 0.21223224817368722,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -5.964726448059082
+        }
+      ],
+      "latency_ms": 5.79
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 841,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000165",
+        "b04ce6dd2d95fb80:L0:000152",
+        "4a757779abfb4ba1:L0:000176"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 7,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 116,
+      "ms": 5.8,
+      "latency_ms": 5.83
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.344802856445312,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.82
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 1.89
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000009",
+    "6af2db6cb86d77e2:L0:000087",
+    "99628090500247e3:L0:000165",
+    "b04ce6dd2d95fb80:L0:000152",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000009",
+    "6af2db6cb86d77e2:L0:000087"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:20:38.405450+00:00",
+      "call_id": "1040b6fb52ef",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f5e059ff98c3f9a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "892717e1440a4c30"
+    },
+    {
+      "ts": "2026-12-09T05:20:38.410440+00:00",
+      "call_id": "9b47100c5e24",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f5e059ff98c3f9a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "892717e1440a4c30"
+    },
+    {
+      "ts": "2026-12-09T05:20:38.415441+00:00",
+      "call_id": "f2bca5c7060f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7b9c0169b1284828",
+      "n_inputs": 7,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "892717e1440a4c30"
+    },
+    {
+      "ts": "2026-12-09T05:20:38.415953+00:00",
+      "call_id": "1295284cd2f7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4d814d6bb7e22780",
+      "prompt_tokens": 613,
+      "completion_tokens": 128,
+      "latency_ms": 0.41,
+      "server_ms": 12747.5,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "892717e1440a4c30"
+    },
+    {
+      "ts": "2026-12-09T05:20:38.418749+00:00",
+      "call_id": "d7baafe950a8",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7908d203814891c4",
+      "prompt_tokens": 739,
+      "completion_tokens": 122,
+      "latency_ms": 1.03,
+      "server_ms": 13084.35,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "892717e1440a4c30"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1352,
+    "generator_prompt_tokens": 613,
+    "completion_tokens": 250,
+    "total_ms": 15.23
+  },
+  "config_hash": "2b374c45f86e",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Metin Erksan, the director of Dokuz Dağın Efesi, died later than Carl Froelich."
+      ]
+    }
+  }
+}
