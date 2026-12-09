@@ -100,6 +100,7 @@ filter:                   # M5 evidence filter (spec §2.6), between the reranke
   pool_k: 5               # reranked hits the filter sees (5 = row 4's top_k, so row 5 is budget-matched to row 4)
   min_keep: 2             # the relevance threshold never leaves fewer passages (the sufficiency check decides)
   rel_threshold: null     # θ_rel on bge-reranker-v2-m3 logits; null = stage off. Dev-tuned value in configs/ablations/row5_filter.yaml
+  rel_margin: null        # also keep hits within this many logits of the best hit (null = absolute threshold only)
   dedup: {enabled: true, jaccard: 0.8, shingle: 5}   # word-shingle Jaccard; a leaf beats a summary
   prune: {enabled: true, threshold: 0.5, neighbors: 1, keep_lead: false}  # θ_sent: cosine(query, sentence), nomic-embed-text; keep_lead keeps sentence 1
   conflicts: {enabled: false, threshold: 0.9}         # optional NLI contradiction flag over passage pairs
