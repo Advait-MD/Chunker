@@ -2,6 +2,8 @@
 
 APEX answers questions over your own documents, with citations, using only models that run on your machine through [Ollama](https://ollama.com/). Every pipeline stage was added one at a time and measured on five public benchmarks and a small custom set. RAPTOR summary trees did not help, so they are switched off.
 
+> **⚠️ Results under re-measurement (28 December 2026).** An indexing bug was found after these numbers were published: the document passages were embedded with an older Ollama version than the benchmark questions, which made vector search look much worse than it is. The retrieval and answer results on this page and in the linked results file are being measured again on a corrected index. **Please don't rely on them until this notice is removed**, including the comparisons between vector search, hybrid search, the reranker and RAPTOR.
+
 > **📊 All results: [docs/RESULTS_UPTO_M5.md](docs/RESULTS_UPTO_M5.md).** Every number on this page comes from that file, which says how each one was measured and which run it came from.
 
 ## Results so far (milestones M0–M5)
