@@ -1,5 +1,7 @@
 # M4 — RAPTOR hierarchical summary tree
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 Spec §2.3 and ablation row 3, plus the cumulative row 4 (row 3 + rerank), the collapsed-vs-traversal comparison and the 3-seed check. Built 13–17 Nov 2026 on the laptop (Intel Arc iGPU, Ollama 0.40.16 on Vulkan).
 
 **Headline: the tree does not help.** Adding RAPTOR to row 2 changes F1 by −5.4 to +2.4 points (none significant), and once the reranker is in it adds nothing (−3.3 to +2.1, none significant). QuALITY multiple-choice accuracy drops 10 points (p = 0.018 on the seed-42 tree), but the 3-seed check shows a seed-to-seed range just as large, so that drop is not established; no seed beats the no-tree row. The spec's hypothesis "RAPTOR helps thematic and long-document QA" fails on QASPER and QuALITY. Per the honesty clause the result is kept and reported; whether the component stays is the owner's call (see the end).

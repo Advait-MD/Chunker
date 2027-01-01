@@ -1,5 +1,7 @@
 # Why RAPTOR did not work in APEX
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 M4 report, 17 Nov 2026; section 4 (3b vs 7b summarizer) added 18 Nov. Data: `results/m4_raptor_analysis` (per-stage trace, `scripts/m4_raptor_analysis.py`), the row 3 and row 4 runs, `results/m4_tree_search_dev`, and the trees in `results/m4_trees`. Numbers are on the test split (first 100 questions per dataset plus custom 32), paired on the same questions, generator qwen2.5:7b at temperature 0.
 
 **Owner decision (17 Nov): RAPTOR stays off by default.** Rows 5–8 build on M3's row 4 (hybrid + rerank, no tree). The tree code, the trees and these results stay in the repo as a reported negative result.

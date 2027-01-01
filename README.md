@@ -1,40 +1,40 @@
 # APEX: local RAG with hybrid retrieval, measured
 
-APEX answers questions over your own documents, with citations, using only models that run on your machine through [Ollama](https://ollama.com/). Every pipeline stage was added one at a time and measured on five public benchmarks and a small custom set. RAPTOR summary trees did not help, so they are switched off.
+APEX answers questions over your own documents, with citations, using only models that run on your machine through [Ollama](https://ollama.com/). Every part was added one at a time and measured on five public benchmarks and a small custom set.
 
-> **⚠️ Results under re-measurement (28 December 2026).** An indexing bug was found after these numbers were published: the document passages were embedded with an older Ollama version than the benchmark questions, which made vector search look much worse than it is. The retrieval and answer results on this page and in the linked results file are being measured again on a corrected index. **Please don't rely on them until this notice is removed**, including the comparisons between vector search, hybrid search, the reranker and RAPTOR.
+> **📊 Full results: [docs/APEX_OVERALL_RESULTS.md](docs/APEX_OVERALL_RESULTS.md).** There is also [a page for each milestone](docs/README.md).
 
-> **📊 All results: [docs/RESULTS_UPTO_M5.md](docs/RESULTS_UPTO_M5.md).** Every number on this page comes from that file, which says how each one was measured and which run it came from.
+## Results so far (milestones M0 to M6)
 
-## Results so far (milestones M0–M5)
+Measured on 1 January 2027 on a laptop, with `qwen2.5:7b` writing the answers. Every setup answered the same 532 test questions.
 
-Measured 28 December 2026 on a laptop, with `qwen2.5:7b` writing the answers.
+| | Simple baseline | Hybrid search + reranker | + evidence filter, citation check and router |
+| --- | --- | --- | --- |
+| Evidence found in the top 5 | 61.5% | **70.5%** | **70.5%** |
+| Evidence found in the top 10 | 70.9% | **75.7%** | **75.7%** |
+| Statements backed by citations | 80.9% | 78.1% | **97.0%** |
+| Answer score (average of 6 datasets) | 47.3 | **48.2** | 45.5 |
 
-| Metric | Result |
-| --- | --- |
-| Recall@5 (936 questions) | Vector only 52.9%, BM25 only 85.0%, **hybrid 85.9%** |
-| Recall@5 with the reranker (392-question subset) | Hybrid 82.4% → **90.8%** |
-| MRR (936 questions) | Vector only 0.39, BM25 only 0.72, **hybrid 0.73** |
-| Corpus | 350 long documents + 9,604 Wikipedia paragraphs = **18,830 chunks** |
-| Retrieval time, hybrid | p50 **14 ms**, p95 **30 ms** (query embedding adds about 66 ms at p50) |
-| Full answer time, hybrid | p50 **15.7 s**, p95 **25.8 s** |
-| Full answer time, hybrid + reranker | p50 **23.2 s**, p95 **49.1 s** |
-| Tests | **92 pass**, 76% line coverage of `apex/` |
-
-Recall@5 here is the share of questions with at least one correct chunk in the top 5.
+| Router | Ask a model every time | APEX |
+| --- | --- | --- |
+| Right route (1,322 questions) | 66.4% | **88.2%** |
+| Routing calls per 1,000 questions | 1,000 | **154** |
 
 ### What helped and what didn't
 
-- **Hybrid search beats vector search by 33 points of Recall@5.** Nearly all of that comes from BM25: hybrid is only 0.9 points ahead of BM25 alone, which is not significant (p = 0.32).
-- **The cross-encoder reranker helps retrieval most after BM25**, but it is slow on a CPU: 7.4 s at p50.
-- **RAPTOR summary trees lowered recall, so they are off by default.** On 270 questions that need two or more passages, the share of needed passages in the top 5 fell from 63.9% to 58.6%. Answer scores showed no significant gain either. Details: [docs/M4_RAPTOR_REPORT.md](docs/M4_RAPTOR_REPORT.md).
-- **The evidence filter and answer check (M5) are mixed.** Automatically scored answers that are right *and* supported rose from 30.5% to 35.2%, while answers that are right slipped from 46.6% to 45.1%.
+- **The reranker finds more of the right evidence.** This gain is statistically solid.
+- **Answers are not more correct than the baseline yet.** The differences in answer score could all be chance.
+- **The citation check works**, but the same model does the checking and the scoring, so 97.0% probably flatters it.
+- **The evidence filter seems to cost about 2 points** and will be tuned again.
+- **The router saves routing calls** without changing the scores. It was weaker on the custom set: 50.0% against 71.9% for the model.
+- **RAPTOR summary trees are off.** They showed no gain, but that test used a faulty index and hasn't been repeated.
 
 ### Limits
 
-- **Answers are right about half the time.** In a sample of 60 answers, 28 were right and 23 were right and supported by the retrieved text. Those verdicts are an AI reading, not yet a human check: [docs/HANDCHECK_M5_60.csv](docs/HANDCHECK_M5_60.csv).
-- **Multi-hop questions are the weak spot.** Hybrid search puts *every* needed passage in the top 5 for only 41.9% of questions.
-- **Not built yet:** query routing (M6), multi-hop retrieval (M7), the full system (M8) and conversation memory (M9).
+- **Results published before 1 January 2027 are wrong.** An index bug made vector search look much worse than it is, which made APEX's lead look much bigger. [What happened](docs/milestones/M6_ROUTER.md#the-index-bug).
+- **Multi-step questions are the weak spot.** On MuSiQue, all the needed evidence reaches the top 5 for only 22 of 90 questions.
+- **It is slow on a laptop:** about 14 s for a typical baseline answer and 19 s with the filter and citation check.
+- **Not built yet:** multi-step search (M7), the full system (M8) and conversation memory (M9).
 
 ## How it works
 
@@ -43,7 +43,7 @@ flowchart LR
     D["PDF, Markdown,<br/>HTML, text"] --> C["Chunks<br/>(400 tokens, 50 overlap)"]
     C --> V["Vector index<br/>nomic-embed-text + FAISS IVF"]
     C --> B["BM25 index"]
-    Q["Question"] --> V & B
+    Q["Question"] --> K["Router<br/>rules, similarity, model (M6)"] --> V & B
     V & B --> F["Weighted fusion<br/>0.3 vector + 0.7 BM25"]
     F --> R["Cross-encoder rerank<br/>top 20 → top 5"]
     R --> E["Evidence filter and<br/>sufficiency check (M5)"]
@@ -57,6 +57,7 @@ flowchart LR
 | Hybrid search | `apex/retrieve/hybrid.py`, `fusion.py` | `configs/ablations/row2_hybrid.yaml` |
 | Hybrid + reranker | `apex/retrieve/rerank.py` | `configs/ablations/row4_rerank.yaml` |
 | M5: filter and answer check | `apex/filter/`, `apex/generate/verifier.py` | `configs/ablations/row5e_margin.yaml` |
+| M6: router | `apex/router/` | `configs/ablations/row6_router.yaml` |
 | RAPTOR tree (off by default) | `apex/index/raptor.py` | `configs/ablations/row3_raptor.yaml` |
 
 If the evidence looks too weak, the M5 setup rewrites the question once, then declines to answer. Every answer also writes a trace with the timing and output of each stage.
@@ -66,7 +67,7 @@ If the evidence looks too weak, the M5 setup rewrites the question once, then de
 You need Python 3.10+ and [Ollama](https://ollama.com/) running.
 
 ```powershell
-git clone -b advait-feature-1 https://github.com/Advait-MD/Chunker.git
+git clone https://github.com/Advait-MD/Chunker.git
 cd Chunker
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
@@ -96,10 +97,11 @@ python -m uvicorn apex.api.server:app --port 8000
 
 ## Check the numbers
 
-Recompute the retrieval, latency, RAPTOR and answer-score figures from the runs saved in `results/`. This needs no models:
+Rebuild the result tables from the runs saved in `results/`. This needs the benchmark files but no models:
 
 ```powershell
-python scripts/results_upto_m5.py
+python scripts/fetch_benchmarks.py
+$env:PYTHONPATH = "."; python scripts/rows_table.py --reindexed
 ```
 
 Run the tests, which use a fake Ollama:
@@ -125,7 +127,7 @@ The benchmarks are QASPER, QuALITY, MuSiQue, HotpotQA and 2WikiMultihopQA. The c
 | `apex/` | The current system: ingestion, indexes, retrieval, filter, generation, evaluation, API |
 | `configs/` | `base.yaml` plus one overlay for each setup that was measured |
 | `results/` | Saved per-question results and traces for every run |
-| `docs/` | Results, and design notes for each milestone (`M1_NOTES.md` to `M5_NOTES.md`) |
+| `docs/` | [Overall results, a page per milestone and the working notes](docs/README.md) |
 | `tests/` | Unit and integration tests |
 | `scripts/` | Model and benchmark downloads, and one-off measurements |
 
