@@ -1,5 +1,7 @@
 # M3 — Hybrid retrieval: BM25 + FAISS IVF + fusion + cross-encoder rerank
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 Branch: `m3-hybrid-rerank`, from `advait-feature-1`. Done-when (spec): *ablation rows 2 and 4 are filled; the IVF curve is plotted.*
 
 ## What was built

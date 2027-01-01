@@ -1,5 +1,7 @@
 # M5 — Evidence filter and citation verifier
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 Spec §2.6 (evidence filtering before generation) and the citation verifier of §2.7; ablation row 5 = row 4 (M3: hybrid weighted fusion 0.3/0.7 + cross-encoder rerank, no tree) + filter + verifier. Built 22 Nov and 9 Dec 2026 on the laptop (Intel Arc iGPU, Ollama 0.40.16 on Vulkan), branched from `m4-raptor` (RAPTOR stays off, owner 17 Nov).
 
 **Headline.** On test (100 questions per dataset, custom 32) the filter + verifier (row 5e) leaves answer quality statistically unchanged against M3 row 4 (F1 −3.5 to +2.1, no p < 0.05; QuALITY multiple-choice 60 vs 67, p = 0.16), cuts the generator's input by 20–42%, raises context precision by 8–19 points on the multi-hop sets (p < 0.001) and NLI citation recall by 8–23 points on every dataset (p ≤ 0.003). The spec's ≥ 30% token cut is met on 2Wiki and custom only, total LLM input per question goes *up* on HotpotQA, QASPER and QuALITY because of the regeneration calls, and the citation gains are measured with the same NLI model the verifier uses (circular, see deviations). The sufficiency check adds false abstentions on QASPER (+6) and QuALITY (+3) and catches no extra unanswerable question.

@@ -1,5 +1,7 @@
 # M2 — Eval harness
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 Branch: `m2-eval-harness`, stacked on `m1-naive-baseline`. Done-when (spec): *baseline numbers exist on at least one long-document and one multi-hop dataset.*
 
 ## How to run

@@ -1,5 +1,7 @@
 # APEX results up to M5
 
+> **Old numbers.** The results below were measured before the [index bug](milestones/M6_ROUTER.md#the-index-bug) was found, so anything that uses vector or hybrid search is out of date. Current results: [APEX_OVERALL_RESULTS.md](APEX_OVERALL_RESULTS.md). This page is kept as the record of what was done and seen at the time.
+
 Measured 28 December 2026. Covers milestones M0–M5. Routing (M6), multi-hop (M7), the full system (M8) and memory (M9) are not built.
 
 **To check these numbers**, run `python scripts/results_upto_m5.py`. It recomputes sections 1, 2, 4 and 6 and the automatic scores in section 5 from the runs saved in `results/`, without any models.
