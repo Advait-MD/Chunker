@@ -175,11 +175,12 @@ class OllamaClient:
 
         t0 = time.perf_counter()
         cached = self.cache.get(key) if self.cache else None
-        if cached is not None:
+        # An unfinished reply (`done: false`) is a one-off server fault: never replay or store it.
+        if cached is not None and cached.get("done", True):
             data, hit = cached, True
         else:
             data, hit = self._post("/api/generate", payload, self.timeout), False
-            if self.cache:
+            if self.cache and data.get("done", True):
                 self.cache.put_many({key: data})
         latency_ms = (time.perf_counter() - t0) * 1000.0
 
@@ -203,10 +204,12 @@ class OllamaClient:
     # ---- embed ---------------------------------------------------------
     def embed(self, texts: List[str], *, model: str, caller: str, batch_size: int = 32,
               state: Optional[str] = None, options: Optional[Dict[str, Any]] = None) -> List[List[float]]:
-        """Embed texts; each text is cached individually by (model, text) hash."""
+        """Embed texts; each text is cached individually by (model, Ollama version, text).
+
+        The version matters: 0.13.1 and 0.40.16 give nomic-embed-text vectors only ~0.75 cosine apart for the same text."""
         if not texts:
             return []
-        keys = [f"emb:{model}:" + sha256_text(t) for t in texts]
+        keys = [f"emb:{model}:{self.server_version}:" + sha256_text(t) for t in texts]
         out: List[Optional[List[float]]] = [None] * len(texts)
         if self.cache:
             for i, k in enumerate(keys):

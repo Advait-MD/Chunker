@@ -28,6 +28,7 @@ embedding:
   # nomic-embed-text panics if one input exceeds num_batch (default 512 tokens);
   # the word-based chunk budget can exceed 512 BPE tokens, so use the model's full 2048 context.
   options: {num_ctx: 2048, num_batch: 2048}
+  check_min_cosine: 0.99            # startup check: stored passages, re-embedded, must match this closely
 
 llm:
   cache_enabled: true
@@ -40,7 +41,7 @@ ingest:
   chunk_overlap_tokens: 50
 
 store:
-  path: apex_db
+  path: apex_db_v2        # rebuilt 28 Dec 2026 on Ollama 0.40.16; apex_db holds 0.13.1 vectors (see docs/M6_NOTES.md)
   collection: nodes
   space: cosine
 
@@ -117,6 +118,23 @@ verifier:                 # M5 citation verifier (spec §2.7): every sentence ci
   enabled: false
   entail_threshold: 0.5   # P(entailment) from the NLI model
   action: flag            # flag | remove | regenerate (once, then remove)
+
+router:                   # M6 three-tier router (spec §2.5), in front of the pipeline
+  enabled: false
+  rules: apex/router/rules/v1.yaml            # L0 rule table; mined versions are separate files, so they can be reverted
+  prototypes: apex/router/prototypes/v1.json  # L1 intent centroids; built by `python -m apex.eval.router_bench prototypes`
+  l0: {enabled: true}
+  l1: {enabled: true, tau: 0.80, margin: 0.05}        # spec defaults; the dev-tuned values are in configs/ablations/row6_router.yaml
+  l2:
+    enabled: true
+    model: null                               # null = models.router
+    prompt: router_system.txt
+    max_tokens: 24
+    num_ctx: 2048
+    can_refuse: true                          # false: CHITCHAT and OUT_OF_SCOPE from the model alone go to retrieval instead
+  fallback_route: SINGLE_HOP                  # when every enabled tier misses
+  log_path: logs/router_l2.jsonl              # L2 decisions, read by the rule miner
+  answer_cache: {enabled: false, path: .apex_cache/answers.sqlite}   # CACHED route; keep off in evaluation runs
 
 nli:                      # M5 NLI model: verifier, optional contradiction flag, faithfulness metric (CPU, fp32)
   model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli

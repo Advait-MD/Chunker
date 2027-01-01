@@ -39,3 +39,19 @@ class Embedder:
         vecs = self.client.embed([self.query_prefix + text], model=self.model, caller=caller, state="RETRIEVING",
                                  options=self.options)
         return self._post(vecs)[0]
+
+
+def check_index(store, embedder: "Embedder", min_cosine: float, n: int = 3) -> None:
+    """Re-embed a few stored passages; raise if the index was built by a different embedding runtime.
+
+    Queries and passages must come from the same model build. A mismatch raises no error by itself, it only
+    ruins dense recall (2Wiki dev Recall@10: 17.8 with a mixed index, 69.4 after re-embedding)."""
+    got = store.col.get(where={"level": 0}, limit=n, include=["embeddings", "documents"])
+    if not got["ids"]:
+        return
+    old = embedder._post([list(map(float, e)) for e in got["embeddings"]])
+    cos = (old * embedder.embed_documents(list(got["documents"]), caller="index.check")).sum(axis=1)
+    if cos.min() < min_cosine:
+        raise RuntimeError(f"Index {store.col.name!r} in {store.path} does not match the current embedder: re-embedding "
+                           f"{len(cos)} stored passages gives cosine {cos.min():.3f} (needs >= {min_cosine}). The model or the "
+                           f"Ollama version changed since it was built. Re-index it (python -m apex.eval.suite index ...).")
