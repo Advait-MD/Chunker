@@ -1,0 +1,191 @@
+{
+  "trace_id": "b0ab0c056a3b4067",
+  "created_at": "2027-01-01T09:45:02.173932+00:00",
+  "query": "Which of two design architectures have better performance?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.92
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15611.3
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.78,
+      "bm25_ms": 9.82,
+      "n_candidates": {
+        "dense": 23,
+        "bm25": 15
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ec354b94e4875d1d:L0:000000",
+          "score": 0.8196985653267268,
+          "fused": 0.8196985653267268,
+          "dense_rank": 11,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ec354b94e4875d1d:L0:000015",
+          "score": 0.6176923911487261,
+          "fused": 0.6176923911487261,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "ec354b94e4875d1d:L0:000014",
+          "score": 0.6056505162468775,
+          "fused": 0.6056505162468775,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "ec354b94e4875d1d:L0:000002",
+          "score": 0.6009391635334853,
+          "fused": 0.6009391635334853,
+          "dense_rank": 12,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ec354b94e4875d1d:L0:000018",
+          "score": 0.6002664005993452,
+          "fused": 0.6002664005993452,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 12.78
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1211,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15598.33
+    }
+  },
+  "retrieved_ids": [
+    "ec354b94e4875d1d:L0:000000",
+    "ec354b94e4875d1d:L0:000015",
+    "ec354b94e4875d1d:L0:000014",
+    "ec354b94e4875d1d:L0:000002",
+    "ec354b94e4875d1d:L0:000018"
+  ],
+  "filtered_ids": [
+    "ec354b94e4875d1d:L0:000000",
+    "ec354b94e4875d1d:L0:000015",
+    "ec354b94e4875d1d:L0:000014",
+    "ec354b94e4875d1d:L0:000002",
+    "ec354b94e4875d1d:L0:000018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:45:02.176125+00:00",
+      "call_id": "3dec738c5308",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "52f7428a07397238",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b0ab0c056a3b4067"
+    },
+    {
+      "ts": "2027-01-01T09:45:17.784890+00:00",
+      "call_id": "9ccd826bb014",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4f98d27790af29fc",
+      "prompt_tokens": 1768,
+      "completion_tokens": 65,
+      "latency_ms": 15597.29,
+      "server_ms": 15531.38,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b0ab0c056a3b4067"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1768,
+    "generator_prompt_tokens": 1768,
+    "completion_tokens": 65,
+    "total_ms": 15612.9
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

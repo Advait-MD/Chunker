@@ -1,0 +1,148 @@
+{
+  "trace_id": "5b5c0dcf09d84aa4",
+  "created_at": "2026-12-28T06:00:09.034208+00:00",
+  "query": "Why did Korvin have to word his questions to the guard carefully?\n\nOptions:\n(A) Because he wanted the guard to give him something to do\n(B) Because otherwise he would be harmed\n(C) Because he did not know the Tr'en language\n(D) Because the Tr'en do not infer the situational meaning of a question\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 148.74
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 148.81
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21320.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 148.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1928,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21171.2
+    }
+  },
+  "retrieved_ids": [
+    "c1f1fcc6c7169057:L0:000002",
+    "c1f1fcc6c7169057:L0:000008",
+    "c1f1fcc6c7169057:L0:000003",
+    "c1f1fcc6c7169057:L0:000001",
+    "c1f1fcc6c7169057:L0:000007"
+  ],
+  "filtered_ids": [
+    "c1f1fcc6c7169057:L0:000002",
+    "c1f1fcc6c7169057:L0:000008",
+    "c1f1fcc6c7169057:L0:000003",
+    "c1f1fcc6c7169057:L0:000001",
+    "c1f1fcc6c7169057:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:00:09.118998+00:00",
+      "call_id": "caadb539a570",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "432ac6dc36df892e",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 102,
+      "completion_tokens": 0,
+      "latency_ms": 83.99,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "5b5c0dcf09d84aa4"
+    },
+    {
+      "ts": "2026-12-28T06:00:30.354406+00:00",
+      "call_id": "9e5fc66315ce",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a4fb2a9d61cdcaf9",
+      "prompt_tokens": 2510,
+      "completion_tokens": 72,
+      "latency_ms": 21170.43,
+      "server_ms": 21150.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5b5c0dcf09d84aa4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2510,
+    "generator_prompt_tokens": 2510,
+    "completion_tokens": 72,
+    "total_ms": 21320.98
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

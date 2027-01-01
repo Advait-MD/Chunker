@@ -1,0 +1,152 @@
+{
+  "trace_id": "157bb449b08b457f",
+  "created_at": "2027-01-01T07:44:11.288274+00:00",
+  "query": "Do both directors of films The Curse Of Iku and Cops And Robbers (1973 Film) have the same nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.22
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 34.25
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17021.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 34.17
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 551,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16987.05
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000130",
+    "0eac870d43736f51:L0:000087",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000081",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000130",
+    "0eac870d43736f51:L0:000087",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000081",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:44:11.288274+00:00",
+      "call_id": "956c36f06cd8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2ad9b72353fc21b5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "157bb449b08b457f"
+    },
+    {
+      "ts": "2027-01-01T07:44:28.308919+00:00",
+      "call_id": "b857caa2f2de",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fa672bde540a1e5b",
+      "prompt_tokens": 1203,
+      "completion_tokens": 142,
+      "latency_ms": 16986.34,
+      "server_ms": 16964.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "157bb449b08b457f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1203,
+    "generator_prompt_tokens": 1203,
+    "completion_tokens": 142,
+    "total_ms": 17021.95
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        3
+      ],
+      "uncited_sentences": [
+        "No, the directors of The Curse of Iku and Cops and Robbers (1973 film) do not have the same nationality.",
+        "The director of The Curse of Iku is not specified in the given passages, but it is likely American as the film was made in 1918.",
+        "The director of Cops and Robbers (1973 film) is Aram Avakian, who is not specified as to nationality, but the film is an American heist comedy crime film."
+      ]
+    }
+  }
+}

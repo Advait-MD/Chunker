@@ -1,0 +1,191 @@
+{
+  "trace_id": "badcd74994c8466f",
+  "created_at": "2027-01-01T10:10:27.243939+00:00",
+  "query": "What country has the border troops of the country of the literature of the country of Karl Maron citizenship?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 23.03
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9371.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.22,
+      "bm25_ms": 17.2,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6683bfc7dec06e2a:L0:000103",
+          "score": 0.9608451018034982,
+          "fused": 0.9608451018034982,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000015",
+          "score": 0.48132736240109164,
+          "fused": 0.48132736240109164,
+          "dense_rank": 3,
+          "bm25_rank": 10
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000036",
+          "score": 0.4632971955169593,
+          "fused": 0.4632971955169593,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000145",
+          "score": 0.4550835419738179,
+          "fused": 0.4550835419738179,
+          "dense_rank": 1,
+          "bm25_rank": 13
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000138",
+          "score": 0.35425660543754267,
+          "fused": 0.35425660543754267,
+          "dense_rank": 16,
+          "bm25_rank": 9
+        }
+      ],
+      "latency_ms": 22.84
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 572,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9347.99
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000103",
+    "f59bbbdacaf7ffe4:L0:000015",
+    "4b634e52029ddab4:L0:000036",
+    "8679484d23bfd3a0:L0:000145",
+    "ad4ace752e719bab:L0:000138"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000103",
+    "f59bbbdacaf7ffe4:L0:000015",
+    "4b634e52029ddab4:L0:000036",
+    "8679484d23bfd3a0:L0:000145",
+    "ad4ace752e719bab:L0:000138"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:10:27.246941+00:00",
+      "call_id": "119f9d5fcfe9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e953f8b23554c60",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "badcd74994c8466f"
+    },
+    {
+      "ts": "2027-01-01T10:10:36.614390+00:00",
+      "call_id": "10055476d911",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "89571734af80a6fc",
+      "prompt_tokens": 1194,
+      "completion_tokens": 39,
+      "latency_ms": 9346.3,
+      "server_ms": 9317.08,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "badcd74994c8466f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1194,
+    "generator_prompt_tokens": 1194,
+    "completion_tokens": 39,
+    "total_ms": 9373.09
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

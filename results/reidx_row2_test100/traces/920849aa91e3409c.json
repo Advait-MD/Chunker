@@ -1,0 +1,192 @@
+{
+  "trace_id": "920849aa91e3409c",
+  "created_at": "2026-12-28T06:55:53.038276+00:00",
+  "query": "What is the name of the monster with six heads who ate Odysseus' men?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17283.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.42,
+      "bm25_ms": 9.05,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000581",
+          "score": 0.9632162901213264,
+          "fused": 0.9632162901213264,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f9add743188fc69e:L0:000587",
+          "score": 0.8015157744970592,
+          "fused": 0.8015157744970592,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f9add743188fc69e:L0:000454",
+          "score": 0.6186106118124866,
+          "fused": 0.6186106118124866,
+          "dense_rank": 25,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f9add743188fc69e:L0:000051",
+          "score": 0.4314504498313456,
+          "fused": 0.4314504498313456,
+          "dense_rank": 1,
+          "bm25_rank": 23
+        },
+        {
+          "id": "f9add743188fc69e:L0:000360",
+          "score": 0.4306267181290598,
+          "fused": 0.4306267181290598,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 12.79
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1324,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17270.85
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000581",
+    "f9add743188fc69e:L0:000587",
+    "f9add743188fc69e:L0:000454",
+    "f9add743188fc69e:L0:000051",
+    "f9add743188fc69e:L0:000360"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000581",
+    "f9add743188fc69e:L0:000587",
+    "f9add743188fc69e:L0:000454",
+    "f9add743188fc69e:L0:000051",
+    "f9add743188fc69e:L0:000360"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:55:53.040272+00:00",
+      "call_id": "5cf8e29b6b18",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5e03d2ce02955b83",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "920849aa91e3409c"
+    },
+    {
+      "ts": "2026-12-28T06:56:10.321239+00:00",
+      "call_id": "02ca388b3b7c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "aeb84035b2d4838a",
+      "prompt_tokens": 2010,
+      "completion_tokens": 59,
+      "latency_ms": 17269.25,
+      "server_ms": 17237.57,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "920849aa91e3409c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2010,
+    "generator_prompt_tokens": 2010,
+    "completion_tokens": 59,
+    "total_ms": 17285.69
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

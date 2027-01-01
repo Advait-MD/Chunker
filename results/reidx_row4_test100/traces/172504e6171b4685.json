@@ -1,0 +1,209 @@
+{
+  "trace_id": "172504e6171b4685",
+  "created_at": "2027-01-01T10:30:45.699006+00:00",
+  "query": "Which film has the director who was born later, Attack Of Life: The Bang Tango Movie or King Kong (2005 Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.08
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18655.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.64,
+      "bm25_ms": 8.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000030",
+          "score": 8.141154289245605,
+          "fused": 0.3736187139245064,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.141154289245605
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000144",
+          "score": 7.99711275100708,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.99711275100708
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": 3.7792770862579346,
+          "fused": 0.11472546137138533,
+          "dense_rank": 8,
+          "bm25_rank": 20,
+          "fused_rank": 9,
+          "rerank": 3.7792770862579346
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000130",
+          "score": -1.3792073726654053,
+          "fused": 0.15321140641475856,
+          "dense_rank": 32,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -1.3792073726654053
+        },
+        {
+          "id": "0eac870d43736f51:L0:000057",
+          "score": -3.192498207092285,
+          "fused": 0.25940517473553326,
+          "dense_rank": 4,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -3.192498207092285
+        }
+      ],
+      "latency_ms": 14.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1003,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18641.64
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000030",
+    "317e12ccd417c0d7:L0:000144",
+    "abe982d210232c3f:L0:000151",
+    "b04ce6dd2d95fb80:L0:000130",
+    "0eac870d43736f51:L0:000057"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000030",
+    "317e12ccd417c0d7:L0:000144",
+    "abe982d210232c3f:L0:000151",
+    "b04ce6dd2d95fb80:L0:000130",
+    "0eac870d43736f51:L0:000057"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:30:45.701009+00:00",
+      "call_id": "b02b23452ba1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3c5997b92a2b93a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "172504e6171b4685"
+    },
+    {
+      "ts": "2027-01-01T10:31:04.352819+00:00",
+      "call_id": "59ce8ca6b41d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2f9fa7fd019c5dc7",
+      "prompt_tokens": 1723,
+      "completion_tokens": 117,
+      "latency_ms": 18639.99,
+      "server_ms": 18606.36,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "172504e6171b4685"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1723,
+    "generator_prompt_tokens": 1723,
+    "completion_tokens": 117,
+    "total_ms": 18657.29
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Drew Fortier was born later than Peter Jackson."
+      ]
+    }
+  }
+}

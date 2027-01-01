@@ -1,0 +1,148 @@
+{
+  "trace_id": "b1b94d8f4ccd464a",
+  "created_at": "2027-01-01T08:35:15.380985+00:00",
+  "query": "In the 1970s, which group acquired this department store group in the United Kingdom whose co-founding director is the father of Lieutenant Colonel Donald Swain Lewis?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.81
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12749.41
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.73
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 634,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12710.46
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000188",
+    "bc1dba3471045f02:L0:000029",
+    "cb96563b0747a6ba:L0:000080",
+    "ba3cd068cf9ac2e4:L0:000157",
+    "20496f59538deb41:L0:000077"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000188",
+    "bc1dba3471045f02:L0:000029",
+    "cb96563b0747a6ba:L0:000080",
+    "ba3cd068cf9ac2e4:L0:000157",
+    "20496f59538deb41:L0:000077"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:35:15.381986+00:00",
+      "call_id": "9fe78309141a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "85ba430c212ea4aa",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b1b94d8f4ccd464a"
+    },
+    {
+      "ts": "2027-01-01T08:35:28.130086+00:00",
+      "call_id": "c3101ec88b3b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f4e44d8ae5cd2de4",
+      "prompt_tokens": 1305,
+      "completion_tokens": 86,
+      "latency_ms": 12709.9,
+      "server_ms": 12698.43,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b1b94d8f4ccd464a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1305,
+    "generator_prompt_tokens": 1305,
+    "completion_tokens": 86,
+    "total_ms": 12750.16
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

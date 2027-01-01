@@ -1,0 +1,321 @@
+{
+  "trace_id": "14729853a7aa4ae2",
+  "created_at": "2026-12-28T05:14:16.847993+00:00",
+  "query": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.79
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 24.31
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 25.22
+    },
+    {
+      "state": "DONE",
+      "t_ms": 25.43
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.734,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6114,
+          "margin": 0.0223
+        }
+      },
+      "latency_ms": 1.74
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.21,
+      "bm25_ms": 5.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "90976421f3f2bea2:L0:000138",
+          "score": 6.740218639373779,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.740218639373779
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000049",
+          "score": 0.4759783148765564,
+          "fused": 0.2414317633971838,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 7,
+          "rerank": 0.4759783148765564
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000182",
+          "score": -0.5101070404052734,
+          "fused": 0.19820225762902263,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -0.5101070404052734
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000122",
+          "score": -1.5781053304672241,
+          "fused": 0.1568276689220191,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 10,
+          "rerank": -1.5781053304672241
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000027",
+          "score": -3.6069467067718506,
+          "fused": 0.2796925543288937,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "fused_rank": 6,
+          "rerank": -3.6069467067718506
+        }
+      ],
+      "latency_ms": 7.7
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 483,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 412,
+      "ms": 14.7,
+      "latency_ms": 14.77
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.740218639373779,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.89
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.21
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000138",
+    "8e50522b7cb636d8:L0:000049",
+    "8e50522b7cb636d8:L0:000182",
+    "bc1dba3471045f02:L0:000122",
+    "cb96563b0747a6ba:L0:000027"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000138",
+    "8e50522b7cb636d8:L0:000049",
+    "8e50522b7cb636d8:L0:000182",
+    "bc1dba3471045f02:L0:000122",
+    "cb96563b0747a6ba:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:16.848993+00:00",
+      "call_id": "430efcc5382c",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01b05e371281fc5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14729853a7aa4ae2"
+    },
+    {
+      "ts": "2026-12-28T05:14:16.849993+00:00",
+      "call_id": "dad71c7a9205",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01b05e371281fc5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14729853a7aa4ae2"
+    },
+    {
+      "ts": "2026-12-28T05:14:16.858303+00:00",
+      "call_id": "1bbffa654a74",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01b05e371281fc5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14729853a7aa4ae2"
+    },
+    {
+      "ts": "2026-12-28T05:14:16.871214+00:00",
+      "call_id": "c80962fa9f13",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "62e93dd2196bc398",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14729853a7aa4ae2"
+    },
+    {
+      "ts": "2026-12-28T05:14:16.873215+00:00",
+      "call_id": "f2bbf22083dc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ae14404014c02be6",
+      "prompt_tokens": 1009,
+      "completion_tokens": 74,
+      "latency_ms": 0.46,
+      "server_ms": 10129.18,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "14729853a7aa4ae2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1009,
+    "generator_prompt_tokens": 1009,
+    "completion_tokens": 74,
+    "total_ms": 25.97
+  },
+  "config_hash": "25268d2c9270",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        2
+      ],
+      "uncited_sentences": []
+    }
+  }
+}

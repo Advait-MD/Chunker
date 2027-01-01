@@ -1,0 +1,150 @@
+{
+  "trace_id": "3889859884524391",
+  "created_at": "2026-12-28T06:10:35.689343+00:00",
+  "query": "Which late 1980s and 1990s English super model was featured in the song nasty girl by The Notorious B.I.G.?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.93
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13233.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.79
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 868,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13193.99
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000112",
+    "cc2399aca11eb631:L0:000013",
+    "20496f59538deb41:L0:000159",
+    "bc1dba3471045f02:L0:000180",
+    "b120b09075017d08:L0:000124"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000112",
+    "cc2399aca11eb631:L0:000013",
+    "20496f59538deb41:L0:000159",
+    "bc1dba3471045f02:L0:000180",
+    "b120b09075017d08:L0:000124"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:10:35.690340+00:00",
+      "call_id": "11c784e2f6a0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "da3c973f2c9d0140",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3889859884524391"
+    },
+    {
+      "ts": "2026-12-28T06:10:48.921016+00:00",
+      "call_id": "8ce4b22a2d0b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "99d9b3b221a110e1",
+      "prompt_tokens": 1531,
+      "completion_tokens": 64,
+      "latency_ms": 13192.3,
+      "server_ms": 13161.82,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3889859884524391"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1531,
+    "generator_prompt_tokens": 1531,
+    "completion_tokens": 64,
+    "total_ms": 13236.26
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "."
+      ]
+    }
+  }
+}

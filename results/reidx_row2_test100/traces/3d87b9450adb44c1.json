@@ -1,0 +1,193 @@
+{
+  "trace_id": "3d87b9450adb44c1",
+  "created_at": "2027-01-01T09:40:45.739258+00:00",
+  "query": "How many games does the team play that had the most champion league wins between 1992 and 2013?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12372.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.27,
+      "bm25_ms": 8.35,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ad11b6e85f908fb3:L0:000023",
+          "score": 0.8437974945422431,
+          "fused": 0.8437974945422431,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000012",
+          "score": 0.7946082746582941,
+          "fused": 0.7946082746582941,
+          "dense_rank": 13,
+          "bm25_rank": 2
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000075",
+          "score": 0.7756266857826001,
+          "fused": 0.7756266857826001,
+          "dense_rank": 18,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000180",
+          "score": 0.6980987663330469,
+          "fused": 0.6980987663330469,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        },
+        {
+          "id": "15abb5e49dced915:L0:000068",
+          "score": 0.5902877161346535,
+          "fused": 0.5902877161346535,
+          "dense_rank": 24,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 10.76
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 580,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12362.06
+    }
+  },
+  "retrieved_ids": [
+    "ad11b6e85f908fb3:L0:000023",
+    "cc1bdb3bf430bd0d:L0:000012",
+    "73dfa6a9bfcab050:L0:000075",
+    "e182527d2b1ecac3:L0:000180",
+    "15abb5e49dced915:L0:000068"
+  ],
+  "filtered_ids": [
+    "ad11b6e85f908fb3:L0:000023",
+    "cc1bdb3bf430bd0d:L0:000012",
+    "73dfa6a9bfcab050:L0:000075",
+    "e182527d2b1ecac3:L0:000180",
+    "15abb5e49dced915:L0:000068"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:40:45.740258+00:00",
+      "call_id": "1ee3311fdbe4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f583e73264b62cd5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3d87b9450adb44c1"
+    },
+    {
+      "ts": "2027-01-01T09:40:58.111742+00:00",
+      "call_id": "1f972fa46fa8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1c5f30b78133950e",
+      "prompt_tokens": 1178,
+      "completion_tokens": 89,
+      "latency_ms": 12361.56,
+      "server_ms": 12342.58,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3d87b9450adb44c1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1178,
+    "generator_prompt_tokens": 1178,
+    "completion_tokens": 89,
+    "total_ms": 12373.51
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

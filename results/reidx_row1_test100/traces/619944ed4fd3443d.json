@@ -1,0 +1,149 @@
+{
+  "trace_id": "619944ed4fd3443d",
+  "created_at": "2027-01-01T07:42:58.268986+00:00",
+  "query": "What kind of musicians are Mark Gaudet and Jan Axel Blomberg?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 72.89
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 72.94
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14005.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 72.81
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 408,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13932.15
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000071",
+    "9794e842cc9565f0:L0:000114",
+    "20496f59538deb41:L0:000118",
+    "634431bb1e27714f:L0:000096",
+    "ba3cd068cf9ac2e4:L0:000002"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000071",
+    "9794e842cc9565f0:L0:000114",
+    "20496f59538deb41:L0:000118",
+    "634431bb1e27714f:L0:000096",
+    "ba3cd068cf9ac2e4:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:42:58.268986+00:00",
+      "call_id": "7394cc97cb29",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d7dac65c526685c1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "619944ed4fd3443d"
+    },
+    {
+      "ts": "2027-01-01T07:43:12.273313+00:00",
+      "call_id": "995796bc1533",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7d9ec72df25ea5c9",
+      "prompt_tokens": 1088,
+      "completion_tokens": 106,
+      "latency_ms": 13931.21,
+      "server_ms": 13907.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "619944ed4fd3443d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1088,
+    "generator_prompt_tokens": 1088,
+    "completion_tokens": 106,
+    "total_ms": 14005.91
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

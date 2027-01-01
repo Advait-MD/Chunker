@@ -1,0 +1,147 @@
+{
+  "trace_id": "4a46f5b66f944c0d",
+  "created_at": "2027-01-01T08:53:40.094847+00:00",
+  "query": "how do humans judge the simplified sentences?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.31
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15658.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.23
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 775,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15619.1
+    }
+  },
+  "retrieved_ids": [
+    "253297ad14265a7f:L0:000010",
+    "253297ad14265a7f:L0:000014",
+    "253297ad14265a7f:L0:000000",
+    "253297ad14265a7f:L0:000001",
+    "253297ad14265a7f:L0:000005"
+  ],
+  "filtered_ids": [
+    "253297ad14265a7f:L0:000010",
+    "253297ad14265a7f:L0:000014",
+    "253297ad14265a7f:L0:000000",
+    "253297ad14265a7f:L0:000001",
+    "253297ad14265a7f:L0:000005"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:53:40.095846+00:00",
+      "call_id": "e52782bbe028",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "65d7ed27bab77daa",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4a46f5b66f944c0d"
+    },
+    {
+      "ts": "2027-01-01T08:53:55.750911+00:00",
+      "call_id": "7a8bfbf8931e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "383d1a04dcefbed5",
+      "prompt_tokens": 1416,
+      "completion_tokens": 115,
+      "latency_ms": 15616.28,
+      "server_ms": 15570.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4a46f5b66f944c0d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1416,
+    "generator_prompt_tokens": 1416,
+    "completion_tokens": 115,
+    "total_ms": 15663.89
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

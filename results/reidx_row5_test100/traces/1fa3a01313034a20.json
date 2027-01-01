@@ -1,0 +1,279 @@
+{
+  "trace_id": "1fa3a01313034a20",
+  "created_at": "2027-01-01T07:09:35.837027+00:00",
+  "query": "Which film has the director who was born later, Attack Of Life: The Bang Tango Movie or King Kong (2005 Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2396.68
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3655.28
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 16675.79
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17779.71
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.05,
+      "bm25_ms": 4.36,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 10,
+        "latency_ms": 2388.33
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000030",
+          "score": 8.141154289245605,
+          "fused": 0.3736187139245064,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.141154289245605
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000144",
+          "score": 7.99711275100708,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.99711275100708
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": 3.7792770862579346,
+          "fused": 0.11472546137138533,
+          "dense_rank": 8,
+          "bm25_rank": 20,
+          "fused_rank": 9,
+          "rerank": 3.7792770862579346
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000130",
+          "score": -1.3792073726654053,
+          "fused": 0.15321140641475856,
+          "dense_rank": 32,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -1.3792073726654053
+        },
+        {
+          "id": "0eac870d43736f51:L0:000057",
+          "score": -3.192498207092285,
+          "fused": 0.25940517473553326,
+          "dense_rank": 4,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -3.192498207092285
+        }
+      ],
+      "latency_ms": 2396.6
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1003,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 38,
+      "sentences_kept": 11,
+      "n_out": 5,
+      "tokens_out": 360,
+      "ms": 1258.5,
+      "latency_ms": 1258.55
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.141154289245605,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13019.48
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1103.93
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000030",
+    "317e12ccd417c0d7:L0:000144",
+    "abe982d210232c3f:L0:000151",
+    "b04ce6dd2d95fb80:L0:000130",
+    "0eac870d43736f51:L0:000057"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000030",
+    "317e12ccd417c0d7:L0:000144",
+    "abe982d210232c3f:L0:000151",
+    "b04ce6dd2d95fb80:L0:000130",
+    "0eac870d43736f51:L0:000057"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:09:35.838033+00:00",
+      "call_id": "c490dd1c3911",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3c5997b92a2b93a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1fa3a01313034a20"
+    },
+    {
+      "ts": "2027-01-01T07:09:38.235463+00:00",
+      "call_id": "0747d21748d3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3c5997b92a2b93a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1fa3a01313034a20"
+    },
+    {
+      "ts": "2027-01-01T07:09:39.489979+00:00",
+      "call_id": "d64b5833007d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "89fd74b585cb51d2",
+      "n_inputs": 38,
+      "n_computed": 36,
+      "prompt_tokens": 1265,
+      "completion_tokens": 0,
+      "latency_ms": 1240.71,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "1fa3a01313034a20"
+    },
+    {
+      "ts": "2027-01-01T07:09:52.511324+00:00",
+      "call_id": "f40c62a2ac44",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "29145c7644a2e739",
+      "prompt_tokens": 966,
+      "completion_tokens": 103,
+      "latency_ms": 13017.95,
+      "server_ms": 12991.76,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1fa3a01313034a20"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 966,
+    "generator_prompt_tokens": 966,
+    "completion_tokens": 103,
+    "total_ms": 17782.27
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

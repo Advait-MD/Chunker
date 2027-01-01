@@ -1,0 +1,192 @@
+{
+  "trace_id": "876c2b14e2d849d4",
+  "created_at": "2027-01-01T09:37:57.624849+00:00",
+  "query": "The actor who plays the father in I Can Only Imagine has a wife played by who in another film?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.82
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9711.19
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.16,
+      "bm25_ms": 8.43,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4b634e52029ddab4:L0:000131",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000117",
+          "score": 0.3761643710317723,
+          "fused": 0.3761643710317723,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dd498e0082847164:L0:000067",
+          "score": 0.3609749178015841,
+          "fused": 0.3609749178015841,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000133",
+          "score": 0.29819141922069503,
+          "fused": 0.29819141922069503,
+          "dense_rank": 20,
+          "bm25_rank": 5
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000071",
+          "score": 0.2907217470113162,
+          "fused": 0.2907217470113162,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 10.74
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 369,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9700.34
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "6683bfc7dec06e2a:L0:000117",
+    "dd498e0082847164:L0:000067",
+    "178c7e3e6ef6ae87:L0:000133",
+    "73dfa6a9bfcab050:L0:000071"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "6683bfc7dec06e2a:L0:000117",
+    "dd498e0082847164:L0:000067",
+    "178c7e3e6ef6ae87:L0:000133",
+    "73dfa6a9bfcab050:L0:000071"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:37:57.625845+00:00",
+      "call_id": "ccaabea1db98",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81f120fb3f7e1022",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "876c2b14e2d849d4"
+    },
+    {
+      "ts": "2027-01-01T09:38:07.335362+00:00",
+      "call_id": "8d3df72be553",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f94cb2acea37797d",
+      "prompt_tokens": 941,
+      "completion_tokens": 77,
+      "latency_ms": 9699.48,
+      "server_ms": 9682.0,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "876c2b14e2d849d4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 941,
+    "generator_prompt_tokens": 941,
+    "completion_tokens": 77,
+    "total_ms": 9711.9
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

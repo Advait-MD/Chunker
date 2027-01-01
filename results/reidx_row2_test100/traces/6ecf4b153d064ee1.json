@@ -1,0 +1,192 @@
+{
+  "trace_id": "6ecf4b153d064ee1",
+  "created_at": "2027-01-01T09:59:36.313287+00:00",
+  "query": "Who fills in occasionally for the meteorologist who replaced  Ginger Zee ?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.35
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.49,
+      "bm25_ms": 4.96,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cb96563b0747a6ba:L0:000171",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000063",
+          "score": 0.6564562216388857,
+          "fused": 0.6564562216388857,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000140",
+          "score": 0.6256860297122842,
+          "fused": 0.6256860297122842,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "20496f59538deb41:L0:000151",
+          "score": 0.41812767196731426,
+          "fused": 0.41812767196731426,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000089",
+          "score": 0.3800626643272881,
+          "fused": 0.3800626643272881,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 8.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 406,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.56
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000171",
+    "90976421f3f2bea2:L0:000063",
+    "ba3cd068cf9ac2e4:L0:000140",
+    "20496f59538deb41:L0:000151",
+    "c8fd2b3ea47eb07f:L0:000089"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000171",
+    "90976421f3f2bea2:L0:000063",
+    "ba3cd068cf9ac2e4:L0:000140",
+    "20496f59538deb41:L0:000151",
+    "c8fd2b3ea47eb07f:L0:000089"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:59:36.315275+00:00",
+      "call_id": "9051234e18e6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2a35ded570dd44d7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6ecf4b153d064ee1"
+    },
+    {
+      "ts": "2027-01-01T09:59:36.323952+00:00",
+      "call_id": "ee83def54a7c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "34e57d9a67a110fc",
+      "prompt_tokens": 981,
+      "completion_tokens": 60,
+      "latency_ms": 1.85,
+      "server_ms": 11183.28,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6ecf4b153d064ee1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 981,
+    "generator_prompt_tokens": 981,
+    "completion_tokens": 60,
+    "total_ms": 12.56
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

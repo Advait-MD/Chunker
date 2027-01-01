@@ -1,0 +1,147 @@
+{
+  "trace_id": "42b6e100074846b6",
+  "created_at": "2027-01-01T07:51:57.381450+00:00",
+  "query": "The town of Sinclair, West Virginia, is named after the founder of the local oil drilling company. What is on Sinclair Oil's famous logo?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 36.6
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 36.63
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9873.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 36.54
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 733,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9836.61
+    }
+  },
+  "retrieved_ids": [
+    "9794e842cc9565f0:L0:000188",
+    "81fc433d55d23b4c:L0:000157",
+    "cb96563b0747a6ba:L0:000052",
+    "81fc433d55d23b4c:L0:000008",
+    "81fc433d55d23b4c:L0:000142"
+  ],
+  "filtered_ids": [
+    "9794e842cc9565f0:L0:000188",
+    "81fc433d55d23b4c:L0:000157",
+    "cb96563b0747a6ba:L0:000052",
+    "81fc433d55d23b4c:L0:000008",
+    "81fc433d55d23b4c:L0:000142"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:51:57.383453+00:00",
+      "call_id": "8455ca2e86c8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b47188d150497c53",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "42b6e100074846b6"
+    },
+    {
+      "ts": "2027-01-01T07:52:07.255034+00:00",
+      "call_id": "64e53f4163b7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0630ccabf89132fb",
+      "prompt_tokens": 1432,
+      "completion_tokens": 45,
+      "latency_ms": 9836.08,
+      "server_ms": 9818.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "42b6e100074846b6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1432,
+    "generator_prompt_tokens": 1432,
+    "completion_tokens": 45,
+    "total_ms": 9873.92
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

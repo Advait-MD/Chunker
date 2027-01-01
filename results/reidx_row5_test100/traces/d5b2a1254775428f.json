@@ -1,0 +1,330 @@
+{
+  "trace_id": "d5b2a1254775428f",
+  "created_at": "2027-01-01T07:05:23.789668+00:00",
+  "query": "Which was built first Woolworth Building or 1 New York Plaza?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 619.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1701.51
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1702.82
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 1705.93
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1707.44
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 1707.45
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1707.45
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 15.69,
+      "bm25_ms": 14.18,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 2,
+        "latency_ms": 585.95
+      },
+      "hits": [
+        {
+          "id": "20496f59538deb41:L0:000061",
+          "score": 8.388941764831543,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.388941764831543
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000139",
+          "score": 6.903336524963379,
+          "fused": 0.7469981258744574,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 2,
+          "rerank": 6.903336524963379
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000032",
+          "score": -0.8378158807754517,
+          "fused": 0.7210240475277436,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -0.8378158807754517
+        },
+        {
+          "id": "b120b09075017d08:L0:000052",
+          "score": -1.517429232597351,
+          "fused": 0.33147618620723135,
+          "dense_rank": 15,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -1.517429232597351
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000097",
+          "score": -2.0611093044281006,
+          "fused": 0.5734401963500566,
+          "dense_rank": 7,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -2.0611093044281006
+        }
+      ],
+      "latency_ms": 619.68
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 589,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 30,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 328,
+      "ms": 1081.7,
+      "latency_ms": 1081.69
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.388941764831543,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.29
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 4.63
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:05:23.791668+00:00",
+      "call_id": "07e9d1a16930",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2e68f50b77d4fd85",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5b2a1254775428f"
+    },
+    {
+      "ts": "2027-01-01T07:05:24.411569+00:00",
+      "call_id": "8158ec848a9f",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2e68f50b77d4fd85",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5b2a1254775428f"
+    },
+    {
+      "ts": "2027-01-01T07:05:25.490348+00:00",
+      "call_id": "c1022d611559",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aeb472bc919c6123",
+      "n_inputs": 30,
+      "n_computed": 30,
+      "prompt_tokens": 796,
+      "completion_tokens": 0,
+      "latency_ms": 1062.87,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "d5b2a1254775428f"
+    },
+    {
+      "ts": "2027-01-01T07:05:25.492436+00:00",
+      "call_id": "f253528de48f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cc1fe3c7766c5a24",
+      "prompt_tokens": 913,
+      "completion_tokens": 88,
+      "latency_ms": 0.88,
+      "server_ms": 10581.74,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d5b2a1254775428f"
+    },
+    {
+      "ts": "2027-01-01T07:05:25.496945+00:00",
+      "call_id": "c34f7b6c782d",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7824b6e6f1ca0861",
+      "prompt_tokens": 965,
+      "completion_tokens": 87,
+      "latency_ms": 0.86,
+      "server_ms": 7780.32,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d5b2a1254775428f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1878,
+    "generator_prompt_tokens": 913,
+    "completion_tokens": 175,
+    "total_ms": 1708.29
+  },
+  "config_hash": "3467a1e044c1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

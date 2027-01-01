@@ -1,0 +1,249 @@
+{
+  "trace_id": "50dad69fd8fb43cd",
+  "created_at": "2026-12-09T04:13:22.345391+00:00",
+  "query": "Which movie did Disney produce first,  The Many Adventures of Winnie the Pooh or Ride a Wild Pony?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.34
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 33.24
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 34.27
+    },
+    {
+      "state": "DONE",
+      "t_ms": 35.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.53,
+      "bm25_ms": 5.62,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "634431bb1e27714f:L0:000097",
+          "score": 0.12428539991378784,
+          "fused": 0.7906703441080433,
+          "dense_rank": 20,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.12428539991378784
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000117",
+          "score": 0.08711526542901993,
+          "fused": 0.483370445801439,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 5,
+          "rerank": 0.08711526542901993
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000080",
+          "score": 0.041002705693244934,
+          "fused": 0.3395875126245813,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 10,
+          "rerank": 0.041002705693244934
+        },
+        {
+          "id": "20496f59538deb41:L0:000016",
+          "score": -0.024526771157979965,
+          "fused": 0.39439385960847556,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 7,
+          "rerank": -0.024526771157979965
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000145",
+          "score": -0.1461130529642105,
+          "fused": 0.45527777221847104,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 6,
+          "rerank": -0.1461130529642105
+        }
+      ],
+      "latency_ms": 8.33
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 894,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 35,
+      "sentences_kept": 19,
+      "n_out": 5,
+      "tokens_out": 550,
+      "ms": 24.9,
+      "latency_ms": 24.87
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.12428539991378784,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.01
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.68
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000097",
+    "5d0f6cf59ee42566:L0:000117",
+    "81fc433d55d23b4c:L0:000080",
+    "20496f59538deb41:L0:000016",
+    "9794e842cc9565f0:L0:000145"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000097",
+    "5d0f6cf59ee42566:L0:000117",
+    "81fc433d55d23b4c:L0:000080",
+    "20496f59538deb41:L0:000016",
+    "9794e842cc9565f0:L0:000145"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:13:22.345391+00:00",
+      "call_id": "c89a63c57bdf",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ae8fe20f273b1c9a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "50dad69fd8fb43cd"
+    },
+    {
+      "ts": "2026-12-09T04:13:22.354469+00:00",
+      "call_id": "8a2a6bc57212",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ae8fe20f273b1c9a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "50dad69fd8fb43cd"
+    },
+    {
+      "ts": "2026-12-09T04:13:22.376478+00:00",
+      "call_id": "927b8a662aa2",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "05f3767c9a42e6fa",
+      "n_inputs": 35,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "50dad69fd8fb43cd"
+    },
+    {
+      "ts": "2026-12-09T04:13:22.378476+00:00",
+      "call_id": "e496c051c688",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c863cfd09204afe8",
+      "prompt_tokens": 1173,
+      "completion_tokens": 95,
+      "latency_ms": 0.59,
+      "server_ms": 12639.96,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "50dad69fd8fb43cd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1173,
+    "generator_prompt_tokens": 1173,
+    "completion_tokens": 95,
+    "total_ms": 35.94
+  },
+  "config_hash": "85c775b6bd3b",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

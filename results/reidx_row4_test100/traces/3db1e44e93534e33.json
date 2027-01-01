@@ -1,0 +1,206 @@
+{
+  "trace_id": "3db1e44e93534e33",
+  "created_at": "2027-01-01T10:29:53.849735+00:00",
+  "query": "What nationality is Prince Napoléon Bonaparte's father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.56
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.63
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.9
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.44,
+      "bm25_ms": 3.83,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000147",
+          "score": 4.285120964050293,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.285120964050293
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000147",
+          "score": 1.3006839752197266,
+          "fused": 0.7373830214760824,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.3006839752197266
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000000",
+          "score": 0.657874584197998,
+          "fused": 0.44038288997947206,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 0.657874584197998
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000035",
+          "score": -1.433010458946228,
+          "fused": 0.35725871195081216,
+          "dense_rank": 10,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -1.433010458946228
+        },
+        {
+          "id": "abe982d210232c3f:L0:000041",
+          "score": -1.8182435035705566,
+          "fused": 0.4851702914979932,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -1.8182435035705566
+        }
+      ],
+      "latency_ms": 9.49
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 572,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.23
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000147",
+    "4a757779abfb4ba1:L0:000147",
+    "317e12ccd417c0d7:L0:000000",
+    "c73b757f0eb66f37:L0:000035",
+    "abe982d210232c3f:L0:000041"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000147",
+    "4a757779abfb4ba1:L0:000147",
+    "317e12ccd417c0d7:L0:000000",
+    "c73b757f0eb66f37:L0:000035",
+    "abe982d210232c3f:L0:000041"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:29:53.851735+00:00",
+      "call_id": "c35d9d8f4cea",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d4a20eca3ffe89fc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3db1e44e93534e33"
+    },
+    {
+      "ts": "2027-01-01T10:29:53.861049+00:00",
+      "call_id": "215870908237",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b7d1d322f4abc535",
+      "prompt_tokens": 1338,
+      "completion_tokens": 63,
+      "latency_ms": 1.28,
+      "server_ms": 12614.36,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3db1e44e93534e33"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1338,
+    "generator_prompt_tokens": 1338,
+    "completion_tokens": 63,
+    "total_ms": 13.13
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

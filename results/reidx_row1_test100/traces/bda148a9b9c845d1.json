@@ -1,0 +1,150 @@
+{
+  "trace_id": "bda148a9b9c845d1",
+  "created_at": "2027-01-01T07:42:24.516962+00:00",
+  "query": "Olivia DeJonge starred in an American horror film directed by Shyamalan called what",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.31
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11977.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 75.16
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 455,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11902.5
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000034",
+    "90976421f3f2bea2:L0:000087",
+    "b120b09075017d08:L0:000186",
+    "20496f59538deb41:L0:000029",
+    "81fc433d55d23b4c:L0:000156"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000034",
+    "90976421f3f2bea2:L0:000087",
+    "b120b09075017d08:L0:000186",
+    "20496f59538deb41:L0:000029",
+    "81fc433d55d23b4c:L0:000156"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:42:24.517959+00:00",
+      "call_id": "28eaca7af2b7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "88ceba3f30258ae8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bda148a9b9c845d1"
+    },
+    {
+      "ts": "2027-01-01T07:42:36.494468+00:00",
+      "call_id": "99a9af40a09d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "527a85a5cdf7de92",
+      "prompt_tokens": 1101,
+      "completion_tokens": 69,
+      "latency_ms": 11901.5,
+      "server_ms": 11876.99,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bda148a9b9c845d1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1101,
+    "generator_prompt_tokens": 1101,
+    "completion_tokens": 69,
+    "total_ms": 11979.11
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Olivia DeJonge starred in the American horror film 'The Visit', which was directed by M."
+      ]
+    }
+  }
+}

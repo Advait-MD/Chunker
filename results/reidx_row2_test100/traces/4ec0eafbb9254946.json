@@ -1,0 +1,192 @@
+{
+  "trace_id": "4ec0eafbb9254946",
+  "created_at": "2027-01-01T10:21:43.262646+00:00",
+  "query": "Why did the author want the tasters to taste lagers?\n\nOptions:\n(A) They all sneer at lagers\n(B) It is the most common beer in the US\n(C) It is his favorite beer\n(D) It would be new to most of them\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 18.59
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 18.67
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21.11
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.32,
+      "bm25_ms": 16.08,
+      "n_candidates": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "n_fused": 9,
+      "hits": [
+        {
+          "id": "caca446628b62f1f:L0:000008",
+          "score": 0.9485504250808947,
+          "fused": 0.9485504250808947,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "caca446628b62f1f:L0:000001",
+          "score": 0.933064240105288,
+          "fused": 0.933064240105288,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "caca446628b62f1f:L0:000007",
+          "score": 0.6712498751600856,
+          "fused": 0.6712498751600856,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "caca446628b62f1f:L0:000002",
+          "score": 0.6337972745897321,
+          "fused": 0.6337972745897321,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "caca446628b62f1f:L0:000000",
+          "score": 0.5675750810323593,
+          "fused": 0.5675750810323593,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 18.53
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1817,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.41
+    }
+  },
+  "retrieved_ids": [
+    "caca446628b62f1f:L0:000008",
+    "caca446628b62f1f:L0:000001",
+    "caca446628b62f1f:L0:000007",
+    "caca446628b62f1f:L0:000002",
+    "caca446628b62f1f:L0:000000"
+  ],
+  "filtered_ids": [
+    "caca446628b62f1f:L0:000008",
+    "caca446628b62f1f:L0:000001",
+    "caca446628b62f1f:L0:000007",
+    "caca446628b62f1f:L0:000002",
+    "caca446628b62f1f:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:21:43.264646+00:00",
+      "call_id": "35f404acc641",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0351ffaa08f822de",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4ec0eafbb9254946"
+    },
+    {
+      "ts": "2027-01-01T10:21:43.283421+00:00",
+      "call_id": "038e04743223",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "19134b68474c2f58",
+      "prompt_tokens": 2454,
+      "completion_tokens": 62,
+      "latency_ms": 1.35,
+      "server_ms": 23846.63,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4ec0eafbb9254946"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2454,
+    "generator_prompt_tokens": 2454,
+    "completion_tokens": 62,
+    "total_ms": 22.38
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

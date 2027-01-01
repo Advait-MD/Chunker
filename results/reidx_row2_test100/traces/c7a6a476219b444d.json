@@ -1,0 +1,192 @@
+{
+  "trace_id": "c7a6a476219b444d",
+  "created_at": "2027-01-01T09:55:08.341209+00:00",
+  "query": "What is the main goal of the EU?\n\nOptions:\n(A) Bribery\n(B) Increase financial gain and power\n(C) Simplify immigration\n(D) Take care of the environment\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.31
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 22.39
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24568.68
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.23,
+      "bm25_ms": 18.84,
+      "n_candidates": {
+        "dense": 7,
+        "bm25": 5
+      },
+      "n_fused": 7,
+      "hits": [
+        {
+          "id": "65c3cf9f119e5f7e:L0:000005",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "65c3cf9f119e5f7e:L0:000000",
+          "score": 0.46242265783709957,
+          "fused": 0.46242265783709957,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "65c3cf9f119e5f7e:L0:000004",
+          "score": 0.37821919143912075,
+          "fused": 0.37821919143912075,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "65c3cf9f119e5f7e:L0:000001",
+          "score": 0.16103936695402374,
+          "fused": 0.16103936695402374,
+          "dense_rank": 4,
+          "bm25_rank": null
+        },
+        {
+          "id": "65c3cf9f119e5f7e:L0:000003",
+          "score": 0.1278872450507067,
+          "fused": 0.1278872450507067,
+          "dense_rank": 5,
+          "bm25_rank": null
+        }
+      ],
+      "latency_ms": 22.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1895,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24546.24
+    }
+  },
+  "retrieved_ids": [
+    "65c3cf9f119e5f7e:L0:000005",
+    "65c3cf9f119e5f7e:L0:000000",
+    "65c3cf9f119e5f7e:L0:000004",
+    "65c3cf9f119e5f7e:L0:000001",
+    "65c3cf9f119e5f7e:L0:000003"
+  ],
+  "filtered_ids": [
+    "65c3cf9f119e5f7e:L0:000005",
+    "65c3cf9f119e5f7e:L0:000000",
+    "65c3cf9f119e5f7e:L0:000004",
+    "65c3cf9f119e5f7e:L0:000001",
+    "65c3cf9f119e5f7e:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:55:08.342202+00:00",
+      "call_id": "4b8105fad688",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "684a1325261c9676",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c7a6a476219b444d"
+    },
+    {
+      "ts": "2027-01-01T09:55:32.908538+00:00",
+      "call_id": "012d843f042d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ccfbbc53d43f3ec0",
+      "prompt_tokens": 2576,
+      "completion_tokens": 92,
+      "latency_ms": 24545.11,
+      "server_ms": 24506.68,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c7a6a476219b444d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2576,
+    "generator_prompt_tokens": 2576,
+    "completion_tokens": 92,
+    "total_ms": 24570.13
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

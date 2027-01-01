@@ -1,0 +1,149 @@
+{
+  "trace_id": "841f9f932b7742ba",
+  "created_at": "2027-01-01T08:46:47.890704+00:00",
+  "query": "Who is the spouse of the actor portraying Jerry Lee Lewis in Great Balls of Fire?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 48.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 48.11
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9072.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 48.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 354,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9023.98
+    }
+  },
+  "retrieved_ids": [
+    "66f5caec1369ebaf:L0:000091",
+    "a168352d83e925b5:L0:000169",
+    "ad11b6e85f908fb3:L0:000068",
+    "f3503d3d186f0f90:L0:000127",
+    "ce57fdde2baaba9c:L0:000146"
+  ],
+  "filtered_ids": [
+    "66f5caec1369ebaf:L0:000091",
+    "a168352d83e925b5:L0:000169",
+    "ad11b6e85f908fb3:L0:000068",
+    "f3503d3d186f0f90:L0:000127",
+    "ce57fdde2baaba9c:L0:000146"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:46:47.892711+00:00",
+      "call_id": "f34f8d4d8274",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e81f03b992d7c989",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "841f9f932b7742ba"
+    },
+    {
+      "ts": "2027-01-01T08:46:56.961915+00:00",
+      "call_id": "b11b92ee688d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d7ddae1d3ab1efca",
+      "prompt_tokens": 926,
+      "completion_tokens": 66,
+      "latency_ms": 9022.98,
+      "server_ms": 8998.09,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "841f9f932b7742ba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 926,
+    "generator_prompt_tokens": 926,
+    "completion_tokens": 66,
+    "total_ms": 9073.95
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The spouse of the actor portraying Jerry Lee Lewis in Great Balls of Fire! is not mentioned in the provided evidence."
+      ]
+    }
+  }
+}

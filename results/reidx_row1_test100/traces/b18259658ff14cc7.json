@@ -1,0 +1,152 @@
+{
+  "trace_id": "b18259658ff14cc7",
+  "created_at": "2027-01-01T06:18:15.839625+00:00",
+  "query": "Who was in charge of the place where Bergen is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 41.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 41.54
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13784.65
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 41.44
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 405,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13743.09
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000195",
+    "f3503d3d186f0f90:L0:000103",
+    "f109b032e24ab27a:L0:000106",
+    "e182527d2b1ecac3:L0:000145",
+    "ce57fdde2baaba9c:L0:000174"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000195",
+    "f3503d3d186f0f90:L0:000103",
+    "f109b032e24ab27a:L0:000106",
+    "e182527d2b1ecac3:L0:000145",
+    "ce57fdde2baaba9c:L0:000174"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:18:15.841625+00:00",
+      "call_id": "79911a9b5a4b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e2c498cfb4690f05",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b18259658ff14cc7"
+    },
+    {
+      "ts": "2027-01-01T06:18:29.623663+00:00",
+      "call_id": "33b57630f234",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "73b4709444e1ba9f",
+      "prompt_tokens": 999,
+      "completion_tokens": 111,
+      "latency_ms": 13742.52,
+      "server_ms": 13678.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b18259658ff14cc7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 999,
+    "generator_prompt_tokens": 999,
+    "completion_tokens": 111,
+    "total_ms": 13785.24
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        3,
+        5
+      ],
+      "uncited_sentences": [
+        "The place where Bergen is located is in charge of the respective local government body, which varies depending on whether it is in Norway or the Netherlands.",
+        "In Norway, Bergen is a municipality, while in the Netherlands, Bergen is part of the municipality formed from the merger of Egmond, Schoorl, and the smaller community of Bergen proper."
+      ]
+    }
+  }
+}

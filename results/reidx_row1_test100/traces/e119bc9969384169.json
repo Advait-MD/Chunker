@@ -1,0 +1,150 @@
+{
+  "trace_id": "e119bc9969384169",
+  "created_at": "2027-01-01T08:44:57.092812+00:00",
+  "query": "Which film was released more recently, Secret Of St. Job Forest or Kenny Begins?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 96.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 96.92
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16593.83
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 96.73
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 937,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16496.79
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000107",
+    "53c7288bdcd3837a:L0:000008",
+    "abe982d210232c3f:L0:000096",
+    "c73b757f0eb66f37:L0:000091",
+    "c73b757f0eb66f37:L0:000147"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000107",
+    "53c7288bdcd3837a:L0:000008",
+    "abe982d210232c3f:L0:000096",
+    "c73b757f0eb66f37:L0:000091",
+    "c73b757f0eb66f37:L0:000147"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:44:57.097282+00:00",
+      "call_id": "61cd6b5df23d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d1a82cf5218cdf34",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e119bc9969384169"
+    },
+    {
+      "ts": "2027-01-01T08:45:13.684606+00:00",
+      "call_id": "a54893b92339",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "579b4f75b1c67f9d",
+      "prompt_tokens": 1664,
+      "completion_tokens": 88,
+      "latency_ms": 16494.02,
+      "server_ms": 16457.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e119bc9969384169"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1664,
+    "generator_prompt_tokens": 1664,
+    "completion_tokens": 88,
+    "total_ms": 16597.59
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Job Forest' is not mentioned in the provided evidence.",
+        "Therefore, based on the available information, Kenny Begins is the more recent film."
+      ]
+    }
+  }
+}

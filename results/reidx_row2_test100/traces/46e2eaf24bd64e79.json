@@ -1,0 +1,191 @@
+{
+  "trace_id": "46e2eaf24bd64e79",
+  "created_at": "2027-01-01T09:38:45.284224+00:00",
+  "query": "Why did Roncalli leave the city where the creator of The Entombment died?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.21
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.28
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12891.46
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.23,
+      "bm25_ms": 10.58,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "66f5caec1369ebaf:L0:000130",
+          "score": 0.8453642992830442,
+          "fused": 0.8453642992830442,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000008",
+          "score": 0.6259352967205394,
+          "fused": 0.6259352967205394,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "15abb5e49dced915:L0:000059",
+          "score": 0.625047654233581,
+          "fused": 0.625047654233581,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000046",
+          "score": 0.5486802124327783,
+          "fused": 0.5486802124327783,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000186",
+          "score": 0.2591678626101666,
+          "fused": 0.2591678626101666,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 14.14
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 519,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12877.13
+    }
+  },
+  "retrieved_ids": [
+    "66f5caec1369ebaf:L0:000130",
+    "6bddce8aaad42fea:L0:000008",
+    "15abb5e49dced915:L0:000059",
+    "f59bbbdacaf7ffe4:L0:000046",
+    "6bddce8aaad42fea:L0:000186"
+  ],
+  "filtered_ids": [
+    "66f5caec1369ebaf:L0:000130",
+    "6bddce8aaad42fea:L0:000008",
+    "15abb5e49dced915:L0:000059",
+    "f59bbbdacaf7ffe4:L0:000046",
+    "6bddce8aaad42fea:L0:000186"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:38:45.286222+00:00",
+      "call_id": "bea231e84112",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "02b9f7a93bc11b7c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "46e2eaf24bd64e79"
+    },
+    {
+      "ts": "2027-01-01T09:38:58.174773+00:00",
+      "call_id": "d69bb40a20e6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4883ccf61fcf2701",
+      "prompt_tokens": 1146,
+      "completion_tokens": 96,
+      "latency_ms": 12876.04,
+      "server_ms": 12850.45,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "46e2eaf24bd64e79"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1146,
+    "generator_prompt_tokens": 1146,
+    "completion_tokens": 96,
+    "total_ms": 12892.68
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

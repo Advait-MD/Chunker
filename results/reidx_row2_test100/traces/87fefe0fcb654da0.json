@@ -1,0 +1,191 @@
+{
+  "trace_id": "87fefe0fcb654da0",
+  "created_at": "2027-01-01T09:28:25.027265+00:00",
+  "query": "What Disney movie was the wrestler with the real name of John William Minton in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.51
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.54
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8634.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.95,
+      "bm25_ms": 4.38,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "bc1dba3471045f02:L0:000192",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000007",
+          "score": 0.4833007800652701,
+          "fused": 0.4833007800652701,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000156",
+          "score": 0.45579139669309626,
+          "fused": 0.45579139669309626,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "20496f59538deb41:L0:000062",
+          "score": 0.3910558461819326,
+          "fused": 0.3910558461819326,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000087",
+          "score": 0.3407483934202601,
+          "fused": 0.3407483934202601,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 6.47
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 594,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8627.48
+    }
+  },
+  "retrieved_ids": [
+    "bc1dba3471045f02:L0:000192",
+    "8e50522b7cb636d8:L0:000007",
+    "bc1dba3471045f02:L0:000156",
+    "20496f59538deb41:L0:000062",
+    "ba3cd068cf9ac2e4:L0:000087"
+  ],
+  "filtered_ids": [
+    "bc1dba3471045f02:L0:000192",
+    "8e50522b7cb636d8:L0:000007",
+    "bc1dba3471045f02:L0:000156",
+    "20496f59538deb41:L0:000062",
+    "ba3cd068cf9ac2e4:L0:000087"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:28:25.028265+00:00",
+      "call_id": "a22a251321f5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "64e6b49e351c3d18",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "87fefe0fcb654da0"
+    },
+    {
+      "ts": "2027-01-01T09:28:33.661034+00:00",
+      "call_id": "e40bed4e0d49",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6afefe29936fd52c",
+      "prompt_tokens": 1256,
+      "completion_tokens": 45,
+      "latency_ms": 8626.96,
+      "server_ms": 8615.39,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "87fefe0fcb654da0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1256,
+    "generator_prompt_tokens": 1256,
+    "completion_tokens": 45,
+    "total_ms": 8634.61
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

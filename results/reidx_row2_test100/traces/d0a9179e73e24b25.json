@@ -1,0 +1,197 @@
+{
+  "trace_id": "d0a9179e73e24b25",
+  "created_at": "2027-01-01T06:12:06.275392+00:00",
+  "query": "How does controlled component state in React pass data downward through props and receive updates upward through callback handlers?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.06
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21677.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.21,
+      "bm25_ms": 6.66,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000072",
+          "score": 0.8508799722845064,
+          "fused": 0.8508799722845064,
+          "dense_rank": 16,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000078",
+          "score": 0.6603604180984743,
+          "fused": 0.6603604180984743,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000069",
+          "score": 0.6213226267911844,
+          "fused": 0.6213226267911844,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000073",
+          "score": 0.6093174384413402,
+          "fused": 0.6093174384413402,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000071",
+          "score": 0.563797156429712,
+          "fused": 0.563797156429712,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 9.02
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1396,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21668.56
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000072",
+    "cd94466555d7bec7:L0:000078",
+    "cd94466555d7bec7:L0:000069",
+    "cd94466555d7bec7:L0:000073",
+    "cd94466555d7bec7:L0:000071"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000072",
+    "cd94466555d7bec7:L0:000078",
+    "cd94466555d7bec7:L0:000069",
+    "cd94466555d7bec7:L0:000073",
+    "cd94466555d7bec7:L0:000071"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:12:06.276761+00:00",
+      "call_id": "62823a429171",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c6509120b5dfd457",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d0a9179e73e24b25"
+    },
+    {
+      "ts": "2027-01-01T06:12:27.951840+00:00",
+      "call_id": "9e265558fcbe",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1bb3e85ecedce3c5",
+      "prompt_tokens": 1859,
+      "completion_tokens": 138,
+      "latency_ms": 21667.28,
+      "server_ms": 21603.0,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d0a9179e73e24b25"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1859,
+    "generator_prompt_tokens": 1859,
+    "completion_tokens": 138,
+    "total_ms": 21679.38
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        5,
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Callback handlers in React are functions passed as props from a parent component to a child component, allowing the child to communicate with the parent."
+      ]
+    }
+  }
+}

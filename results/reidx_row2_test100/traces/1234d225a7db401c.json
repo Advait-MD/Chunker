@@ -1,0 +1,195 @@
+{
+  "trace_id": "1234d225a7db401c",
+  "created_at": "2027-01-01T10:25:55.597886+00:00",
+  "query": "How did Johnson’s scientific work explain The Dreaming?\n\nOptions:\n(A) Venusians accessed electromagnetic fields humans were unable to\n(B) Venusian dreams penetrated human minds due to their lack of telepathy\n(C) Humans reacted to other humans dreams, but not Venusians\n(D) His work was not explained in enough detail\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 22.46
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 22.62
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20886.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.87,
+      "bm25_ms": 19.37,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "hits": [
+        {
+          "id": "386249fc4b7966ab:L0:000000",
+          "score": 0.9209683573131573,
+          "fused": 0.9209683573131573,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000011",
+          "score": 0.7264848273069979,
+          "fused": 0.7264848273069979,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000008",
+          "score": 0.6100390326379979,
+          "fused": 0.6100390326379979,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000013",
+          "score": 0.5186000735593169,
+          "fused": 0.5186000735593169,
+          "dense_rank": 1,
+          "bm25_rank": 10
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000007",
+          "score": 0.4894503447586654,
+          "fused": 0.4894503447586654,
+          "dense_rank": 3,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 22.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1963,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20864.07
+    }
+  },
+  "retrieved_ids": [
+    "386249fc4b7966ab:L0:000000",
+    "386249fc4b7966ab:L0:000011",
+    "386249fc4b7966ab:L0:000008",
+    "386249fc4b7966ab:L0:000013",
+    "386249fc4b7966ab:L0:000007"
+  ],
+  "filtered_ids": [
+    "386249fc4b7966ab:L0:000000",
+    "386249fc4b7966ab:L0:000011",
+    "386249fc4b7966ab:L0:000008",
+    "386249fc4b7966ab:L0:000013",
+    "386249fc4b7966ab:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:25:55.599881+00:00",
+      "call_id": "0040c46770a5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c8f144ca8f3ef002",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1234d225a7db401c"
+    },
+    {
+      "ts": "2027-01-01T10:26:16.483436+00:00",
+      "call_id": "62d6023dfaae",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "baefb93157055a74",
+      "prompt_tokens": 2572,
+      "completion_tokens": 68,
+      "latency_ms": 20862.85,
+      "server_ms": 20790.19,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1234d225a7db401c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2572,
+    "generator_prompt_tokens": 2572,
+    "completion_tokens": 68,
+    "total_ms": 20888.19
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

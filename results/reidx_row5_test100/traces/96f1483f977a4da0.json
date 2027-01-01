@@ -1,0 +1,253 @@
+{
+  "trace_id": "96f1483f977a4da0",
+  "created_at": "2027-01-01T07:10:10.366515+00:00",
+  "query": "What is the place of birth of the director of film Pages Of Life (Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2104.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2955.6
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13534.31
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.76,
+      "bm25_ms": 4.84,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 2095.31
+      },
+      "hits": [
+        {
+          "id": "317e12ccd417c0d7:L0:000123",
+          "score": 5.234178066253662,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.234178066253662
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -2.1905415058135986,
+          "fused": 0.11312984310313853,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -2.1905415058135986
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000068",
+          "score": -2.2590060234069824,
+          "fused": 0.17694788180720125,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 12,
+          "rerank": -2.2590060234069824
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000081",
+          "score": -2.797445297241211,
+          "fused": 0.21737290102761087,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 7,
+          "rerank": -2.797445297241211
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000096",
+          "score": -2.811873197555542,
+          "fused": 0.1367889128640086,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -2.811873197555542
+        }
+      ],
+      "latency_ms": 2104.45
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1071,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 30,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 626,
+      "ms": 850.9,
+      "latency_ms": 850.98
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.234178066253662,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10578.68
+    }
+  },
+  "retrieved_ids": [
+    "317e12ccd417c0d7:L0:000123",
+    "b04ce6dd2d95fb80:L0:000152",
+    "6af2db6cb86d77e2:L0:000068",
+    "53c7288bdcd3837a:L0:000081",
+    "c73b757f0eb66f37:L0:000096"
+  ],
+  "filtered_ids": [
+    "317e12ccd417c0d7:L0:000123",
+    "b04ce6dd2d95fb80:L0:000152",
+    "6af2db6cb86d77e2:L0:000068",
+    "53c7288bdcd3837a:L0:000081",
+    "c73b757f0eb66f37:L0:000096"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:10:10.367518+00:00",
+      "call_id": "f7f509e64da3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "998fc44b19624795",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "96f1483f977a4da0"
+    },
+    {
+      "ts": "2027-01-01T07:10:12.472939+00:00",
+      "call_id": "02aeebbac5e5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "998fc44b19624795",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "96f1483f977a4da0"
+    },
+    {
+      "ts": "2027-01-01T07:10:13.319073+00:00",
+      "call_id": "cd39683826ab",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "44e0e3cc52466048",
+      "n_inputs": 30,
+      "n_computed": 20,
+      "prompt_tokens": 760,
+      "completion_tokens": 0,
+      "latency_ms": 833.95,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "96f1483f977a4da0"
+    },
+    {
+      "ts": "2027-01-01T07:10:23.899811+00:00",
+      "call_id": "009097d79e8f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9ce5ff28e45aa599",
+      "prompt_tokens": 1260,
+      "completion_tokens": 57,
+      "latency_ms": 10577.71,
+      "server_ms": 10551.23,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "96f1483f977a4da0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1260,
+    "generator_prompt_tokens": 1260,
+    "completion_tokens": 57,
+    "total_ms": 13535.54
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The place of birth of the director of film Pages Of Life (Film) is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

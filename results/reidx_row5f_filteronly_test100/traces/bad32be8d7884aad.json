@@ -1,0 +1,255 @@
+{
+  "trace_id": "bad32be8d7884aad",
+  "created_at": "2027-01-01T11:13:10.903240+00:00",
+  "query": "The developer of Mozilla Sunbird created which browser?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.83
+    },
+    {
+      "state": "DONE",
+      "t_ms": 35.94
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.42,
+      "bm25_ms": 12.65,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000072",
+          "score": 1.8465988636016846,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.8465988636016846
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000019",
+          "score": -1.2822461128234863,
+          "fused": 0.7047904900770253,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.2822461128234863
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000110",
+          "score": -1.853026270866394,
+          "fused": 0.3494943752770518,
+          "dense_rank": 5,
+          "bm25_rank": 16,
+          "fused_rank": 10,
+          "rerank": -1.853026270866394
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000121",
+          "score": -3.1471948623657227,
+          "fused": 0.606224910051861,
+          "dense_rank": 7,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.1471948623657227
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000034",
+          "score": -4.056032180786133,
+          "fused": 0.391169053372648,
+          "dense_rank": 4,
+          "bm25_rank": 12,
+          "fused_rank": 8,
+          "rerank": -4.056032180786133
+        }
+      ],
+      "latency_ms": 16.16
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 588,
+      "dropped_threshold": [
+        "4fcce431f5d22d1d:L0:000034"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 13,
+      "sentences_kept": 11,
+      "n_out": 4,
+      "tokens_out": 395,
+      "ms": 16.4,
+      "latency_ms": 16.49
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.8465988636016846,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.06
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000072",
+    "4b634e52029ddab4:L0:000019",
+    "178c7e3e6ef6ae87:L0:000110",
+    "ad11b6e85f908fb3:L0:000121",
+    "4fcce431f5d22d1d:L0:000034"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000072",
+    "4b634e52029ddab4:L0:000019",
+    "178c7e3e6ef6ae87:L0:000110",
+    "ad11b6e85f908fb3:L0:000121"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:10.904239+00:00",
+      "call_id": "5811aa794f81",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f286ada0a9a6f70b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bad32be8d7884aad"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.921090+00:00",
+      "call_id": "4a0eb27bee80",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f286ada0a9a6f70b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bad32be8d7884aad"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.933091+00:00",
+      "call_id": "6920edc07b30",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bfa4c64276166c1c",
+      "n_inputs": 13,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bad32be8d7884aad"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.938090+00:00",
+      "call_id": "618478ec5aef",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f28f79cd000d039c",
+      "prompt_tokens": 898,
+      "completion_tokens": 51,
+      "latency_ms": 1.6,
+      "server_ms": 7632.0,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bad32be8d7884aad"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 898,
+    "generator_prompt_tokens": 898,
+    "completion_tokens": 51,
+    "total_ms": 37.5
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

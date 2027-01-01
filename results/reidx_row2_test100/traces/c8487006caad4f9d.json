@@ -1,0 +1,194 @@
+{
+  "trace_id": "c8487006caad4f9d",
+  "created_at": "2027-01-01T09:29:41.605647+00:00",
+  "query": "Which film came out first, João Da Mata or Beautiful Girls (Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.27
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.3
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7868.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.8,
+      "bm25_ms": 3.3,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000153",
+          "score": 0.8076932912451749,
+          "fused": 0.8076932912451749,
+          "dense_rank": 9,
+          "bm25_rank": 1
+        },
+        {
+          "id": "99628090500247e3:L0:000068",
+          "score": 0.5933428891251784,
+          "fused": 0.5933428891251784,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000107",
+          "score": 0.5011722249944747,
+          "fused": 0.5011722249944747,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000166",
+          "score": 0.4403177064971891,
+          "fused": 0.4403177064971891,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "99628090500247e3:L0:000109",
+          "score": 0.4303857327567965,
+          "fused": 0.4303857327567965,
+          "dense_rank": 1,
+          "bm25_rank": 20
+        }
+      ],
+      "latency_ms": 6.23
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 185,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7862.04
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000153",
+    "99628090500247e3:L0:000068",
+    "317e12ccd417c0d7:L0:000107",
+    "c73b757f0eb66f37:L0:000166",
+    "99628090500247e3:L0:000109"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000153",
+    "99628090500247e3:L0:000068",
+    "317e12ccd417c0d7:L0:000107",
+    "c73b757f0eb66f37:L0:000166",
+    "99628090500247e3:L0:000109"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:29:41.607032+00:00",
+      "call_id": "b520137e14d0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9a63c032700f916",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c8487006caad4f9d"
+    },
+    {
+      "ts": "2027-01-01T09:29:49.473310+00:00",
+      "call_id": "088ae246faef",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "18235fca6a5b1452",
+      "prompt_tokens": 742,
+      "completion_tokens": 66,
+      "latency_ms": 7861.07,
+      "server_ms": 7827.31,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c8487006caad4f9d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 742,
+    "generator_prompt_tokens": 742,
+    "completion_tokens": 66,
+    "total_ms": 7869.45
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        5
+      ],
+      "uncited_sentences": [
+        "Fine Dead Girls came out first, in 2002, while Beautiful Girls (album) came out in 2006."
+      ]
+    }
+  }
+}

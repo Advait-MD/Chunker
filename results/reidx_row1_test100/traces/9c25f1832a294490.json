@@ -1,0 +1,148 @@
+{
+  "trace_id": "9c25f1832a294490",
+  "created_at": "2027-01-01T07:55:16.005353+00:00",
+  "query": "Mooreville, Mississippi is located on which Interstate highway that follows US Route 78?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 74.12
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 74.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12570.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 74.04
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 650,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12496.11
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000064",
+    "81fc433d55d23b4c:L0:000181",
+    "cb96563b0747a6ba:L0:000088",
+    "81fc433d55d23b4c:L0:000155",
+    "ec3410ef955c5c93:L0:000055"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000064",
+    "81fc433d55d23b4c:L0:000181",
+    "cb96563b0747a6ba:L0:000088",
+    "81fc433d55d23b4c:L0:000155",
+    "ec3410ef955c5c93:L0:000055"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:55:16.007676+00:00",
+      "call_id": "fb1733250795",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "99496b207840a78a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9c25f1832a294490"
+    },
+    {
+      "ts": "2027-01-01T07:55:28.574541+00:00",
+      "call_id": "2dbb0161f2e6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b66ed3d17f9c27be",
+      "prompt_tokens": 1313,
+      "completion_tokens": 66,
+      "latency_ms": 12495.15,
+      "server_ms": 12466.62,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9c25f1832a294490"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1313,
+    "generator_prompt_tokens": 1313,
+    "completion_tokens": 66,
+    "total_ms": 12571.64
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

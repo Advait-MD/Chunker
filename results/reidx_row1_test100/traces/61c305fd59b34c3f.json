@@ -1,0 +1,155 @@
+{
+  "trace_id": "61c305fd59b34c3f",
+  "created_at": "2027-01-01T07:45:06.062896+00:00",
+  "query": "Which film whose director is younger, A Social Celebrity or A Sound Of Trumpets?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 60.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 61.03
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 17179.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 60.92
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 848,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17118.78
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000081",
+    "b04ce6dd2d95fb80:L0:000153",
+    "6af2db6cb86d77e2:L0:000203",
+    "317e12ccd417c0d7:L0:000053",
+    "c73b757f0eb66f37:L0:000014"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000081",
+    "b04ce6dd2d95fb80:L0:000153",
+    "6af2db6cb86d77e2:L0:000203",
+    "317e12ccd417c0d7:L0:000053",
+    "c73b757f0eb66f37:L0:000014"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:45:06.063897+00:00",
+      "call_id": "92f40500a3ea",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28d913ef5a0765e2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "61c305fd59b34c3f"
+    },
+    {
+      "ts": "2027-01-01T07:45:23.241831+00:00",
+      "call_id": "ae28a317db23",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dccd62bbbdbb057b",
+      "prompt_tokens": 1546,
+      "completion_tokens": 116,
+      "latency_ms": 17117.82,
+      "server_ms": 17042.88,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "61c305fd59b34c3f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1546,
+    "generator_prompt_tokens": 1546,
+    "completion_tokens": 116,
+    "total_ms": 17180.8
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "A Social Celebrity was directed by Malcolm St.",
+        "Clair, but the passage does not provide his birth year.",
+        "A Sound Of Trumpets was directed by Robert B.",
+        "Therefore, without the birth year of Malcolm St.",
+        "Clair, it is impossible to determine which film's director is younger."
+      ]
+    }
+  }
+}

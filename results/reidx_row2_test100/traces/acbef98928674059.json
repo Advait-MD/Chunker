@@ -1,0 +1,194 @@
+{
+  "trace_id": "acbef98928674059",
+  "created_at": "2026-12-28T06:57:56.931536+00:00",
+  "query": "What are React Hooks, why were they introduced, and how did they replace class lifecycle methods?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.39
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18629.07
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.19,
+      "bm25_ms": 3.98,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000101",
+          "score": 0.9397242143591767,
+          "fused": 0.9397242143591767,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000044",
+          "score": 0.8080362363482739,
+          "fused": 0.8080362363482739,
+          "dense_rank": 13,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000105",
+          "score": 0.6469424212709634,
+          "fused": 0.6469424212709634,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000098",
+          "score": 0.614468831725783,
+          "fused": 0.614468831725783,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000102",
+          "score": 0.5382590643153599,
+          "fused": 0.5382590643153599,
+          "dense_rank": 25,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 6.31
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1405,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18622.65
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000044",
+    "cd94466555d7bec7:L0:000105",
+    "cd94466555d7bec7:L0:000098",
+    "cd94466555d7bec7:L0:000102"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000044",
+    "cd94466555d7bec7:L0:000105",
+    "cd94466555d7bec7:L0:000098",
+    "cd94466555d7bec7:L0:000102"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:57:56.932710+00:00",
+      "call_id": "1760633d096b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "05c298843e746230",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "acbef98928674059"
+    },
+    {
+      "ts": "2026-12-28T06:58:15.559944+00:00",
+      "call_id": "6330474e0340",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "203cdd985216add5",
+      "prompt_tokens": 1827,
+      "completion_tokens": 106,
+      "latency_ms": 18622.08,
+      "server_ms": 18566.86,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "acbef98928674059"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1827,
+    "generator_prompt_tokens": 1827,
+    "completion_tokens": 106,
+    "total_ms": 18629.71
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "React Hooks were introduced to allow state and other React features to be used in function components, replacing class lifecycle methods."
+      ]
+    }
+  }
+}

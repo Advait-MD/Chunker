@@ -1,279 +1,138 @@
-# 🧠 Hierarchical RAG System
+# APEX: local RAG with hybrid retrieval, measured
 
-A sophisticated Retrieval-Augmented Generation system that builds a **semantic pyramid** over your documents — enabling multi-level understanding and high-quality Q&A with source attribution.
+APEX answers questions over your own documents, with citations, using only models that run on your machine through [Ollama](https://ollama.com/). Every part was added one at a time and measured on five public benchmarks and a small custom set.
 
----
+> **📊 Full results: [docs/APEX_OVERALL_RESULTS.md](docs/APEX_OVERALL_RESULTS.md).** There is also [a page for each milestone](docs/README.md).
 
-## 🚀 Core Innovation
+## Results so far (milestones M0 to M6)
 
-Traditional RAG retrieves chunks from a flat vector store. This system adds a **hierarchical summarization layer**:
+Measured on 1 January 2027 on a laptop, with `qwen2.5:7b` writing the answers. Every setup answered the same 532 test questions.
 
-```
-Level 0 → Original chunks (most granular)
-Level 1 → LLM summaries of semantically similar clusters
-Level 2 → Summaries of Level 1 summaries
-Level N → Top-level document themes (most abstract)
-```
+| | Simple baseline | Hybrid search + reranker | + evidence filter, citation check and router |
+| --- | --- | --- | --- |
+| Evidence found in the top 5 | 61.5% | **70.5%** | **70.5%** |
+| Evidence found in the top 10 | 70.9% | **75.7%** | **75.7%** |
+| Statements backed by citations | 80.9% | 78.1% | **97.0%** |
+| Answer score (average of 6 datasets) | 47.3 | **48.2** | 45.5 |
 
-Each query benefits from context at multiple granularities simultaneously.
+| Router | Ask a model every time | APEX |
+| --- | --- | --- |
+| Right route (1,322 questions) | 66.4% | **88.2%** |
+| Routing calls per 1,000 questions | 1,000 | **154** |
 
----
+### What helped and what didn't
 
-## 🏗️ Architecture
+- **The reranker finds more of the right evidence.** This gain is statistically solid.
+- **Answers are not more correct than the baseline yet.** The differences in answer score could all be chance.
+- **The citation check works**, but the same model does the checking and the scoring, so 97.0% probably flatters it.
+- **The evidence filter seems to cost about 2 points** and will be tuned again.
+- **The router saves routing calls** without changing the scores. It was weaker on the custom set: 50.0% against 71.9% for the model.
+- **RAPTOR summary trees are off.** They showed no gain, but that test used a faulty index and hasn't been repeated.
 
-```
-PDF Files
-   │
-   ▼
-Text Extraction → Chunking (size=500, overlap=50)
-   │
-   ▼
-Embedding Model (nomic-embed-text, 768-dim)
-   │
-   ▼
-ChromaDB (Level 0 chunks + HNSW index)
-   │
-   ▼
-┌─────────────────────────────────────────────┐
-│          Recursive Clustering Loop           │
-│                                             │
-│  Level N embeddings                         │
-│      → PCA (768-dim → 50-dim)               │
-│      → StandardScaler                       │
-│      → GMM (2–8 clusters)                   │
-│      → LLM summary per cluster              │
-│      → Store as Level N+1                   │
-│      → Check silhouette convergence         │
-└─────────────────────────────────────────────┘
-   │
-   ▼
-Query → HNSW Search → Fetch chunks + summaries → LLM → Answer
-```
+### Limits
 
----
+- **Results published before 1 January 2027 are wrong.** An index bug made vector search look much worse than it is, which made APEX's lead look much bigger. [What happened](docs/milestones/M6_ROUTER.md#the-index-bug).
+- **Multi-step questions are the weak spot.** On MuSiQue, all the needed evidence reaches the top 5 for only 22 of 90 questions.
+- **It is slow on a laptop:** about 14 s for a typical baseline answer and 19 s with the filter and citation check.
+- **Not built yet:** multi-step search (M7), the full system (M8) and conversation memory (M9).
 
-## 🧮 Key Algorithms
+## How it works
 
-### 1. Chunking
-
-Overlapping chunks prevent information loss at boundaries:
-
-```
-chunk_size  = 500 characters
-overlap     = 50 characters
-step        = chunk_size − overlap = 450
-
-Chunk i: text[i·step : i·step + chunk_size]
+```mermaid
+flowchart LR
+    D["PDF, Markdown,<br/>HTML, text"] --> C["Chunks<br/>(400 tokens, 50 overlap)"]
+    C --> V["Vector index<br/>nomic-embed-text + FAISS IVF"]
+    C --> B["BM25 index"]
+    Q["Question"] --> K["Router<br/>rules, similarity, model (M6)"] --> V & B
+    V & B --> F["Weighted fusion<br/>0.3 vector + 0.7 BM25"]
+    F --> R["Cross-encoder rerank<br/>top 20 → top 5"]
+    R --> E["Evidence filter and<br/>sufficiency check (M5)"]
+    E --> G["Answer with citations<br/>qwen2.5:7b"]
+    G --> N["Citation check<br/>NLI model (M5)"]
 ```
 
-Paragraph-aware chunking is also supported, which preserves semantic boundaries over fixed-size splits.
+| Stage | Code | Config |
+| --- | --- | --- |
+| Vector-only baseline | `apex/retrieve/dense.py` | `configs/base.yaml` |
+| Hybrid search | `apex/retrieve/hybrid.py`, `fusion.py` | `configs/ablations/row2_hybrid.yaml` |
+| Hybrid + reranker | `apex/retrieve/rerank.py` | `configs/ablations/row4_rerank.yaml` |
+| M5: filter and answer check | `apex/filter/`, `apex/generate/verifier.py` | `configs/ablations/row5e_margin.yaml` |
+| M6: router | `apex/router/` | `configs/ablations/row6_router.yaml` |
+| RAPTOR tree (off by default) | `apex/index/raptor.py` | `configs/ablations/row3_raptor.yaml` |
 
----
+If the evidence looks too weak, the M5 setup rewrites the question once, then declines to answer. Every answer also writes a trace with the timing and output of each stage.
 
-### 2. Gaussian Mixture Model (GMM) Clustering
+## Quick start
 
-Unlike K-Means (hard assignment), GMM uses **soft clustering** — each point belongs to all clusters with a probability. This is more suitable for high-dimensional embedding spaces.
+You need Python 3.10+ and [Ollama](https://ollama.com/) running.
 
-**Probability Density Function:**
-
-$$p(\mathbf{x}) = \sum_{k=1}^{K} \pi_k \cdot \mathcal{N}(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k)$$
-
-| Symbol | Meaning |
-|--------|---------|
-| $K$ | Number of clusters |
-| $\pi_k$ | Mixing coefficient (weight of cluster $k$) |
-| $\mathcal{N}(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k)$ | Gaussian with mean $\boldsymbol{\mu}_k$ and covariance $\boldsymbol{\Sigma}_k$ |
-
-Fitted via **EM Algorithm**:
-- **E-step**: Compute responsibilities — $r_{ik} = P(\text{cluster } k \mid \mathbf{x}_i)$
-- **M-step**: Update $\pi_k$, $\boldsymbol{\mu}_k$, $\boldsymbol{\Sigma}_k$ to maximize log-likelihood
-
-**Why GMM over K-Means?**
-- Soft assignments (chunks can partially belong to multiple clusters)
-- Handles elliptical cluster shapes
-- Provides confidence scores — useful for borderline chunks
-
----
-
-### 3. PCA Dimension Reduction
-
-Embeddings are 768-dimensional; PCA reduces to 50 dimensions before clustering.
-
-**Covariance matrix and eigenvector decomposition:**
-
-$$\mathbf{C} = \frac{1}{n} \mathbf{X}^\top \mathbf{X}, \qquad \mathbf{C}\mathbf{v} = \lambda \mathbf{v}$$
-
-**Explained variance for choosing $k$ components:**
-
-$$\text{EVR}_k = \frac{\sum_{i=1}^{k} \lambda_i}{\sum_{i=1}^{d} \lambda_i}$$
-
-Target: retain **85–95% of total variance**. This reduces the curse of dimensionality and speeds up GMM fitting dramatically.
-
----
-
-### 4. Silhouette Score (Convergence Criterion)
-
-Controls when to stop recursing:
-
-$$s(i) = \frac{b(i) - a(i)}{\max(a(i),\ b(i))}$$
-
-| Term | Meaning |
-|------|---------|
-| $a(i)$ | Mean intra-cluster distance for point $i$ |
-| $b(i)$ | Mean distance to the nearest other cluster |
-
-| Score | Interpretation |
-|-------|---------------|
-| $> 0.5$ | Good clustering |
-| $0.2$–$0.5$ | Reasonable |
-| $< 0.2$ | Poor — stop recursing |
-
-Recursion halts when silhouette improvement falls below **5%** or only one cluster is found.
-
----
-
-### 5. Cosine Similarity (Retrieval)
-
-ChromaDB retrieves chunks using cosine distance.
-
-Range: $0$ (identical) to $2$ (opposite). ChromaDB stores normalized vectors ($\|\mathbf{v}\| = 1$), so the dot product alone suffices.
-
----
-
-### 6. HNSW Index (Vector Store)
-
-ChromaDB uses HNSW as its default index — a multi-layer graph for approximate nearest neighbor search:
-
-```
-Build:  O(N log N)
-Query:  O(log N)          ← vs O(N) for brute force
-Memory: O(N × M)          where M = avg connections per node
+```powershell
+git clone https://github.com/Advait-MD/Chunker.git
+cd Chunker
+pip install -r requirements.txt
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
 ```
 
-Higher layers contain exponentially sparser subsets of vectors; search starts at the top and descends.
+Index your own documents, then ask a question:
 
----
-
-## 📊 Data Structures
-
-### `document_chunks` Collection
-
-```python
-{
-    'ids':       'chunk_<timestamp>_<uuid>',
-    'documents': '<chunk text>',
-    'embeddings': [768-dim float array],
-    'metadatas': {
-        'source_file': 'filename.pdf',
-        'chunk_id':    'chunk_000001',
-        'level':        0,            # 0 = original, 1+ = summaries
-        'type':        'chunk',       # or 'summary'
-        'cluster_id':   int,
-        'chunks_count': int,
-    }
-}
+```powershell
+python -m apex.api.cli ingest path\to\your\documents
+python -m apex.api.cli --config configs/ablations/row2_hybrid.yaml query "Your question"
 ```
 
-### `hierarchical_summaries` Collection
+To use the reranker or the M5 setup, download their models once and pass that config instead:
 
-```python
-{
-    'ids':       'level_X_cluster_Y_<uuid>',
-    'documents': '<cluster summary text>',
-    'metadatas': {
-        'level':            int,
-        'cluster_id':       int,
-        'chunks_count':     int,
-        'silhouette_score': float,
-        'source_files':     [list],
-    }
-}
+```powershell
+python scripts/fetch_reranker.py
+python scripts/fetch_nli.py
+python -m apex.api.cli --config configs/ablations/row5e_margin.yaml query "Your question"
 ```
 
----
+There is also an HTTP API with `POST /query` and `GET /health`:
 
-## 🔄 Phase-by-Phase Flow
-
-### Phase 1 — Ingestion
-
-```
-PDF → Text Extraction → Overlapping Chunks → Embeddings → ChromaDB (Level 0)
+```powershell
+python -m uvicorn apex.api.server:app --port 8000
 ```
 
-### Phase 2 — Hierarchical Clustering
+## Check the numbers
 
-```python
-for level in range(max_levels):
-    embeddings = get_by_level(level)
-    pca_emb    = PCA(n_components=50).fit_transform(embeddings)
-    scaled     = StandardScaler().fit_transform(pca_emb)
-    labels, probs = GMM(n_components=k).fit(scaled)
+Rebuild the result tables from the runs saved in `results/`. This needs the benchmark files but no models:
 
-    for cluster_id in unique(labels):
-        chunks  = get_cluster_chunks(cluster_id)
-        summary = ollama.generate(chunks)           # gemma3:1b
-        store(summary, metadata={'level': level+1})
-
-    score = silhouette_score(scaled, labels)
-    if improvement(score) < 0.05 or n_clusters == 1:
-        break
+```powershell
+python scripts/fetch_benchmarks.py
+$env:PYTHONPATH = "."; python scripts/rows_table.py --reindexed
 ```
 
-### Phase 3 — Retrieval
+Run the tests, which use a fake Ollama:
 
-```
-User Query
-   → Embed query
-   → HNSW top-k search (Level 0 + summaries)
-   → Extract cluster IDs from results
-   → Fetch cluster summaries (higher context)
-   → Build prompt: [system] + [summaries] + [chunks] + [history] + [query]
-   → LLM (gemma3:1b via Ollama)
-   → Answer + source attribution
+```powershell
+pytest
 ```
 
----
+Re-run the benchmarks from scratch:
 
-## ⚙️ Configuration
+```powershell
+python scripts/fetch_benchmarks.py
+python -m apex.eval.suite index qasper musique quality hotpotqa 2wiki
+python -m apex.eval.suite run --config configs/ablations/row4_rerank.yaml --split test
+```
 
-| Parameter | Default | Notes |
-|-----------|---------|-------|
-| `chunk_size` | 500 chars | Before overlap |
-| `overlap` | 50 chars | Step = 450 |
-| `embedding_model` | `nomic-embed-text` | 768-dim output |
-| `llm_model` | `gemma3:1b` | Via Ollama |
-| `pca_components` | 50 | Targets 85–95% EVR |
-| `gmm_clusters` | 2–8 | Auto-selected |
-| `silhouette_threshold` | 0.05 | Convergence delta |
-| `max_levels` | Configurable | Safety cap |
-| `retrieval_top_k` | Configurable | HNSW neighbors |
+The benchmarks are QASPER, QuALITY, MuSiQue, HotpotQA and 2WikiMultihopQA. The custom set asks about four commercial books, which are **not included** because they are copyrighted. To re-run it you need your own copies.
 
----
+## Repository layout
 
-## 🗂️ Collections
+| Path | Contents |
+| --- | --- |
+| `apex/` | The current system: ingestion, indexes, retrieval, filter, generation, evaluation, API |
+| `configs/` | `base.yaml` plus one overlay for each setup that was measured |
+| `results/` | Saved per-question results and traces for every run |
+| `docs/` | [Overall results, a page per milestone and the working notes](docs/README.md) |
+| `tests/` | Unit and integration tests |
+| `scripts/` | Model and benchmark downloads, and one-off measurements |
 
-| Collection | Contents |
-|-----------|----------|
-| `document_chunks` | Raw chunks (Level 0) + summary chunks (Level 1+) |
-| `hierarchical_summaries` | Cluster-level summaries with metadata |
+### The earlier prototype
 
----
+`main.py`, `face.py`, `app.py`, `modules/`, `eval/`, `naive rag/`, `raptor/` and `paper/` belong to the first version of APEX, which was built around RAPTOR-style clustering and `gemma3:1b`. It still has the web chat UI (`python app.py`, then open `http://localhost:7860`) and its settings are in `.env.example`.
 
-## 📦 Stack
-
-- **Vector Store**: ChromaDB (HNSW index)
-- **Embeddings**: Ollama (`nomic-embed-text`)
-- **LLM**: Ollama (`gemma3:1b`)
-- **Clustering**: scikit-learn GMM + PCA
-- **Document Parsing**: PyMuPDF / pdfplumber
-
----
-
-## 🧪 Evaluation Metrics
-
-| Metric | Description |
-|--------|-------------|
-| Token F1 | Overlap between generated and reference answer |
-| Hallucination Rate | Fraction of unsupported claims |
-| Context Relevance | Semantic similarity of retrieved chunks to query |
-| Query Latency | End-to-end response time |
+Speed and quality claims in that version's reports, including `paper/`, `RESEARCH_ROADMAP.md` and `RESEARCH_PAPER_INFORMATION_CHECKLIST.md`, came from small early tests. They do not describe the current system, and the results above replace them.

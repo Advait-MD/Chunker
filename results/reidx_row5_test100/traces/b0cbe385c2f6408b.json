@@ -1,0 +1,255 @@
+{
+  "trace_id": "b0cbe385c2f6408b",
+  "created_at": "2027-01-01T07:18:14.082831+00:00",
+  "query": "Which album was released earlier, American Tunes or I'M In Love Again?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1260.93
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2095.05
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12377.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 65.55,
+      "bm25_ms": 6.42,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1185.11
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000011",
+          "score": -3.6468868255615234,
+          "fused": 0.7922254927328545,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -3.6468868255615234
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000167",
+          "score": -5.500348091125488,
+          "fused": 0.21123004322002514,
+          "dense_rank": 6,
+          "bm25_rank": 18,
+          "fused_rank": 10,
+          "rerank": -5.500348091125488
+        },
+        {
+          "id": "abe982d210232c3f:L0:000060",
+          "score": -6.273362636566162,
+          "fused": 0.21335916125456172,
+          "dense_rank": 9,
+          "bm25_rank": 13,
+          "fused_rank": 9,
+          "rerank": -6.273362636566162
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000142",
+          "score": -6.35138463973999,
+          "fused": 0.198029729984126,
+          "dense_rank": 21,
+          "bm25_rank": 11,
+          "fused_rank": 13,
+          "rerank": -6.35138463973999
+        },
+        {
+          "id": "0eac870d43736f51:L0:000043",
+          "score": -7.3842973709106445,
+          "fused": 0.18179417763766997,
+          "dense_rank": 16,
+          "bm25_rank": 17,
+          "fused_rank": 14,
+          "rerank": -7.3842973709106445
+        }
+      ],
+      "latency_ms": 1260.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 553,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 24,
+      "sentences_kept": 12,
+      "n_out": 5,
+      "tokens_out": 268,
+      "ms": 834.0,
+      "latency_ms": 834.04
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.6468868255615234,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10281.99
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000011",
+    "53c7288bdcd3837a:L0:000167",
+    "abe982d210232c3f:L0:000060",
+    "c73b757f0eb66f37:L0:000142",
+    "0eac870d43736f51:L0:000043"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000011",
+    "53c7288bdcd3837a:L0:000167",
+    "abe982d210232c3f:L0:000060",
+    "c73b757f0eb66f37:L0:000142",
+    "0eac870d43736f51:L0:000043"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:18:14.146343+00:00",
+      "call_id": "112c02220bef",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a34cc4f2b4fcb60d",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 62.16,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "b0cbe385c2f6408b"
+    },
+    {
+      "ts": "2027-01-01T07:18:15.346183+00:00",
+      "call_id": "f4f0de2f9f00",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a34cc4f2b4fcb60d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b0cbe385c2f6408b"
+    },
+    {
+      "ts": "2027-01-01T07:18:16.174600+00:00",
+      "call_id": "f1de0d1f4dad",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2bcfe4b038d0ba2a",
+      "n_inputs": 24,
+      "n_computed": 22,
+      "prompt_tokens": 625,
+      "completion_tokens": 0,
+      "latency_ms": 812.01,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "b0cbe385c2f6408b"
+    },
+    {
+      "ts": "2027-01-01T07:18:26.458696+00:00",
+      "call_id": "f8076acde586",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "357cb6955f1cb5e7",
+      "prompt_tokens": 822,
+      "completion_tokens": 74,
+      "latency_ms": 10280.91,
+      "server_ms": 10260.29,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b0cbe385c2f6408b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 822,
+    "generator_prompt_tokens": 822,
+    "completion_tokens": 74,
+    "total_ms": 12378.64
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "I'M In Love Again! was released in 1964, while the release date for American Tunes is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

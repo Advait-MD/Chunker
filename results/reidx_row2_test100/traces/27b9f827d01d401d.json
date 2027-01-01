@@ -1,0 +1,192 @@
+{
+  "trace_id": "27b9f827d01d401d",
+  "created_at": "2027-01-01T09:39:18.027939+00:00",
+  "query": "Which artist was featured on smooth jazz stations, along with Kenny G and the performer of Saxophonic?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.02
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.09
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9070.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.86,
+      "bm25_ms": 15.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000084",
+          "score": 0.9367980747192298,
+          "fused": 0.9367980747192298,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000003",
+          "score": 0.9050423644619956,
+          "fused": 0.9050423644619956,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000009",
+          "score": 0.7721077811872908,
+          "fused": 0.7721077811872908,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000100",
+          "score": 0.6249611996435938,
+          "fused": 0.6249611996435938,
+          "dense_rank": 18,
+          "bm25_rank": 6
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000196",
+          "score": 0.6183699039455459,
+          "fused": 0.6183699039455459,
+          "dense_rank": 20,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 19.95
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 355,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9049.93
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000084",
+    "178c7e3e6ef6ae87:L0:000003",
+    "4b634e52029ddab4:L0:000009",
+    "5a1a5bbda9db013e:L0:000100",
+    "8679484d23bfd3a0:L0:000196"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000084",
+    "178c7e3e6ef6ae87:L0:000003",
+    "4b634e52029ddab4:L0:000009",
+    "5a1a5bbda9db013e:L0:000100",
+    "8679484d23bfd3a0:L0:000196"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:39:18.030939+00:00",
+      "call_id": "a839cc80ebf6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f1394d7b001b2eee",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "27b9f827d01d401d"
+    },
+    {
+      "ts": "2027-01-01T09:39:27.097261+00:00",
+      "call_id": "3247e2051f73",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9432ad0d503e0986",
+      "prompt_tokens": 940,
+      "completion_tokens": 63,
+      "latency_ms": 9048.77,
+      "server_ms": 9021.75,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "27b9f827d01d401d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 940,
+    "generator_prompt_tokens": 940,
+    "completion_tokens": 63,
+    "total_ms": 9071.41
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

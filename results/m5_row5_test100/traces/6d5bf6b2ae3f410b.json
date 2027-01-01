@@ -1,0 +1,269 @@
+{
+  "trace_id": "6d5bf6b2ae3f410b",
+  "created_at": "2026-12-09T05:48:17.132126+00:00",
+  "query": "Which film has the director who died earlier, Slums Of Berlin or Phantom India?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.06
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 465.47
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 9625.41
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20516.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.87,
+      "bm25_ms": 3.13,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000002",
+          "score": 6.247448921203613,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.247448921203613
+        },
+        {
+          "id": "abe982d210232c3f:L0:000074",
+          "score": 4.0231170654296875,
+          "fused": 0.5480367072127513,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.0231170654296875
+        },
+        {
+          "id": "460e441179bec402:L0:000116",
+          "score": -4.898839950561523,
+          "fused": 0.14874776509372176,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 15,
+          "rerank": -4.898839950561523
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -5.779250144958496,
+          "fused": 0.19679209015745958,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 7,
+          "rerank": -5.779250144958496
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000014",
+          "score": -5.9941911697387695,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 4,
+          "rerank": -5.9941911697387695
+        }
+      ],
+      "latency_ms": 6.04
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 876,
+      "dropped_threshold": [
+        "460e441179bec402:L0:000116",
+        "4a757779abfb4ba1:L0:000176",
+        "c73b757f0eb66f37:L0:000014"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 13,
+      "sentences_kept": 6,
+      "n_out": 2,
+      "tokens_out": 153,
+      "ms": 459.3,
+      "latency_ms": 459.38
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.247448921203613,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9159.92
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 10890.89
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074",
+    "460e441179bec402:L0:000116",
+    "4a757779abfb4ba1:L0:000176",
+    "c73b757f0eb66f37:L0:000014"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:48:17.133121+00:00",
+      "call_id": "602794b27620",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dffb434f0123c10",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6d5bf6b2ae3f410b"
+    },
+    {
+      "ts": "2026-12-09T05:48:17.138121+00:00",
+      "call_id": "e94b61f77ba9",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dffb434f0123c10",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6d5bf6b2ae3f410b"
+    },
+    {
+      "ts": "2026-12-09T05:48:17.596002+00:00",
+      "call_id": "1d3a5f96ec3f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "beafba46a6952c8f",
+      "n_inputs": 12,
+      "n_computed": 12,
+      "prompt_tokens": 368,
+      "completion_tokens": 0,
+      "latency_ms": 454.61,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "6d5bf6b2ae3f410b"
+    },
+    {
+      "ts": "2026-12-09T05:48:26.756374+00:00",
+      "call_id": "995a4bbb0bf4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6acc766633ca9412",
+      "prompt_tokens": 609,
+      "completion_tokens": 71,
+      "latency_ms": 9159.16,
+      "server_ms": 9116.99,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6d5bf6b2ae3f410b"
+    },
+    {
+      "ts": "2026-12-09T05:48:37.646871+00:00",
+      "call_id": "afdc8962eebc",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a43855278f9ff937",
+      "prompt_tokens": 681,
+      "completion_tokens": 90,
+      "latency_ms": 9842.2,
+      "server_ms": 9789.18,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6d5bf6b2ae3f410b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1290,
+    "generator_prompt_tokens": 609,
+    "completion_tokens": 161,
+    "total_ms": 20517.35
+  },
+  "config_hash": "ea9037f1ed6c",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

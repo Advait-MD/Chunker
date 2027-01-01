@@ -1,0 +1,207 @@
+{
+  "trace_id": "6414f33fd09a4a80",
+  "created_at": "2027-01-01T10:28:38.779859+00:00",
+  "query": "Which player, who also played for the New Jersey Nets and the Golden State Warriors, finished third in the league with 231 three-point field goals during the 1995-96 Atlanta Hawks season?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.68
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.71
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12.66
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.75,
+      "bm25_ms": 8.57,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000070",
+          "score": 9.926830291748047,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 9.926830291748047
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000049",
+          "score": 2.8322317600250244,
+          "fused": 0.737321538013282,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 2.8322317600250244
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000147",
+          "score": 0.6922876834869385,
+          "fused": 0.623309898319347,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.6922876834869385
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000116",
+          "score": -1.0298945903778076,
+          "fused": 0.39612700801117795,
+          "dense_rank": 11,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -1.0298945903778076
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000098",
+          "score": -1.3827900886535645,
+          "fused": 0.47380096115462716,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "fused_rank": 5,
+          "rerank": -1.3827900886535645
+        }
+      ],
+      "latency_ms": 11.65
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 583,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.94
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000070",
+    "bc1dba3471045f02:L0:000049",
+    "c8fd2b3ea47eb07f:L0:000147",
+    "ec3410ef955c5c93:L0:000116",
+    "cb96563b0747a6ba:L0:000098"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000070",
+    "bc1dba3471045f02:L0:000049",
+    "c8fd2b3ea47eb07f:L0:000147",
+    "ec3410ef955c5c93:L0:000116",
+    "cb96563b0747a6ba:L0:000098"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:28:38.780862+00:00",
+      "call_id": "15b29beb5f7c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c48ad6e1b30fd76a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6414f33fd09a4a80"
+    },
+    {
+      "ts": "2027-01-01T10:28:38.791857+00:00",
+      "call_id": "b060bfc105f7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2bc7cde875b9486f",
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "latency_ms": 0.48,
+      "server_ms": 14118.61,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6414f33fd09a4a80"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1267,
+    "generator_prompt_tokens": 1267,
+    "completion_tokens": 86,
+    "total_ms": 13.33
+  },
+  "config_hash": "0b48ba7418cf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

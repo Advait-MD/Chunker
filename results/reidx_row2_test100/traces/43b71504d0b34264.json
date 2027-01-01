@@ -1,0 +1,191 @@
+{
+  "trace_id": "43b71504d0b34264",
+  "created_at": "2026-12-28T06:55:29.914332+00:00",
+  "query": "Who was the co-founder of Apple alongside Steve Jobs who built the Apple I computer?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.86
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 16.93
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23095.71
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.92,
+      "bm25_ms": 12.57,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:000277",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "17581cb533e90c48:L0:001430",
+          "score": 0.6421964256883278,
+          "fused": 0.6421964256883278,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "17581cb533e90c48:L0:001409",
+          "score": 0.4487842192991499,
+          "fused": 0.4487842192991499,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "17581cb533e90c48:L0:000217",
+          "score": 0.40102128897164097,
+          "fused": 0.40102128897164097,
+          "dense_rank": 21,
+          "bm25_rank": 5
+        },
+        {
+          "id": "17581cb533e90c48:L0:000013",
+          "score": 0.3769616025651476,
+          "fused": 0.3769616025651476,
+          "dense_rank": 1,
+          "bm25_rank": 24
+        }
+      ],
+      "latency_ms": 16.79
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1830,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23078.73
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000277",
+    "17581cb533e90c48:L0:001430",
+    "17581cb533e90c48:L0:001409",
+    "17581cb533e90c48:L0:000217",
+    "17581cb533e90c48:L0:000013"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000277",
+    "17581cb533e90c48:L0:001430",
+    "17581cb533e90c48:L0:001409",
+    "17581cb533e90c48:L0:000217",
+    "17581cb533e90c48:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:55:29.916332+00:00",
+      "call_id": "6ee40ff2e56f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "112262226ce1ac29",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "43b71504d0b34264"
+    },
+    {
+      "ts": "2026-12-28T06:55:53.009560+00:00",
+      "call_id": "6f9cd2e57c89",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7302b2f2644f9195",
+      "prompt_tokens": 2694,
+      "completion_tokens": 62,
+      "latency_ms": 23077.68,
+      "server_ms": 23040.95,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "43b71504d0b34264"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2694,
+    "generator_prompt_tokens": 2694,
+    "completion_tokens": 62,
+    "total_ms": 23097.37
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "trace_id": "52ac20a7172f4d1b",
+  "created_at": "2026-12-28T06:09:12.262379+00:00",
+  "query": "What Cantonese slang term can mean both \"ghost man\" and to refer to Westerners?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 486.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 486.83
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12145.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 486.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 642,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11658.22
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000154",
+    "ec3410ef955c5c93:L0:000054",
+    "ec3410ef955c5c93:L0:000101",
+    "9794e842cc9565f0:L0:000018",
+    "b120b09075017d08:L0:000155"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000154",
+    "ec3410ef955c5c93:L0:000054",
+    "ec3410ef955c5c93:L0:000101",
+    "9794e842cc9565f0:L0:000018",
+    "b120b09075017d08:L0:000155"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:09:12.264478+00:00",
+      "call_id": "db51b7c154fa",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "55bd5a5028154fd1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "52ac20a7172f4d1b"
+    },
+    {
+      "ts": "2026-12-28T06:09:24.406279+00:00",
+      "call_id": "a4c7ba092d03",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3668cdb2eee3bcc4",
+      "prompt_tokens": 1243,
+      "completion_tokens": 68,
+      "latency_ms": 11656.83,
+      "server_ms": 11629.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "52ac20a7172f4d1b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1243,
+    "generator_prompt_tokens": 1243,
+    "completion_tokens": 68,
+    "total_ms": 12145.89
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

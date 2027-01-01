@@ -1,0 +1,192 @@
+{
+  "trace_id": "83a068eaf13e408b",
+  "created_at": "2027-01-01T09:58:01.391543+00:00",
+  "query": "What competition held in Kathmandu, Nepal did Julian Bolling compete in 1984?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.6
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.67
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11387.07
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.71,
+      "bm25_ms": 8.52,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "bc1dba3471045f02:L0:000042",
+          "score": 0.8379178703026156,
+          "fused": 0.8379178703026156,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000026",
+          "score": 0.8310054931867643,
+          "fused": 0.8310054931867643,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000159",
+          "score": 0.8282535879634727,
+          "fused": 0.8282535879634727,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000127",
+          "score": 0.6044355220166215,
+          "fused": 0.6044355220166215,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        },
+        {
+          "id": "634431bb1e27714f:L0:000192",
+          "score": 0.5034722072680883,
+          "fused": 0.5034722072680883,
+          "dense_rank": 22,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 12.51
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 488,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11374.35
+    }
+  },
+  "retrieved_ids": [
+    "bc1dba3471045f02:L0:000042",
+    "838c0e0106e6f015:L0:000026",
+    "838c0e0106e6f015:L0:000159",
+    "838c0e0106e6f015:L0:000127",
+    "634431bb1e27714f:L0:000192"
+  ],
+  "filtered_ids": [
+    "bc1dba3471045f02:L0:000042",
+    "838c0e0106e6f015:L0:000026",
+    "838c0e0106e6f015:L0:000159",
+    "838c0e0106e6f015:L0:000127",
+    "634431bb1e27714f:L0:000192"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:58:01.392898+00:00",
+      "call_id": "a90ff4cedc73",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "55cb3cbfcf0492e6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "83a068eaf13e408b"
+    },
+    {
+      "ts": "2027-01-01T09:58:12.777546+00:00",
+      "call_id": "0bd5b347fea5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e4778c5a2e061414",
+      "prompt_tokens": 1192,
+      "completion_tokens": 73,
+      "latency_ms": 11372.8,
+      "server_ms": 11344.63,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "83a068eaf13e408b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1192,
+    "generator_prompt_tokens": 1192,
+    "completion_tokens": 73,
+    "total_ms": 11388.38
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

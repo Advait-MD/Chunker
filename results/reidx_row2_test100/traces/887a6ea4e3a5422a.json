@@ -1,0 +1,191 @@
+{
+  "trace_id": "887a6ea4e3a5422a",
+  "created_at": "2027-01-01T10:07:07.418117+00:00",
+  "query": "Where does the director of film The Witnesses work at?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.59
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8772.35
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.34,
+      "bm25_ms": 3.84,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000107",
+          "score": 0.7213267325562276,
+          "fused": 0.7213267325562276,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000199",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000014",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000153",
+          "score": 0.6205293612748944,
+          "fused": 0.6205293612748944,
+          "dense_rank": 9,
+          "bm25_rank": 8
+        },
+        {
+          "id": "99628090500247e3:L0:000110",
+          "score": 0.5686633429107871,
+          "fused": 0.5686633429107871,
+          "dense_rank": null,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 7.47
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 431,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8764.73
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000107",
+    "317e12ccd417c0d7:L0:000199",
+    "53c7288bdcd3837a:L0:000014",
+    "b04ce6dd2d95fb80:L0:000153",
+    "99628090500247e3:L0:000110"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000107",
+    "317e12ccd417c0d7:L0:000199",
+    "53c7288bdcd3837a:L0:000014",
+    "b04ce6dd2d95fb80:L0:000153",
+    "99628090500247e3:L0:000110"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:07:07.419911+00:00",
+      "call_id": "7ad3654a3903",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a60c496bd630a79b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "887a6ea4e3a5422a"
+    },
+    {
+      "ts": "2027-01-01T10:07:16.188837+00:00",
+      "call_id": "c4c67525598b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a8dc4496529fe4b4",
+      "prompt_tokens": 1036,
+      "completion_tokens": 45,
+      "latency_ms": 8763.23,
+      "server_ms": 8742.34,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "887a6ea4e3a5422a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1036,
+    "generator_prompt_tokens": 1036,
+    "completion_tokens": 45,
+    "total_ms": 8773.74
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

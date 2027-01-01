@@ -1,0 +1,147 @@
+{
+  "trace_id": "b3d514a0aa6c42d2",
+  "created_at": "2026-12-28T06:15:16.778008+00:00",
+  "query": "What is the place of birth of Henrik Selberg's father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.23
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 46.48
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 46.6
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12197.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 46.14
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 634,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12150.29
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070",
+    "c73b757f0eb66f37:L0:000046"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070",
+    "c73b757f0eb66f37:L0:000046"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:15:16.779784+00:00",
+      "call_id": "62b2332a9464",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3d514a0aa6c42d2"
+    },
+    {
+      "ts": "2026-12-28T06:15:28.966171+00:00",
+      "call_id": "9bbf7de354c0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bab53d5d4ee268be",
+      "prompt_tokens": 1372,
+      "completion_tokens": 53,
+      "latency_ms": 12140.69,
+      "server_ms": 11995.01,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b3d514a0aa6c42d2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1372,
+    "generator_prompt_tokens": 1372,
+    "completion_tokens": 53,
+    "total_ms": 12204.64
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The place of birth of Henrik Selberg's father is not explicitly stated in the provided passages."
+      ]
+    }
+  }
+}

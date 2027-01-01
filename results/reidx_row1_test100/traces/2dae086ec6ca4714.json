@@ -1,0 +1,154 @@
+{
+  "trace_id": "2dae086ec6ca4714",
+  "created_at": "2027-01-01T09:02:41.585078+00:00",
+  "query": "Why did the author want the tasters to taste lagers?\n\nOptions:\n(A) They all sneer at lagers\n(B) It is the most common beer in the US\n(C) It is his favorite beer\n(D) It would be new to most of them\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 31.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 31.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24526.24
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 31.23
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1810,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24494.88
+    }
+  },
+  "retrieved_ids": [
+    "caca446628b62f1f:L0:000008",
+    "caca446628b62f1f:L0:000001",
+    "caca446628b62f1f:L0:000005",
+    "caca446628b62f1f:L0:000000",
+    "caca446628b62f1f:L0:000007"
+  ],
+  "filtered_ids": [
+    "caca446628b62f1f:L0:000008",
+    "caca446628b62f1f:L0:000001",
+    "caca446628b62f1f:L0:000005",
+    "caca446628b62f1f:L0:000000",
+    "caca446628b62f1f:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:02:41.586078+00:00",
+      "call_id": "a0b842af7ff6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0351ffaa08f822de",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2dae086ec6ca4714"
+    },
+    {
+      "ts": "2027-01-01T09:03:06.110754+00:00",
+      "call_id": "407f8240faea",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ffbe09eeb5e477a0",
+      "prompt_tokens": 2445,
+      "completion_tokens": 125,
+      "latency_ms": 24493.81,
+      "server_ms": 24453.79,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2dae086ec6ca4714"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2445,
+    "generator_prompt_tokens": 2445,
+    "completion_tokens": 125,
+    "total_ms": 24527.63
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "(B) It is the most common beer in the US.",
+        "The lager test came first, for two reasons.",
+        "One, lagers pose the only honest test of the ability to tell expensive from dirt-cheap beers.",
+        "Two, the ideal of public service requires lager coverage.",
+        "This is what most people drink, so new findings about lager quality could do the greatest good for the greatest number."
+      ]
+    }
+  }
+}

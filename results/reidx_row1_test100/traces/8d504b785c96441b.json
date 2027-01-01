@@ -1,0 +1,150 @@
+{
+  "trace_id": "8d504b785c96441b",
+  "created_at": "2027-01-01T08:53:13.732951+00:00",
+  "query": "Does the paper report F1-scores with and without post-processing for the second task?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 166.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 166.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16325.99
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 166.2
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1062,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16159.34
+    }
+  },
+  "retrieved_ids": [
+    "fcd108e81c92d0a3:L0:000016",
+    "fcd108e81c92d0a3:L0:000014",
+    "fcd108e81c92d0a3:L0:000017",
+    "fcd108e81c92d0a3:L0:000018",
+    "fcd108e81c92d0a3:L0:000002"
+  ],
+  "filtered_ids": [
+    "fcd108e81c92d0a3:L0:000016",
+    "fcd108e81c92d0a3:L0:000014",
+    "fcd108e81c92d0a3:L0:000017",
+    "fcd108e81c92d0a3:L0:000018",
+    "fcd108e81c92d0a3:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:53:13.736293+00:00",
+      "call_id": "2d4ade0d1d1a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d87971304985d165",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d504b785c96441b"
+    },
+    {
+      "ts": "2027-01-01T08:53:30.058260+00:00",
+      "call_id": "774c25453967",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "92c3d4aa0de1ee49",
+      "prompt_tokens": 1648,
+      "completion_tokens": 94,
+      "latency_ms": 16158.22,
+      "server_ms": 16135.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8d504b785c96441b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1648,
+    "generator_prompt_tokens": 1648,
+    "completion_tokens": 94,
+    "total_ms": 16326.62
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, the paper does not report F1-scores with and without post-processing for the second task."
+      ]
+    }
+  }
+}

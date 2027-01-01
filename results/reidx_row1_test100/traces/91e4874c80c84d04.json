@@ -1,0 +1,147 @@
+{
+  "trace_id": "91e4874c80c84d04",
+  "created_at": "2027-01-01T07:53:14.279649+00:00",
+  "query": "What sports team included both of the brothers Case McCoy and Colt McCoy during different years?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 53.41
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 53.44
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13684.42
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 53.34
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 621,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13630.95
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000125",
+    "cc2399aca11eb631:L0:000124",
+    "cb96563b0747a6ba:L0:000025",
+    "9794e842cc9565f0:L0:000004",
+    "ec3410ef955c5c93:L0:000142"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000125",
+    "cc2399aca11eb631:L0:000124",
+    "cb96563b0747a6ba:L0:000025",
+    "9794e842cc9565f0:L0:000004",
+    "ec3410ef955c5c93:L0:000142"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:53:14.281649+00:00",
+      "call_id": "b4ba5c2ca661",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9868e3cf52787dfe",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "91e4874c80c84d04"
+    },
+    {
+      "ts": "2027-01-01T07:53:27.963409+00:00",
+      "call_id": "26db2503cd1c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1b28f52be9bd7f33",
+      "prompt_tokens": 1259,
+      "completion_tokens": 103,
+      "latency_ms": 13630.18,
+      "server_ms": 13612.58,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "91e4874c80c84d04"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1259,
+    "generator_prompt_tokens": 1259,
+    "completion_tokens": 103,
+    "total_ms": 13685.12
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

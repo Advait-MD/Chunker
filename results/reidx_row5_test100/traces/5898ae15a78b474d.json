@@ -1,0 +1,246 @@
+{
+  "trace_id": "5898ae15a78b474d",
+  "created_at": "2027-01-01T07:17:48.278299+00:00",
+  "query": "Are Guancangping Railway Station and Yangquan North Railway Station both located in the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 524.21
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 524.52
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 526.52
+    },
+    {
+      "state": "DONE",
+      "t_ms": 527.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.07,
+      "bm25_ms": 3.22,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 3,
+        "latency_ms": 516.26
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000114",
+          "score": 9.924630165100098,
+          "fused": 0.9127302236918662,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 9.924630165100098
+        },
+        {
+          "id": "abe982d210232c3f:L0:000116",
+          "score": 8.191874504089355,
+          "fused": 0.9776451844010308,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.191874504089355
+        },
+        {
+          "id": "99628090500247e3:L0:000067",
+          "score": -5.837611198425293,
+          "fused": 0.7462264305314995,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 3,
+          "rerank": -5.837611198425293
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000109",
+          "score": -7.319354057312012,
+          "fused": 0.7217663062397902,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -7.319354057312012
+        },
+        {
+          "id": "99628090500247e3:L0:000160",
+          "score": -7.386153221130371,
+          "fused": 0.7440651779323679,
+          "dense_rank": 4,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -7.386153221130371
+        }
+      ],
+      "latency_ms": 524.16
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 140,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000067",
+        "53c7288bdcd3837a:L0:000109",
+        "99628090500247e3:L0:000160"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 2,
+      "sentences_kept": null,
+      "n_out": 2,
+      "tokens_out": 59,
+      "ms": 0.2,
+      "latency_ms": 0.25
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.924630165100098,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.97
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1.26
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000114",
+    "abe982d210232c3f:L0:000116",
+    "99628090500247e3:L0:000067",
+    "53c7288bdcd3837a:L0:000109",
+    "99628090500247e3:L0:000160"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000114",
+    "abe982d210232c3f:L0:000116"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:17:48.279299+00:00",
+      "call_id": "4b78bb70f174",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f2677babb2d374a4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5898ae15a78b474d"
+    },
+    {
+      "ts": "2027-01-01T07:17:48.803890+00:00",
+      "call_id": "c22ca98f869a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7e1558dc79dfafd0",
+      "prompt_tokens": 496,
+      "completion_tokens": 66,
+      "latency_ms": 1.14,
+      "server_ms": 7658.83,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5898ae15a78b474d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 496,
+    "generator_prompt_tokens": 496,
+    "completion_tokens": 66,
+    "total_ms": 529.26
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

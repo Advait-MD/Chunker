@@ -1,0 +1,191 @@
+{
+  "trace_id": "4f331e59cb1c429a",
+  "created_at": "2027-01-01T09:10:04.661918+00:00",
+  "query": "Johnny Mathis: Wonderful Wonderful aired at what luxury hotel, casino and spa resort located in Atlantic City, New Jersey?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12493.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.48,
+      "bm25_ms": 10.08,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000149",
+          "score": 0.9405316999765986,
+          "fused": 0.9405316999765986,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000167",
+          "score": 0.9027183702996449,
+          "fused": 0.9027183702996449,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000088",
+          "score": 0.8336938410864179,
+          "fused": 0.8336938410864179,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000117",
+          "score": 0.8168542288294514,
+          "fused": 0.8168542288294514,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "634431bb1e27714f:L0:000088",
+          "score": 0.7774608304197717,
+          "fused": 0.7774608304197717,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 12.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 535,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12480.62
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000149",
+    "cb96563b0747a6ba:L0:000167",
+    "ba3cd068cf9ac2e4:L0:000088",
+    "bc1dba3471045f02:L0:000117",
+    "634431bb1e27714f:L0:000088"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000149",
+    "cb96563b0747a6ba:L0:000167",
+    "ba3cd068cf9ac2e4:L0:000088",
+    "bc1dba3471045f02:L0:000117",
+    "634431bb1e27714f:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:10:04.662918+00:00",
+      "call_id": "5a487a651e72",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9c73e43c6187617",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4f331e59cb1c429a"
+    },
+    {
+      "ts": "2027-01-01T09:10:17.154283+00:00",
+      "call_id": "1c6dff82fa83",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4174585b6c6e7f4f",
+      "prompt_tokens": 1137,
+      "completion_tokens": 60,
+      "latency_ms": 12479.45,
+      "server_ms": 12428.4,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4f331e59cb1c429a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1137,
+    "generator_prompt_tokens": 1137,
+    "completion_tokens": 60,
+    "total_ms": 12495.47
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

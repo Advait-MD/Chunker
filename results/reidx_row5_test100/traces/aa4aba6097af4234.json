@@ -1,0 +1,333 @@
+{
+  "trace_id": "aa4aba6097af4234",
+  "created_at": "2027-01-01T07:14:09.344725+00:00",
+  "query": "Which film whose director is younger, Return Of The Hero or Home In Indiana?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 930.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1117.53
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1119.29
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 1120.36
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1122.6
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 1122.6
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1122.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.52,
+      "bm25_ms": 6.9,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 3,
+        "latency_ms": 914.97
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000116",
+          "score": 8.785218238830566,
+          "fused": 0.941241053144263,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.785218238830566
+        },
+        {
+          "id": "0eac870d43736f51:L0:000168",
+          "score": 6.904687881469727,
+          "fused": 0.9996356673107416,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.904687881469727
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -6.223304748535156,
+          "fused": 0.1016610894975349,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -6.223304748535156
+        },
+        {
+          "id": "abe982d210232c3f:L0:000187",
+          "score": -7.150237083435059,
+          "fused": 0.13285830509689964,
+          "dense_rank": null,
+          "bm25_rank": 16,
+          "fused_rank": 18,
+          "rerank": -7.150237083435059
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000085",
+          "score": -7.263304233551025,
+          "fused": 0.1922864102847413,
+          "dense_rank": null,
+          "bm25_rank": 12,
+          "fused_rank": 14,
+          "rerank": -7.263304233551025
+        }
+      ],
+      "latency_ms": 929.99
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 498,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000176",
+        "abe982d210232c3f:L0:000187",
+        "317e12ccd417c0d7:L0:000085"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 5,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 87,
+      "ms": 187.3,
+      "latency_ms": 187.34
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.785218238830566,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.73
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 3.32
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000116",
+    "0eac870d43736f51:L0:000168",
+    "4a757779abfb4ba1:L0:000176",
+    "abe982d210232c3f:L0:000187",
+    "317e12ccd417c0d7:L0:000085"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000116",
+    "0eac870d43736f51:L0:000168"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:14:09.346726+00:00",
+      "call_id": "1cfd9144fc7f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cfbeb3d232ee5f61",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "aa4aba6097af4234"
+    },
+    {
+      "ts": "2027-01-01T07:14:10.276899+00:00",
+      "call_id": "d5010afaa164",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cfbeb3d232ee5f61",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "aa4aba6097af4234"
+    },
+    {
+      "ts": "2027-01-01T07:14:10.461574+00:00",
+      "call_id": "4bf50b38890e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ba4bf2ce6a6abd30",
+      "n_inputs": 4,
+      "n_computed": 4,
+      "prompt_tokens": 113,
+      "completion_tokens": 0,
+      "latency_ms": 180.31,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "aa4aba6097af4234"
+    },
+    {
+      "ts": "2027-01-01T07:14:10.463582+00:00",
+      "call_id": "3cae1a807de2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "15ce70c17ccc23c0",
+      "prompt_tokens": 529,
+      "completion_tokens": 99,
+      "latency_ms": 1.08,
+      "server_ms": 11511.53,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "aa4aba6097af4234"
+    },
+    {
+      "ts": "2027-01-01T07:14:10.465916+00:00",
+      "call_id": "e3503b0d09b3",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0eda67820331ebc7",
+      "prompt_tokens": 631,
+      "completion_tokens": 98,
+      "latency_ms": 0.72,
+      "server_ms": 10630.1,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "aa4aba6097af4234"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1160,
+    "generator_prompt_tokens": 529,
+    "completion_tokens": 197,
+    "total_ms": 1123.81
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Return of the Hero is directed by a younger director."
+      ]
+    }
+  }
+}

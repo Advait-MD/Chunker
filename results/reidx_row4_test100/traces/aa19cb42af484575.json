@@ -1,0 +1,209 @@
+{
+  "trace_id": "aa19cb42af484575",
+  "created_at": "2027-01-01T10:59:44.324040+00:00",
+  "query": "Do they compare their proposed domain adaptation methods to some existing methods?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.74
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.81
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22.65
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.13,
+      "bm25_ms": 15.53,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 12
+      },
+      "n_fused": 17,
+      "rerank": {
+        "n": 17,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "d297c551895c3182:L0:000012",
+          "score": -2.8238272666931152,
+          "fused": 0.8635682282998413,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -2.8238272666931152
+        },
+        {
+          "id": "d297c551895c3182:L0:000003",
+          "score": -3.0802290439605713,
+          "fused": 0.8425534424047154,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -3.0802290439605713
+        },
+        {
+          "id": "d297c551895c3182:L0:000002",
+          "score": -3.2172679901123047,
+          "fused": 0.7923251548452582,
+          "dense_rank": 4,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.2172679901123047
+        },
+        {
+          "id": "d297c551895c3182:L0:000014",
+          "score": -3.7696316242218018,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.7696316242218018
+        },
+        {
+          "id": "d297c551895c3182:L0:000007",
+          "score": -4.566382884979248,
+          "fused": 0.429252344622879,
+          "dense_rank": 8,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -4.566382884979248
+        }
+      ],
+      "latency_ms": 20.67
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1432,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.81
+    }
+  },
+  "retrieved_ids": [
+    "d297c551895c3182:L0:000012",
+    "d297c551895c3182:L0:000003",
+    "d297c551895c3182:L0:000002",
+    "d297c551895c3182:L0:000014",
+    "d297c551895c3182:L0:000007"
+  ],
+  "filtered_ids": [
+    "d297c551895c3182:L0:000012",
+    "d297c551895c3182:L0:000003",
+    "d297c551895c3182:L0:000002",
+    "d297c551895c3182:L0:000014",
+    "d297c551895c3182:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:59:44.325040+00:00",
+      "call_id": "05377748ae27",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8f8a39af091400db",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "aa19cb42af484575"
+    },
+    {
+      "ts": "2027-01-01T10:59:44.345798+00:00",
+      "call_id": "f61fb44e0136",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "07c5142b38d694d0",
+      "prompt_tokens": 2110,
+      "completion_tokens": 99,
+      "latency_ms": 0.66,
+      "server_ms": 22581.78,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "aa19cb42af484575"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2110,
+    "generator_prompt_tokens": 2110,
+    "completion_tokens": 99,
+    "total_ms": 24.23
+  },
+  "config_hash": "a9d953bb2573",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Yes, they compare their proposed domain adaptation methods to some existing methods."
+      ]
+    }
+  }
+}

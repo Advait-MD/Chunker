@@ -1,0 +1,191 @@
+{
+  "trace_id": "cc1f7fe4743c4e5f",
+  "created_at": "2027-01-01T09:27:14.412671+00:00",
+  "query": "Where is the casino that Summer Nights takes place in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.69
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.75
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10616.31
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.49,
+      "bm25_ms": 4.88,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "90976421f3f2bea2:L0:000020",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "b120b09075017d08:L0:000047",
+          "score": 0.4917673109457067,
+          "fused": 0.4917673109457067,
+          "dense_rank": 25,
+          "bm25_rank": 3
+        },
+        {
+          "id": "b120b09075017d08:L0:000183",
+          "score": 0.4586172578382318,
+          "fused": 0.4586172578382318,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000167",
+          "score": 0.4275910911911299,
+          "fused": 0.4275910911911299,
+          "dense_rank": 3,
+          "bm25_rank": 21
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000018",
+          "score": 0.4062927674480811,
+          "fused": 0.4062927674480811,
+          "dense_rank": 2,
+          "bm25_rank": 24
+        }
+      ],
+      "latency_ms": 8.62
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 413,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10607.52
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000020",
+    "b120b09075017d08:L0:000047",
+    "b120b09075017d08:L0:000183",
+    "cb96563b0747a6ba:L0:000167",
+    "c8fd2b3ea47eb07f:L0:000018"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000020",
+    "b120b09075017d08:L0:000047",
+    "b120b09075017d08:L0:000183",
+    "cb96563b0747a6ba:L0:000167",
+    "c8fd2b3ea47eb07f:L0:000018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:27:14.414951+00:00",
+      "call_id": "05e54651403a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2cf0d547c8fd27a2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cc1f7fe4743c4e5f"
+    },
+    {
+      "ts": "2027-01-01T09:27:25.028021+00:00",
+      "call_id": "f0444cc17bf1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f308af9d46da048e",
+      "prompt_tokens": 1029,
+      "completion_tokens": 69,
+      "latency_ms": 10606.63,
+      "server_ms": 10577.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cc1f7fe4743c4e5f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1029,
+    "generator_prompt_tokens": 1029,
+    "completion_tokens": 69,
+    "total_ms": 10617.51
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

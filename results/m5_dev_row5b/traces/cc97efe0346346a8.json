@@ -1,0 +1,247 @@
+{
+  "trace_id": "cc97efe0346346a8",
+  "created_at": "2026-12-09T03:41:49.136994+00:00",
+  "query": "What was the percentage that the Dow Jones fell when the US had the highest unemployment rate?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.03
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 42.75
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14191.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14637.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.29,
+      "bm25_ms": 5.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "5a1a5bbda9db013e:L0:000163",
+          "score": 0.5586168169975281,
+          "fused": 0.6360511748173421,
+          "dense_rank": 10,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": 0.5586168169975281
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000144",
+          "score": 0.5489159226417542,
+          "fused": 0.8614248955776604,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.5489159226417542
+        },
+        {
+          "id": "a168352d83e925b5:L0:000123",
+          "score": 0.17882099747657776,
+          "fused": 0.8245456161388881,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": 0.17882099747657776
+        },
+        {
+          "id": "15abb5e49dced915:L0:000138",
+          "score": -0.003586871549487114,
+          "fused": 0.683321341695559,
+          "dense_rank": 8,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -0.003586871549487114
+        },
+        {
+          "id": "dd498e0082847164:L0:000130",
+          "score": -1.4287241697311401,
+          "fused": 0.76327236203515,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "fused_rank": 6,
+          "rerank": -1.4287241697311401
+        }
+      ],
+      "latency_ms": 9.0
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 759,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 29,
+      "sentences_kept": 28,
+      "n_out": 5,
+      "tokens_out": 731,
+      "ms": 33.6,
+      "latency_ms": 33.65
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.5586168169975281,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14148.25
+    },
+    "verify": {
+      "action": "flag",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 446.25
+    }
+  },
+  "retrieved_ids": [
+    "5a1a5bbda9db013e:L0:000163",
+    "e182527d2b1ecac3:L0:000144",
+    "a168352d83e925b5:L0:000123",
+    "15abb5e49dced915:L0:000138",
+    "dd498e0082847164:L0:000130"
+  ],
+  "filtered_ids": [
+    "5a1a5bbda9db013e:L0:000163",
+    "e182527d2b1ecac3:L0:000144",
+    "a168352d83e925b5:L0:000123",
+    "15abb5e49dced915:L0:000138",
+    "dd498e0082847164:L0:000130"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T03:41:49.137995+00:00",
+      "call_id": "dca9cfbbf8d8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "db01ab6b73306392",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cc97efe0346346a8"
+    },
+    {
+      "ts": "2026-12-09T03:41:49.147215+00:00",
+      "call_id": "09053ed1079a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "db01ab6b73306392",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cc97efe0346346a8"
+    },
+    {
+      "ts": "2026-12-09T03:41:49.176875+00:00",
+      "call_id": "a53e499b1944",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b4db62f57715bc4b",
+      "n_inputs": 29,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cc97efe0346346a8"
+    },
+    {
+      "ts": "2026-12-09T03:42:03.327161+00:00",
+      "call_id": "67a48c135c9d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d06180d26d12f8e5",
+      "prompt_tokens": 1367,
+      "completion_tokens": 97,
+      "latency_ms": 14147.54,
+      "server_ms": 14124.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cc97efe0346346a8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1367,
+    "generator_prompt_tokens": 1367,
+    "completion_tokens": 97,
+    "total_ms": 14638.47
+  },
+  "config_hash": "f1e33b39eba1",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

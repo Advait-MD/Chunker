@@ -1,0 +1,191 @@
+{
+  "trace_id": "78eaa33095564435",
+  "created_at": "2026-12-28T06:51:56.717223+00:00",
+  "query": "Who is the paternal grandfather of Diarmait Ua Briain?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.19
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.3
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9448.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.45,
+      "bm25_ms": 4.37,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 35
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000176",
+          "score": 0.8908936113914099,
+          "fused": 0.8908936113914099,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000193",
+          "score": 0.8848632560038729,
+          "fused": 0.8848632560038729,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000187",
+          "score": 0.3483620936894755,
+          "fused": 0.3483620936894755,
+          "dense_rank": 13,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000190",
+          "score": 0.23967497855628234,
+          "fused": 0.23967497855628234,
+          "dense_rank": 3,
+          "bm25_rank": 15
+        },
+        {
+          "id": "43d5059060d4defa:L0:000021",
+          "score": 0.22595945688009625,
+          "fused": 0.22595945688009625,
+          "dense_rank": 7,
+          "bm25_rank": 9
+        }
+      ],
+      "latency_ms": 8.12
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 350,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9440.57
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000176",
+    "c73b757f0eb66f37:L0:000193",
+    "317e12ccd417c0d7:L0:000187",
+    "6af2db6cb86d77e2:L0:000190",
+    "43d5059060d4defa:L0:000021"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000176",
+    "c73b757f0eb66f37:L0:000193",
+    "317e12ccd417c0d7:L0:000187",
+    "6af2db6cb86d77e2:L0:000190",
+    "43d5059060d4defa:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:51:56.719221+00:00",
+      "call_id": "26c6b3130231",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "dfd734f7f735a986",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "78eaa33095564435"
+    },
+    {
+      "ts": "2026-12-28T06:52:06.165046+00:00",
+      "call_id": "85134c0667a6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eadcba65aebf4e30",
+      "prompt_tokens": 1017,
+      "completion_tokens": 53,
+      "latency_ms": 9439.46,
+      "server_ms": 9392.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "78eaa33095564435"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1017,
+    "generator_prompt_tokens": 1017,
+    "completion_tokens": 53,
+    "total_ms": 9450.5
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The paternal grandfather of Diarmait Ua Briain is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

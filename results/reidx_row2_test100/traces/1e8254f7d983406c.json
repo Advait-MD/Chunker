@@ -1,0 +1,192 @@
+{
+  "trace_id": "1e8254f7d983406c",
+  "created_at": "2027-01-01T09:49:42.484264+00:00",
+  "query": "What is strange about how the titanium company operates?\n\nOptions:\n(A) The workers are richer than management. \n(B) The company is owned and operated by the government. \n(C) The company is owned by the union leader. \n(D) The company is owned by the workers and management has little control. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.15
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.18
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19101.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.51,
+      "bm25_ms": 11.48,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 21
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "04343b75bb276c99:L0:000017",
+          "score": 0.9011156548765525,
+          "fused": 0.9011156548765525,
+          "dense_rank": 8,
+          "bm25_rank": 1
+        },
+        {
+          "id": "04343b75bb276c99:L0:000005",
+          "score": 0.8351887974510472,
+          "fused": 0.8351887974510472,
+          "dense_rank": 7,
+          "bm25_rank": 2
+        },
+        {
+          "id": "04343b75bb276c99:L0:000003",
+          "score": 0.8270389484235108,
+          "fused": 0.8270389484235108,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "04343b75bb276c99:L0:000013",
+          "score": 0.7292752555602658,
+          "fused": 0.7292752555602658,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "04343b75bb276c99:L0:000018",
+          "score": 0.7132989664265997,
+          "fused": 0.7132989664265997,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 13.11
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1952,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19088.71
+    }
+  },
+  "retrieved_ids": [
+    "04343b75bb276c99:L0:000017",
+    "04343b75bb276c99:L0:000005",
+    "04343b75bb276c99:L0:000003",
+    "04343b75bb276c99:L0:000013",
+    "04343b75bb276c99:L0:000018"
+  ],
+  "filtered_ids": [
+    "04343b75bb276c99:L0:000017",
+    "04343b75bb276c99:L0:000005",
+    "04343b75bb276c99:L0:000003",
+    "04343b75bb276c99:L0:000013",
+    "04343b75bb276c99:L0:000018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:49:42.485248+00:00",
+      "call_id": "bdd4811c8baa",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3682908b28f5d984",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1e8254f7d983406c"
+    },
+    {
+      "ts": "2027-01-01T09:50:01.585612+00:00",
+      "call_id": "125544b44e12",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "72f4b336595e4ca7",
+      "prompt_tokens": 2586,
+      "completion_tokens": 57,
+      "latency_ms": 19088.1,
+      "server_ms": 19062.68,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1e8254f7d983406c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2586,
+    "generator_prompt_tokens": 2586,
+    "completion_tokens": 57,
+    "total_ms": 19102.77
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

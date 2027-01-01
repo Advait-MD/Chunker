@@ -1,0 +1,192 @@
+{
+  "trace_id": "a7fb701473f94b97",
+  "created_at": "2027-01-01T09:16:07.352056+00:00",
+  "query": "Who led the movement against communism, in the country where, along with the nation that Ágnes Konkoly is from, many expelled French Jews relocated to?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.26
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.29
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11539.39
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.25,
+      "bm25_ms": 10.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f3503d3d186f0f90:L0:000114",
+          "score": 0.8064313598635504,
+          "fused": 0.8064313598635504,
+          "dense_rank": 16,
+          "bm25_rank": 1
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000013",
+          "score": 0.4916716053872433,
+          "fused": 0.4916716053872433,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000077",
+          "score": 0.3945267319569424,
+          "fused": 0.3945267319569424,
+          "dense_rank": 1,
+          "bm25_rank": 21
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000183",
+          "score": 0.3807997773232017,
+          "fused": 0.3807997773232017,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000006",
+          "score": 0.29238727682485954,
+          "fused": 0.29238727682485954,
+          "dense_rank": null,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 13.21
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 582,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11526.05
+    }
+  },
+  "retrieved_ids": [
+    "f3503d3d186f0f90:L0:000114",
+    "66f5caec1369ebaf:L0:000013",
+    "cc1bdb3bf430bd0d:L0:000077",
+    "ad4ace752e719bab:L0:000183",
+    "dbcbda865eee9c7b:L0:000006"
+  ],
+  "filtered_ids": [
+    "f3503d3d186f0f90:L0:000114",
+    "66f5caec1369ebaf:L0:000013",
+    "cc1bdb3bf430bd0d:L0:000077",
+    "ad4ace752e719bab:L0:000183",
+    "dbcbda865eee9c7b:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:16:07.353072+00:00",
+      "call_id": "ae5af68ab7e8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a47d3a9c6023e117",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a7fb701473f94b97"
+    },
+    {
+      "ts": "2027-01-01T09:16:18.890557+00:00",
+      "call_id": "bd8c2b18641c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a66fafb9b492d21b",
+      "prompt_tokens": 1233,
+      "completion_tokens": 67,
+      "latency_ms": 11525.15,
+      "server_ms": 11498.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a7fb701473f94b97"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1233,
+    "generator_prompt_tokens": 1233,
+    "completion_tokens": 67,
+    "total_ms": 11540.7
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

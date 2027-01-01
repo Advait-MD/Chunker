@@ -1,0 +1,191 @@
+{
+  "trace_id": "a03b518298984492",
+  "created_at": "2027-01-01T09:39:57.226854+00:00",
+  "query": "In the movie A League of their Own, who played the husband of the person who also played Thelma in the movie Thelma and Louise?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 22.02
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 23.81
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.34,
+      "bm25_ms": 17.99,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000015",
+          "score": 0.8988121807270743,
+          "fused": 0.8988121807270743,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000039",
+          "score": 0.3346402200206318,
+          "fused": 0.3346402200206318,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000188",
+          "score": 0.3324636148995051,
+          "fused": 0.3324636148995051,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000002",
+          "score": 0.321850392545418,
+          "fused": 0.321850392545418,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000078",
+          "score": 0.3092834615174106,
+          "fused": 0.3092834615174106,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 21.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 509,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.76
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000015",
+    "f3503d3d186f0f90:L0:000039",
+    "6683bfc7dec06e2a:L0:000188",
+    "ad4ace752e719bab:L0:000002",
+    "4b634e52029ddab4:L0:000078"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000015",
+    "f3503d3d186f0f90:L0:000039",
+    "6683bfc7dec06e2a:L0:000188",
+    "ad4ace752e719bab:L0:000002",
+    "4b634e52029ddab4:L0:000078"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:39:57.227855+00:00",
+      "call_id": "4d66d14ef381",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "784e46b77c61cfdc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a03b518298984492"
+    },
+    {
+      "ts": "2027-01-01T09:39:57.249796+00:00",
+      "call_id": "643d45048f09",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "59207b2c3919d5f0",
+      "prompt_tokens": 1128,
+      "completion_tokens": 45,
+      "latency_ms": 0.87,
+      "server_ms": 10220.53,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a03b518298984492"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1128,
+    "generator_prompt_tokens": 1128,
+    "completion_tokens": 45,
+    "total_ms": 25.14
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

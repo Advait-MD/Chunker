@@ -1,0 +1,195 @@
+{
+  "trace_id": "610349a5724b4333",
+  "created_at": "2027-01-01T09:39:41.951744+00:00",
+  "query": "When did Burma change its name to the country that is the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 24.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 24.93
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 15228.1
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.53,
+      "bm25_ms": 20.94,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "dd498e0082847164:L0:000048",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000125",
+          "score": 0.579458693900457,
+          "fused": 0.579458693900457,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000111",
+          "score": 0.5706743785451704,
+          "fused": 0.5706743785451704,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000068",
+          "score": 0.44236685175559715,
+          "fused": 0.44236685175559715,
+          "dense_rank": 38,
+          "bm25_rank": 4
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000095",
+          "score": 0.4091922570061864,
+          "fused": 0.4091922570061864,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 24.78
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 411,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15203.14
+    }
+  },
+  "retrieved_ids": [
+    "dd498e0082847164:L0:000048",
+    "8679484d23bfd3a0:L0:000125",
+    "cc1bdb3bf430bd0d:L0:000111",
+    "ce57fdde2baaba9c:L0:000068",
+    "178c7e3e6ef6ae87:L0:000095"
+  ],
+  "filtered_ids": [
+    "dd498e0082847164:L0:000048",
+    "8679484d23bfd3a0:L0:000125",
+    "cc1bdb3bf430bd0d:L0:000111",
+    "ce57fdde2baaba9c:L0:000068",
+    "178c7e3e6ef6ae87:L0:000095"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:39:41.953085+00:00",
+      "call_id": "cf4add6dd33c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a83777ffb68a5b21",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "610349a5724b4333"
+    },
+    {
+      "ts": "2027-01-01T09:39:57.179156+00:00",
+      "call_id": "07d8f14bfe60",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "efa3e62e94701626",
+      "prompt_tokens": 1008,
+      "completion_tokens": 123,
+      "latency_ms": 15202.13,
+      "server_ms": 15180.53,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "610349a5724b4333"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1008,
+    "generator_prompt_tokens": 1008,
+    "completion_tokens": 123,
+    "total_ms": 15229.37
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The natural boundary between Japan, which hosted the 2016 FIFA Club World Cup, and the country where A Don is located (Canada) is the Pacific Ocean."
+      ]
+    }
+  }
+}

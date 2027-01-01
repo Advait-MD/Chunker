@@ -1,0 +1,150 @@
+{
+  "trace_id": "a1a5d230eb654641",
+  "created_at": "2027-01-01T08:00:38.417097+00:00",
+  "query": "Which film has the director died earlier, Crime Against Joe or Vagabonderne På Bakkegården?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.03
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.09
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14502.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 74.93
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 483,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14427.27
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000088",
+    "6af2db6cb86d77e2:L0:000109",
+    "317e12ccd417c0d7:L0:000053",
+    "317e12ccd417c0d7:L0:000087",
+    "0eac870d43736f51:L0:000010"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000088",
+    "6af2db6cb86d77e2:L0:000109",
+    "317e12ccd417c0d7:L0:000053",
+    "317e12ccd417c0d7:L0:000087",
+    "0eac870d43736f51:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:00:38.419094+00:00",
+      "call_id": "b92563e484c2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "520d2f953ae8cf8b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a1a5d230eb654641"
+    },
+    {
+      "ts": "2027-01-01T08:00:52.918802+00:00",
+      "call_id": "e1810921845f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1c01481eedb5b301",
+      "prompt_tokens": 1188,
+      "completion_tokens": 102,
+      "latency_ms": 14426.21,
+      "server_ms": 14402.06,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a1a5d230eb654641"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1188,
+    "generator_prompt_tokens": 1188,
+    "completion_tokens": 102,
+    "total_ms": 14504.18
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Crime Against Joe was directed by Lee Sholem, who is not mentioned to have died earlier than the director of Vagabonderne På Bakkegården, Robert Saaskin."
+      ]
+    }
+  }
+}

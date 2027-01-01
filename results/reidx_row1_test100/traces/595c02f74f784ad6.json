@@ -1,0 +1,147 @@
+{
+  "trace_id": "595c02f74f784ad6",
+  "created_at": "2027-01-01T08:41:32.360809+00:00",
+  "query": "Where was the place of death of the composer of song Hail, Hail, The Gang'S All Here?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.15
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 16362.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 35.06
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1398,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16326.89
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000102",
+    "b04ce6dd2d95fb80:L0:000062",
+    "0eac870d43736f51:L0:000111",
+    "c73b757f0eb66f37:L0:000061",
+    "460e441179bec402:L0:000052"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000102",
+    "b04ce6dd2d95fb80:L0:000062",
+    "0eac870d43736f51:L0:000111",
+    "c73b757f0eb66f37:L0:000061",
+    "460e441179bec402:L0:000052"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:41:32.362236+00:00",
+      "call_id": "e6d0ac8719be",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "332011b27b0375a0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "595c02f74f784ad6"
+    },
+    {
+      "ts": "2027-01-01T08:41:48.721980+00:00",
+      "call_id": "4a5973c863c1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "567d85f1a9280814",
+      "prompt_tokens": 2117,
+      "completion_tokens": 68,
+      "latency_ms": 16325.73,
+      "server_ms": 16302.45,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "595c02f74f784ad6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2117,
+    "generator_prompt_tokens": 2117,
+    "completion_tokens": 68,
+    "total_ms": 16362.65
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The composer of the song 'Hail, Hail, The Gang's All Here', Arthur Sullivan, did not have his place of death mentioned in the provided passages."
+      ]
+    }
+  }
+}

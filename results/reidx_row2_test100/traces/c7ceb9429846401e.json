@@ -1,0 +1,196 @@
+{
+  "trace_id": "c7ceb9429846401e",
+  "created_at": "2027-01-01T09:30:54.828044+00:00",
+  "query": "Are the directors of both films Captain Calamity (Film) and Heaven Only Knows (Film) from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12415.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.89,
+      "bm25_ms": 3.79,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000067",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000127",
+          "score": 0.6501913706047653,
+          "fused": 0.6501913706047653,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000137",
+          "score": 0.23703255370074763,
+          "fused": 0.23703255370074763,
+          "dense_rank": 22,
+          "bm25_rank": 5
+        },
+        {
+          "id": "abe982d210232c3f:L0:000033",
+          "score": 0.22666532737718076,
+          "fused": 0.22666532737718076,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000157",
+          "score": 0.21754495696235507,
+          "fused": 0.21754495696235507,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 5.81
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 415,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12409.84
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000067",
+    "4a757779abfb4ba1:L0:000127",
+    "317e12ccd417c0d7:L0:000137",
+    "abe982d210232c3f:L0:000033",
+    "53c7288bdcd3837a:L0:000157"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000067",
+    "4a757779abfb4ba1:L0:000127",
+    "317e12ccd417c0d7:L0:000137",
+    "abe982d210232c3f:L0:000033",
+    "53c7288bdcd3837a:L0:000157"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:30:54.829047+00:00",
+      "call_id": "d2a9f0a7b959",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b316cfae54e69d28",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c7ceb9429846401e"
+    },
+    {
+      "ts": "2027-01-01T09:31:07.243293+00:00",
+      "call_id": "a66b3d97e0a4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4e77068e609ad19c",
+      "prompt_tokens": 1039,
+      "completion_tokens": 105,
+      "latency_ms": 12409.23,
+      "server_ms": 12377.25,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c7ceb9429846401e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1039,
+    "generator_prompt_tokens": 1039,
+    "completion_tokens": 105,
+    "total_ms": 12416.3
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "No, the directors of both films are not from the same country.",
+        "Captain Calamity (film) was directed by John Reinhardt, who is not specified as being from any particular country, while Heaven Only Knows (film) was directed by Albert S.",
+        "Rogell, who is also not specified as being from any particular country."
+      ]
+    }
+  }
+}

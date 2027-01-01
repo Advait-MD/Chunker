@@ -1,0 +1,153 @@
+{
+  "trace_id": "7675ca0655b34730",
+  "created_at": "2026-12-28T05:45:15.376113+00:00",
+  "query": "Does the query-bag matching model use a neural network?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.1
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16692.81
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 35.05
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1093,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16657.65
+    }
+  },
+  "retrieved_ids": [
+    "e224741dbc7dbcc7:L0:000003",
+    "e224741dbc7dbcc7:L0:000004",
+    "e224741dbc7dbcc7:L0:000015",
+    "e224741dbc7dbcc7:L0:000012",
+    "e224741dbc7dbcc7:L0:000005"
+  ],
+  "filtered_ids": [
+    "e224741dbc7dbcc7:L0:000003",
+    "e224741dbc7dbcc7:L0:000004",
+    "e224741dbc7dbcc7:L0:000015",
+    "e224741dbc7dbcc7:L0:000012",
+    "e224741dbc7dbcc7:L0:000005"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:45:15.377196+00:00",
+      "call_id": "fd7a8f447551",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0016eb0cebc51b9b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7675ca0655b34730"
+    },
+    {
+      "ts": "2026-12-28T05:45:32.068515+00:00",
+      "call_id": "b4a0024d3293",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ef3dc032b6386d55",
+      "prompt_tokens": 1640,
+      "completion_tokens": 92,
+      "latency_ms": 16656.8,
+      "server_ms": 16624.63,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7675ca0655b34730"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1640,
+    "generator_prompt_tokens": 1640,
+    "completion_tokens": 92,
+    "total_ms": 16693.44
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "Yes, the query-bag matching model uses a neural network.",
+        "Specifically, it employs a hybrid CNN (hCNN) model to obtain the Q-Q matching representation and an MLP (Multi-Layer Perceptron) to predict the matching score."
+      ]
+    }
+  }
+}

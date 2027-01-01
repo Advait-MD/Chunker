@@ -1,0 +1,229 @@
+{
+  "trace_id": "0f83e553dee9474b",
+  "created_at": "2026-12-09T06:58:24.048362+00:00",
+  "query": "What other county does the county where Imperial is located share a border with?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.63
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 136.31
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11094.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.16,
+      "bm25_ms": 7.18,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "e182527d2b1ecac3:L0:000154",
+          "score": 0.7744317650794983,
+          "fused": 0.6110825353689057,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.7744317650794983
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000177",
+          "score": -1.3007168769836426,
+          "fused": 0.9561291193430834,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": -1.3007168769836426
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000153",
+          "score": -2.6651017665863037,
+          "fused": 0.4517015488768489,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -2.6651017665863037
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000140",
+          "score": -4.651171684265137,
+          "fused": 0.5339380307645817,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -4.651171684265137
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000120",
+          "score": -4.710269451141357,
+          "fused": 0.2792226308205604,
+          "dense_rank": null,
+          "bm25_rank": 15,
+          "fused_rank": 17,
+          "rerank": -4.710269451141357
+        }
+      ],
+      "latency_ms": 11.59
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 284,
+      "dropped_threshold": [
+        "f3503d3d186f0f90:L0:000140",
+        "f59bbbdacaf7ffe4:L0:000120"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 8,
+      "n_out": 3,
+      "tokens_out": 144,
+      "ms": 124.6,
+      "latency_ms": 124.63
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.7744317650794983,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10958.06
+    }
+  },
+  "retrieved_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "ce57fdde2baaba9c:L0:000177",
+    "ad11b6e85f908fb3:L0:000153",
+    "f3503d3d186f0f90:L0:000140",
+    "f59bbbdacaf7ffe4:L0:000120"
+  ],
+  "filtered_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "ce57fdde2baaba9c:L0:000177",
+    "ad11b6e85f908fb3:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:58:24.050362+00:00",
+      "call_id": "388784ad2e54",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0f83e553dee9474b"
+    },
+    {
+      "ts": "2026-12-09T06:58:24.060775+00:00",
+      "call_id": "9b7d2eb65493",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0f83e553dee9474b"
+    },
+    {
+      "ts": "2026-12-09T06:58:24.183086+00:00",
+      "call_id": "c31f4e4c5443",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "84abc62d34d00725",
+      "n_inputs": 9,
+      "n_computed": 2,
+      "prompt_tokens": 44,
+      "completion_tokens": 0,
+      "latency_ms": 115.19,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "0f83e553dee9474b"
+    },
+    {
+      "ts": "2026-12-09T06:58:35.143024+00:00",
+      "call_id": "f6d15a21441d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f3b984babe5570fa",
+      "prompt_tokens": 617,
+      "completion_tokens": 107,
+      "latency_ms": 10957.33,
+      "server_ms": 10940.57,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0f83e553dee9474b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 617,
+    "generator_prompt_tokens": 617,
+    "completion_tokens": 107,
+    "total_ms": 11095.08
+  },
+  "config_hash": "8eecc48a0560",
+  "git_sha": "4a2b4cfa3880d0570ce0f46cfc947036727e4c23-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The county where Imperial is located, Pecos County, shares a border with Brewster County, although this is not explicitly stated in the provided passages.",
+        "However, based on the geographical context and the fact that Imperial is in Texas, it is reasonable to infer that Pecos County shares a border with Brewster County, which is a neighboring county in Texas."
+      ]
+    }
+  }
+}

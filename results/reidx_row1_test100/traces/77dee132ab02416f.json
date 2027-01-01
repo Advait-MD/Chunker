@@ -1,0 +1,152 @@
+{
+  "trace_id": "77dee132ab02416f",
+  "created_at": "2026-12-28T05:59:42.513489+00:00",
+  "query": "Why did the Russians want to send cars into space?\n\nOptions:\n(A) They didn't want to\n(B) They have strategic value\n(C) To get revenge on the Americans\n(D) To compete with the Americans\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 110.92
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 110.97
+    },
+    {
+      "state": "DONE",
+      "t_ms": 26447.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 110.84
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1956,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 26336.6
+    }
+  },
+  "retrieved_ids": [
+    "2a07e554c74cf095:L0:000000",
+    "2a07e554c74cf095:L0:000001",
+    "2a07e554c74cf095:L0:000012",
+    "2a07e554c74cf095:L0:000004",
+    "2a07e554c74cf095:L0:000011"
+  ],
+  "filtered_ids": [
+    "2a07e554c74cf095:L0:000000",
+    "2a07e554c74cf095:L0:000001",
+    "2a07e554c74cf095:L0:000012",
+    "2a07e554c74cf095:L0:000004",
+    "2a07e554c74cf095:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:59:42.574263+00:00",
+      "call_id": "5229175c4a85",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cde15d102da365ef",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 76,
+      "completion_tokens": 0,
+      "latency_ms": 59.46,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "77dee132ab02416f"
+    },
+    {
+      "ts": "2026-12-28T06:00:08.961015+00:00",
+      "call_id": "029a78f12bc4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f03000938c6977b5",
+      "prompt_tokens": 2512,
+      "completion_tokens": 99,
+      "latency_ms": 26335.45,
+      "server_ms": 26286.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "77dee132ab02416f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2512,
+    "generator_prompt_tokens": 2512,
+    "completion_tokens": 99,
+    "total_ms": 26449.29
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3
+      ],
+      "uncited_sentences": [
+        "(D) To compete with the Americans.",
+        "The evidence suggests that both the Americans and Russians were racing to send things into space, as mentioned in the passage: 'Newspapers said Russians and Americans were racing to send things into the air.' This indicates a competitive space race between the two nations."
+      ]
+    }
+  }
+}

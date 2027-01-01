@@ -1,0 +1,280 @@
+{
+  "trace_id": "b2825cf170c14505",
+  "created_at": "2027-01-01T07:24:51.468998+00:00",
+  "query": "Where was Steve Jobs born and who were his adoptive parents?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1890.84
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 4801.48
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 22488.29
+    },
+    {
+      "state": "DONE",
+      "t_ms": 27833.16
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.36,
+      "bm25_ms": 8.91,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 3,
+        "latency_ms": 1873.72
+      },
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:000014",
+          "score": 3.0437304973602295,
+          "fused": 0.44670435740503445,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": 3.0437304973602295
+        },
+        {
+          "id": "17581cb533e90c48:L0:000043",
+          "score": 1.8168965578079224,
+          "fused": 0.7882234806964977,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 1.8168965578079224
+        },
+        {
+          "id": "17581cb533e90c48:L0:000059",
+          "score": 1.2777938842773438,
+          "fused": 0.24857876023309938,
+          "dense_rank": 9,
+          "bm25_rank": 23,
+          "fused_rank": 10,
+          "rerank": 1.2777938842773438
+        },
+        {
+          "id": "17581cb533e90c48:L0:000155",
+          "score": 0.8980336785316467,
+          "fused": 0.18776760595875605,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 16,
+          "rerank": 0.8980336785316467
+        },
+        {
+          "id": "17581cb533e90c48:L0:000015",
+          "score": 0.8749939799308777,
+          "fused": 0.21696203987146173,
+          "dense_rank": 10,
+          "bm25_rank": 29,
+          "fused_rank": 12,
+          "rerank": 0.8749939799308777
+        }
+      ],
+      "latency_ms": 1890.74
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1734,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 83,
+      "sentences_kept": 50,
+      "n_out": 5,
+      "tokens_out": 1203,
+      "ms": 2910.6,
+      "latency_ms": 2910.6
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.0437304973602295,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17686.75
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "latency_ms": 5344.87
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000014",
+    "17581cb533e90c48:L0:000043",
+    "17581cb533e90c48:L0:000059",
+    "17581cb533e90c48:L0:000155",
+    "17581cb533e90c48:L0:000015"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000014",
+    "17581cb533e90c48:L0:000043",
+    "17581cb533e90c48:L0:000059",
+    "17581cb533e90c48:L0:000155",
+    "17581cb533e90c48:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:24:51.470999+00:00",
+      "call_id": "6c4a641339a9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a1994fab535c20a8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b2825cf170c14505"
+    },
+    {
+      "ts": "2027-01-01T07:24:53.362195+00:00",
+      "call_id": "7dd5a409ea87",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a1994fab535c20a8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b2825cf170c14505"
+    },
+    {
+      "ts": "2027-01-01T07:24:56.267782+00:00",
+      "call_id": "e55508a97c34",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "72b02d19bc1697a2",
+      "n_inputs": 83,
+      "n_computed": 83,
+      "prompt_tokens": 2316,
+      "completion_tokens": 0,
+      "latency_ms": 2878.53,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "b2825cf170c14505"
+    },
+    {
+      "ts": "2027-01-01T07:25:13.956270+00:00",
+      "call_id": "53621c21b138",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eb09067ae5ba782c",
+      "prompt_tokens": 1755,
+      "completion_tokens": 80,
+      "latency_ms": 17685.44,
+      "server_ms": 17639.36,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b2825cf170c14505"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1755,
+    "generator_prompt_tokens": 1755,
+    "completion_tokens": 80,
+    "total_ms": 27835.39
+  },
+  "config_hash": "c5474bbc4d92",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

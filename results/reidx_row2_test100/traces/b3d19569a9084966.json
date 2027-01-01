@@ -1,0 +1,192 @@
+{
+  "trace_id": "b3d19569a9084966",
+  "created_at": "2027-01-01T09:54:25.740940+00:00",
+  "query": "Did Solomon think he was doing something wrong?\n\nOptions:\n(A) Yes, he worried what the Russians would do for the broken satellite.\n(B) No, he figured that everyone else was sending things into space.\n(C) Yes, he new he would get in trouble when the government found out.\n(D) No, he was doing his patriotic duty.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.44
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.53
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19469.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.05,
+      "bm25_ms": 15.25,
+      "n_candidates": {
+        "dense": 14,
+        "bm25": 14
+      },
+      "n_fused": 14,
+      "hits": [
+        {
+          "id": "2a07e554c74cf095:L0:000011",
+          "score": 0.9151457910942801,
+          "fused": 0.9151457910942801,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "2a07e554c74cf095:L0:000012",
+          "score": 0.7238303981108,
+          "fused": 0.7238303981108,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "2a07e554c74cf095:L0:000004",
+          "score": 0.6176813289256187,
+          "fused": 0.6176813289256187,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "2a07e554c74cf095:L0:000010",
+          "score": 0.5790178376438504,
+          "fused": 0.5790178376438504,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "2a07e554c74cf095:L0:000000",
+          "score": 0.3985800158960528,
+          "fused": 0.3985800158960528,
+          "dense_rank": 5,
+          "bm25_rank": 12
+        }
+      ],
+      "latency_ms": 17.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1930,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19451.9
+    }
+  },
+  "retrieved_ids": [
+    "2a07e554c74cf095:L0:000011",
+    "2a07e554c74cf095:L0:000012",
+    "2a07e554c74cf095:L0:000004",
+    "2a07e554c74cf095:L0:000010",
+    "2a07e554c74cf095:L0:000000"
+  ],
+  "filtered_ids": [
+    "2a07e554c74cf095:L0:000011",
+    "2a07e554c74cf095:L0:000012",
+    "2a07e554c74cf095:L0:000004",
+    "2a07e554c74cf095:L0:000010",
+    "2a07e554c74cf095:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:54:25.741939+00:00",
+      "call_id": "db529a1b689e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "14083eba9e18a365",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3d19569a9084966"
+    },
+    {
+      "ts": "2027-01-01T09:54:45.209609+00:00",
+      "call_id": "fe379e250bcd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e1f0539f3a742473",
+      "prompt_tokens": 2498,
+      "completion_tokens": 68,
+      "latency_ms": 19450.82,
+      "server_ms": 19418.9,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b3d19569a9084966"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2498,
+    "generator_prompt_tokens": 2498,
+    "completion_tokens": 68,
+    "total_ms": 19470.88
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

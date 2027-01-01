@@ -1,0 +1,150 @@
+{
+  "trace_id": "f9e277183e844098",
+  "created_at": "2026-12-28T06:24:13.752289+00:00",
+  "query": "How did Penelope test the identity of Odysseus to prove he was truly her husband after slaying the suitors?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 41.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 41.83
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23037.55
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 41.62
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1373,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22995.24
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000090",
+    "f9add743188fc69e:L0:000117",
+    "f9add743188fc69e:L0:000089",
+    "f9add743188fc69e:L0:000596",
+    "f9add743188fc69e:L0:000606"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000090",
+    "f9add743188fc69e:L0:000117",
+    "f9add743188fc69e:L0:000089",
+    "f9add743188fc69e:L0:000596",
+    "f9add743188fc69e:L0:000606"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:24:13.753437+00:00",
+      "call_id": "cf31c82bf3ed",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bbe56d24f1d42c87",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f9e277183e844098"
+    },
+    {
+      "ts": "2026-12-28T06:24:36.783410+00:00",
+      "call_id": "56431c863ee0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2b68506050b7083d",
+      "prompt_tokens": 2031,
+      "completion_tokens": 118,
+      "latency_ms": 22988.62,
+      "server_ms": 22860.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f9e277183e844098"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2031,
+    "generator_prompt_tokens": 2031,
+    "completion_tokens": 118,
+    "total_ms": 23047.23
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Penelope tested Odysseus by telling Eurycleia to pull the bed frame out of the room and make up the bed for the guest."
+      ]
+    }
+  }
+}

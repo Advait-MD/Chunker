@@ -1,0 +1,343 @@
+{
+  "trace_id": "8cf3331d0405464e",
+  "created_at": "2027-01-01T07:37:38.332197+00:00",
+  "query": "Are the directors of films Who Are You, Polly Maggoo? and Mother Night (Film) both from the same country?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.67
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.5
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 21.27
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 21.52
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 22.4
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22.4
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.036,
+      "detail": {
+        "rules": [
+          "multihop_both_same"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.04
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.6,
+      "bm25_ms": 3.31,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000165",
+          "score": 8.410684585571289,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.410684585571289
+        },
+        {
+          "id": "460e441179bec402:L0:000160",
+          "score": 7.70304012298584,
+          "fused": 0.3011532101625023,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "fused_rank": 3,
+          "rerank": 7.70304012298584
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000101",
+          "score": -1.7223645448684692,
+          "fused": 0.19151810881010087,
+          "dense_rank": 3,
+          "bm25_rank": 15,
+          "fused_rank": 10,
+          "rerank": -1.7223645448684692
+        },
+        {
+          "id": "460e441179bec402:L0:000159",
+          "score": -3.1508820056915283,
+          "fused": 0.35258879252314934,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.1508820056915283
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -3.9432756900787354,
+          "fused": 0.24241778391024174,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -3.9432756900787354
+        }
+      ],
+      "latency_ms": 5.58
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 764,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 33,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 311,
+      "ms": 14.8,
+      "latency_ms": 14.8
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.410684585571289,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.76
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "latency_ms": 1.13
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000165",
+    "460e441179bec402:L0:000160",
+    "c73b757f0eb66f37:L0:000101",
+    "460e441179bec402:L0:000159",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000165",
+    "460e441179bec402:L0:000160",
+    "c73b757f0eb66f37:L0:000101",
+    "460e441179bec402:L0:000159",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:38.333199+00:00",
+      "call_id": "b6d0b497c4a8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "12b4dc832372dd1c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8cf3331d0405464e"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.338637+00:00",
+      "call_id": "ccb281b67b0d",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "12b4dc832372dd1c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8cf3331d0405464e"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.351439+00:00",
+      "call_id": "77c56b41b683",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "78d4a781cd24ed49",
+      "n_inputs": 32,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8cf3331d0405464e"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.353439+00:00",
+      "call_id": "3e5555d7dc60",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c10acf3930b049b0",
+      "prompt_tokens": 898,
+      "completion_tokens": 104,
+      "latency_ms": 0.41,
+      "server_ms": 13012.9,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8cf3331d0405464e"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.354440+00:00",
+      "call_id": "202663ab9d41",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9c7764eac7dea86c",
+      "prompt_tokens": 968,
+      "completion_tokens": 69,
+      "latency_ms": 0.36,
+      "server_ms": 6657.5,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8cf3331d0405464e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1866,
+    "generator_prompt_tokens": 898,
+    "completion_tokens": 173,
+    "total_ms": 23.06
+  },
+  "config_hash": "c6d33bd57b40",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

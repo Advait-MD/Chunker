@@ -1,0 +1,191 @@
+{
+  "trace_id": "3698fad29b074194",
+  "created_at": "2026-12-28T06:49:27.316764+00:00",
+  "query": "What is the place of birth of the director of film Growing Up Smith?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.06
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.12
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12844.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.44,
+      "bm25_ms": 5.13,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000090",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000052",
+          "score": 0.5189575216243988,
+          "fused": 0.5189575216243988,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "0eac870d43736f51:L0:000042",
+          "score": 0.4890187434664945,
+          "fused": 0.4890187434664945,
+          "dense_rank": 9,
+          "bm25_rank": 4
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000053",
+          "score": 0.4812219264250154,
+          "fused": 0.4812219264250154,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "460e441179bec402:L0:000123",
+          "score": 0.41086291120969104,
+          "fused": 0.41086291120969104,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 8.9
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1008,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12835.13
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "6af2db6cb86d77e2:L0:000052",
+    "0eac870d43736f51:L0:000042",
+    "6af2db6cb86d77e2:L0:000053",
+    "460e441179bec402:L0:000123"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "6af2db6cb86d77e2:L0:000052",
+    "0eac870d43736f51:L0:000042",
+    "6af2db6cb86d77e2:L0:000053",
+    "460e441179bec402:L0:000123"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:49:27.319764+00:00",
+      "call_id": "05c261d26188",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3698fad29b074194"
+    },
+    {
+      "ts": "2026-12-28T06:49:40.160257+00:00",
+      "call_id": "c42f258ab3a6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1abc99b4eab112fc",
+      "prompt_tokens": 1589,
+      "completion_tokens": 52,
+      "latency_ms": 12834.12,
+      "server_ms": 12806.19,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3698fad29b074194"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1589,
+    "generator_prompt_tokens": 1589,
+    "completion_tokens": 52,
+    "total_ms": 12845.64
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

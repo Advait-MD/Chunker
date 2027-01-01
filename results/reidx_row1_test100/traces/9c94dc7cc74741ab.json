@@ -1,0 +1,150 @@
+{
+  "trace_id": "9c94dc7cc74741ab",
+  "created_at": "2026-12-28T05:57:33.312909+00:00",
+  "query": "Who wrote turn me on, which was performed by the person who also performed Chasing Pirates?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.46
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.49
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11995.68
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 459,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11957.17
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000098",
+    "dd498e0082847164:L0:000039",
+    "178c7e3e6ef6ae87:L0:000143",
+    "4fcce431f5d22d1d:L0:000145",
+    "dd498e0082847164:L0:000120"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000098",
+    "dd498e0082847164:L0:000039",
+    "178c7e3e6ef6ae87:L0:000143",
+    "4fcce431f5d22d1d:L0:000145",
+    "dd498e0082847164:L0:000120"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:57:33.313910+00:00",
+      "call_id": "850c08ffa48f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1329eb24189c44f8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9c94dc7cc74741ab"
+    },
+    {
+      "ts": "2026-12-28T05:57:45.308251+00:00",
+      "call_id": "f4f169697aee",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eaec936cdfb1a82e",
+      "prompt_tokens": 1045,
+      "completion_tokens": 87,
+      "latency_ms": 11956.51,
+      "server_ms": 11938.15,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9c94dc7cc74741ab"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1045,
+    "generator_prompt_tokens": 1045,
+    "completion_tokens": 87,
+    "total_ms": 11996.43
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Turn Me On was written by John D."
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "trace_id": "2372fa50f4e24540",
+  "created_at": "2027-01-01T09:23:48.292716+00:00",
+  "query": "The Airport located next to the A13 handled how many passengers in 2016 ?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.69
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10339.83
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.92,
+      "bm25_ms": 4.56,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000088",
+          "score": 0.9675250136169218,
+          "fused": 0.9675250136169218,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000073",
+          "score": 0.8407353423842818,
+          "fused": 0.8407353423842818,
+          "dense_rank": 8,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000082",
+          "score": 0.8401207221138909,
+          "fused": 0.8401207221138909,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000147",
+          "score": 0.8254728025161508,
+          "fused": 0.8254728025161508,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000005",
+          "score": 0.764613585581684,
+          "fused": 0.764613585581684,
+          "dense_rank": 1,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 6.61
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 516,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10333.11
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000088",
+    "90976421f3f2bea2:L0:000073",
+    "cb96563b0747a6ba:L0:000082",
+    "cb96563b0747a6ba:L0:000147",
+    "ba3cd068cf9ac2e4:L0:000005"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000088",
+    "90976421f3f2bea2:L0:000073",
+    "cb96563b0747a6ba:L0:000082",
+    "cb96563b0747a6ba:L0:000147",
+    "ba3cd068cf9ac2e4:L0:000005"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:23:48.293722+00:00",
+      "call_id": "f27d2ae3506e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1a9a716ac53ffb76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2372fa50f4e24540"
+    },
+    {
+      "ts": "2027-01-01T09:23:58.632257+00:00",
+      "call_id": "4cd0697c9ad5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c56e9e9d6cb986fe",
+      "prompt_tokens": 1170,
+      "completion_tokens": 73,
+      "latency_ms": 10332.58,
+      "server_ms": 10314.55,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2372fa50f4e24540"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1170,
+    "generator_prompt_tokens": 1170,
+    "completion_tokens": 73,
+    "total_ms": 10340.43
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

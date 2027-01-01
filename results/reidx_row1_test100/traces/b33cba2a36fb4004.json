@@ -1,0 +1,148 @@
+{
+  "trace_id": "b33cba2a36fb4004",
+  "created_at": "2026-12-28T06:02:23.164783+00:00",
+  "query": "Why does Bo say that rockhounds will never become rich?\n\nOptions:\n(A) He says that they spend their money on women rather than saving it.\n(B) He says that they spend all of their money.\n(C) He does not say that at all because he is aware that they make a lot of money.\n(D) He knows that the government takes huge taxes from their wages.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 140.55
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 140.63
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22936.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 140.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1959,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22794.81
+    }
+  },
+  "retrieved_ids": [
+    "935f43b995902b70:L0:000004",
+    "935f43b995902b70:L0:000005",
+    "935f43b995902b70:L0:000003",
+    "935f43b995902b70:L0:000014",
+    "935f43b995902b70:L0:000013"
+  ],
+  "filtered_ids": [
+    "935f43b995902b70:L0:000004",
+    "935f43b995902b70:L0:000005",
+    "935f43b995902b70:L0:000003",
+    "935f43b995902b70:L0:000014",
+    "935f43b995902b70:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:02:23.270419+00:00",
+      "call_id": "03bd22feadbb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "15725ca320e175b6",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 112,
+      "completion_tokens": 0,
+      "latency_ms": 104.75,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "b33cba2a36fb4004"
+    },
+    {
+      "ts": "2026-12-28T06:02:46.093113+00:00",
+      "call_id": "d3ce5ab849b4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cc4df57ed34ce820",
+      "prompt_tokens": 2549,
+      "completion_tokens": 70,
+      "latency_ms": 22786.73,
+      "server_ms": 22686.06,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b33cba2a36fb4004"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2549,
+    "generator_prompt_tokens": 2549,
+    "completion_tokens": 70,
+    "total_ms": 22946.42
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

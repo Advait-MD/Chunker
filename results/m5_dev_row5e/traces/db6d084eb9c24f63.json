@@ -1,0 +1,295 @@
+{
+  "trace_id": "db6d084eb9c24f63",
+  "created_at": "2026-12-09T05:25:26.580429+00:00",
+  "query": "Do the authors conduct experiments on the tasks mentioned?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.83
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 57.13
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 57.18
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.32,
+      "bm25_ms": 6.84,
+      "n_candidates": {
+        "dense": 11,
+        "bm25": 0
+      },
+      "n_fused": 11,
+      "rerank": {
+        "n": 11,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "54783572869bf31b:L0:000009",
+          "score": -5.928154468536377,
+          "fused": 0.0,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -5.928154468536377
+        },
+        {
+          "id": "54783572869bf31b:L0:000010",
+          "score": -6.193370342254639,
+          "fused": 0.23264697417312305,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 4,
+          "rerank": -6.193370342254639
+        },
+        {
+          "id": "54783572869bf31b:L0:000001",
+          "score": -6.5014967918396,
+          "fused": 0.19842749153666753,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 9,
+          "rerank": -6.5014967918396
+        },
+        {
+          "id": "54783572869bf31b:L0:000004",
+          "score": -8.681320190429688,
+          "fused": 0.2656619080991155,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 2,
+          "rerank": -8.681320190429688
+        },
+        {
+          "id": "54783572869bf31b:L0:000008",
+          "score": -9.631752967834473,
+          "fused": 0.208375182140723,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -9.631752967834473
+        }
+      ],
+      "latency_ms": 8.81
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1243,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 50,
+      "sentences_kept": 20,
+      "n_out": 5,
+      "tokens_out": 618,
+      "ms": 28.0,
+      "latency_ms": 27.99
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.928154468536377,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "do authors perform experiments on mentioned tasks",
+      "n_new": 1,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 1243,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 50,
+        "sentences_kept": 20,
+        "n_out": 5,
+        "tokens_out": 618,
+        "ms": 12.1
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.928154468536377
+      },
+      "latency_ms": 20.27
+    }
+  },
+  "retrieved_ids": [
+    "54783572869bf31b:L0:000009",
+    "54783572869bf31b:L0:000010",
+    "54783572869bf31b:L0:000001",
+    "54783572869bf31b:L0:000004",
+    "54783572869bf31b:L0:000008"
+  ],
+  "filtered_ids": [
+    "54783572869bf31b:L0:000009",
+    "54783572869bf31b:L0:000010",
+    "54783572869bf31b:L0:000001",
+    "54783572869bf31b:L0:000004",
+    "54783572869bf31b:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T05:25:26.582060+00:00",
+      "call_id": "fdb79d1f3f1a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "42183528855659fe",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.591115+00:00",
+      "call_id": "45aafd32147f",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "42183528855659fe",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.616171+00:00",
+      "call_id": "c4113dde5426",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ecdc8682f4cb8045",
+      "n_inputs": 49,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.618678+00:00",
+      "call_id": "77ad069cd708",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e341911bc9577132",
+      "prompt_tokens": 110,
+      "completion_tokens": 13,
+      "latency_ms": 0.54,
+      "server_ms": 10242.98,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.618678+00:00",
+      "call_id": "b87ff6ff4ce3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b919907e273ada57",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.627014+00:00",
+      "call_id": "6060f1295833",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "42183528855659fe",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    },
+    {
+      "ts": "2026-12-09T05:25:26.636169+00:00",
+      "call_id": "2b0bb0500cba",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ecdc8682f4cb8045",
+      "n_inputs": 49,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db6d084eb9c24f63"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 110,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 13,
+    "total_ms": 58.34
+  },
+  "config_hash": "6816ed375139",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

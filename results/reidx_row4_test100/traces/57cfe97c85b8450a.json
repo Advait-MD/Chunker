@@ -1,0 +1,207 @@
+{
+  "trace_id": "57cfe97c85b8450a",
+  "created_at": "2027-01-01T10:36:34.791460+00:00",
+  "query": "Who is the spouse of the actor who plays Vision in the new Avengers movie?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.82
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 19.75
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.42,
+      "bm25_ms": 11.77,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "8b31d5859eb3d77a:L0:000059",
+          "score": -1.8790239095687866,
+          "fused": 0.2667590718280129,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 10,
+          "rerank": -1.8790239095687866
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000045",
+          "score": -3.199950933456421,
+          "fused": 0.45208595054422174,
+          "dense_rank": 5,
+          "bm25_rank": 8,
+          "fused_rank": 5,
+          "rerank": -3.199950933456421
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000144",
+          "score": -3.4989168643951416,
+          "fused": 0.44431652934508054,
+          "dense_rank": 2,
+          "bm25_rank": 15,
+          "fused_rank": 6,
+          "rerank": -3.4989168643951416
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000187",
+          "score": -3.7979023456573486,
+          "fused": 0.5289880855596963,
+          "dense_rank": 13,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.7979023456573486
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000118",
+          "score": -4.318843841552734,
+          "fused": 0.5028626073759584,
+          "dense_rank": 3,
+          "bm25_rank": 9,
+          "fused_rank": 4,
+          "rerank": -4.318843841552734
+        }
+      ],
+      "latency_ms": 17.7
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 961,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.89
+    }
+  },
+  "retrieved_ids": [
+    "8b31d5859eb3d77a:L0:000059",
+    "cc1bdb3bf430bd0d:L0:000045",
+    "ce290c1e5d5c6641:L0:000144",
+    "8679484d23bfd3a0:L0:000187",
+    "178c7e3e6ef6ae87:L0:000118"
+  ],
+  "filtered_ids": [
+    "8b31d5859eb3d77a:L0:000059",
+    "cc1bdb3bf430bd0d:L0:000045",
+    "ce290c1e5d5c6641:L0:000144",
+    "8679484d23bfd3a0:L0:000187",
+    "178c7e3e6ef6ae87:L0:000118"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:36:34.792773+00:00",
+      "call_id": "b4bea71c4598",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ae46f23a1be6680b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "57cfe97c85b8450a"
+    },
+    {
+      "ts": "2027-01-01T10:36:34.810209+00:00",
+      "call_id": "a38360f711d7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ce2547beb85a7def",
+      "prompt_tokens": 1644,
+      "completion_tokens": 77,
+      "latency_ms": 0.81,
+      "server_ms": 15744.15,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "57cfe97c85b8450a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1644,
+    "generator_prompt_tokens": 1644,
+    "completion_tokens": 77,
+    "total_ms": 21.33
+  },
+  "config_hash": "9124bc095d94",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

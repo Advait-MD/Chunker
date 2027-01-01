@@ -1,0 +1,149 @@
+{
+  "trace_id": "79019521bbf648e0",
+  "created_at": "2026-12-28T06:20:20.341274+00:00",
+  "query": "Where was Steve Jobs born and who were his adoptive parents?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.18
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 57.34
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 57.48
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16389.78
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 57.03
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1166,
+      "latency_ms": 0.13
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16332.06
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000029",
+    "17581cb533e90c48:L0:000014",
+    "17581cb533e90c48:L0:000042",
+    "17581cb533e90c48:L0:000041",
+    "17581cb533e90c48:L0:001406"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000029",
+    "17581cb533e90c48:L0:000014",
+    "17581cb533e90c48:L0:000042",
+    "17581cb533e90c48:L0:000041",
+    "17581cb533e90c48:L0:001406"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:20:20.344276+00:00",
+      "call_id": "0149b8d81858",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a1994fab535c20a8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "79019521bbf648e0"
+    },
+    {
+      "ts": "2026-12-28T06:20:36.726162+00:00",
+      "call_id": "03558542161e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3a8186cf9c2556c5",
+      "prompt_tokens": 1834,
+      "completion_tokens": 69,
+      "latency_ms": 16326.98,
+      "server_ms": 16245.04,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "79019521bbf648e0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1834,
+    "generator_prompt_tokens": 1834,
+    "completion_tokens": 69,
+    "total_ms": 16395.73
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

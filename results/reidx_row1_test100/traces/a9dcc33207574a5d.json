@@ -1,0 +1,147 @@
+{
+  "trace_id": "a9dcc33207574a5d",
+  "created_at": "2026-12-28T06:11:47.774745+00:00",
+  "query": "What 3 countries are part of the legal name of the airline that merged with Braathens in 2004?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 80.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 80.89
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12800.31
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 80.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 570,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12719.38
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000152",
+    "81fc433d55d23b4c:L0:000055",
+    "20496f59538deb41:L0:000148",
+    "81fc433d55d23b4c:L0:000133",
+    "634431bb1e27714f:L0:000094"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000152",
+    "81fc433d55d23b4c:L0:000055",
+    "20496f59538deb41:L0:000148",
+    "81fc433d55d23b4c:L0:000133",
+    "634431bb1e27714f:L0:000094"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:11:47.776035+00:00",
+      "call_id": "80afc1409180",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3458c60ed22d9ead",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a9dcc33207574a5d"
+    },
+    {
+      "ts": "2026-12-28T06:12:00.574292+00:00",
+      "call_id": "feae26211f8c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a7d352418d6899fe",
+      "prompt_tokens": 1288,
+      "completion_tokens": 69,
+      "latency_ms": 12718.26,
+      "server_ms": 12675.89,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a9dcc33207574a5d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1288,
+    "generator_prompt_tokens": 1288,
+    "completion_tokens": 69,
+    "total_ms": 12803.33
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

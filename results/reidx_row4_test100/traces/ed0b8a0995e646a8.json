@@ -1,0 +1,207 @@
+{
+  "trace_id": "ed0b8a0995e646a8",
+  "created_at": "2027-01-01T10:39:08.679754+00:00",
+  "query": "What is the drawback to methods that rely on textual cues?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.69
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.72
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9.78
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.59,
+      "bm25_ms": 6.14,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 12
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "8356ef8158853767:L0:000000",
+          "score": 0.8442245125770569,
+          "fused": 0.8789217061270003,
+          "dense_rank": 10,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.8442245125770569
+        },
+        {
+          "id": "8356ef8158853767:L0:000017",
+          "score": -0.5271191596984863,
+          "fused": 0.6301846727959521,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.5271191596984863
+        },
+        {
+          "id": "8356ef8158853767:L0:000002",
+          "score": -3.17887282371521,
+          "fused": 0.3712179331876088,
+          "dense_rank": 9,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.17887282371521
+        },
+        {
+          "id": "8356ef8158853767:L0:000001",
+          "score": -4.025734901428223,
+          "fused": 0.19730614925652262,
+          "dense_rank": 14,
+          "bm25_rank": 6,
+          "fused_rank": 12,
+          "rerank": -4.025734901428223
+        },
+        {
+          "id": "8356ef8158853767:L0:000006",
+          "score": -4.5957350730896,
+          "fused": 0.46558296907084407,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -4.5957350730896
+        }
+      ],
+      "latency_ms": 8.65
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1690,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.04
+    }
+  },
+  "retrieved_ids": [
+    "8356ef8158853767:L0:000000",
+    "8356ef8158853767:L0:000017",
+    "8356ef8158853767:L0:000002",
+    "8356ef8158853767:L0:000001",
+    "8356ef8158853767:L0:000006"
+  ],
+  "filtered_ids": [
+    "8356ef8158853767:L0:000000",
+    "8356ef8158853767:L0:000017",
+    "8356ef8158853767:L0:000002",
+    "8356ef8158853767:L0:000001",
+    "8356ef8158853767:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:39:08.681157+00:00",
+      "call_id": "668da8f51355",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "59060f723fb71642",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ed0b8a0995e646a8"
+    },
+    {
+      "ts": "2027-01-01T10:39:08.689504+00:00",
+      "call_id": "2142e6d84a3f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d8a35aa22b0b294b",
+      "prompt_tokens": 2369,
+      "completion_tokens": 88,
+      "latency_ms": 0.58,
+      "server_ms": 34413.19,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ed0b8a0995e646a8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2369,
+    "generator_prompt_tokens": 2369,
+    "completion_tokens": 88,
+    "total_ms": 10.54
+  },
+  "config_hash": "a9d953bb2573",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

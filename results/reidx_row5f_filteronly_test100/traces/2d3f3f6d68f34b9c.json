@@ -1,0 +1,256 @@
+{
+  "trace_id": "2d3f3f6d68f34b9c",
+  "created_at": "2027-01-01T11:13:57.064370+00:00",
+  "query": "Who wrote 'The Road to React'?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 114.83
+    },
+    {
+      "state": "DONE",
+      "t_ms": 118.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.19,
+      "bm25_ms": 6.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000315",
+          "score": 1.94154691696167,
+          "fused": 0.5719334110465718,
+          "dense_rank": 10,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 1.94154691696167
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000000",
+          "score": 0.7006621360778809,
+          "fused": 0.9436821934150486,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.7006621360778809
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000003",
+          "score": 0.012157617136836052,
+          "fused": 0.8993989614135922,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 0.012157617136836052
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000313",
+          "score": -1.429949164390564,
+          "fused": 0.31649075720295006,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -1.429949164390564
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000311",
+          "score": -1.965278148651123,
+          "fused": 0.6401613845252982,
+          "dense_rank": 42,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -1.965278148651123
+        }
+      ],
+      "latency_ms": 13.74
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1326,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 61,
+      "sentences_kept": 19,
+      "n_out": 5,
+      "tokens_out": 427,
+      "ms": 100.8,
+      "latency_ms": 100.81
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.94154691696167,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.59
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000315",
+    "cd94466555d7bec7:L0:000000",
+    "cd94466555d7bec7:L0:000003",
+    "cd94466555d7bec7:L0:000313",
+    "cd94466555d7bec7:L0:000311"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000315",
+    "cd94466555d7bec7:L0:000000",
+    "cd94466555d7bec7:L0:000003",
+    "cd94466555d7bec7:L0:000313",
+    "cd94466555d7bec7:L0:000311"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:57.066369+00:00",
+      "call_id": "bca07f858d22",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aaa30cdae4da5d13",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2d3f3f6d68f34b9c"
+    },
+    {
+      "ts": "2027-01-01T11:13:57.081836+00:00",
+      "call_id": "d06a6917c1fd",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aaa30cdae4da5d13",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2d3f3f6d68f34b9c"
+    },
+    {
+      "ts": "2027-01-01T11:13:57.170181+00:00",
+      "call_id": "ee1ee0535787",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "924ab439cc4a5a4f",
+      "n_inputs": 61,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2d3f3f6d68f34b9c"
+    },
+    {
+      "ts": "2027-01-01T11:13:57.180655+00:00",
+      "call_id": "6e2c07397762",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3e9d866ba92fc19f",
+      "prompt_tokens": 907,
+      "completion_tokens": 49,
+      "latency_ms": 1.58,
+      "server_ms": 15431.71,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2d3f3f6d68f34b9c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 907,
+    "generator_prompt_tokens": 907,
+    "completion_tokens": 49,
+    "total_ms": 120.81
+  },
+  "config_hash": "332bf5a2623a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        3
+      ],
+      "uncited_sentences": [
+        "Robin Wieruch wrote 'The Road to React'"
+      ]
+    }
+  }
+}

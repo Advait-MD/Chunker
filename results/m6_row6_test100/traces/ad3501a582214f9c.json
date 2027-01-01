@@ -1,0 +1,315 @@
+{
+  "trace_id": "ad3501a582214f9c",
+  "created_at": "2026-12-28T05:14:26.340956+00:00",
+  "query": "How many nuclear submarines did Odysseus command during the Trojan War?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L2",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.28
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.35
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 27.37
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 28.4
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L2",
+      "router_ms": 1.241,
+      "detail": {
+        "l1": {
+          "intent": null,
+          "top": "MULTI_HOP",
+          "similarity": 0.6589,
+          "margin": 0.0069
+        },
+        "l2": "MULTI_HOP"
+      },
+      "latency_ms": 1.25
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.89,
+      "bm25_ms": 4.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000193",
+          "score": -3.307119607925415,
+          "fused": 0.26346523685026807,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -3.307119607925415
+        },
+        {
+          "id": "f9add743188fc69e:L0:000609",
+          "score": -3.396672487258911,
+          "fused": 0.4117039617218814,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.396672487258911
+        },
+        {
+          "id": "f9add743188fc69e:L0:000122",
+          "score": -3.7264389991760254,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.7264389991760254
+        },
+        {
+          "id": "f9add743188fc69e:L0:000126",
+          "score": -3.7579739093780518,
+          "fused": 0.30314426303882863,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -3.7579739093780518
+        },
+        {
+          "id": "f9add743188fc69e:L0:000037",
+          "score": -3.9797091484069824,
+          "fused": 0.27912706868198583,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 12,
+          "rerank": -3.9797091484069824
+        }
+      ],
+      "latency_ms": 6.04
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1748,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 55,
+      "sentences_kept": 18,
+      "n_out": 5,
+      "tokens_out": 627,
+      "ms": 19.9,
+      "latency_ms": 19.96
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.307119607925415,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.0
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000193",
+    "f9add743188fc69e:L0:000609",
+    "f9add743188fc69e:L0:000122",
+    "f9add743188fc69e:L0:000126",
+    "f9add743188fc69e:L0:000037"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000193",
+    "f9add743188fc69e:L0:000609",
+    "f9add743188fc69e:L0:000122",
+    "f9add743188fc69e:L0:000126",
+    "f9add743188fc69e:L0:000037"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:26.340956+00:00",
+      "call_id": "588343bca835",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "143570d2b856e714",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad3501a582214f9c"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.341955+00:00",
+      "call_id": "be41cfedd04d",
+      "kind": "generate",
+      "caller": "router.l2",
+      "state": "ROUTED",
+      "model": "qwen2.5:3b",
+      "prompt_hash": "867ebb72b647b865",
+      "prompt_tokens": 424,
+      "completion_tokens": 10,
+      "latency_ms": 0.17,
+      "server_ms": 660.16,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ad3501a582214f9c"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.341955+00:00",
+      "call_id": "8e403c2fb231",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "143570d2b856e714",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad3501a582214f9c"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.349951+00:00",
+      "call_id": "8aabf6191b62",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "143570d2b856e714",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad3501a582214f9c"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.364363+00:00",
+      "call_id": "2d5eae63f864",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "efcf581046d50d5f",
+      "n_inputs": 55,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad3501a582214f9c"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.368362+00:00",
+      "call_id": "9e3de2f53c0a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d319c4480b7aadb6",
+      "prompt_tokens": 1162,
+      "completion_tokens": 45,
+      "latency_ms": 0.35,
+      "server_ms": 8993.7,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ad3501a582214f9c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1586,
+    "generator_prompt_tokens": 1162,
+    "completion_tokens": 55,
+    "total_ms": 29.1
+  },
+  "config_hash": "effd43d03056",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

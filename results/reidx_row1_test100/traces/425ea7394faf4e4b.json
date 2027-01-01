@@ -1,0 +1,149 @@
+{
+  "trace_id": "425ea7394faf4e4b",
+  "created_at": "2027-01-01T08:42:11.143983+00:00",
+  "query": "Which award the performer of song Constantemente Mía got?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 40.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 40.9
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10849.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 40.82
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 668,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10808.4
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000040",
+    "4a757779abfb4ba1:L0:000026",
+    "53c7288bdcd3837a:L0:000131",
+    "b04ce6dd2d95fb80:L0:000096",
+    "c73b757f0eb66f37:L0:000065"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000040",
+    "4a757779abfb4ba1:L0:000026",
+    "53c7288bdcd3837a:L0:000131",
+    "b04ce6dd2d95fb80:L0:000096",
+    "c73b757f0eb66f37:L0:000065"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:42:11.146415+00:00",
+      "call_id": "1dad469f9a24",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9e7d00e92c602810",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "425ea7394faf4e4b"
+    },
+    {
+      "ts": "2027-01-01T08:42:21.993351+00:00",
+      "call_id": "ed95d0c43cf4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ec200eb38c69d47c",
+      "prompt_tokens": 1321,
+      "completion_tokens": 62,
+      "latency_ms": 10807.85,
+      "server_ms": 10787.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "425ea7394faf4e4b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1321,
+    "generator_prompt_tokens": 1321,
+    "completion_tokens": 62,
+    "total_ms": 10849.9
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The performer of the song Constantemente Mía, Il Volo, did not receive any specific award mentioned in the provided passages."
+      ]
+    }
+  }
+}

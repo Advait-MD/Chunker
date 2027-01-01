@@ -1,0 +1,149 @@
+{
+  "trace_id": "fb52456e7c234f1f",
+  "created_at": "2027-01-01T08:37:54.127522+00:00",
+  "query": "Which film does \"Naked Weapon\" follow in the \"Naked\" series?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 74.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 74.55
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9421.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 74.41
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 443,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9346.86
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000103",
+    "5d0f6cf59ee42566:L0:000033",
+    "838c0e0106e6f015:L0:000182",
+    "20496f59538deb41:L0:000131",
+    "cb96563b0747a6ba:L0:000110"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000103",
+    "5d0f6cf59ee42566:L0:000033",
+    "838c0e0106e6f015:L0:000182",
+    "20496f59538deb41:L0:000131",
+    "cb96563b0747a6ba:L0:000110"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:37:54.129522+00:00",
+      "call_id": "09b49f5b04bb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cadc2d72da073faf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fb52456e7c234f1f"
+    },
+    {
+      "ts": "2027-01-01T08:38:03.547963+00:00",
+      "call_id": "5a821260c815",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c2daf901164dbc54",
+      "prompt_tokens": 1065,
+      "completion_tokens": 60,
+      "latency_ms": 9346.24,
+      "server_ms": 9331.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fb52456e7c234f1f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1065,
+    "generator_prompt_tokens": 1065,
+    "completion_tokens": 60,
+    "total_ms": 9421.96
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3
+      ],
+      "uncited_sentences": [
+        "Naked Weapon (2002) follows Naked Soldier (1992) in the 'Naked' series."
+      ]
+    }
+  }
+}

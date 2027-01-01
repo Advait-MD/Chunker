@@ -1,0 +1,255 @@
+{
+  "trace_id": "3c871a305a514492",
+  "created_at": "2027-01-01T07:20:41.002070+00:00",
+  "query": "Who is the spouse of the director of film The Thin Line (1980 Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2598.06
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2933.87
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12150.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.27,
+      "bm25_ms": 11.14,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 10,
+        "latency_ms": 2575.1
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000022",
+          "score": 6.12040901184082,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.12040901184082
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000161",
+          "score": -0.5031020641326904,
+          "fused": 0.18833044228020923,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 3,
+          "rerank": -0.5031020641326904
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000015",
+          "score": -1.5306819677352905,
+          "fused": 0.12902555102567323,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -1.5306819677352905
+        },
+        {
+          "id": "0eac870d43736f51:L0:000065",
+          "score": -1.5662349462509155,
+          "fused": 0.09878694579190528,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -1.5662349462509155
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000129",
+          "score": -2.070749282836914,
+          "fused": 0.09546874098313911,
+          "dense_rank": 10,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -2.070749282836914
+        }
+      ],
+      "latency_ms": 2597.9
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 325,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 13,
+      "n_out": 5,
+      "tokens_out": 240,
+      "ms": 335.7,
+      "latency_ms": 335.71
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.12040901184082,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9216.53
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000022",
+    "4a757779abfb4ba1:L0:000161",
+    "53c7288bdcd3837a:L0:000015",
+    "0eac870d43736f51:L0:000065",
+    "b04ce6dd2d95fb80:L0:000129"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000022",
+    "4a757779abfb4ba1:L0:000161",
+    "53c7288bdcd3837a:L0:000015",
+    "0eac870d43736f51:L0:000065",
+    "b04ce6dd2d95fb80:L0:000129"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:20:41.005068+00:00",
+      "call_id": "c1e58a9edb7d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "18fdfd3eeee5f153",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3c871a305a514492"
+    },
+    {
+      "ts": "2027-01-01T07:20:43.601576+00:00",
+      "call_id": "572b27fab2d7",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "18fdfd3eeee5f153",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3c871a305a514492"
+    },
+    {
+      "ts": "2027-01-01T07:20:43.933759+00:00",
+      "call_id": "a9516628eda5",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8f6f8503160f439a",
+      "n_inputs": 17,
+      "n_computed": 8,
+      "prompt_tokens": 202,
+      "completion_tokens": 0,
+      "latency_ms": 322.42,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "3c871a305a514492"
+    },
+    {
+      "ts": "2027-01-01T07:20:53.152130+00:00",
+      "call_id": "c4967e233f4f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bc19b9b140479f84",
+      "prompt_tokens": 837,
+      "completion_tokens": 69,
+      "latency_ms": 9215.74,
+      "server_ms": 9199.1,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3c871a305a514492"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 837,
+    "generator_prompt_tokens": 837,
+    "completion_tokens": 69,
+    "total_ms": 12152.03
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The spouse of the director of the film The Thin Line (1980 film) is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "trace_id": "3f452d7d9da14926",
+  "created_at": "2027-01-01T08:59:51.295458+00:00",
+  "query": "What edge did the Americans have over the Reds in the air?\n\nOptions:\n(A) Faster and more efficient ships\n(B) Rockets instead of guns\n(C) Stronger radar technology\n(D) More quantity of troops and ships\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.12
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 34.17
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22340.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 34.06
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1953,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22306.23
+    }
+  },
+  "retrieved_ids": [
+    "a4b518a2c42bd878:L0:000003",
+    "a4b518a2c42bd878:L0:000011",
+    "a4b518a2c42bd878:L0:000006",
+    "a4b518a2c42bd878:L0:000009",
+    "a4b518a2c42bd878:L0:000007"
+  ],
+  "filtered_ids": [
+    "a4b518a2c42bd878:L0:000003",
+    "a4b518a2c42bd878:L0:000011",
+    "a4b518a2c42bd878:L0:000006",
+    "a4b518a2c42bd878:L0:000009",
+    "a4b518a2c42bd878:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:59:51.297325+00:00",
+      "call_id": "5073938cfb10",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d0ca167c28741341",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3f452d7d9da14926"
+    },
+    {
+      "ts": "2027-01-01T09:00:13.634353+00:00",
+      "call_id": "430b85a2f0dc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8f5500009d0be181",
+      "prompt_tokens": 2521,
+      "completion_tokens": 68,
+      "latency_ms": 22303.83,
+      "server_ms": 22259.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3f452d7d9da14926"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2521,
+    "generator_prompt_tokens": 2521,
+    "completion_tokens": 68,
+    "total_ms": 22343.87
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "(C) The Americans had an edge over the Reds in the air due to better radar technology.",
+        "In the passage, it states, 'In this crazy"
+      ]
+    }
+  }
+}

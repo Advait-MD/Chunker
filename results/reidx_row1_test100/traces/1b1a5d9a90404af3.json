@@ -1,0 +1,156 @@
+{
+  "trace_id": "1b1a5d9a90404af3",
+  "created_at": "2026-12-28T06:02:46.963125+00:00",
+  "query": "What martial art does the author think is best overall?\n\nOptions:\n(A) Jujistui\n(B) Tae kwon do\n(C) Karate\n(D) Different martial arts for different purposes\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.11
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 162.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 162.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 30687.97
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 162.38
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1936,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 30525.14
+    }
+  },
+  "retrieved_ids": [
+    "e69f506283d8e1fc:L0:000000",
+    "e69f506283d8e1fc:L0:000002",
+    "e69f506283d8e1fc:L0:000003",
+    "e69f506283d8e1fc:L0:000005",
+    "e69f506283d8e1fc:L0:000001"
+  ],
+  "filtered_ids": [
+    "e69f506283d8e1fc:L0:000000",
+    "e69f506283d8e1fc:L0:000002",
+    "e69f506283d8e1fc:L0:000003",
+    "e69f506283d8e1fc:L0:000005",
+    "e69f506283d8e1fc:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:02:47.072260+00:00",
+      "call_id": "20092920922f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "59c39093aea7f254",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 70,
+      "completion_tokens": 0,
+      "latency_ms": 107.86,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "1b1a5d9a90404af3"
+    },
+    {
+      "ts": "2026-12-28T06:03:17.644980+00:00",
+      "call_id": "b14dba16de37",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1aa841e42555fb77",
+      "prompt_tokens": 2604,
+      "completion_tokens": 124,
+      "latency_ms": 30519.12,
+      "server_ms": 30429.18,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1b1a5d9a90404af3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2604,
+    "generator_prompt_tokens": 2604,
+    "completion_tokens": 124,
+    "total_ms": 30692.48
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(D) Different martial arts for different purposes.",
+        "The author suggests that each martial art has its strengths and is best for different purposes.",
+        "For instance, Tae kwon do is good for an aerobic workout, while karate is welcoming to beginners.",
+        "The author does not recommend a single martial art as the best overall but rather suggests choosing based on personal goals and interests."
+      ]
+    }
+  }
+}

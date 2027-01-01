@@ -1,0 +1,192 @@
+{
+  "trace_id": "7e21df65f1fb40f0",
+  "created_at": "2027-01-01T09:54:45.213016+00:00",
+  "query": "Why was Nagurski happy to no longer be a captain?\n\nOptions:\n(A) The men didn't trust him\n(B) He was suspicious of everything\n(C) He had only wanted to do it for a few years\n(D) He wanted less stress at work\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 25.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 26.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23124.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.81,
+      "bm25_ms": 22.7,
+      "n_candidates": {
+        "dense": 22,
+        "bm25": 22
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "fdc68d24a0ed4ea9:L0:000007",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "fdc68d24a0ed4ea9:L0:000009",
+          "score": 0.6248456863549735,
+          "fused": 0.6248456863549735,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "fdc68d24a0ed4ea9:L0:000010",
+          "score": 0.6209022945344098,
+          "fused": 0.6209022945344098,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "fdc68d24a0ed4ea9:L0:000008",
+          "score": 0.5436613913638648,
+          "fused": 0.5436613913638648,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "fdc68d24a0ed4ea9:L0:000006",
+          "score": 0.48021342202702477,
+          "fused": 0.48021342202702477,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 25.83
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1954,
+      "latency_ms": 0.07
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23098.22
+    }
+  },
+  "retrieved_ids": [
+    "fdc68d24a0ed4ea9:L0:000007",
+    "fdc68d24a0ed4ea9:L0:000009",
+    "fdc68d24a0ed4ea9:L0:000010",
+    "fdc68d24a0ed4ea9:L0:000008",
+    "fdc68d24a0ed4ea9:L0:000006"
+  ],
+  "filtered_ids": [
+    "fdc68d24a0ed4ea9:L0:000007",
+    "fdc68d24a0ed4ea9:L0:000009",
+    "fdc68d24a0ed4ea9:L0:000010",
+    "fdc68d24a0ed4ea9:L0:000008",
+    "fdc68d24a0ed4ea9:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:54:45.214537+00:00",
+      "call_id": "9c35e86c13df",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "73b1fa14393d3bb2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7e21df65f1fb40f0"
+    },
+    {
+      "ts": "2027-01-01T09:55:08.336200+00:00",
+      "call_id": "9218f2152e8f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e674d35267e4fa67",
+      "prompt_tokens": 2512,
+      "completion_tokens": 56,
+      "latency_ms": 23096.72,
+      "server_ms": 23066.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7e21df65f1fb40f0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2512,
+    "generator_prompt_tokens": 2512,
+    "completion_tokens": 56,
+    "total_ms": 23125.6
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

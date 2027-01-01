@@ -1,0 +1,150 @@
+{
+  "trace_id": "d761a3042df84787",
+  "created_at": "2027-01-01T08:47:24.723522+00:00",
+  "query": "When was the ruler that was dissolved after the Indian Rebellion of 1857 established?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 92.12
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 92.17
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15590.94
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 92.04
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 867,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15498.7
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000153",
+    "cc1bdb3bf430bd0d:L0:000146",
+    "4b634e52029ddab4:L0:000075",
+    "f109b032e24ab27a:L0:000102",
+    "cc1bdb3bf430bd0d:L0:000168"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000153",
+    "cc1bdb3bf430bd0d:L0:000146",
+    "4b634e52029ddab4:L0:000075",
+    "f109b032e24ab27a:L0:000102",
+    "cc1bdb3bf430bd0d:L0:000168"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:47:24.725522+00:00",
+      "call_id": "f2407d1974a5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "467f3394dd8d0b21",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d761a3042df84787"
+    },
+    {
+      "ts": "2027-01-01T08:47:40.312266+00:00",
+      "call_id": "d7157623d15a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4d63483f5cd482f3",
+      "prompt_tokens": 1594,
+      "completion_tokens": 90,
+      "latency_ms": 15496.32,
+      "server_ms": 15459.9,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d761a3042df84787"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1594,
+    "generator_prompt_tokens": 1594,
+    "completion_tokens": 90,
+    "total_ms": 15594.02
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        4
+      ],
+      "uncited_sentences": []
+    }
+  }
+}

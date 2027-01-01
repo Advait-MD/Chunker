@@ -1,0 +1,194 @@
+{
+  "trace_id": "e7437e7572124b8b",
+  "created_at": "2027-01-01T10:16:08.527180+00:00",
+  "query": "What is the training objective in the method introduced in this paper?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.18
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24576.04
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.57,
+      "bm25_ms": 13.22,
+      "n_candidates": {
+        "dense": 23,
+        "bm25": 11
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "abcbc67736d9ecb3:L0:000006",
+          "score": 0.829082075218738,
+          "fused": 0.829082075218738,
+          "dense_rank": 8,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abcbc67736d9ecb3:L0:000019",
+          "score": 0.6061341730174641,
+          "fused": 0.6061341730174641,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "abcbc67736d9ecb3:L0:000000",
+          "score": 0.5688234182517004,
+          "fused": 0.5688234182517004,
+          "dense_rank": 15,
+          "bm25_rank": 2
+        },
+        {
+          "id": "abcbc67736d9ecb3:L0:000011",
+          "score": 0.5157571236939493,
+          "fused": 0.5157571236939493,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        },
+        {
+          "id": "abcbc67736d9ecb3:L0:000001",
+          "score": 0.47006066580655126,
+          "fused": 0.47006066580655126,
+          "dense_rank": 18,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 17.02
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1747,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24558.81
+    }
+  },
+  "retrieved_ids": [
+    "abcbc67736d9ecb3:L0:000006",
+    "abcbc67736d9ecb3:L0:000019",
+    "abcbc67736d9ecb3:L0:000000",
+    "abcbc67736d9ecb3:L0:000011",
+    "abcbc67736d9ecb3:L0:000001"
+  ],
+  "filtered_ids": [
+    "abcbc67736d9ecb3:L0:000006",
+    "abcbc67736d9ecb3:L0:000019",
+    "abcbc67736d9ecb3:L0:000000",
+    "abcbc67736d9ecb3:L0:000011",
+    "abcbc67736d9ecb3:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:16:08.529180+00:00",
+      "call_id": "129e788d1820",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1f1b55703bb850d0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e7437e7572124b8b"
+    },
+    {
+      "ts": "2027-01-01T10:16:33.102392+00:00",
+      "call_id": "5424384d20b9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "646151c2a016d051",
+      "prompt_tokens": 2401,
+      "completion_tokens": 112,
+      "latency_ms": 24557.68,
+      "server_ms": 24525.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e7437e7572124b8b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2401,
+    "generator_prompt_tokens": 2401,
+    "completion_tokens": 112,
+    "total_ms": 24578.07
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The training objective in the method introduced in this paper is to predict the position of the starting and ending indices of the answer words in the context."
+      ]
+    }
+  }
+}

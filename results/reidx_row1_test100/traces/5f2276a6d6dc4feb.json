@@ -1,0 +1,148 @@
+{
+  "trace_id": "5f2276a6d6dc4feb",
+  "created_at": "2026-12-28T05:55:42.016958+00:00",
+  "query": "Who did the performer from Night Rocker play on Young and Restless?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 82.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 82.3
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10640.84
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 82.15
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 359,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10558.51
+    }
+  },
+  "retrieved_ids": [
+    "a168352d83e925b5:L0:000015",
+    "ce57fdde2baaba9c:L0:000170",
+    "dd498e0082847164:L0:000067",
+    "73dfa6a9bfcab050:L0:000063",
+    "a168352d83e925b5:L0:000049"
+  ],
+  "filtered_ids": [
+    "a168352d83e925b5:L0:000015",
+    "ce57fdde2baaba9c:L0:000170",
+    "dd498e0082847164:L0:000067",
+    "73dfa6a9bfcab050:L0:000063",
+    "a168352d83e925b5:L0:000049"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:55:42.018954+00:00",
+      "call_id": "2170c635070f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "548c612e2940b274",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5f2276a6d6dc4feb"
+    },
+    {
+      "ts": "2026-12-28T05:55:52.656422+00:00",
+      "call_id": "e0161f2d9da5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "735dd4f8e714d912",
+      "prompt_tokens": 947,
+      "completion_tokens": 70,
+      "latency_ms": 10557.49,
+      "server_ms": 10532.13,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5f2276a6d6dc4feb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 947,
+    "generator_prompt_tokens": 947,
+    "completion_tokens": 70,
+    "total_ms": 10642.85
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The performer from Night Rocker, David Hasselhoff, did not play any character on The Young and the Restless.",
+        "The question refers to an actor from a different context."
+      ]
+    }
+  }
+}

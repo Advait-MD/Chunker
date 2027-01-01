@@ -1,0 +1,194 @@
+{
+  "trace_id": "e98a9de542f04572",
+  "created_at": "2026-12-28T06:28:11.440813+00:00",
+  "query": "What are the baseline models?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.55
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23716.58
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.99,
+      "bm25_ms": 9.99,
+      "n_candidates": {
+        "dense": 31,
+        "bm25": 24
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "107b2a26a3716ca7:L0:000018",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "107b2a26a3716ca7:L0:000030",
+          "score": 0.8689257234385954,
+          "fused": 0.8689257234385954,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "107b2a26a3716ca7:L0:000024",
+          "score": 0.7572763964505174,
+          "fused": 0.7572763964505174,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "107b2a26a3716ca7:L0:000027",
+          "score": 0.7486240706309115,
+          "fused": 0.7486240706309115,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        },
+        {
+          "id": "107b2a26a3716ca7:L0:000023",
+          "score": 0.7240787703860363,
+          "fused": 0.7240787703860363,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 14.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 872,
+      "latency_ms": 0.16
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23701.04
+    }
+  },
+  "retrieved_ids": [
+    "107b2a26a3716ca7:L0:000018",
+    "107b2a26a3716ca7:L0:000030",
+    "107b2a26a3716ca7:L0:000024",
+    "107b2a26a3716ca7:L0:000027",
+    "107b2a26a3716ca7:L0:000023"
+  ],
+  "filtered_ids": [
+    "107b2a26a3716ca7:L0:000018",
+    "107b2a26a3716ca7:L0:000030",
+    "107b2a26a3716ca7:L0:000024",
+    "107b2a26a3716ca7:L0:000027",
+    "107b2a26a3716ca7:L0:000023"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:28:11.442811+00:00",
+      "call_id": "d36ea490009d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c41eae46799badfd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e98a9de542f04572"
+    },
+    {
+      "ts": "2026-12-28T06:28:35.149021+00:00",
+      "call_id": "1cf895f81b4b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5bea3c373f7bf230",
+      "prompt_tokens": 1456,
+      "completion_tokens": 148,
+      "latency_ms": 23691.84,
+      "server_ms": 23553.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e98a9de542f04572"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1456,
+    "generator_prompt_tokens": 1456,
+    "completion_tokens": 148,
+    "total_ms": 23725.02
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The baseline models include an MLE model trained on the Conceptual Captions training split alone, and a model called Baseline$+(t)$, which merges positively-rated captions from the Caption-Quality training split with the Conceptual Captions examples and finetunes the baseline model."
+      ]
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "trace_id": "10382f8c4ab24daf",
+  "created_at": "2027-01-01T06:39:14.083223+00:00",
+  "query": "Which affiliate left the employer of Don Newman due to an agreement with CHBC?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1132.51
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1769.74
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1771.93
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 1772.76
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1774.85
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 1774.87
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1774.88
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.38,
+      "bm25_ms": 12.54,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 3,
+        "latency_ms": 1112.66
+      },
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000147",
+          "score": -0.03122134506702423,
+          "fused": 0.8993896272737241,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -0.03122134506702423
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000184",
+          "score": -4.41903829574585,
+          "fused": 0.6379543112548935,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -4.41903829574585
+        },
+        {
+          "id": "a168352d83e925b5:L0:000145",
+          "score": -6.709738731384277,
+          "fused": 0.3734527998310733,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -6.709738731384277
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000128",
+          "score": -6.736074924468994,
+          "fused": 0.19248088769434266,
+          "dense_rank": 17,
+          "bm25_rank": 16,
+          "fused_rank": 15,
+          "rerank": -6.736074924468994
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000116",
+          "score": -7.163836479187012,
+          "fused": 0.2227784188160502,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -7.163836479187012
+        }
+      ],
+      "latency_ms": 1132.41
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 805,
+      "dropped_threshold": [
+        "a168352d83e925b5:L0:000145",
+        "f109b032e24ab27a:L0:000128",
+        "f3503d3d186f0f90:L0:000116"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 11,
+      "sentences_kept": 5,
+      "n_out": 2,
+      "tokens_out": 153,
+      "ms": 637.1,
+      "latency_ms": 637.16
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -0.03122134506702423,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.16
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 1,
+      "all_unsupported": false,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "latency_ms": 2.94
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000147",
+    "66f5caec1369ebaf:L0:000184",
+    "a168352d83e925b5:L0:000145",
+    "f109b032e24ab27a:L0:000128",
+    "f3503d3d186f0f90:L0:000116"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000147",
+    "66f5caec1369ebaf:L0:000184"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:39:14.086221+00:00",
+      "call_id": "6222e04fdaf9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "365581551597c149",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "10382f8c4ab24daf"
+    },
+    {
+      "ts": "2027-01-01T06:39:15.217467+00:00",
+      "call_id": "d961288ecb69",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "365581551597c149",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "10382f8c4ab24daf"
+    },
+    {
+      "ts": "2027-01-01T06:39:15.851499+00:00",
+      "call_id": "892d90b3fe59",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b9acf7bbce7c2385",
+      "n_inputs": 11,
+      "n_computed": 11,
+      "prompt_tokens": 416,
+      "completion_tokens": 0,
+      "latency_ms": 628.28,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "10382f8c4ab24daf"
+    },
+    {
+      "ts": "2027-01-01T06:39:15.854502+00:00",
+      "call_id": "71367f52a80d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a8824bdfe155cb40",
+      "prompt_tokens": 578,
+      "completion_tokens": 98,
+      "latency_ms": 1.29,
+      "server_ms": 10553.04,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "10382f8c4ab24daf"
+    },
+    {
+      "ts": "2027-01-01T06:39:15.858076+00:00",
+      "call_id": "e1acd2c18fa0",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8580074ff89aa747",
+      "prompt_tokens": 645,
+      "completion_tokens": 45,
+      "latency_ms": 1.2,
+      "server_ms": 4708.45,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "10382f8c4ab24daf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1223,
+    "generator_prompt_tokens": 578,
+    "completion_tokens": 143,
+    "total_ms": 1776.11
+  },
+  "config_hash": "47f39f2388d1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

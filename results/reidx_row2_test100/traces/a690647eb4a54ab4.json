@@ -1,0 +1,195 @@
+{
+  "trace_id": "a690647eb4a54ab4",
+  "created_at": "2027-01-01T09:51:20.477417+00:00",
+  "query": "Why does the stranger land on Venus?\n\nOptions:\n(A) To enlighten the people of Venus by showing them advanced technology\n(B) To take Koroby back to his planet\n(C) To observe the people of Venus and send his observations back home\n(D) He lands there by mistake\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.68
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.71
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.64,
+      "bm25_ms": 10.91,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "hits": [
+        {
+          "id": "3c1dafeffd094309:L0:000010",
+          "score": 0.9920233592548653,
+          "fused": 0.9920233592548653,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "3c1dafeffd094309:L0:000000",
+          "score": 0.936967591857834,
+          "fused": 0.936967591857834,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "id": "3c1dafeffd094309:L0:000008",
+          "score": 0.9225725359637527,
+          "fused": 0.9225725359637527,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "3c1dafeffd094309:L0:000007",
+          "score": 0.8804794670227867,
+          "fused": 0.8804794670227867,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "3c1dafeffd094309:L0:000009",
+          "score": 0.6030861035542616,
+          "fused": 0.6030861035542616,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 12.64
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1935,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.36
+    }
+  },
+  "retrieved_ids": [
+    "3c1dafeffd094309:L0:000010",
+    "3c1dafeffd094309:L0:000000",
+    "3c1dafeffd094309:L0:000008",
+    "3c1dafeffd094309:L0:000007",
+    "3c1dafeffd094309:L0:000009"
+  ],
+  "filtered_ids": [
+    "3c1dafeffd094309:L0:000010",
+    "3c1dafeffd094309:L0:000000",
+    "3c1dafeffd094309:L0:000008",
+    "3c1dafeffd094309:L0:000007",
+    "3c1dafeffd094309:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:51:20.478417+00:00",
+      "call_id": "0be41e49bf0f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "84e5216e54d874d2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a690647eb4a54ab4"
+    },
+    {
+      "ts": "2027-01-01T09:51:20.490709+00:00",
+      "call_id": "ff9b453b268d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c17882aa9a65583d",
+      "prompt_tokens": 2505,
+      "completion_tokens": 52,
+      "latency_ms": 0.73,
+      "server_ms": 23260.7,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a690647eb4a54ab4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2505,
+    "generator_prompt_tokens": 2505,
+    "completion_tokens": 52,
+    "total_ms": 14.61
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        3,
+        5
+      ],
+      "uncited_sentences": [
+        "(D) He lands there by mistake."
+      ]
+    }
+  }
+}

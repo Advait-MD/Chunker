@@ -1,0 +1,147 @@
+{
+  "trace_id": "ebc232ec10bf4fd8",
+  "created_at": "2026-12-28T06:12:12.962577+00:00",
+  "query": "SWX Right Now airs on the station that broadcasts on what channel in Billings, Montana?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 61.6
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 61.68
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10772.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 61.53
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 418,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10710.75
+    }
+  },
+  "retrieved_ids": [
+    "8e50522b7cb636d8:L0:000033",
+    "ec3410ef955c5c93:L0:000074",
+    "634431bb1e27714f:L0:000143",
+    "cb96563b0747a6ba:L0:000135",
+    "81fc433d55d23b4c:L0:000013"
+  ],
+  "filtered_ids": [
+    "8e50522b7cb636d8:L0:000033",
+    "ec3410ef955c5c93:L0:000074",
+    "634431bb1e27714f:L0:000143",
+    "cb96563b0747a6ba:L0:000135",
+    "81fc433d55d23b4c:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:12:12.964577+00:00",
+      "call_id": "a1759f818c51",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c45bf764552b5517",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ebc232ec10bf4fd8"
+    },
+    {
+      "ts": "2026-12-28T06:12:23.733831+00:00",
+      "call_id": "d7ae6fe42f59",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2e49535b41704747",
+      "prompt_tokens": 994,
+      "completion_tokens": 69,
+      "latency_ms": 10708.75,
+      "server_ms": 10663.72,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ebc232ec10bf4fd8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 994,
+    "generator_prompt_tokens": 994,
+    "completion_tokens": 69,
+    "total_ms": 10774.95
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

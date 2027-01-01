@@ -1,0 +1,150 @@
+{
+  "trace_id": "284039bcc0ff4b74",
+  "created_at": "2026-12-28T06:22:57.104629+00:00",
+  "query": "What are React Hooks, why were they introduced, and how did they replace class lifecycle methods?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.12
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 85.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 86.3
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20399.22
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 85.59
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1128,
+      "latency_ms": 0.48
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20312.46
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000098",
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000105",
+    "cd94466555d7bec7:L0:000165",
+    "cd94466555d7bec7:L0:000166"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000098",
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000105",
+    "cd94466555d7bec7:L0:000165",
+    "cd94466555d7bec7:L0:000166"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:22:57.106610+00:00",
+      "call_id": "27024aa6bfc1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "05c298843e746230",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "284039bcc0ff4b74"
+    },
+    {
+      "ts": "2026-12-28T06:23:17.496506+00:00",
+      "call_id": "b2a721b96793",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0d4834a0705f851c",
+      "prompt_tokens": 1616,
+      "completion_tokens": 106,
+      "latency_ms": 20304.26,
+      "server_ms": 20181.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "284039bcc0ff4b74"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1616,
+    "generator_prompt_tokens": 1616,
+    "completion_tokens": 106,
+    "total_ms": 20406.69
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "React Hooks are functions that let you use state and other React features in function components."
+      ]
+    }
+  }
+}

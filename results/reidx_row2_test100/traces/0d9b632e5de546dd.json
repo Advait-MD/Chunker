@@ -1,0 +1,193 @@
+{
+  "trace_id": "0d9b632e5de546dd",
+  "created_at": "2026-12-28T06:32:36.118220+00:00",
+  "query": "What year did the city were Hans-Joachim Merker was born end?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 63.46
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 63.77
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12073.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 15.31,
+      "bm25_ms": 47.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ce290c1e5d5c6641:L0:000073",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000029",
+          "score": 0.4944892108517459,
+          "fused": 0.4944892108517459,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000011",
+          "score": 0.4010759462317468,
+          "fused": 0.4010759462317468,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000045",
+          "score": 0.3337212545782188,
+          "fused": 0.3337212545782188,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000021",
+          "score": 0.2414047544285507,
+          "fused": 0.2414047544285507,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 63.36
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 347,
+      "latency_ms": 0.27
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12009.5
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000073",
+    "4b634e52029ddab4:L0:000029",
+    "ad11b6e85f908fb3:L0:000011",
+    "f109b032e24ab27a:L0:000045",
+    "8679484d23bfd3a0:L0:000021"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000073",
+    "4b634e52029ddab4:L0:000029",
+    "ad11b6e85f908fb3:L0:000011",
+    "f109b032e24ab27a:L0:000045",
+    "8679484d23bfd3a0:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:32:36.121219+00:00",
+      "call_id": "82d457101309",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3786188380726901",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0d9b632e5de546dd"
+    },
+    {
+      "ts": "2026-12-28T06:32:48.189809+00:00",
+      "call_id": "0ef32f632ba1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2ea458a9f25cfc68",
+      "prompt_tokens": 1011,
+      "completion_tokens": 77,
+      "latency_ms": 12007.95,
+      "server_ms": 11960.36,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0d9b632e5de546dd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1011,
+    "generator_prompt_tokens": 1011,
+    "completion_tokens": 77,
+    "total_ms": 12075.69
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The city where Hans-Joachim Merker was born is Merseburg, which does not provide a year to end it in, so the question is unanswerable based on the given information."
+      ]
+    }
+  }
+}

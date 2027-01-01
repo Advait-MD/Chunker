@@ -1,0 +1,280 @@
+{
+  "trace_id": "8d5b70b1dbce466d",
+  "created_at": "2027-01-01T07:12:19.386549+00:00",
+  "query": "Who is younger, Zhang Lifang or Lalengzama Vangchhia?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1708.55
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1877.2
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1879.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1881.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.74,
+      "bm25_ms": 1.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 43
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1703.76
+      },
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000018",
+          "score": 8.88248348236084,
+          "fused": 0.8899751103712954,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 8.88248348236084
+        },
+        {
+          "id": "abe982d210232c3f:L0:000105",
+          "score": 8.328067779541016,
+          "fused": 0.8987110005167223,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 8.328067779541016
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000146",
+          "score": -8.461078643798828,
+          "fused": 0.3018667477673389,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -8.461078643798828
+        },
+        {
+          "id": "abe982d210232c3f:L0:000179",
+          "score": -8.62659740447998,
+          "fused": 0.09974532275205372,
+          "dense_rank": null,
+          "bm25_rank": 17,
+          "fused_rank": 18,
+          "rerank": -8.62659740447998
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000032",
+          "score": -8.727279663085938,
+          "fused": 0.37033169167920044,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -8.727279663085938
+        }
+      ],
+      "latency_ms": 1708.47
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 297,
+      "dropped_threshold": [
+        "317e12ccd417c0d7:L0:000146",
+        "abe982d210232c3f:L0:000179",
+        "4a757779abfb4ba1:L0:000032"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 63,
+      "ms": 168.5,
+      "latency_ms": 168.53
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.88248348236084,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.36
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1.72
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000018",
+    "abe982d210232c3f:L0:000105",
+    "317e12ccd417c0d7:L0:000146",
+    "abe982d210232c3f:L0:000179",
+    "4a757779abfb4ba1:L0:000032"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000018",
+    "abe982d210232c3f:L0:000105"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:12:19.387817+00:00",
+      "call_id": "a32a25a5fdeb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b28cfd84e1d36dd4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d5b70b1dbce466d"
+    },
+    {
+      "ts": "2027-01-01T07:12:21.095706+00:00",
+      "call_id": "02ce90c5b755",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b28cfd84e1d36dd4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d5b70b1dbce466d"
+    },
+    {
+      "ts": "2027-01-01T07:12:21.262446+00:00",
+      "call_id": "a37f781ae1da",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f9dfaf31d1686905",
+      "n_inputs": 3,
+      "n_computed": 3,
+      "prompt_tokens": 70,
+      "completion_tokens": 0,
+      "latency_ms": 164.01,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8d5b70b1dbce466d"
+    },
+    {
+      "ts": "2027-01-01T07:12:21.265577+00:00",
+      "call_id": "223b167f6481",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bd1af17e7514f4ad",
+      "prompt_tokens": 524,
+      "completion_tokens": 96,
+      "latency_ms": 1.23,
+      "server_ms": 11655.86,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8d5b70b1dbce466d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 524,
+    "generator_prompt_tokens": 524,
+    "completion_tokens": 96,
+    "total_ms": 1883.58
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

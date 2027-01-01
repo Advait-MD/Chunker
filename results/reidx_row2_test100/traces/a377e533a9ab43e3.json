@@ -1,0 +1,192 @@
+{
+  "trace_id": "a377e533a9ab43e3",
+  "created_at": "2026-12-28T06:34:56.300636+00:00",
+  "query": "In the top five largest urban areas in the state where the performer of The Paramour Sessions was from, where does the place of death for Alexander Golitzen rank?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 50.64
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 51.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14343.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 9.08,
+      "bm25_ms": 40.7,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "dbcbda865eee9c7b:L0:000150",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000105",
+          "score": 0.48604188590995745,
+          "fused": 0.48604188590995745,
+          "dense_rank": 21,
+          "bm25_rank": 6
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000138",
+          "score": 0.48206543293567333,
+          "fused": 0.48206543293567333,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000022",
+          "score": 0.4023499762640644,
+          "fused": 0.4023499762640644,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000009",
+          "score": 0.39004771866963384,
+          "fused": 0.39004771866963384,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 50.54
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 631,
+      "latency_ms": 0.51
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14292.69
+    }
+  },
+  "retrieved_ids": [
+    "dbcbda865eee9c7b:L0:000150",
+    "ce57fdde2baaba9c:L0:000105",
+    "4fcce431f5d22d1d:L0:000138",
+    "73dfa6a9bfcab050:L0:000022",
+    "ad4ace752e719bab:L0:000009"
+  ],
+  "filtered_ids": [
+    "dbcbda865eee9c7b:L0:000150",
+    "ce57fdde2baaba9c:L0:000105",
+    "4fcce431f5d22d1d:L0:000138",
+    "73dfa6a9bfcab050:L0:000022",
+    "ad4ace752e719bab:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:34:56.303627+00:00",
+      "call_id": "c50479603050",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "84d5444a5a731025",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a377e533a9ab43e3"
+    },
+    {
+      "ts": "2026-12-28T06:35:10.643807+00:00",
+      "call_id": "57ff5c674a65",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e4a1d2084b3141ae",
+      "prompt_tokens": 1229,
+      "completion_tokens": 86,
+      "latency_ms": 14291.32,
+      "server_ms": 14252.21,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a377e533a9ab43e3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1229,
+    "generator_prompt_tokens": 1229,
+    "completion_tokens": 86,
+    "total_ms": 14346.39
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "trace_id": "d55195301b3d47e5",
+  "created_at": "2026-12-09T06:23:45.147775+00:00",
+  "query": "The town of Sinclair, West Virginia, is named after the founder of the local oil drilling company. What is on Sinclair Oil's famous logo?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 33.67
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 625.39
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10102.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.75,
+      "bm25_ms": 25.94,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "9794e842cc9565f0:L0:000188",
+          "score": 1.2531760931015015,
+          "fused": 0.8011894009767583,
+          "dense_rank": 13,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.2531760931015015
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000008",
+          "score": -0.43357229232788086,
+          "fused": 0.7161484086712107,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -0.43357229232788086
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000052",
+          "score": -4.305855751037598,
+          "fused": 0.3442716959619382,
+          "dense_rank": 2,
+          "bm25_rank": 22,
+          "fused_rank": 10,
+          "rerank": -4.305855751037598
+        },
+        {
+          "id": "20496f59538deb41:L0:000087",
+          "score": -4.881674766540527,
+          "fused": 0.31842350909025974,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 12,
+          "rerank": -4.881674766540527
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000142",
+          "score": -5.778920650482178,
+          "fused": 0.7819037926698924,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -5.778920650482178
+        }
+      ],
+      "latency_ms": 33.6
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 499,
+      "dropped_threshold": [
+        "cb96563b0747a6ba:L0:000052",
+        "20496f59538deb41:L0:000087",
+        "8e50522b7cb636d8:L0:000142"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 16,
+      "sentences_kept": 9,
+      "n_out": 2,
+      "tokens_out": 110,
+      "ms": 591.6,
+      "latency_ms": 591.65
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.2531760931015015,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9476.69
+    }
+  },
+  "retrieved_ids": [
+    "9794e842cc9565f0:L0:000188",
+    "81fc433d55d23b4c:L0:000008",
+    "cb96563b0747a6ba:L0:000052",
+    "20496f59538deb41:L0:000087",
+    "8e50522b7cb636d8:L0:000142"
+  ],
+  "filtered_ids": [
+    "9794e842cc9565f0:L0:000188",
+    "81fc433d55d23b4c:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:23:45.150774+00:00",
+      "call_id": "b310a70ffef4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b47188d150497c53",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d55195301b3d47e5"
+    },
+    {
+      "ts": "2026-12-09T06:23:45.182736+00:00",
+      "call_id": "084df06659dd",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b47188d150497c53",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d55195301b3d47e5"
+    },
+    {
+      "ts": "2026-12-09T06:23:45.771000+00:00",
+      "call_id": "6b5591336b4e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "23384018faa89e94",
+      "n_inputs": 16,
+      "n_computed": 13,
+      "prompt_tokens": 260,
+      "completion_tokens": 0,
+      "latency_ms": 574.18,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "d55195301b3d47e5"
+    },
+    {
+      "ts": "2026-12-09T06:23:55.249454+00:00",
+      "call_id": "d790643a25e8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2da105d03c0c8381",
+      "prompt_tokens": 578,
+      "completion_tokens": 83,
+      "latency_ms": 9475.49,
+      "server_ms": 9450.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d55195301b3d47e5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 578,
+    "generator_prompt_tokens": 578,
+    "completion_tokens": 83,
+    "total_ms": 10103.73
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

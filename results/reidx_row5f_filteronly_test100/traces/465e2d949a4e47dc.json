@@ -1,0 +1,253 @@
+{
+  "trace_id": "465e2d949a4e47dc",
+  "created_at": "2027-01-01T11:13:07.916044+00:00",
+  "query": "In 2010, what was the population of the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 25.0
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 56.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 59.58
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.75,
+      "bm25_ms": 20.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f3503d3d186f0f90:L0:000192",
+          "score": -1.0767852067947388,
+          "fused": 0.5847203746366125,
+          "dense_rank": 1,
+          "bm25_rank": 7,
+          "fused_rank": 5,
+          "rerank": -1.0767852067947388
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000198",
+          "score": -1.6060088872909546,
+          "fused": 0.3143824375512203,
+          "dense_rank": 3,
+          "bm25_rank": 28,
+          "fused_rank": 8,
+          "rerank": -1.6060088872909546
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000096",
+          "score": -2.065061569213867,
+          "fused": 0.7592539714642935,
+          "dense_rank": 32,
+          "bm25_rank": 1,
+          "fused_rank": 3,
+          "rerank": -2.065061569213867
+        },
+        {
+          "id": "15abb5e49dced915:L0:000160",
+          "score": -2.4197614192962646,
+          "fused": 0.2649703198482145,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 12,
+          "rerank": -2.4197614192962646
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000141",
+          "score": -2.654547691345215,
+          "fused": 0.24368187835551958,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -2.654547691345215
+        }
+      ],
+      "latency_ms": 24.93
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 739,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 24,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 488,
+      "ms": 31.4,
+      "latency_ms": 31.47
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.0767852067947388,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.97
+    }
+  },
+  "retrieved_ids": [
+    "f3503d3d186f0f90:L0:000192",
+    "8b31d5859eb3d77a:L0:000198",
+    "6bddce8aaad42fea:L0:000096",
+    "15abb5e49dced915:L0:000160",
+    "4b634e52029ddab4:L0:000141"
+  ],
+  "filtered_ids": [
+    "f3503d3d186f0f90:L0:000192",
+    "8b31d5859eb3d77a:L0:000198",
+    "6bddce8aaad42fea:L0:000096",
+    "15abb5e49dced915:L0:000160",
+    "4b634e52029ddab4:L0:000141"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:07.917051+00:00",
+      "call_id": "cd47c06ea159",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bc154c900dad8423",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "465e2d949a4e47dc"
+    },
+    {
+      "ts": "2027-01-01T11:13:07.941825+00:00",
+      "call_id": "a60f800f2228",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bc154c900dad8423",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "465e2d949a4e47dc"
+    },
+    {
+      "ts": "2027-01-01T11:13:07.968223+00:00",
+      "call_id": "6094369b4030",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2145de55f12d1ba8",
+      "n_inputs": 24,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "465e2d949a4e47dc"
+    },
+    {
+      "ts": "2027-01-01T11:13:07.974225+00:00",
+      "call_id": "aae8e9b4c57b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4e65592e5b37808e",
+      "prompt_tokens": 1153,
+      "completion_tokens": 64,
+      "latency_ms": 1.45,
+      "server_ms": 9870.04,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "465e2d949a4e47dc"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1153,
+    "generator_prompt_tokens": 1153,
+    "completion_tokens": 64,
+    "total_ms": 61.36
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

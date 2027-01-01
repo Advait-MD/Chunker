@@ -1,0 +1,248 @@
+{
+  "trace_id": "ffd4c3cd65f04cf8",
+  "created_at": "2026-12-09T06:20:15.773386+00:00",
+  "query": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.43
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 349.12
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10273.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10855.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.33,
+      "bm25_ms": 10.86,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "20496f59538deb41:L0:000122",
+          "score": 6.641719818115234,
+          "fused": 0.7351801165695961,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 6.641719818115234
+        },
+        {
+          "id": "634431bb1e27714f:L0:000021",
+          "score": 4.091170787811279,
+          "fused": 0.3598386693096278,
+          "dense_rank": 22,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": 4.091170787811279
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000037",
+          "score": -0.9603314995765686,
+          "fused": 0.7579132770622132,
+          "dense_rank": 28,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -0.9603314995765686
+        },
+        {
+          "id": "20496f59538deb41:L0:000183",
+          "score": -6.254619121551514,
+          "fused": 0.17553391802692855,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 19,
+          "rerank": -6.254619121551514
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000022",
+          "score": -6.742395877838135,
+          "fused": 0.6554336407776298,
+          "dense_rank": 6,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -6.742395877838135
+        }
+      ],
+      "latency_ms": 17.37
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 401,
+      "dropped_threshold": [
+        "20496f59538deb41:L0:000183",
+        "cc2399aca11eb631:L0:000022"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 8,
+      "sentences_kept": 7,
+      "n_out": 3,
+      "tokens_out": 130,
+      "ms": 331.6,
+      "latency_ms": 331.63
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.641719818115234,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9924.0
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "latency_ms": 581.71
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000122",
+    "634431bb1e27714f:L0:000021",
+    "cb96563b0747a6ba:L0:000037",
+    "20496f59538deb41:L0:000183",
+    "cc2399aca11eb631:L0:000022"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000122",
+    "634431bb1e27714f:L0:000021",
+    "cb96563b0747a6ba:L0:000037"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T06:20:15.775386+00:00",
+      "call_id": "57f56d8775de",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "13d7b6088dc484be",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ffd4c3cd65f04cf8"
+    },
+    {
+      "ts": "2026-12-09T06:20:15.791023+00:00",
+      "call_id": "b7f4f8ff9c13",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "13d7b6088dc484be",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ffd4c3cd65f04cf8"
+    },
+    {
+      "ts": "2026-12-09T06:20:16.120834+00:00",
+      "call_id": "e179126cc000",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "38a7f412bf70c02b",
+      "n_inputs": 7,
+      "n_computed": 7,
+      "prompt_tokens": 195,
+      "completion_tokens": 0,
+      "latency_ms": 325.74,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "ffd4c3cd65f04cf8"
+    },
+    {
+      "ts": "2026-12-09T06:20:26.044997+00:00",
+      "call_id": "595f470e0e9e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8008058d74d1b0ad",
+      "prompt_tokens": 639,
+      "completion_tokens": 87,
+      "latency_ms": 9923.04,
+      "server_ms": 9894.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ffd4c3cd65f04cf8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 639,
+    "generator_prompt_tokens": 639,
+    "completion_tokens": 87,
+    "total_ms": 10857.05
+  },
+  "config_hash": "dbd3a32facba",
+  "git_sha": "f76ac237f083d465413db3cfd3ec06edf88382cd-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

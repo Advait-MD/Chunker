@@ -1,0 +1,195 @@
+{
+  "trace_id": "a769fe8e52714f5e",
+  "created_at": "2027-01-01T10:18:55.605606+00:00",
+  "query": "Which architectures do they experiment with?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.05
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21322.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.42,
+      "bm25_ms": 7.28,
+      "n_candidates": {
+        "dense": 9,
+        "bm25": 5
+      },
+      "n_fused": 9,
+      "hits": [
+        {
+          "id": "0e48fe59697a2cf3:L0:000001",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": 9,
+          "bm25_rank": 1
+        },
+        {
+          "id": "0e48fe59697a2cf3:L0:000003",
+          "score": 0.5950876103900125,
+          "fused": 0.5950876103900125,
+          "dense_rank": 5,
+          "bm25_rank": 2
+        },
+        {
+          "id": "0e48fe59697a2cf3:L0:000007",
+          "score": 0.4944654613068912,
+          "fused": 0.4944654613068912,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "0e48fe59697a2cf3:L0:000004",
+          "score": 0.3,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "id": "0e48fe59697a2cf3:L0:000008",
+          "score": 0.28040340464134694,
+          "fused": 0.28040340464134694,
+          "dense_rank": 3,
+          "bm25_rank": null
+        }
+      ],
+      "latency_ms": 10.87
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 985,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21311.29
+    }
+  },
+  "retrieved_ids": [
+    "0e48fe59697a2cf3:L0:000001",
+    "0e48fe59697a2cf3:L0:000003",
+    "0e48fe59697a2cf3:L0:000007",
+    "0e48fe59697a2cf3:L0:000004",
+    "0e48fe59697a2cf3:L0:000008"
+  ],
+  "filtered_ids": [
+    "0e48fe59697a2cf3:L0:000001",
+    "0e48fe59697a2cf3:L0:000003",
+    "0e48fe59697a2cf3:L0:000007",
+    "0e48fe59697a2cf3:L0:000004",
+    "0e48fe59697a2cf3:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:18:55.608018+00:00",
+      "call_id": "0bd6b17f6fe1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0c3cc22d9d363788",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a769fe8e52714f5e"
+    },
+    {
+      "ts": "2027-01-01T10:19:16.927857+00:00",
+      "call_id": "fdc9f524604c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8b72bedd036b04e8",
+      "prompt_tokens": 1557,
+      "completion_tokens": 142,
+      "latency_ms": 21310.19,
+      "server_ms": 21280.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a769fe8e52714f5e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1557,
+    "generator_prompt_tokens": 1557,
+    "completion_tokens": 142,
+    "total_ms": 21323.61
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "They experiment with multiple classifiers such as Logistic Regression, Random Forest, SVMs, Gradient Boosted Decision Trees (GBDTs) and Deep Neural Networks (DNNs).",
+        "The feature spaces for these classifiers are defined by task-specific embeddings learned using three deep learning architectures: FastText, Convolutional Neural Networks (CNNs), and Long Short-Term Memory Networks (LSTMs)."
+      ]
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "trace_id": "5aa96fdebd194a52",
+  "created_at": "2027-01-01T07:18:30.643465+00:00",
+  "query": "Who is the spouse of the director of film Fire-Eater (Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1044.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1980.84
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 1982.63
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.89,
+      "bm25_ms": 3.77,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1034.75
+      },
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000124",
+          "score": 4.174330711364746,
+          "fused": 0.8994474748437051,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 4.174330711364746
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000042",
+          "score": 1.2168084383010864,
+          "fused": 0.29255689738045654,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": 1.2168084383010864
+        },
+        {
+          "id": "abe982d210232c3f:L0:000157",
+          "score": -0.18941792845726013,
+          "fused": 0.8526501902017517,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": -0.18941792845726013
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000161",
+          "score": -0.9124439358711243,
+          "fused": 0.1928868028491256,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -0.9124439358711243
+        },
+        {
+          "id": "abe982d210232c3f:L0:000201",
+          "score": -1.5020833015441895,
+          "fused": 0.4042499782673066,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -1.5020833015441895
+        }
+      ],
+      "latency_ms": 1044.73
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 527,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 26,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 322,
+      "ms": 935.9,
+      "latency_ms": 935.96
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.174330711364746,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.77
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000124",
+    "317e12ccd417c0d7:L0:000042",
+    "abe982d210232c3f:L0:000157",
+    "4a757779abfb4ba1:L0:000161",
+    "abe982d210232c3f:L0:000201"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000124",
+    "317e12ccd417c0d7:L0:000042",
+    "abe982d210232c3f:L0:000157",
+    "4a757779abfb4ba1:L0:000161",
+    "abe982d210232c3f:L0:000201"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:18:30.644465+00:00",
+      "call_id": "d168f02a6d0e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7aec8533edde2a1a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5aa96fdebd194a52"
+    },
+    {
+      "ts": "2027-01-01T07:18:31.689456+00:00",
+      "call_id": "319ccadd5df6",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7aec8533edde2a1a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5aa96fdebd194a52"
+    },
+    {
+      "ts": "2027-01-01T07:18:32.622009+00:00",
+      "call_id": "87e214e9e44c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "30384147836590ce",
+      "n_inputs": 26,
+      "n_computed": 26,
+      "prompt_tokens": 760,
+      "completion_tokens": 0,
+      "latency_ms": 920.28,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "5aa96fdebd194a52"
+    },
+    {
+      "ts": "2027-01-01T07:18:32.625014+00:00",
+      "call_id": "1f6ee5c08dbd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d3477b63bbbf266c",
+      "prompt_tokens": 952,
+      "completion_tokens": 69,
+      "latency_ms": 1.07,
+      "server_ms": 10749.89,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5aa96fdebd194a52"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 952,
+    "generator_prompt_tokens": 952,
+    "completion_tokens": 69,
+    "total_ms": 1983.86
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "The spouse of the director of film Fire-Eater (Film) is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

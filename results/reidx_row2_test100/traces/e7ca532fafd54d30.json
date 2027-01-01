@@ -1,0 +1,194 @@
+{
+  "trace_id": "e7ca532fafd54d30",
+  "created_at": "2027-01-01T09:21:55.579027+00:00",
+  "query": "In The Odyssey, how did the goddess Athena aid Telemachus and Odysseus in disguise throughout their journeys?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 25699.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.19,
+      "bm25_ms": 5.7,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000574",
+          "score": 0.7427099108346555,
+          "fused": 0.7427099108346555,
+          "dense_rank": 35,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f9add743188fc69e:L0:000068",
+          "score": 0.6425676496855941,
+          "fused": 0.6425676496855941,
+          "dense_rank": 1,
+          "bm25_rank": 7
+        },
+        {
+          "id": "f9add743188fc69e:L0:000069",
+          "score": 0.626230189431918,
+          "fused": 0.626230189431918,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        },
+        {
+          "id": "f9add743188fc69e:L0:000078",
+          "score": 0.5179605176264621,
+          "fused": 0.5179605176264621,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f9add743188fc69e:L0:000065",
+          "score": 0.4932317971403107,
+          "fused": 0.4932317971403107,
+          "dense_rank": 10,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 8.02
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1500,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 25690.85
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000574",
+    "f9add743188fc69e:L0:000068",
+    "f9add743188fc69e:L0:000069",
+    "f9add743188fc69e:L0:000078",
+    "f9add743188fc69e:L0:000065"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000574",
+    "f9add743188fc69e:L0:000068",
+    "f9add743188fc69e:L0:000069",
+    "f9add743188fc69e:L0:000078",
+    "f9add743188fc69e:L0:000065"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:21:55.581027+00:00",
+      "call_id": "8607845b52a4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "18fed0a20e395a44",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e7ca532fafd54d30"
+    },
+    {
+      "ts": "2027-01-01T09:22:21.277866+00:00",
+      "call_id": "13e4da64cbb0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4067986e0d0d46fc",
+      "prompt_tokens": 2181,
+      "completion_tokens": 159,
+      "latency_ms": 25689.88,
+      "server_ms": 25659.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e7ca532fafd54d30"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2181,
+    "generator_prompt_tokens": 2181,
+    "completion_tokens": 159,
+    "total_ms": 25700.47
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Athena aided Telemachus and Odysseus in disguise by appearing in multiple guises."
+      ]
+    }
+  }
+}

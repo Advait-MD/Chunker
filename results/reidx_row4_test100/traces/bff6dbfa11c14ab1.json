@@ -1,0 +1,209 @@
+{
+  "trace_id": "bff6dbfa11c14ab1",
+  "created_at": "2027-01-01T10:49:13.031467+00:00",
+  "query": "Which film has the director who died earlier, Slums Of Berlin or Phantom India?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18888.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.42,
+      "bm25_ms": 5.87,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000002",
+          "score": 6.247448921203613,
+          "fused": 0.8834387834295747,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.247448921203613
+        },
+        {
+          "id": "abe982d210232c3f:L0:000074",
+          "score": 4.0231170654296875,
+          "fused": 0.8480367072127513,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.0231170654296875
+        },
+        {
+          "id": "460e441179bec402:L0:000116",
+          "score": -4.898839950561523,
+          "fused": 0.14874776509372176,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -4.898839950561523
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -5.116855144500732,
+          "fused": 0.09240244950072114,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -5.116855144500732
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -5.779250144958496,
+          "fused": 0.10437120480243506,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -5.779250144958496
+        }
+      ],
+      "latency_ms": 10.76
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 785,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18877.97
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074",
+    "460e441179bec402:L0:000116",
+    "b04ce6dd2d95fb80:L0:000054",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074",
+    "460e441179bec402:L0:000116",
+    "b04ce6dd2d95fb80:L0:000054",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:49:13.033468+00:00",
+      "call_id": "88ffacd54bf5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dffb434f0123c10",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bff6dbfa11c14ab1"
+    },
+    {
+      "ts": "2027-01-01T10:49:31.919992+00:00",
+      "call_id": "dffab7b9ad0f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9e072182ba42153f",
+      "prompt_tokens": 1474,
+      "completion_tokens": 134,
+      "latency_ms": 18876.74,
+      "server_ms": 18814.26,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bff6dbfa11c14ab1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1474,
+    "generator_prompt_tokens": 1474,
+    "completion_tokens": 134,
+    "total_ms": 18890.3
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The director of Slums of Berlin, Gerhard Lamprecht, died earlier than the director of Phantom India, Louis Malle, as Louis Malle died on May 23, 1997, while Gerhard Lamprecht's death date is not mentioned in the provided passages, but he directed Slums of Berlin in 1925, which is much earlier than the 1960s when Louis Malle was active in directing."
+      ]
+    }
+  }
+}

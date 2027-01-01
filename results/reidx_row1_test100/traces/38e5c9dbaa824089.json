@@ -1,0 +1,148 @@
+{
+  "trace_id": "38e5c9dbaa824089",
+  "created_at": "2026-12-28T06:21:07.891331+00:00",
+  "query": "What is JSX in React?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 65.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 66.12
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17084.24
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 65.82
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1456,
+      "latency_ms": 0.1
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17017.63
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000032",
+    "cd94466555d7bec7:L0:000033",
+    "cd94466555d7bec7:L0:000028",
+    "cd94466555d7bec7:L0:000048",
+    "cd94466555d7bec7:L0:000031"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000032",
+    "cd94466555d7bec7:L0:000033",
+    "cd94466555d7bec7:L0:000028",
+    "cd94466555d7bec7:L0:000048",
+    "cd94466555d7bec7:L0:000031"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:21:07.893461+00:00",
+      "call_id": "e98b75853700",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b3041d00440e9e5f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "38e5c9dbaa824089"
+    },
+    {
+      "ts": "2026-12-28T06:21:24.966462+00:00",
+      "call_id": "6a0f11e6e40e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2b38112878c604e3",
+      "prompt_tokens": 1879,
+      "completion_tokens": 71,
+      "latency_ms": 17008.54,
+      "server_ms": 16872.98,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "38e5c9dbaa824089"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1879,
+    "generator_prompt_tokens": 1879,
+    "completion_tokens": 71,
+    "total_ms": 17090.66
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

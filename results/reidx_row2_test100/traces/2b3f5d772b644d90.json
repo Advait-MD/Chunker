@@ -1,0 +1,196 @@
+{
+  "trace_id": "2b3f5d772b644d90",
+  "created_at": "2027-01-01T09:38:07.341366+00:00",
+  "query": "Where does the ocean adjacent to Miami meet the ocean basin at where the tropical Storm Allison ended up?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.75
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20593.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.39,
+      "bm25_ms": 8.1,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "8b31d5859eb3d77a:L0:000178",
+          "score": 0.9980040250486877,
+          "fused": 0.9980040250486877,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "dd498e0082847164:L0:000186",
+          "score": 0.44660345723498973,
+          "fused": 0.44660345723498973,
+          "dense_rank": 3,
+          "bm25_rank": 6
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000105",
+          "score": 0.34227680475331496,
+          "fused": 0.34227680475331496,
+          "dense_rank": 5,
+          "bm25_rank": 18
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000161",
+          "score": 0.3188861521931716,
+          "fused": 0.3188861521931716,
+          "dense_rank": 4,
+          "bm25_rank": 21
+        },
+        {
+          "id": "a168352d83e925b5:L0:000103",
+          "score": 0.3167513647093958,
+          "fused": 0.3167513647093958,
+          "dense_rank": 8,
+          "bm25_rank": 9
+        }
+      ],
+      "latency_ms": 10.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 922,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20582.57
+    }
+  },
+  "retrieved_ids": [
+    "8b31d5859eb3d77a:L0:000178",
+    "dd498e0082847164:L0:000186",
+    "dbcbda865eee9c7b:L0:000105",
+    "ad4ace752e719bab:L0:000161",
+    "a168352d83e925b5:L0:000103"
+  ],
+  "filtered_ids": [
+    "8b31d5859eb3d77a:L0:000178",
+    "dd498e0082847164:L0:000186",
+    "dbcbda865eee9c7b:L0:000105",
+    "ad4ace752e719bab:L0:000161",
+    "a168352d83e925b5:L0:000103"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:38:07.342365+00:00",
+      "call_id": "0ee89222e57d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0674c80ece4e8c7a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2b3f5d772b644d90"
+    },
+    {
+      "ts": "2027-01-01T09:38:27.933005+00:00",
+      "call_id": "d3d7731b2861",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "baed43564782465d",
+      "prompt_tokens": 1565,
+      "completion_tokens": 87,
+      "latency_ms": 20581.45,
+      "server_ms": 20569.18,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2b3f5d772b644d90"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1565,
+    "generator_prompt_tokens": 1565,
+    "completion_tokens": 87,
+    "total_ms": 20593.98
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "uncited_sentences": [
+        "The Gulf of Mexico, which is adjacent to Miami, meets the ocean basin where Tropical Storm Allison ended up, as Allison moved across the southeast United States and Mid-Atlantic before making landfall on Louisiana."
+      ]
+    }
+  }
+}

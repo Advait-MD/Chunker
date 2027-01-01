@@ -1,0 +1,315 @@
+{
+  "trace_id": "7104197647b540ce",
+  "created_at": "2026-12-28T05:14:26.370365+00:00",
+  "query": "According to Walter Isaacson, what was Steve Jobs' favorite song by the music artist Taylor Swift?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "L2",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.18
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 19.79
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 20.77
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "SINGLE_HOP",
+      "tier": "L2",
+      "router_ms": 1.139,
+      "detail": {
+        "l1": {
+          "intent": null,
+          "top": "MULTI_HOP",
+          "similarity": 0.6406,
+          "margin": 0.0083
+        },
+        "l2": "SINGLE_HOP"
+      },
+      "latency_ms": 1.15
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.86,
+      "bm25_ms": 7.69,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:001025",
+          "score": 0.6351520419120789,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.6351520419120789
+        },
+        {
+          "id": "17581cb533e90c48:L0:001015",
+          "score": -1.526431918144226,
+          "fused": 0.5781096502037154,
+          "dense_rank": 14,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -1.526431918144226
+        },
+        {
+          "id": "17581cb533e90c48:L0:001011",
+          "score": -1.5848532915115356,
+          "fused": 0.30240286575686887,
+          "dense_rank": 32,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -1.5848532915115356
+        },
+        {
+          "id": "17581cb533e90c48:L0:001018",
+          "score": -3.705873966217041,
+          "fused": 0.699512103368728,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 2,
+          "rerank": -3.705873966217041
+        },
+        {
+          "id": "17581cb533e90c48:L0:000392",
+          "score": -3.8859426975250244,
+          "fused": 0.1944140521392828,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 15,
+          "rerank": -3.8859426975250244
+        }
+      ],
+      "latency_ms": 9.33
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 785,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 25,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 476,
+      "ms": 9.2,
+      "latency_ms": 9.21
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.6351520419120789,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.96
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:001025",
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:001011",
+    "17581cb533e90c48:L0:001018",
+    "17581cb533e90c48:L0:000392"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:001025",
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:001011",
+    "17581cb533e90c48:L0:001018",
+    "17581cb533e90c48:L0:000392"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:26.371366+00:00",
+      "call_id": "38d30e1552d7",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aec9682081cef7c8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7104197647b540ce"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.371366+00:00",
+      "call_id": "318a823c84f8",
+      "kind": "generate",
+      "caller": "router.l2",
+      "state": "ROUTED",
+      "model": "qwen2.5:3b",
+      "prompt_hash": "dfc0b2ed2ef3c338",
+      "prompt_tokens": 429,
+      "completion_tokens": 10,
+      "latency_ms": 0.15,
+      "server_ms": 670.41,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7104197647b540ce"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.372366+00:00",
+      "call_id": "73304834960c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aec9682081cef7c8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7104197647b540ce"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.381885+00:00",
+      "call_id": "66c83109f2a6",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aec9682081cef7c8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7104197647b540ce"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.388164+00:00",
+      "call_id": "672da4980da4",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f99f701d017da229",
+      "n_inputs": 25,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7104197647b540ce"
+    },
+    {
+      "ts": "2026-12-28T05:14:26.391164+00:00",
+      "call_id": "660b86d6bf4e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c3807d631eac8453",
+      "prompt_tokens": 986,
+      "completion_tokens": 45,
+      "latency_ms": 0.3,
+      "server_ms": 8029.73,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7104197647b540ce"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1415,
+    "generator_prompt_tokens": 986,
+    "completion_tokens": 55,
+    "total_ms": 21.52
+  },
+  "config_hash": "effd43d03056",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "SINGLE_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

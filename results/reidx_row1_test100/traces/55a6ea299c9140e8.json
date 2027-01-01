@@ -1,0 +1,148 @@
+{
+  "trace_id": "55a6ea299c9140e8",
+  "created_at": "2027-01-01T08:26:49.075469+00:00",
+  "query": "Why was Roger mortified at the news about the cancelled metal-foil wrapper order?\n\nOptions:\n(A) The consumers would now be able to see the product\n(B) The loaves would go stale much more quickly now\n(C) They now had nothing to wrap the loaves with\n(D) The loaves would now be too light and float away\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 78.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 78.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 36301.66
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 78.13
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1944,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 36223.26
+    }
+  },
+  "retrieved_ids": [
+    "f3eb6c80c1c23120:L0:000008",
+    "f3eb6c80c1c23120:L0:000010",
+    "f3eb6c80c1c23120:L0:000016",
+    "f3eb6c80c1c23120:L0:000011",
+    "f3eb6c80c1c23120:L0:000007"
+  ],
+  "filtered_ids": [
+    "f3eb6c80c1c23120:L0:000008",
+    "f3eb6c80c1c23120:L0:000010",
+    "f3eb6c80c1c23120:L0:000016",
+    "f3eb6c80c1c23120:L0:000011",
+    "f3eb6c80c1c23120:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:26:49.083557+00:00",
+      "call_id": "28ae7a31b9e0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "873ec58bdb4e4984",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "55a6ea299c9140e8"
+    },
+    {
+      "ts": "2027-01-01T08:27:25.380431+00:00",
+      "call_id": "91e763a44dd4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "678156004c238f4c",
+      "prompt_tokens": 2629,
+      "completion_tokens": 66,
+      "latency_ms": 36221.64,
+      "server_ms": 36138.94,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "55a6ea299c9140e8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2629,
+    "generator_prompt_tokens": 2629,
+    "completion_tokens": 66,
+    "total_ms": 36303.82
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "trace_id": "815589b979354dba",
+  "created_at": "2027-01-01T11:13:36.741520+00:00",
+  "query": "Are both The Straight Story and Frozen films of the same genre?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.18
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 45.89
+    },
+    {
+      "state": "DONE",
+      "t_ms": 48.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.28,
+      "bm25_ms": 10.04,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000095",
+          "score": 6.713818550109863,
+          "fused": 0.6886174969130725,
+          "dense_rank": 1,
+          "bm25_rank": 10,
+          "fused_rank": 4,
+          "rerank": 6.713818550109863
+        },
+        {
+          "id": "20496f59538deb41:L0:000081",
+          "score": 5.880154132843018,
+          "fused": 0.8098962603762747,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "fused_rank": 1,
+          "rerank": 5.880154132843018
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000003",
+          "score": -1.4541691541671753,
+          "fused": 0.25543378530619426,
+          "dense_rank": null,
+          "bm25_rank": 16,
+          "fused_rank": 16,
+          "rerank": -1.4541691541671753
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000191",
+          "score": -2.2338950634002686,
+          "fused": 0.5868850855776109,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 6,
+          "rerank": -2.2338950634002686
+        },
+        {
+          "id": "634431bb1e27714f:L0:000131",
+          "score": -2.5304813385009766,
+          "fused": 0.4527074923404908,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 10,
+          "rerank": -2.5304813385009766
+        }
+      ],
+      "latency_ms": 16.08
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 627,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 22,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 385,
+      "ms": 29.6,
+      "latency_ms": 29.63
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.713818550109863,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.68
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000095",
+    "20496f59538deb41:L0:000081",
+    "cb96563b0747a6ba:L0:000003",
+    "ba3cd068cf9ac2e4:L0:000191",
+    "634431bb1e27714f:L0:000131"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000095",
+    "20496f59538deb41:L0:000081",
+    "cb96563b0747a6ba:L0:000003",
+    "ba3cd068cf9ac2e4:L0:000191",
+    "634431bb1e27714f:L0:000131"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:36.743519+00:00",
+      "call_id": "9cf2c6b89d93",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a47f7fff08d47612",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "815589b979354dba"
+    },
+    {
+      "ts": "2027-01-01T11:13:36.759521+00:00",
+      "call_id": "05d94cca1c47",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a47f7fff08d47612",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "815589b979354dba"
+    },
+    {
+      "ts": "2027-01-01T11:13:36.783913+00:00",
+      "call_id": "d91233d2c85e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f841c247378c1b08",
+      "n_inputs": 22,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "815589b979354dba"
+    },
+    {
+      "ts": "2027-01-01T11:13:36.788912+00:00",
+      "call_id": "6d5ed277500b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fd25c38a9f96cefc",
+      "prompt_tokens": 981,
+      "completion_tokens": 92,
+      "latency_ms": 1.34,
+      "server_ms": 12263.77,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "815589b979354dba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 981,
+    "generator_prompt_tokens": 981,
+    "completion_tokens": 92,
+    "total_ms": 50.33
+  },
+  "config_hash": "3516c940d699",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        5,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, The Straight Story and Frozen are not of the same genre."
+      ]
+    }
+  }
+}

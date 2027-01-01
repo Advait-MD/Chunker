@@ -1,0 +1,194 @@
+{
+  "trace_id": "5b3910321ab24fab",
+  "created_at": "2027-01-01T10:24:35.478946+00:00",
+  "query": "How does Dr. Harris know Braun?\n\nOptions:\n(A) Dr. Harris arrested Braun for fraud. \n(B) They went to undergraduate college together. \n(C) Braun used to work for the CIA. \n(D) Dr. Harris wrote a term paper about Braun and his business.  \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.33
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.42
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17890.35
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.45,
+      "bm25_ms": 9.75,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 18
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "e2aaf883e15e64c8:L0:000012",
+          "score": 0.9875155264473875,
+          "fused": 0.9875155264473875,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000005",
+          "score": 0.8820564674100427,
+          "fused": 0.8820564674100427,
+          "dense_rank": 11,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000008",
+          "score": 0.8094241895471188,
+          "fused": 0.8094241895471188,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000015",
+          "score": 0.750877446840983,
+          "fused": 0.750877446840983,
+          "dense_rank": 9,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000009",
+          "score": 0.7180058342733012,
+          "fused": 0.7180058342733012,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 11.3
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1946,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17878.91
+    }
+  },
+  "retrieved_ids": [
+    "e2aaf883e15e64c8:L0:000012",
+    "e2aaf883e15e64c8:L0:000005",
+    "e2aaf883e15e64c8:L0:000008",
+    "e2aaf883e15e64c8:L0:000015",
+    "e2aaf883e15e64c8:L0:000009"
+  ],
+  "filtered_ids": [
+    "e2aaf883e15e64c8:L0:000012",
+    "e2aaf883e15e64c8:L0:000005",
+    "e2aaf883e15e64c8:L0:000008",
+    "e2aaf883e15e64c8:L0:000015",
+    "e2aaf883e15e64c8:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:24:35.479946+00:00",
+      "call_id": "5544718855d5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b38fbf7fe33c8ea",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5b3910321ab24fab"
+    },
+    {
+      "ts": "2027-01-01T10:24:53.369402+00:00",
+      "call_id": "ba4a95251af2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6c1460310fc22e30",
+      "prompt_tokens": 2430,
+      "completion_tokens": 57,
+      "latency_ms": 17878.37,
+      "server_ms": 17857.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5b3910321ab24fab"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2430,
+    "generator_prompt_tokens": 2430,
+    "completion_tokens": 57,
+    "total_ms": 17890.97
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(D) Dr."
+      ]
+    }
+  }
+}

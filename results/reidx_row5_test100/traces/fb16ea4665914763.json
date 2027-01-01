@@ -1,0 +1,284 @@
+{
+  "trace_id": "fb16ea4665914763",
+  "created_at": "2027-01-01T07:21:43.996343+00:00",
+  "query": "Who is Eleanor Of Aragon, Countess Of Toulouse's paternal grandfather?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2955.03
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3415.22
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11644.62
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11645.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.14,
+      "bm25_ms": 4.81,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 8,
+        "latency_ms": 2942.87
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000100",
+          "score": 4.497794151306152,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.497794151306152
+        },
+        {
+          "id": "99628090500247e3:L0:000134",
+          "score": 4.327115058898926,
+          "fused": 1.0,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.327115058898926
+        },
+        {
+          "id": "460e441179bec402:L0:000089",
+          "score": -3.082810878753662,
+          "fused": 0.6187479964505507,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.082810878753662
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000020",
+          "score": -3.7033607959747314,
+          "fused": 0.34994741201548774,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -3.7033607959747314
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000187",
+          "score": -4.108856678009033,
+          "fused": 0.26087647118770496,
+          "dense_rank": 9,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": -4.108856678009033
+        }
+      ],
+      "latency_ms": 2954.93
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 282,
+      "dropped_threshold": [
+        "317e12ccd417c0d7:L0:000187"
+      ],
+      "dropped_dedup": [
+        [
+          "99628090500247e3:L0:000134",
+          "c73b757f0eb66f37:L0:000100",
+          1.0
+        ]
+      ],
+      "sentences_in": 7,
+      "sentences_kept": 7,
+      "n_out": 3,
+      "tokens_out": 185,
+      "ms": 460.1,
+      "latency_ms": 460.1
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.497794151306152,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8229.36
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.85
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000100",
+    "99628090500247e3:L0:000134",
+    "460e441179bec402:L0:000089",
+    "4a757779abfb4ba1:L0:000020",
+    "317e12ccd417c0d7:L0:000187"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000100",
+    "460e441179bec402:L0:000089",
+    "4a757779abfb4ba1:L0:000020"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:21:43.998342+00:00",
+      "call_id": "7c462de473b9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0264437b67666251",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fb16ea4665914763"
+    },
+    {
+      "ts": "2027-01-01T07:21:46.952904+00:00",
+      "call_id": "960cb59a07c1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0264437b67666251",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fb16ea4665914763"
+    },
+    {
+      "ts": "2027-01-01T07:21:47.409423+00:00",
+      "call_id": "cc1a988f7a52",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "73586b2d951188b9",
+      "n_inputs": 7,
+      "n_computed": 7,
+      "prompt_tokens": 252,
+      "completion_tokens": 0,
+      "latency_ms": 450.36,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fb16ea4665914763"
+    },
+    {
+      "ts": "2027-01-01T07:21:55.639834+00:00",
+      "call_id": "bbe30db2c832",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "45492e7ce94a60bc",
+      "prompt_tokens": 729,
+      "completion_tokens": 66,
+      "latency_ms": 8228.39,
+      "server_ms": 8210.02,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fb16ea4665914763"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 729,
+    "generator_prompt_tokens": 729,
+    "completion_tokens": 66,
+    "total_ms": 11647.22
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

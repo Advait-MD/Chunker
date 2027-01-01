@@ -1,0 +1,149 @@
+{
+  "trace_id": "eb68b8f8c9744878",
+  "created_at": "2027-01-01T08:48:10.706790+00:00",
+  "query": "The developer of Mozilla Sunbird created which browser?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 108.27
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 108.34
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11621.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 108.17
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 562,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11513.32
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000072",
+    "4b634e52029ddab4:L0:000019",
+    "a168352d83e925b5:L0:000187",
+    "4fcce431f5d22d1d:L0:000034",
+    "178c7e3e6ef6ae87:L0:000110"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000072",
+    "4b634e52029ddab4:L0:000019",
+    "a168352d83e925b5:L0:000187",
+    "4fcce431f5d22d1d:L0:000034",
+    "178c7e3e6ef6ae87:L0:000110"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:48:10.708788+00:00",
+      "call_id": "fb0811edee79",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f286ada0a9a6f70b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "eb68b8f8c9744878"
+    },
+    {
+      "ts": "2027-01-01T08:48:22.326431+00:00",
+      "call_id": "2d42ac1be97d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6f7647dd45a5e54e",
+      "prompt_tokens": 1116,
+      "completion_tokens": 76,
+      "latency_ms": 11510.88,
+      "server_ms": 11423.94,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "eb68b8f8c9744878"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1116,
+    "generator_prompt_tokens": 1116,
+    "completion_tokens": 76,
+    "total_ms": 11623.79
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The developer of Mozilla Sunbird, the Mozilla Foundation, did not create a web browser."
+      ]
+    }
+  }
+}

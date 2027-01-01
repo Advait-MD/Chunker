@@ -1,0 +1,257 @@
+{
+  "trace_id": "dddb76542de54312",
+  "created_at": "2027-01-01T07:17:15.171865+00:00",
+  "query": "Where was the director of film The Planet (Film) born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 19497.65
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 19831.14
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 30304.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 15.13,
+      "bm25_ms": 1.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 7,
+        "latency_ms": 19479.24
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000018",
+          "score": 3.9795784950256348,
+          "fused": 0.6488414986427574,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 3.9795784950256348
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -2.010899543762207,
+          "fused": 0.15044543962261142,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 9,
+          "rerank": -2.010899543762207
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000086",
+          "score": -4.490835189819336,
+          "fused": 0.20719980939413196,
+          "dense_rank": 2,
+          "bm25_rank": 37,
+          "fused_rank": 7,
+          "rerank": -4.490835189819336
+        },
+        {
+          "id": "0eac870d43736f51:L0:000117",
+          "score": -5.029741287231445,
+          "fused": 0.11856538184741372,
+          "dense_rank": null,
+          "bm25_rank": 11,
+          "fused_rank": 18,
+          "rerank": -5.029741287231445
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000190",
+          "score": -5.392984390258789,
+          "fused": 0.1188355091333282,
+          "dense_rank": 32,
+          "bm25_rank": 22,
+          "fused_rank": 17,
+          "rerank": -5.392984390258789
+        }
+      ],
+      "latency_ms": 19497.56
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 766,
+      "dropped_threshold": [
+        "6af2db6cb86d77e2:L0:000086",
+        "0eac870d43736f51:L0:000117",
+        "c73b757f0eb66f37:L0:000190"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 5,
+      "n_out": 2,
+      "tokens_out": 128,
+      "ms": 333.4,
+      "latency_ms": 333.43
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.9795784950256348,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10473.27
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000018",
+    "abe982d210232c3f:L0:000151",
+    "6af2db6cb86d77e2:L0:000086",
+    "0eac870d43736f51:L0:000117",
+    "c73b757f0eb66f37:L0:000190"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000018",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:17:15.186127+00:00",
+      "call_id": "ba76aff53156",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a373cb148d45030d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dddb76542de54312"
+    },
+    {
+      "ts": "2027-01-01T07:17:34.677033+00:00",
+      "call_id": "8e856a0993fc",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a373cb148d45030d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dddb76542de54312"
+    },
+    {
+      "ts": "2027-01-01T07:17:34.999964+00:00",
+      "call_id": "fb57aca16d2c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d101fa69aeeefb17",
+      "n_inputs": 19,
+      "n_computed": 5,
+      "prompt_tokens": 204,
+      "completion_tokens": 0,
+      "latency_ms": 285.5,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "dddb76542de54312"
+    },
+    {
+      "ts": "2027-01-01T07:17:45.475538+00:00",
+      "call_id": "35247189a05c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d8a220a63e4aeaf8",
+      "prompt_tokens": 571,
+      "completion_tokens": 100,
+      "latency_ms": 10472.72,
+      "server_ms": 10455.4,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dddb76542de54312"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 571,
+    "generator_prompt_tokens": 571,
+    "completion_tokens": 100,
+    "total_ms": 30305.81
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the film The Planet (Film) was not explicitly mentioned in the provided passages."
+      ]
+    }
+  }
+}

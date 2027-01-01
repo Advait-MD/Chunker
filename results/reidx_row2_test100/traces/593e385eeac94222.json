@@ -1,0 +1,193 @@
+{
+  "trace_id": "593e385eeac94222",
+  "created_at": "2026-12-28T06:52:06.169527+00:00",
+  "query": "Where did the director of film Search And Destroy (1995 Film) study?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.82
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10578.2
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.16,
+      "bm25_ms": 9.83,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000024",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abe982d210232c3f:L0:000024",
+          "score": 0.2227184504780886,
+          "fused": 0.2227184504780886,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "abe982d210232c3f:L0:000018",
+          "score": 0.22167146232614346,
+          "fused": 0.22167146232614346,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000145",
+          "score": 0.1949440363995217,
+          "fused": 0.1949440363995217,
+          "dense_rank": 24,
+          "bm25_rank": 9
+        },
+        {
+          "id": "99628090500247e3:L0:000198",
+          "score": 0.1930037012689109,
+          "fused": 0.1930037012689109,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 15.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 399,
+      "latency_ms": 0.23
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10562.33
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000024",
+    "abe982d210232c3f:L0:000024",
+    "abe982d210232c3f:L0:000018",
+    "c73b757f0eb66f37:L0:000145",
+    "99628090500247e3:L0:000198"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000024",
+    "abe982d210232c3f:L0:000024",
+    "abe982d210232c3f:L0:000018",
+    "c73b757f0eb66f37:L0:000145",
+    "99628090500247e3:L0:000198"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:52:06.172530+00:00",
+      "call_id": "79bd0d2e67a8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "909629fd0ad988bc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "593e385eeac94222"
+    },
+    {
+      "ts": "2026-12-28T06:52:16.746866+00:00",
+      "call_id": "3ed2d7350312",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7a4b223e8135fc22",
+      "prompt_tokens": 983,
+      "completion_tokens": 68,
+      "latency_ms": 10561.09,
+      "server_ms": 10538.77,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "593e385eeac94222"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 983,
+    "generator_prompt_tokens": 983,
+    "completion_tokens": 68,
+    "total_ms": 10579.89
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The director of the film Search and Destroy (1995 film) is David Salle, but the evidence does not provide information about where he studied."
+      ]
+    }
+  }
+}

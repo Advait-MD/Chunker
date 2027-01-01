@@ -1,0 +1,192 @@
+{
+  "trace_id": "42343bce22464307",
+  "created_at": "2027-01-01T10:20:26.461643+00:00",
+  "query": "Why did they not want to let Granthan go back to Earth?\n\nOptions:\n(A) He needed to stay out and fight the war\n(B) He was injured very badly\n(C) They were afraid he was being controlled by someone\n(D) He was the only survivor of the disaster\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 18.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 18.42
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19266.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.91,
+      "bm25_ms": 16.26,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 20
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ef846b5c8602cdfe:L0:000002",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000011",
+          "score": 0.837385246076835,
+          "fused": 0.837385246076835,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000003",
+          "score": 0.7912098943167435,
+          "fused": 0.7912098943167435,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000012",
+          "score": 0.5947484768972267,
+          "fused": 0.5947484768972267,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000001",
+          "score": 0.5712794107850125,
+          "fused": 0.5712794107850125,
+          "dense_rank": 5,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 18.32
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1976,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19248.51
+    }
+  },
+  "retrieved_ids": [
+    "ef846b5c8602cdfe:L0:000002",
+    "ef846b5c8602cdfe:L0:000011",
+    "ef846b5c8602cdfe:L0:000003",
+    "ef846b5c8602cdfe:L0:000012",
+    "ef846b5c8602cdfe:L0:000001"
+  ],
+  "filtered_ids": [
+    "ef846b5c8602cdfe:L0:000002",
+    "ef846b5c8602cdfe:L0:000011",
+    "ef846b5c8602cdfe:L0:000003",
+    "ef846b5c8602cdfe:L0:000012",
+    "ef846b5c8602cdfe:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:20:26.462650+00:00",
+      "call_id": "0b62cdd45d36",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "793be4302f610980",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "42343bce22464307"
+    },
+    {
+      "ts": "2027-01-01T10:20:45.728396+00:00",
+      "call_id": "26dfe1754198",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ae46a7d00f55d2b9",
+      "prompt_tokens": 2550,
+      "completion_tokens": 62,
+      "latency_ms": 19247.73,
+      "server_ms": 19231.22,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "42343bce22464307"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2550,
+    "generator_prompt_tokens": 2550,
+    "completion_tokens": 62,
+    "total_ms": 19267.49
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

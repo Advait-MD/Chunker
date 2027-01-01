@@ -1,0 +1,147 @@
+{
+  "trace_id": "ece9693c6d7b4f4b",
+  "created_at": "2027-01-01T08:50:20.272466+00:00",
+  "query": "What team is the person with the highest point average in NBA history on?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 81.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 81.92
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 85.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 81.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 803,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.27
+    }
+  },
+  "retrieved_ids": [
+    "f59bbbdacaf7ffe4:L0:000034",
+    "8679484d23bfd3a0:L0:000022",
+    "dbcbda865eee9c7b:L0:000009",
+    "6bddce8aaad42fea:L0:000092",
+    "8679484d23bfd3a0:L0:000104"
+  ],
+  "filtered_ids": [
+    "f59bbbdacaf7ffe4:L0:000034",
+    "8679484d23bfd3a0:L0:000022",
+    "dbcbda865eee9c7b:L0:000009",
+    "6bddce8aaad42fea:L0:000092",
+    "8679484d23bfd3a0:L0:000104"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:50:20.274319+00:00",
+      "call_id": "1c2daa2516ed",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c2c02599411ac5b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ece9693c6d7b4f4b"
+    },
+    {
+      "ts": "2027-01-01T08:50:20.356991+00:00",
+      "call_id": "4166e37d8f46",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ad1be4765ac59c4e",
+      "prompt_tokens": 1470,
+      "completion_tokens": 112,
+      "latency_ms": 2.2,
+      "server_ms": 17704.41,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ece9693c6d7b4f4b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1470,
+    "generator_prompt_tokens": 1470,
+    "completion_tokens": 112,
+    "total_ms": 86.58
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Written by `python -m apex.eval.router_bench mine`: the v1 seeds plus rules mined from gold labels.
+version: 2_gold
+rules:
+- id: chitchat_greeting
+  intent: CHITCHAT
+  pattern: ^(hi|hii+|hello|hey|yo|good (morning|afternoon|evening|night))( there| apex| again| everyone| all)?$
+- id: chitchat_thanks
+  intent: CHITCHAT
+  pattern: ^(ok(ay)?,? )?(thanks|thank you|thx|cheers)( a lot| so much| very much| again)?(,? (apex|that helps?|that helped))?$
+- id: chitchat_bye
+  intent: CHITCHAT
+  pattern: ^(bye|goodbye|see you|see ya|good night)( later| soon| tomorrow| for now)?$
+- id: chitchat_identity
+  intent: CHITCHAT
+  pattern: ^(who|what) are you$|^what can you do$|^how are you( doing)?( today)?$|^what is your name$|^what's your name$
+- id: multihop_compare
+  intent: MULTI_HOP
+  pattern: ^compare .+ (and|with|to) .+
+- id: multihop_which_or
+  intent: MULTI_HOP
+  pattern: ^(who|which|what|between)\b.*\b(first|older|younger|earlier|later|more recently|longer|larger|more|born|died)\b.*, .+ or .+
+- id: multihop_both_same
+  intent: MULTI_HOP
+  pattern: ^(are|were|is|was|do|does|did) .+ and .+ (both|the same|same)\b
+- id: mined_gold_00
+  intent: MULTI_HOP
+  pattern: \bfilm\b
+  source: mined from gold labels
+  held_out_precision: 1.0
+  held_out_support: 25
+- id: mined_gold_01
+  intent: MULTI_HOP
+  pattern: \bwho\b.*\bof\b
+  source: mined from gold labels
+  held_out_precision: 0.958
+  held_out_support: 24
+- id: mined_gold_02
+  intent: MULTI_HOP
+  pattern: \bwhere\b
+  source: mined from gold labels
+  held_out_precision: 1.0
+  held_out_support: 23

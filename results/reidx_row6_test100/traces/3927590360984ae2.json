@@ -1,0 +1,355 @@
+{
+  "trace_id": "3927590360984ae2",
+  "created_at": "2027-01-01T07:37:38.984183+00:00",
+  "query": "Do both directors of films The Wrath Of Silence and Legend Of The Fox have the same nationality?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.82
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.69
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 9.34
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 9.55
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10.13
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 10.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10.14
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.038,
+      "detail": {
+        "rules": [
+          "multihop_both_same"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.04
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.37,
+      "bm25_ms": 3.76,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000057",
+          "score": 7.085921287536621,
+          "fused": 0.8209989249770959,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.085921287536621
+        },
+        {
+          "id": "abe982d210232c3f:L0:000031",
+          "score": 4.5676493644714355,
+          "fused": 0.9413450337002565,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.5676493644714355
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -4.388922691345215,
+          "fused": 0.2346090580856323,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -4.388922691345215
+        },
+        {
+          "id": "460e441179bec402:L0:000013",
+          "score": -4.466835021972656,
+          "fused": 0.17407742039658855,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 15,
+          "rerank": -4.466835021972656
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000137",
+          "score": -4.686976432800293,
+          "fused": 0.4814628588134301,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -4.686976432800293
+        }
+      ],
+      "latency_ms": 5.73
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 491,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000054",
+        "460e441179bec402:L0:000013",
+        "317e12ccd417c0d7:L0:000137"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 76,
+      "ms": 2.8,
+      "latency_ms": 2.84
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.085921287536621,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.64
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 0.8
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000057",
+    "abe982d210232c3f:L0:000031",
+    "b04ce6dd2d95fb80:L0:000054",
+    "460e441179bec402:L0:000013",
+    "317e12ccd417c0d7:L0:000137"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000057",
+    "abe982d210232c3f:L0:000031"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:38.985184+00:00",
+      "call_id": "70aa0ae0663f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "357e11aac15a422d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3927590360984ae2"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.990238+00:00",
+      "call_id": "8d2d8d5b1d07",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "357e11aac15a422d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3927590360984ae2"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.992238+00:00",
+      "call_id": "e4722d7116ac",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01ae42b5e927d4fb",
+      "n_inputs": 3,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3927590360984ae2"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.993670+00:00",
+      "call_id": "53984ab0e01b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c0cf1b5a4808500c",
+      "prompt_tokens": 503,
+      "completion_tokens": 100,
+      "latency_ms": 0.3,
+      "server_ms": 9750.88,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3927590360984ae2"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.993670+00:00",
+      "call_id": "ebce796cd1d8",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dfd5025f7da1e03d",
+      "prompt_tokens": 608,
+      "completion_tokens": 83,
+      "latency_ms": 0.26,
+      "server_ms": 7761.97,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3927590360984ae2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1111,
+    "generator_prompt_tokens": 503,
+    "completion_tokens": 183,
+    "total_ms": 10.75
+  },
+  "config_hash": "c6d33bd57b40",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, the directors of The Wrath of Silence and Legend of the Fox have different nationalities."
+      ]
+    }
+  }
+}

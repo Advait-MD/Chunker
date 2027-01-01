@@ -1,0 +1,207 @@
+{
+  "trace_id": "9d02f7b8f03e4bb0",
+  "created_at": "2027-01-01T10:56:36.738836+00:00",
+  "query": "In the movie A League of their Own, who played the husband of the person who also played Thelma in the movie Thelma and Louise?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.27
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12048.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.24,
+      "bm25_ms": 7.38,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6683bfc7dec06e2a:L0:000022",
+          "score": 4.894777774810791,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": 4.894777774810791
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000015",
+          "score": 4.748867511749268,
+          "fused": 0.8988121807270743,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.748867511749268
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000185",
+          "score": -2.8721542358398438,
+          "fused": 0.20448482771632168,
+          "dense_rank": 46,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": -2.8721542358398438
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000078",
+          "score": -5.312292575836182,
+          "fused": 0.3092834615174106,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -5.312292575836182
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000094",
+          "score": -5.387674331665039,
+          "fused": 0.11757502261773056,
+          "dense_rank": null,
+          "bm25_rank": 14,
+          "fused_rank": 16,
+          "rerank": -5.387674331665039
+        }
+      ],
+      "latency_ms": 12.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 687,
+      "latency_ms": 0.07
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12035.62
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000015",
+    "dbcbda865eee9c7b:L0:000185",
+    "4b634e52029ddab4:L0:000078",
+    "4b634e52029ddab4:L0:000094"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000015",
+    "dbcbda865eee9c7b:L0:000185",
+    "4b634e52029ddab4:L0:000078",
+    "4b634e52029ddab4:L0:000094"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:56:36.739835+00:00",
+      "call_id": "b9a4fb93f047",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "784e46b77c61cfdc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9d02f7b8f03e4bb0"
+    },
+    {
+      "ts": "2027-01-01T10:56:48.786075+00:00",
+      "call_id": "e49a7868201a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2b112e11f0fdbc5b",
+      "prompt_tokens": 1295,
+      "completion_tokens": 77,
+      "latency_ms": 12035.05,
+      "server_ms": 11999.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9d02f7b8f03e4bb0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1295,
+    "generator_prompt_tokens": 1295,
+    "completion_tokens": 77,
+    "total_ms": 12048.68
+  },
+  "config_hash": "9124bc095d94",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

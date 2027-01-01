@@ -1,0 +1,207 @@
+{
+  "trace_id": "e22a78ed74704228",
+  "created_at": "2027-01-01T10:29:08.086793+00:00",
+  "query": "Who was born later, Jean-Jacques Rousseau or Richard Cawley?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.31
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12894.65
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.41,
+      "bm25_ms": 2.25,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000151",
+          "score": 9.309539794921875,
+          "fused": 0.9593397739047869,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 9.309539794921875
+        },
+        {
+          "id": "460e441179bec402:L0:000173",
+          "score": 6.440163612365723,
+          "fused": 0.8716389203039916,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 6.440163612365723
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000002",
+          "score": 2.064023733139038,
+          "fused": 0.7396401688930527,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 2.064023733139038
+        },
+        {
+          "id": "abe982d210232c3f:L0:000039",
+          "score": 0.43099838495254517,
+          "fused": 0.8077166204212602,
+          "dense_rank": 6,
+          "bm25_rank": 1,
+          "fused_rank": 3,
+          "rerank": 0.43099838495254517
+        },
+        {
+          "id": "99628090500247e3:L0:000044",
+          "score": -5.961274147033691,
+          "fused": 0.6993437911029888,
+          "dense_rank": 4,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -5.961274147033691
+        }
+      ],
+      "latency_ms": 6.26
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 458,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12888.25
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000151",
+    "460e441179bec402:L0:000173",
+    "b04ce6dd2d95fb80:L0:000002",
+    "abe982d210232c3f:L0:000039",
+    "99628090500247e3:L0:000044"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000151",
+    "460e441179bec402:L0:000173",
+    "b04ce6dd2d95fb80:L0:000002",
+    "abe982d210232c3f:L0:000039",
+    "99628090500247e3:L0:000044"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:29:08.088713+00:00",
+      "call_id": "4fc64249cd57",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c8b9dda7976415da",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e22a78ed74704228"
+    },
+    {
+      "ts": "2027-01-01T10:29:20.981040+00:00",
+      "call_id": "23e97d4178bb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "52f76e011bb4a5cc",
+      "prompt_tokens": 1168,
+      "completion_tokens": 96,
+      "latency_ms": 12887.43,
+      "server_ms": 12844.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e22a78ed74704228"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1168,
+    "generator_prompt_tokens": 1168,
+    "completion_tokens": 96,
+    "total_ms": 12896.06
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

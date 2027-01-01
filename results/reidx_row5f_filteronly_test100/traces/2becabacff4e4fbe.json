@@ -1,0 +1,256 @@
+{
+  "trace_id": "2becabacff4e4fbe",
+  "created_at": "2027-01-01T11:13:38.835143+00:00",
+  "query": "Which film does \"Naked Weapon\" follow in the \"Naked\" series?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.92
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 34.55
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.44,
+      "bm25_ms": 7.35,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000182",
+          "score": 2.1077938079833984,
+          "fused": 0.9751528494088179,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.1077938079833984
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000033",
+          "score": 0.6636390686035156,
+          "fused": 0.8950771128034257,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.6636390686035156
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000103",
+          "score": -3.4511404037475586,
+          "fused": 0.8005764804806266,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.4511404037475586
+        },
+        {
+          "id": "20496f59538deb41:L0:000191",
+          "score": -3.774458885192871,
+          "fused": 0.11976934531146764,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -3.774458885192871
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000156",
+          "score": -3.846871852874756,
+          "fused": 0.12394928358002899,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -3.846871852874756
+        }
+      ],
+      "latency_ms": 11.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 411,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 15,
+      "sentences_kept": 12,
+      "n_out": 5,
+      "tokens_out": 343,
+      "ms": 20.0,
+      "latency_ms": 20.1
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.1077938079833984,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.38
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000182",
+    "5d0f6cf59ee42566:L0:000033",
+    "838c0e0106e6f015:L0:000103",
+    "20496f59538deb41:L0:000191",
+    "81fc433d55d23b4c:L0:000156"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000182",
+    "5d0f6cf59ee42566:L0:000033",
+    "838c0e0106e6f015:L0:000103",
+    "20496f59538deb41:L0:000191",
+    "81fc433d55d23b4c:L0:000156"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:38.837143+00:00",
+      "call_id": "a78c83d3b4b3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cadc2d72da073faf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2becabacff4e4fbe"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.848513+00:00",
+      "call_id": "2ced104989c5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cadc2d72da073faf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2becabacff4e4fbe"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.864515+00:00",
+      "call_id": "19a4ebb4c688",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b02ff969fa09d7b",
+      "n_inputs": 13,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2becabacff4e4fbe"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.868928+00:00",
+      "call_id": "7686eb9b746a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "21dbcd627c025352",
+      "prompt_tokens": 956,
+      "completion_tokens": 63,
+      "latency_ms": 1.26,
+      "server_ms": 9641.15,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2becabacff4e4fbe"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 956,
+    "generator_prompt_tokens": 956,
+    "completion_tokens": 63,
+    "total_ms": 35.55
+  },
+  "config_hash": "3516c940d699",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "Naked Weapon (2002) follows Naked Killer (1992) in the 'Naked' series."
+      ]
+    }
+  }
+}

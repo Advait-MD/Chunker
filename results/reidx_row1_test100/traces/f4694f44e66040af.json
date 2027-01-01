@@ -1,0 +1,150 @@
+{
+  "trace_id": "f4694f44e66040af",
+  "created_at": "2027-01-01T09:03:29.126379+00:00",
+  "query": "Why does the author think Tannen is wrong?\n\nOptions:\n(A) She believes people should be critical of everything they disagree with, no matter how small\n(B) She exercises her right to free speech\n(C) She expects men and women to communicate well\n(D) She advocates treating a terrorist the same way you treat your best friend\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 72.23
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 72.29
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23257.19
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 72.15
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1904,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23184.87
+    }
+  },
+  "retrieved_ids": [
+    "5afd77c132ed9eb1:L0:000002",
+    "5afd77c132ed9eb1:L0:000003",
+    "5afd77c132ed9eb1:L0:000001",
+    "5afd77c132ed9eb1:L0:000000",
+    "5afd77c132ed9eb1:L0:000004"
+  ],
+  "filtered_ids": [
+    "5afd77c132ed9eb1:L0:000002",
+    "5afd77c132ed9eb1:L0:000003",
+    "5afd77c132ed9eb1:L0:000001",
+    "5afd77c132ed9eb1:L0:000000",
+    "5afd77c132ed9eb1:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:03:29.136078+00:00",
+      "call_id": "4c5372199296",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aacc6db5af200252",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f4694f44e66040af"
+    },
+    {
+      "ts": "2027-01-01T09:03:52.383275+00:00",
+      "call_id": "0caced994305",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "22f4fc7277f924eb",
+      "prompt_tokens": 2607,
+      "completion_tokens": 86,
+      "latency_ms": 23184.07,
+      "server_ms": 23156.17,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f4694f44e66040af"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2607,
+    "generator_prompt_tokens": 2607,
+    "completion_tokens": 86,
+    "total_ms": 23257.89
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

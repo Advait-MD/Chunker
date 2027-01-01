@@ -1,0 +1,302 @@
+{
+  "trace_id": "3d3e264480bd49b8",
+  "created_at": "2026-12-28T05:14:22.383318+00:00",
+  "query": "Do both films Masters Of The Sea (Film) and The Auction Mart have the directors from the same country?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.08
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.17
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 9.73
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9.94
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.04,
+      "detail": {
+        "rules": [
+          "multihop_both_same"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.05
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.21,
+      "bm25_ms": 3.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000030",
+          "score": 7.025341510772705,
+          "fused": 0.431521367340108,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 7.025341510772705
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000006",
+          "score": 5.226471900939941,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.226471900939941
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000010",
+          "score": -3.271378755569458,
+          "fused": 0.4901016566997252,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.271378755569458
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -3.8766028881073,
+          "fused": 0.1583561142561939,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -3.8766028881073
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -5.153470993041992,
+          "fused": 0.14757872871687797,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -5.153470993041992
+        }
+      ],
+      "latency_ms": 4.99
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 832,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000152"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 5,
+      "n_out": 4,
+      "tokens_out": 158,
+      "ms": 4.0,
+      "latency_ms": 4.05
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.025341510772705,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.55
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.21
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000030",
+    "53c7288bdcd3837a:L0:000006",
+    "317e12ccd417c0d7:L0:000010",
+    "abe982d210232c3f:L0:000151",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000030",
+    "53c7288bdcd3837a:L0:000006",
+    "317e12ccd417c0d7:L0:000010",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:22.383318+00:00",
+      "call_id": "892a82b1a189",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1bf653cc720a5718",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3d3e264480bd49b8"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.388485+00:00",
+      "call_id": "cc8227a96619",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1bf653cc720a5718",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3d3e264480bd49b8"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.391483+00:00",
+      "call_id": "a27d525c09c0",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "895eec9d7128fc46",
+      "n_inputs": 14,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3d3e264480bd49b8"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.392484+00:00",
+      "call_id": "571d34d135d9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1f1c928df150bcb2",
+      "prompt_tokens": 687,
+      "completion_tokens": 69,
+      "latency_ms": 0.17,
+      "server_ms": 9767.3,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3d3e264480bd49b8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 687,
+    "generator_prompt_tokens": 687,
+    "completion_tokens": 69,
+    "total_ms": 10.59
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "trace_id": "3742fefeb717465c",
+  "created_at": "2027-01-01T10:02:00.206881+00:00",
+  "query": "Do Lush and P.O.D. both consist of four band members?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.16
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10273.16
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.16,
+      "bm25_ms": 4.83,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "5d0f6cf59ee42566:L0:000004",
+          "score": 0.9140734557595993,
+          "fused": 0.9140734557595993,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000081",
+          "score": 0.8408564178549192,
+          "fused": 0.8408564178549192,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "b120b09075017d08:L0:000028",
+          "score": 0.5644146527953638,
+          "fused": 0.5644146527953638,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000102",
+          "score": 0.5161609258466808,
+          "fused": 0.5161609258466808,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "634431bb1e27714f:L0:000134",
+          "score": 0.453198325998983,
+          "fused": 0.453198325998983,
+          "dense_rank": 34,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 7.13
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 649,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10265.94
+    }
+  },
+  "retrieved_ids": [
+    "5d0f6cf59ee42566:L0:000004",
+    "8e50522b7cb636d8:L0:000081",
+    "b120b09075017d08:L0:000028",
+    "8e50522b7cb636d8:L0:000102",
+    "634431bb1e27714f:L0:000134"
+  ],
+  "filtered_ids": [
+    "5d0f6cf59ee42566:L0:000004",
+    "8e50522b7cb636d8:L0:000081",
+    "b120b09075017d08:L0:000028",
+    "8e50522b7cb636d8:L0:000102",
+    "634431bb1e27714f:L0:000134"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:02:00.208878+00:00",
+      "call_id": "d207ebaa8a19",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "364e65ead0f9a277",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3742fefeb717465c"
+    },
+    {
+      "ts": "2027-01-01T10:02:10.479595+00:00",
+      "call_id": "3fcaac79cbf9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1beaf5dbb4c83c53",
+      "prompt_tokens": 1261,
+      "completion_tokens": 64,
+      "latency_ms": 10265.34,
+      "server_ms": 10237.38,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3742fefeb717465c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1261,
+    "generator_prompt_tokens": 1261,
+    "completion_tokens": 64,
+    "total_ms": 10274.28
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

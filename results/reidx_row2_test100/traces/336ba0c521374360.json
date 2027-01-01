@@ -1,0 +1,192 @@
+{
+  "trace_id": "336ba0c521374360",
+  "created_at": "2026-12-28T06:43:11.820231+00:00",
+  "query": "Given the description of the natural setting of Eros, will it be likely that the family can survive with the available resources on the planetoid?\n\nOptions:\n(A) Yes, it appears Eros has the same resources and species of animals on Earth to survive off of.\n(B) No, Eros is too underdeveloped for a family to survive on.\n(C) No, Eros is not identical to Earth, and neither are its resources.\n(D) Yes, Eros has usable food sources, for example, but not exactly like what appears on Earth.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23146.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.38,
+      "bm25_ms": 12.09,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "40b523f2ab33bb5f:L0:000013",
+          "score": 0.976408093643865,
+          "fused": 0.976408093643865,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "40b523f2ab33bb5f:L0:000006",
+          "score": 0.9460253619467909,
+          "fused": 0.9460253619467909,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "40b523f2ab33bb5f:L0:000014",
+          "score": 0.9376331237280342,
+          "fused": 0.9376331237280342,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "40b523f2ab33bb5f:L0:000007",
+          "score": 0.8628957911249968,
+          "fused": 0.8628957911249968,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "40b523f2ab33bb5f:L0:000015",
+          "score": 0.7856194778347989,
+          "fused": 0.7856194778347989,
+          "dense_rank": 8,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 13.62
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1943,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23132.95
+    }
+  },
+  "retrieved_ids": [
+    "40b523f2ab33bb5f:L0:000013",
+    "40b523f2ab33bb5f:L0:000006",
+    "40b523f2ab33bb5f:L0:000014",
+    "40b523f2ab33bb5f:L0:000007",
+    "40b523f2ab33bb5f:L0:000015"
+  ],
+  "filtered_ids": [
+    "40b523f2ab33bb5f:L0:000013",
+    "40b523f2ab33bb5f:L0:000006",
+    "40b523f2ab33bb5f:L0:000014",
+    "40b523f2ab33bb5f:L0:000007",
+    "40b523f2ab33bb5f:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:43:11.821238+00:00",
+      "call_id": "7ad9630a2192",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a500c69398f804ef",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "336ba0c521374360"
+    },
+    {
+      "ts": "2026-12-28T06:43:34.966687+00:00",
+      "call_id": "91af33f86093",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "158d0901dc9a575e",
+      "prompt_tokens": 2670,
+      "completion_tokens": 84,
+      "latency_ms": 23132.18,
+      "server_ms": 23083.13,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "336ba0c521374360"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2670,
+    "generator_prompt_tokens": 2670,
+    "completion_tokens": 84,
+    "total_ms": 23147.49
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

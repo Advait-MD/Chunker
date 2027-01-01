@@ -1,0 +1,253 @@
+{
+  "trace_id": "f2ebb7552d7342ac",
+  "created_at": "2027-01-01T11:13:38.019330+00:00",
+  "query": "The Dogwoman telemovies were created by an actress born in what year?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 37.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 40.53
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.98,
+      "bm25_ms": 7.01,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "634431bb1e27714f:L0:000136",
+          "score": 6.776385307312012,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.776385307312012
+        },
+        {
+          "id": "20496f59538deb41:L0:000112",
+          "score": 0.20626215636730194,
+          "fused": 0.11940919409062023,
+          "dense_rank": 7,
+          "bm25_rank": 36,
+          "fused_rank": 11,
+          "rerank": 0.20626215636730194
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000004",
+          "score": 0.06124154105782509,
+          "fused": 0.1300013555166552,
+          "dense_rank": 5,
+          "bm25_rank": 38,
+          "fused_rank": 9,
+          "rerank": 0.06124154105782509
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000034",
+          "score": -0.06100770831108093,
+          "fused": 0.08944486334924556,
+          "dense_rank": 14,
+          "bm25_rank": 26,
+          "fused_rank": 16,
+          "rerank": -0.06100770831108093
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000150",
+          "score": -0.22328396141529083,
+          "fused": 0.08191113081037554,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -0.22328396141529083
+        }
+      ],
+      "latency_ms": 12.48
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 625,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 520,
+      "ms": 25.2,
+      "latency_ms": 25.22
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.776385307312012,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.6
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000136",
+    "20496f59538deb41:L0:000112",
+    "90976421f3f2bea2:L0:000004",
+    "90976421f3f2bea2:L0:000034",
+    "90976421f3f2bea2:L0:000150"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000136",
+    "20496f59538deb41:L0:000112",
+    "90976421f3f2bea2:L0:000004",
+    "90976421f3f2bea2:L0:000034",
+    "90976421f3f2bea2:L0:000150"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:38.021328+00:00",
+      "call_id": "d15bd59a04f0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1f11b3042a0297ab",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f2ebb7552d7342ac"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.033487+00:00",
+      "call_id": "122c8e9dcc91",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1f11b3042a0297ab",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f2ebb7552d7342ac"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.054028+00:00",
+      "call_id": "30060a681827",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "dd73c5126f00974f",
+      "n_inputs": 20,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f2ebb7552d7342ac"
+    },
+    {
+      "ts": "2027-01-01T11:13:38.059030+00:00",
+      "call_id": "f6aac504a1e7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f39bde5e7a071a84",
+      "prompt_tokens": 1140,
+      "completion_tokens": 67,
+      "latency_ms": 1.37,
+      "server_ms": 10237.65,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f2ebb7552d7342ac"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1140,
+    "generator_prompt_tokens": 1140,
+    "completion_tokens": 67,
+    "total_ms": 42.15
+  },
+  "config_hash": "3516c940d699",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "trace_id": "4afd96b36aa142eb",
+  "created_at": "2026-12-09T04:55:58.679925+00:00",
+  "query": "Which answer does the quote from The Lancet best match up with?\n\nOptions:\n(A) 8\n(B) 3\n(C) 6\n(D) 10\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 43.44
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 45.9
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 12920.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20568.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 14.78,
+      "bm25_ms": 24.73,
+      "n_candidates": {
+        "dense": 9,
+        "bm25": 8
+      },
+      "n_fused": 9,
+      "rerank": {
+        "n": 9,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000006",
+          "score": -3.552471399307251,
+          "fused": 0.4080272193515617,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.552471399307251
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000001",
+          "score": -4.765377998352051,
+          "fused": 0.20465818772483782,
+          "dense_rank": 2,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -4.765377998352051
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000007",
+          "score": -5.426164150238037,
+          "fused": 0.808757679027579,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.426164150238037
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000000",
+          "score": -5.664328575134277,
+          "fused": 0.8732919640779268,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -5.664328575134277
+        },
+        {
+          "id": "6a7f3433b6bd8dc9:L0:000005",
+          "score": -5.728387832641602,
+          "fused": 0.14582200274803223,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "fused_rank": 9,
+          "rerank": -5.728387832641602
+        }
+      ],
+      "latency_ms": 43.16
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1930,
+      "dropped_threshold": [
+        "6a7f3433b6bd8dc9:L0:000007",
+        "6a7f3433b6bd8dc9:L0:000000",
+        "6a7f3433b6bd8dc9:L0:000005"
+      ],
+      "dropped_dedup": [],
+      "n_out": 2,
+      "tokens_out": 740,
+      "ms": 2.2,
+      "latency_ms": 2.34
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.552471399307251,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12874.63
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 3,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "latency_ms": 7647.35
+    }
+  },
+  "retrieved_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001",
+    "6a7f3433b6bd8dc9:L0:000007",
+    "6a7f3433b6bd8dc9:L0:000000",
+    "6a7f3433b6bd8dc9:L0:000005"
+  ],
+  "filtered_ids": [
+    "6a7f3433b6bd8dc9:L0:000006",
+    "6a7f3433b6bd8dc9:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-09T04:55:58.682930+00:00",
+      "call_id": "ca790881b628",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "543688391d1dc1b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4afd96b36aa142eb"
+    },
+    {
+      "ts": "2026-12-09T04:56:11.599570+00:00",
+      "call_id": "b4629e29b6c4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "688262029b14c9db",
+      "prompt_tokens": 1220,
+      "completion_tokens": 80,
+      "latency_ms": 12873.17,
+      "server_ms": 12844.31,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4afd96b36aa142eb"
+    },
+    {
+      "ts": "2026-12-09T04:56:19.246702+00:00",
+      "call_id": "43e65121e80b",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f55b04ba86e5643c",
+      "prompt_tokens": 1287,
+      "completion_tokens": 64,
+      "latency_ms": 7645.42,
+      "server_ms": 7628.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4afd96b36aa142eb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 1,
+    "prompt_tokens": 2507,
+    "generator_prompt_tokens": 1220,
+    "completion_tokens": 144,
+    "total_ms": 20569.19
+  },
+  "config_hash": "96b02f1a1962",
+  "git_sha": "a73be9b792dacf0983167289b5e7c06ff5100fca-dirty",
+  "extra": {
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "trace_id": "8ec9d7508f5649b0",
+  "created_at": "2027-01-01T07:13:04.445501+00:00",
+  "query": "Which film came out first, João Da Mata or Beautiful Girls (Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 503.71
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 1107.75
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1108.74
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 3294.91
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 3321.55
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 68.92,
+      "bm25_ms": 10.46,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 2,
+        "latency_ms": 420.12
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000014",
+          "score": -5.774178981781006,
+          "fused": 0.2085081041657398,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -5.774178981781006
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000153",
+          "score": -6.400783061981201,
+          "fused": 0.8076932912451749,
+          "dense_rank": 9,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -6.400783061981201
+        },
+        {
+          "id": "99628090500247e3:L0:000068",
+          "score": -7.688107490539551,
+          "fused": 0.5933428891251784,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 2,
+          "rerank": -7.688107490539551
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000177",
+          "score": -7.851489543914795,
+          "fused": 0.27938533755954675,
+          "dense_rank": 14,
+          "bm25_rank": 14,
+          "fused_rank": 10,
+          "rerank": -7.851489543914795
+        },
+        {
+          "id": "99628090500247e3:L0:000109",
+          "score": -8.638157844543457,
+          "fused": 0.4303857327567965,
+          "dense_rank": 1,
+          "bm25_rank": 20,
+          "fused_rank": 5,
+          "rerank": -8.638157844543457
+        }
+      ],
+      "latency_ms": 503.61
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 439,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 9,
+      "n_out": 5,
+      "tokens_out": 264,
+      "ms": 603.9,
+      "latency_ms": 603.98
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.774178981781006,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "first released João Da Mata Beautiful Girls film",
+      "n_new": 1,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 718,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 27,
+        "sentences_kept": 9,
+        "n_out": 5,
+        "tokens_out": 280,
+        "ms": 26.5
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.774178981781006
+      },
+      "latency_ms": 2213.75
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000014",
+    "4a757779abfb4ba1:L0:000153",
+    "99628090500247e3:L0:000068",
+    "c73b757f0eb66f37:L0:000177",
+    "99628090500247e3:L0:000109"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000014",
+    "4a757779abfb4ba1:L0:000153",
+    "4a757779abfb4ba1:L0:000030",
+    "99628090500247e3:L0:000068",
+    "c73b757f0eb66f37:L0:000177"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:13:04.499901+00:00",
+      "call_id": "bbb1791fde16",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9a63c032700f916",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 52.44,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:04.950362+00:00",
+      "call_id": "fb78f1e3fd22",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9a63c032700f916",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:05.552259+00:00",
+      "call_id": "116726e33876",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "38e7d025b5d4b08a",
+      "n_inputs": 15,
+      "n_computed": 15,
+      "prompt_tokens": 516,
+      "completion_tokens": 0,
+      "latency_ms": 592.93,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:05.554261+00:00",
+      "call_id": "248f542f813d",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5d035473c98a394b",
+      "prompt_tokens": 115,
+      "completion_tokens": 14,
+      "latency_ms": 0.64,
+      "server_ms": 10303.86,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:05.604420+00:00",
+      "call_id": "bde1d2c29e33",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2610246a493e53ed",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 14,
+      "completion_tokens": 0,
+      "latency_ms": 49.08,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:07.742752+00:00",
+      "call_id": "01df3d186d8b",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c9a63c032700f916",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    },
+    {
+      "ts": "2027-01-01T07:13:07.764333+00:00",
+      "call_id": "82a78dccd138",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3a8eaa03609de256",
+      "n_inputs": 25,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ec9d7508f5649b0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 115,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 14,
+    "total_ms": 3324.57
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

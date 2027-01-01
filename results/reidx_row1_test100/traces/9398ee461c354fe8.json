@@ -1,0 +1,150 @@
+{
+  "trace_id": "9398ee461c354fe8",
+  "created_at": "2027-01-01T09:04:12.161352+00:00",
+  "query": "What is the relationship like between Earth and the planet the story is centered around?\n\nOptions:\n(A) The planet was saved by Earth and forever in the debt\n(B) Earth people were the original colonists, which had subsequently lost contact for hundreds of years\n(C) The planet started a war with Earth that they lost, and were banished to their current planet without space ships\n(D) Earth started a war with the planet, took it over, and then systematically wiped out it’s language and culture\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.74
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23813.54
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 30.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1900,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23782.72
+    }
+  },
+  "retrieved_ids": [
+    "650372bcd2b0a7be:L0:000011",
+    "650372bcd2b0a7be:L0:000005",
+    "650372bcd2b0a7be:L0:000016",
+    "650372bcd2b0a7be:L0:000010",
+    "650372bcd2b0a7be:L0:000001"
+  ],
+  "filtered_ids": [
+    "650372bcd2b0a7be:L0:000011",
+    "650372bcd2b0a7be:L0:000005",
+    "650372bcd2b0a7be:L0:000016",
+    "650372bcd2b0a7be:L0:000010",
+    "650372bcd2b0a7be:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:04:12.162724+00:00",
+      "call_id": "4e0dacf4b2f3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a8d3228074952f20",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9398ee461c354fe8"
+    },
+    {
+      "ts": "2027-01-01T09:04:35.973129+00:00",
+      "call_id": "31e1f299796f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "65a10b083fe79da2",
+      "prompt_tokens": 2558,
+      "completion_tokens": 57,
+      "latency_ms": 23780.93,
+      "server_ms": 23747.97,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9398ee461c354fe8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2558,
+    "generator_prompt_tokens": 2558,
+    "completion_tokens": 57,
+    "total_ms": 23814.9
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "(B) Earth people were the original colonists, which had subsequently lost contact for hundreds of years."
+      ]
+    }
+  }
+}

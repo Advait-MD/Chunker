@@ -1,0 +1,255 @@
+{
+  "trace_id": "8ad370f5e3124574",
+  "created_at": "2027-01-01T07:19:58.675882+00:00",
+  "query": "Who is the spouse of the director of film Confidentially Connie?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1643.9
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2240.23
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9607.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.04,
+      "bm25_ms": 2.5,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1637.27
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000117",
+          "score": 5.2866902351379395,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.2866902351379395
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000161",
+          "score": -1.7896499633789062,
+          "fused": 0.2234134543843096,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 5,
+          "rerank": -1.7896499633789062
+        },
+        {
+          "id": "0eac870d43736f51:L0:000065",
+          "score": -2.4282829761505127,
+          "fused": 0.09919660917726435,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -2.4282829761505127
+        },
+        {
+          "id": "abe982d210232c3f:L0:000020",
+          "score": -2.9435415267944336,
+          "fused": 0.1459598995508548,
+          "dense_rank": null,
+          "bm25_rank": 10,
+          "fused_rank": 11,
+          "rerank": -2.9435415267944336
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000085",
+          "score": -3.4409682750701904,
+          "fused": 0.26380405202139295,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.4409682750701904
+        }
+      ],
+      "latency_ms": 1643.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 406,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 253,
+      "ms": 596.2,
+      "latency_ms": 596.28
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.2866902351379395,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7367.6
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000117",
+    "4a757779abfb4ba1:L0:000161",
+    "0eac870d43736f51:L0:000065",
+    "abe982d210232c3f:L0:000020",
+    "4a757779abfb4ba1:L0:000085"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000117",
+    "4a757779abfb4ba1:L0:000161",
+    "0eac870d43736f51:L0:000065",
+    "abe982d210232c3f:L0:000020",
+    "4a757779abfb4ba1:L0:000085"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:19:58.676882+00:00",
+      "call_id": "2af54c16677c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dc3700d0e67d24d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ad370f5e3124574"
+    },
+    {
+      "ts": "2027-01-01T07:20:00.321110+00:00",
+      "call_id": "20bfcf562048",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dc3700d0e67d24d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ad370f5e3124574"
+    },
+    {
+      "ts": "2027-01-01T07:20:00.914628+00:00",
+      "call_id": "3edcac36c0cd",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "17c0a1e7cf4d1a17",
+      "n_inputs": 18,
+      "n_computed": 16,
+      "prompt_tokens": 465,
+      "completion_tokens": 0,
+      "latency_ms": 587.31,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8ad370f5e3124574"
+    },
+    {
+      "ts": "2027-01-01T07:20:08.283281+00:00",
+      "call_id": "e654a5cc4062",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8874edfb3c5f85f3",
+      "prompt_tokens": 841,
+      "completion_tokens": 54,
+      "latency_ms": 7367.1,
+      "server_ms": 7349.21,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8ad370f5e3124574"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 841,
+    "generator_prompt_tokens": 841,
+    "completion_tokens": 54,
+    "total_ms": 9608.72
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The spouse of the director of film Confidentially Connie is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

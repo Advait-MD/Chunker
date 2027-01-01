@@ -1,0 +1,255 @@
+{
+  "trace_id": "44e0e4162ded43e1",
+  "created_at": "2027-01-01T11:12:53.892368+00:00",
+  "query": "How do they use BERT to encode the whole text?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 96.3
+    },
+    {
+      "state": "DONE",
+      "t_ms": 99.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.72,
+      "bm25_ms": 16.34,
+      "n_candidates": {
+        "dense": 13,
+        "bm25": 8
+      },
+      "n_fused": 13,
+      "rerank": {
+        "n": 13,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "19ddb4a0169c2bee:L0:000003",
+          "score": -1.3738653659820557,
+          "fused": 0.6554459879407601,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.3738653659820557
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000004",
+          "score": -1.6066359281539917,
+          "fused": 0.9606566939439628,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -1.6066359281539917
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000001",
+          "score": -1.7795941829681396,
+          "fused": 0.4386072885857522,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -1.7795941829681396
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000010",
+          "score": -2.4375405311584473,
+          "fused": 0.32035047532075256,
+          "dense_rank": 5,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -2.4375405311584473
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000011",
+          "score": -2.488161563873291,
+          "fused": 0.6050569807733466,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -2.488161563873291
+        }
+      ],
+      "latency_ms": 21.66
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1358,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 53,
+      "sentences_kept": 39,
+      "n_out": 5,
+      "tokens_out": 1113,
+      "ms": 74.4,
+      "latency_ms": 74.47
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.3738653659820557,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.35
+    }
+  },
+  "retrieved_ids": [
+    "19ddb4a0169c2bee:L0:000003",
+    "19ddb4a0169c2bee:L0:000004",
+    "19ddb4a0169c2bee:L0:000001",
+    "19ddb4a0169c2bee:L0:000010",
+    "19ddb4a0169c2bee:L0:000011"
+  ],
+  "filtered_ids": [
+    "19ddb4a0169c2bee:L0:000003",
+    "19ddb4a0169c2bee:L0:000004",
+    "19ddb4a0169c2bee:L0:000001",
+    "19ddb4a0169c2bee:L0:000010",
+    "19ddb4a0169c2bee:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:12:53.894368+00:00",
+      "call_id": "a068015cde75",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "580610a8a98bc139",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "44e0e4162ded43e1"
+    },
+    {
+      "ts": "2027-01-01T11:12:53.916726+00:00",
+      "call_id": "06e93a62f519",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "580610a8a98bc139",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "44e0e4162ded43e1"
+    },
+    {
+      "ts": "2027-01-01T11:12:53.984515+00:00",
+      "call_id": "3f45cda6e933",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b81c708c880f7415",
+      "n_inputs": 53,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "44e0e4162ded43e1"
+    },
+    {
+      "ts": "2027-01-01T11:12:53.990520+00:00",
+      "call_id": "35b0b92d27af",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c84ea4e8306f4152",
+      "prompt_tokens": 1714,
+      "completion_tokens": 89,
+      "latency_ms": 1.69,
+      "server_ms": 16938.26,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "44e0e4162ded43e1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1714,
+    "generator_prompt_tokens": 1714,
+    "completion_tokens": 89,
+    "total_ms": 101.57
+  },
+  "config_hash": "231e2b044cd8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "To encode the whole text, they insert a [CLS] token before each sentence and a [SEP] token after each sentence."
+      ]
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "trace_id": "8d3fa07b75544faf",
+  "created_at": "2027-01-01T11:13:52.620233+00:00",
+  "query": "Which school was founded first, Colegio Israelita De México or Waldorf University?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.09
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 28.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 83.51
+    },
+    {
+      "state": "DONE",
+      "t_ms": 88.42
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.22,
+      "bm25_ms": 18.59,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000001",
+          "score": 8.668755531311035,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.668755531311035
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000153",
+          "score": 7.777763843536377,
+          "fused": 0.6340179374898405,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 7.777763843536377
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000115",
+          "score": -6.536050319671631,
+          "fused": 0.3821124856021969,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -6.536050319671631
+        },
+        {
+          "id": "0eac870d43736f51:L0:000164",
+          "score": -7.622544765472412,
+          "fused": 0.07677249440559274,
+          "dense_rank": null,
+          "bm25_rank": 17,
+          "fused_rank": 19,
+          "rerank": -7.622544765472412
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000136",
+          "score": -8.241681098937988,
+          "fused": 0.10761905007886512,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 15,
+          "rerank": -8.241681098937988
+        }
+      ],
+      "latency_ms": 27.85
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 587,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000115",
+        "0eac870d43736f51:L0:000164",
+        "4a757779abfb4ba1:L0:000136"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 110,
+      "ms": 55.2,
+      "latency_ms": 55.31
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.668755531311035,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 4.81
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153",
+    "b04ce6dd2d95fb80:L0:000115",
+    "0eac870d43736f51:L0:000164",
+    "4a757779abfb4ba1:L0:000136"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:52.622240+00:00",
+      "call_id": "06a3a4a4443e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d5fcf35ce749e51",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d3fa07b75544faf"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.651022+00:00",
+      "call_id": "25f28059715a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d5fcf35ce749e51",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d3fa07b75544faf"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.699838+00:00",
+      "call_id": "f97083c6630d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5b8f54708a45e14a",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d3fa07b75544faf"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.705832+00:00",
+      "call_id": "7a55b93de9e6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "75e9cc88b3d48673",
+      "prompt_tokens": 552,
+      "completion_tokens": 101,
+      "latency_ms": 2.21,
+      "server_ms": 10494.15,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8d3fa07b75544faf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 552,
+    "generator_prompt_tokens": 552,
+    "completion_tokens": 101,
+    "total_ms": 91.82
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

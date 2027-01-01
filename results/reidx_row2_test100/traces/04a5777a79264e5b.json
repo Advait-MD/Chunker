@@ -1,0 +1,195 @@
+{
+  "trace_id": "04a5777a79264e5b",
+  "created_at": "2027-01-01T06:11:09.137954+00:00",
+  "query": "What sequence of events led Steve Jobs to be ousted from Apple in 1985 by John Sculley and the board?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.54
+    },
+    {
+      "state": "DONE",
+      "t_ms": 39185.71
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.8,
+      "bm25_ms": 7.5,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:001423",
+          "score": 0.9838490021000704,
+          "fused": 0.9838490021000704,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "17581cb533e90c48:L0:001421",
+          "score": 0.7627232844642455,
+          "fused": 0.7627232844642455,
+          "dense_rank": 17,
+          "bm25_rank": 2
+        },
+        {
+          "id": "17581cb533e90c48:L0:000015",
+          "score": 0.6268200718706648,
+          "fused": 0.6268200718706648,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "17581cb533e90c48:L0:000510",
+          "score": 0.6096388775153628,
+          "fused": 0.6096388775153628,
+          "dense_rank": 6,
+          "bm25_rank": 6
+        },
+        {
+          "id": "17581cb533e90c48:L0:000513",
+          "score": 0.5419384673159447,
+          "fused": 0.5419384673159447,
+          "dense_rank": 2,
+          "bm25_rank": 11
+        }
+      ],
+      "latency_ms": 10.45
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1646,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 39175.14
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:001423",
+    "17581cb533e90c48:L0:001421",
+    "17581cb533e90c48:L0:000015",
+    "17581cb533e90c48:L0:000510",
+    "17581cb533e90c48:L0:000513"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:001423",
+    "17581cb533e90c48:L0:001421",
+    "17581cb533e90c48:L0:000015",
+    "17581cb533e90c48:L0:000510",
+    "17581cb533e90c48:L0:000513"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:11:09.139940+00:00",
+      "call_id": "1b818cba227c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "38aa219e6e345755",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "04a5777a79264e5b"
+    },
+    {
+      "ts": "2027-01-01T06:11:48.323059+00:00",
+      "call_id": "7192d602069d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cc0c50ed39fc77ad",
+      "prompt_tokens": 2601,
+      "completion_tokens": 259,
+      "latency_ms": 39174.53,
+      "server_ms": 39146.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "04a5777a79264e5b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2601,
+    "generator_prompt_tokens": 2601,
+    "completion_tokens": 259,
+    "total_ms": 39186.41
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The sequence of events leading to Steve Jobs's ousting from Apple in 1985 by John Sculley and the board included several steps.",
+        "Jobs then took his Macintosh team out for dinner and invited Jean-Louis Gassée, who was in town to prepare to take over the Macintosh division."
+      ]
+    }
+  }
+}

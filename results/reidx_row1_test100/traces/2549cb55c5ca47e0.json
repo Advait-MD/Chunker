@@ -1,0 +1,148 @@
+{
+  "trace_id": "2549cb55c5ca47e0",
+  "created_at": "2027-01-01T08:01:18.139682+00:00",
+  "query": "Which film has the director who died earlier, Slums Of Berlin or Phantom India?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 33.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 33.28
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14208.63
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 33.2
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1064,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14175.32
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000074",
+    "0eac870d43736f51:L0:000002",
+    "b04ce6dd2d95fb80:L0:000118",
+    "abe982d210232c3f:L0:000151",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000074",
+    "0eac870d43736f51:L0:000002",
+    "b04ce6dd2d95fb80:L0:000118",
+    "abe982d210232c3f:L0:000151",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:01:18.141011+00:00",
+      "call_id": "9c2b5f7b0482",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dffb434f0123c10",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2549cb55c5ca47e0"
+    },
+    {
+      "ts": "2027-01-01T08:01:32.347902+00:00",
+      "call_id": "9cbaeacce2c4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d6b948362779c861",
+      "prompt_tokens": 1813,
+      "completion_tokens": 72,
+      "latency_ms": 14174.68,
+      "server_ms": 14157.15,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2549cb55c5ca47e0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1813,
+    "generator_prompt_tokens": 1813,
+    "completion_tokens": 72,
+    "total_ms": 14209.51
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

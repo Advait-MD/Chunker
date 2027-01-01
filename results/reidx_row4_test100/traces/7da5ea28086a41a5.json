@@ -1,0 +1,209 @@
+{
+  "trace_id": "7da5ea28086a41a5",
+  "created_at": "2027-01-01T10:38:47.236618+00:00",
+  "query": "How many lexical features are considered?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.86
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.89
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7.97
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.62,
+      "bm25_ms": 4.44,
+      "n_candidates": {
+        "dense": 16,
+        "bm25": 10
+      },
+      "n_fused": 16,
+      "rerank": {
+        "n": 16,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f8bd07355511bc96:L0:000002",
+          "score": -3.476442813873291,
+          "fused": 0.7890569475401841,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -3.476442813873291
+        },
+        {
+          "id": "f8bd07355511bc96:L0:000000",
+          "score": -3.6852924823760986,
+          "fused": 0.9642702127154537,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.6852924823760986
+        },
+        {
+          "id": "f8bd07355511bc96:L0:000006",
+          "score": -3.9485926628112793,
+          "fused": 0.5081633147553393,
+          "dense_rank": 6,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.9485926628112793
+        },
+        {
+          "id": "f8bd07355511bc96:L0:000011",
+          "score": -5.232509136199951,
+          "fused": 0.9083368051332765,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.232509136199951
+        },
+        {
+          "id": "f8bd07355511bc96:L0:000010",
+          "score": -5.874433994293213,
+          "fused": 0.37503466785065076,
+          "dense_rank": 4,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": -5.874433994293213
+        }
+      ],
+      "latency_ms": 6.82
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1092,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.07
+    }
+  },
+  "retrieved_ids": [
+    "f8bd07355511bc96:L0:000002",
+    "f8bd07355511bc96:L0:000000",
+    "f8bd07355511bc96:L0:000006",
+    "f8bd07355511bc96:L0:000011",
+    "f8bd07355511bc96:L0:000010"
+  ],
+  "filtered_ids": [
+    "f8bd07355511bc96:L0:000002",
+    "f8bd07355511bc96:L0:000000",
+    "f8bd07355511bc96:L0:000006",
+    "f8bd07355511bc96:L0:000011",
+    "f8bd07355511bc96:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:38:47.237712+00:00",
+      "call_id": "7f2fb983fa31",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b99d9328c982a15",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7da5ea28086a41a5"
+    },
+    {
+      "ts": "2027-01-01T10:38:47.243902+00:00",
+      "call_id": "30bed87864d0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "846cb1d24cfc4590",
+      "prompt_tokens": 1688,
+      "completion_tokens": 61,
+      "latency_ms": 0.51,
+      "server_ms": 15943.37,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7da5ea28086a41a5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1688,
+    "generator_prompt_tokens": 1688,
+    "completion_tokens": 61,
+    "total_ms": 8.67
+  },
+  "config_hash": "a9d953bb2573",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "Three lexical features are considered: cross-lingual word-embeddings, universal PoS tags, and universal dependencies."
+      ]
+    }
+  }
+}

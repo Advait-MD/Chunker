@@ -1,0 +1,149 @@
+{
+  "trace_id": "2feb9d179b964d10",
+  "created_at": "2027-01-01T07:56:21.162444+00:00",
+  "query": "Are both The Straight Story and Frozen films of the same genre?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.73
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 34.99
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11455.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 34.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 671,
+      "latency_ms": 0.24
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11420.3
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000095",
+    "20496f59538deb41:L0:000081",
+    "8e50522b7cb636d8:L0:000196",
+    "5d0f6cf59ee42566:L0:000089",
+    "ba3cd068cf9ac2e4:L0:000076"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000095",
+    "20496f59538deb41:L0:000081",
+    "8e50522b7cb636d8:L0:000196",
+    "5d0f6cf59ee42566:L0:000089",
+    "ba3cd068cf9ac2e4:L0:000076"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:56:21.163521+00:00",
+      "call_id": "1374c1477fe2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a47f7fff08d47612",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2feb9d179b964d10"
+    },
+    {
+      "ts": "2027-01-01T07:56:32.616594+00:00",
+      "call_id": "46c65daf00ac",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f43f8763373f8e86",
+      "prompt_tokens": 1283,
+      "completion_tokens": 63,
+      "latency_ms": 11419.35,
+      "server_ms": 11389.21,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2feb9d179b964d10"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1283,
+    "generator_prompt_tokens": 1283,
+    "completion_tokens": 63,
+    "total_ms": 11456.62
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

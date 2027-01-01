@@ -1,0 +1,206 @@
+{
+  "trace_id": "21e4b9632cb44152",
+  "created_at": "2027-01-01T11:08:35.879702+00:00",
+  "query": "Who is the president of the organization Julio Maglione is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.15
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10399.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.33,
+      "bm25_ms": 8.08,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000069",
+          "score": 3.288159132003784,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 3.288159132003784
+        },
+        {
+          "id": "15abb5e49dced915:L0:000099",
+          "score": -3.768118143081665,
+          "fused": 0.07280646905509754,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -3.768118143081665
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000157",
+          "score": -4.711809158325195,
+          "fused": 0.07710302006695059,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.711809158325195
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000065",
+          "score": -6.183236122131348,
+          "fused": 0.07647691662768304,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -6.183236122131348
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000157",
+          "score": -8.945298194885254,
+          "fused": 0.10339430981739989,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 13,
+          "rerank": -8.945298194885254
+        }
+      ],
+      "latency_ms": 13.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 511,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10386.43
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000069",
+    "15abb5e49dced915:L0:000099",
+    "6bddce8aaad42fea:L0:000157",
+    "f59bbbdacaf7ffe4:L0:000065",
+    "8679484d23bfd3a0:L0:000157"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000069",
+    "15abb5e49dced915:L0:000099",
+    "6bddce8aaad42fea:L0:000157",
+    "f59bbbdacaf7ffe4:L0:000065",
+    "8679484d23bfd3a0:L0:000157"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:08:35.881710+00:00",
+      "call_id": "6f4e8a9a794a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "74d3a9adcc4b3ced",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "21e4b9632cb44152"
+    },
+    {
+      "ts": "2027-01-01T11:08:46.279288+00:00",
+      "call_id": "93d278d995bc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "05aa0917f986a43c",
+      "prompt_tokens": 1139,
+      "completion_tokens": 59,
+      "latency_ms": 10385.42,
+      "server_ms": 10358.58,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "21e4b9632cb44152"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1139,
+    "generator_prompt_tokens": 1139,
+    "completion_tokens": 59,
+    "total_ms": 10400.91
+  },
+  "config_hash": "9124bc095d94",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

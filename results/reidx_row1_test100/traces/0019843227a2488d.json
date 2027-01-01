@@ -1,0 +1,148 @@
+{
+  "trace_id": "0019843227a2488d",
+  "created_at": "2026-12-28T06:21:53.469448+00:00",
+  "query": "What year was the original Macintosh computer launched by Steve Jobs?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 82.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 82.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14809.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 82.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1172,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14726.04
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000415",
+    "17581cb533e90c48:L0:000438",
+    "17581cb533e90c48:L0:000908",
+    "17581cb533e90c48:L0:000866",
+    "17581cb533e90c48:L0:000429"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000415",
+    "17581cb533e90c48:L0:000438",
+    "17581cb533e90c48:L0:000908",
+    "17581cb533e90c48:L0:000866",
+    "17581cb533e90c48:L0:000429"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:21:53.470558+00:00",
+      "call_id": "8bbe5e6c03a1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "73af31a28fa2b7e9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0019843227a2488d"
+    },
+    {
+      "ts": "2026-12-28T06:22:08.274232+00:00",
+      "call_id": "a0ac17580ff2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1f3f889f055c8eb6",
+      "prompt_tokens": 1673,
+      "completion_tokens": 60,
+      "latency_ms": 14721.25,
+      "server_ms": 14588.98,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0019843227a2488d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1673,
+    "generator_prompt_tokens": 1673,
+    "completion_tokens": 60,
+    "total_ms": 14818.97
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

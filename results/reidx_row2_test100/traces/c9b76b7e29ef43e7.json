@@ -1,0 +1,194 @@
+{
+  "trace_id": "c9b76b7e29ef43e7",
+  "created_at": "2027-01-01T09:10:04.636403+00:00",
+  "query": "Which plant, the Chaerophyllum or the Cryptanthus, can be found in various places across the world?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.41
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.46
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.97,
+      "bm25_ms": 7.18,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cb96563b0747a6ba:L0:000037",
+          "score": 0.9105790645879732,
+          "fused": 0.9105790645879732,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "20496f59538deb41:L0:000122",
+          "score": 0.7700903012670148,
+          "fused": 0.7700903012670148,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000022",
+          "score": 0.5562544501372871,
+          "fused": 0.5562544501372871,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "id": "634431bb1e27714f:L0:000021",
+          "score": 0.5380406778950584,
+          "fused": 0.5380406778950584,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000195",
+          "score": 0.3458808469155094,
+          "fused": 0.3458808469155094,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 12.34
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 276,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.08
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000037",
+    "20496f59538deb41:L0:000122",
+    "cc2399aca11eb631:L0:000022",
+    "634431bb1e27714f:L0:000021",
+    "81fc433d55d23b4c:L0:000195"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000037",
+    "20496f59538deb41:L0:000122",
+    "cc2399aca11eb631:L0:000022",
+    "634431bb1e27714f:L0:000021",
+    "81fc433d55d23b4c:L0:000195"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:10:04.638403+00:00",
+      "call_id": "a7f3aa1d647e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "13d7b6088dc484be",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c9b76b7e29ef43e7"
+    },
+    {
+      "ts": "2027-01-01T09:10:04.650604+00:00",
+      "call_id": "2a132b994e6b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d8ec4a2deff5e612",
+      "prompt_tokens": 882,
+      "completion_tokens": 70,
+      "latency_ms": 1.24,
+      "server_ms": 11352.42,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c9b76b7e29ef43e7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 882,
+    "generator_prompt_tokens": 882,
+    "completion_tokens": 70,
+    "total_ms": 15.59
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "Chaerophyllum can be found in Europe, Asia, North America, and northern Africa, while Cryptanthus is endemic to Brazil."
+      ]
+    }
+  }
+}

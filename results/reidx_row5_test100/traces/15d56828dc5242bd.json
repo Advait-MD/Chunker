@@ -1,0 +1,254 @@
+{
+  "trace_id": "15d56828dc5242bd",
+  "created_at": "2027-01-01T07:10:23.918462+00:00",
+  "query": "Who is the paternal grandfather of Uskhal Khan Tögüs Temür?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2101.14
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3024.07
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 3026.07
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.86,
+      "bm25_ms": 4.57,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 47
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 9,
+        "latency_ms": 2090.99
+      },
+      "hits": [
+        {
+          "id": "317e12ccd417c0d7:L0:000097",
+          "score": 4.70380163192749,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.70380163192749
+        },
+        {
+          "id": "99628090500247e3:L0:000013",
+          "score": -0.9659048914909363,
+          "fused": 0.3584721176937348,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -0.9659048914909363
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000187",
+          "score": -3.735710620880127,
+          "fused": 0.26531399464263417,
+          "dense_rank": 12,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -3.735710620880127
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000156",
+          "score": -5.01336145401001,
+          "fused": 0.3611831355938018,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.01336145401001
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000190",
+          "score": -6.243252277374268,
+          "fused": 0.13458213273085856,
+          "dense_rank": 13,
+          "bm25_rank": 21,
+          "fused_rank": 9,
+          "rerank": -6.243252277374268
+        }
+      ],
+      "latency_ms": 2101.07
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 975,
+      "dropped_threshold": [
+        "317e12ccd417c0d7:L0:000156",
+        "6af2db6cb86d77e2:L0:000190"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 27,
+      "sentences_kept": 22,
+      "n_out": 3,
+      "tokens_out": 533,
+      "ms": 922.8,
+      "latency_ms": 922.85
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.70380163192749,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.97
+    }
+  },
+  "retrieved_ids": [
+    "317e12ccd417c0d7:L0:000097",
+    "99628090500247e3:L0:000013",
+    "317e12ccd417c0d7:L0:000187",
+    "317e12ccd417c0d7:L0:000156",
+    "6af2db6cb86d77e2:L0:000190"
+  ],
+  "filtered_ids": [
+    "317e12ccd417c0d7:L0:000097",
+    "99628090500247e3:L0:000013",
+    "317e12ccd417c0d7:L0:000187"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:10:23.919469+00:00",
+      "call_id": "a9d93ffd4a2d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b4fa295d4663ad62",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "15d56828dc5242bd"
+    },
+    {
+      "ts": "2027-01-01T07:10:26.021213+00:00",
+      "call_id": "833ab8da9933",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b4fa295d4663ad62",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "15d56828dc5242bd"
+    },
+    {
+      "ts": "2027-01-01T07:10:26.938591+00:00",
+      "call_id": "bcf84280ae0e",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d276d940304df9f9",
+      "n_inputs": 27,
+      "n_computed": 25,
+      "prompt_tokens": 903,
+      "completion_tokens": 0,
+      "latency_ms": 907.21,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "15d56828dc5242bd"
+    },
+    {
+      "ts": "2027-01-01T07:10:26.943596+00:00",
+      "call_id": "e54fe7c15762",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9f364319ec67ea04",
+      "prompt_tokens": 1168,
+      "completion_tokens": 45,
+      "latency_ms": 1.15,
+      "server_ms": 9380.38,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "15d56828dc5242bd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1168,
+    "generator_prompt_tokens": 1168,
+    "completion_tokens": 45,
+    "total_ms": 3027.2
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

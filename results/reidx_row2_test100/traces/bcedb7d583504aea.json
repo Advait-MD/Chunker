@@ -1,0 +1,191 @@
+{
+  "trace_id": "bcedb7d583504aea",
+  "created_at": "2027-01-01T10:00:16.709797+00:00",
+  "query": "The alcoholic drink that shares a name with Quintessentially Unreal's 1996 album is commonly reffered to in historical literature as what?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.14
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11505.46
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.61,
+      "bm25_ms": 11.19,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "5d0f6cf59ee42566:L0:000063",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000110",
+          "score": 0.6126441313676974,
+          "fused": 0.6126441313676974,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000036",
+          "score": 0.5487548046780437,
+          "fused": 0.5487548046780437,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000071",
+          "score": 0.5236091187186013,
+          "fused": 0.5236091187186013,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000146",
+          "score": 0.4660195183385397,
+          "fused": 0.4660195183385397,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 15.07
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 536,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11490.22
+    }
+  },
+  "retrieved_ids": [
+    "5d0f6cf59ee42566:L0:000063",
+    "634431bb1e27714f:L0:000110",
+    "5d0f6cf59ee42566:L0:000036",
+    "bc1dba3471045f02:L0:000071",
+    "cc2399aca11eb631:L0:000146"
+  ],
+  "filtered_ids": [
+    "5d0f6cf59ee42566:L0:000063",
+    "634431bb1e27714f:L0:000110",
+    "5d0f6cf59ee42566:L0:000036",
+    "bc1dba3471045f02:L0:000071",
+    "cc2399aca11eb631:L0:000146"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:00:16.711788+00:00",
+      "call_id": "8aaf63dbab68",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "300418fa56894fda",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bcedb7d583504aea"
+    },
+    {
+      "ts": "2027-01-01T10:00:28.214210+00:00",
+      "call_id": "25536cae88c9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8c5a83f6499eaeb2",
+      "prompt_tokens": 1163,
+      "completion_tokens": 72,
+      "latency_ms": 11489.14,
+      "server_ms": 11463.24,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bcedb7d583504aea"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1163,
+    "generator_prompt_tokens": 1163,
+    "completion_tokens": 72,
+    "total_ms": 11506.61
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

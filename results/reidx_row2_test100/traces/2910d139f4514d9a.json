@@ -1,0 +1,192 @@
+{
+  "trace_id": "2910d139f4514d9a",
+  "created_at": "2026-12-28T06:50:31.195194+00:00",
+  "query": "Do the movies Seven Sinners (1936 Film) and Everyday (Film), originate from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.9
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.93
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10174.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.78,
+      "bm25_ms": 3.94,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000049",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "460e441179bec402:L0:000191",
+          "score": 0.8635017892052418,
+          "fused": 0.8635017892052418,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000009",
+          "score": 0.7790043392180163,
+          "fused": 0.7790043392180163,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "99628090500247e3:L0:000196",
+          "score": 0.4652458000898069,
+          "fused": 0.4652458000898069,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "99628090500247e3:L0:000197",
+          "score": 0.2956004987675041,
+          "fused": 0.2956004987675041,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 5.86
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 321,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10168.52
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "460e441179bec402:L0:000191",
+    "317e12ccd417c0d7:L0:000009",
+    "99628090500247e3:L0:000196",
+    "99628090500247e3:L0:000197"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "460e441179bec402:L0:000191",
+    "317e12ccd417c0d7:L0:000009",
+    "99628090500247e3:L0:000196",
+    "99628090500247e3:L0:000197"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:50:31.196204+00:00",
+      "call_id": "94e4c8b8fde2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a72751a4a36ae41",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2910d139f4514d9a"
+    },
+    {
+      "ts": "2026-12-28T06:50:41.369093+00:00",
+      "call_id": "67ef39632561",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b24102f66fe0d57a",
+      "prompt_tokens": 936,
+      "completion_tokens": 68,
+      "latency_ms": 10167.98,
+      "server_ms": 10150.25,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2910d139f4514d9a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 936,
+    "generator_prompt_tokens": 936,
+    "completion_tokens": 68,
+    "total_ms": 10175.09
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

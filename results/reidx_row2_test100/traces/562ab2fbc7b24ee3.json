@@ -1,0 +1,191 @@
+{
+  "trace_id": "562ab2fbc7b24ee3",
+  "created_at": "2027-01-01T09:37:35.149857+00:00",
+  "query": "What is the population in 2010 of they city popular with tourists?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.17
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.24
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10327.27
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.17,
+      "bm25_ms": 10.58,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000059",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "a168352d83e925b5:L0:000104",
+          "score": 0.6019251303499384,
+          "fused": 0.6019251303499384,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000103",
+          "score": 0.4039118221956813,
+          "fused": 0.4039118221956813,
+          "dense_rank": 27,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000174",
+          "score": 0.34101168994503694,
+          "fused": 0.34101168994503694,
+          "dense_rank": 34,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000157",
+          "score": 0.31501275539720264,
+          "fused": 0.31501275539720264,
+          "dense_rank": 11,
+          "bm25_rank": 10
+        }
+      ],
+      "latency_ms": 15.1
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 430,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10311.98
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000059",
+    "a168352d83e925b5:L0:000104",
+    "f3503d3d186f0f90:L0:000103",
+    "ce57fdde2baaba9c:L0:000174",
+    "ad11b6e85f908fb3:L0:000157"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000059",
+    "a168352d83e925b5:L0:000104",
+    "f3503d3d186f0f90:L0:000103",
+    "ce57fdde2baaba9c:L0:000174",
+    "ad11b6e85f908fb3:L0:000157"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:37:35.151855+00:00",
+      "call_id": "7c3d90a74fd7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3d3a2c9b6a9f08d5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "562ab2fbc7b24ee3"
+    },
+    {
+      "ts": "2027-01-01T09:37:45.476244+00:00",
+      "call_id": "faced7f2bf86",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3e1e0d19ac872a29",
+      "prompt_tokens": 1016,
+      "completion_tokens": 67,
+      "latency_ms": 10310.66,
+      "server_ms": 10285.07,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "562ab2fbc7b24ee3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1016,
+    "generator_prompt_tokens": 1016,
+    "completion_tokens": 67,
+    "total_ms": 10328.78
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

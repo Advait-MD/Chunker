@@ -1,0 +1,192 @@
+{
+  "trace_id": "ab58c814ce9343ae",
+  "created_at": "2026-12-28T06:54:10.311657+00:00",
+  "query": "What martial style or school did Miyamoto Musashi found?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.77
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.85
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20818.71
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.92,
+      "bm25_ms": 8.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "54e450272e768455:L0:000012",
+          "score": 0.962696772458107,
+          "fused": 0.962696772458107,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "54e450272e768455:L0:000014",
+          "score": 0.9064687027490055,
+          "fused": 0.9064687027490055,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "54e450272e768455:L0:000000",
+          "score": 0.7396559444281494,
+          "fused": 0.7396559444281494,
+          "dense_rank": 32,
+          "bm25_rank": 2
+        },
+        {
+          "id": "54e450272e768455:L0:000022",
+          "score": 0.7096978297212624,
+          "fused": 0.7096978297212624,
+          "dense_rank": 13,
+          "bm25_rank": 4
+        },
+        {
+          "id": "54e450272e768455:L0:000027",
+          "score": 0.6553904062885855,
+          "fused": 0.6553904062885855,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 14.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1696,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20803.8
+    }
+  },
+  "retrieved_ids": [
+    "54e450272e768455:L0:000012",
+    "54e450272e768455:L0:000014",
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000022",
+    "54e450272e768455:L0:000027"
+  ],
+  "filtered_ids": [
+    "54e450272e768455:L0:000012",
+    "54e450272e768455:L0:000014",
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000022",
+    "54e450272e768455:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:54:10.313664+00:00",
+      "call_id": "4fcffe49aa32",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d718090a697d4948",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ab58c814ce9343ae"
+    },
+    {
+      "ts": "2026-12-28T06:54:31.128860+00:00",
+      "call_id": "bc55c5e4d9da",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "34ecfc5b6c129743",
+      "prompt_tokens": 2377,
+      "completion_tokens": 68,
+      "latency_ms": 20802.63,
+      "server_ms": 20763.44,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ab58c814ce9343ae"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2377,
+    "generator_prompt_tokens": 2377,
+    "completion_tokens": 68,
+    "total_ms": 20820.1
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

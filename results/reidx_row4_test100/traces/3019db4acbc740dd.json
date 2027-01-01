@@ -1,0 +1,207 @@
+{
+  "trace_id": "3019db4acbc740dd",
+  "created_at": "2027-01-01T11:02:18.109140+00:00",
+  "query": "Which film was released more recently, Paul Temple'S Triumph or The Quick And The Undead?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.14
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.59
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.42,
+      "bm25_ms": 6.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000147",
+          "score": 9.14439868927002,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 9.14439868927002
+        },
+        {
+          "id": "0eac870d43736f51:L0:000157",
+          "score": 8.587114334106445,
+          "fused": 0.8668847259822359,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.587114334106445
+        },
+        {
+          "id": "99628090500247e3:L0:000200",
+          "score": 2.6118757724761963,
+          "fused": 0.37106220378461524,
+          "dense_rank": 3,
+          "bm25_rank": 12,
+          "fused_rank": 6,
+          "rerank": 2.6118757724761963
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000115",
+          "score": -1.1564387083053589,
+          "fused": 0.24004459569175973,
+          "dense_rank": 15,
+          "bm25_rank": 9,
+          "fused_rank": 11,
+          "rerank": -1.1564387083053589
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000097",
+          "score": -1.7242908477783203,
+          "fused": 0.35175557042893363,
+          "dense_rank": 4,
+          "bm25_rank": 10,
+          "fused_rank": 7,
+          "rerank": -1.7242908477783203
+        }
+      ],
+      "latency_ms": 10.07
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 582,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.37
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000147",
+    "0eac870d43736f51:L0:000157",
+    "99628090500247e3:L0:000200",
+    "53c7288bdcd3837a:L0:000115",
+    "4a757779abfb4ba1:L0:000097"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000147",
+    "0eac870d43736f51:L0:000157",
+    "99628090500247e3:L0:000200",
+    "53c7288bdcd3837a:L0:000115",
+    "4a757779abfb4ba1:L0:000097"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:02:18.110720+00:00",
+      "call_id": "5e4f850cd305",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d297350c6e3efdb5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3019db4acbc740dd"
+    },
+    {
+      "ts": "2027-01-01T11:02:18.120701+00:00",
+      "call_id": "897ac0d29db9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2b0fcf1d14e57d21",
+      "prompt_tokens": 1214,
+      "completion_tokens": 83,
+      "latency_ms": 0.51,
+      "server_ms": 12757.6,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3019db4acbc740dd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1214,
+    "generator_prompt_tokens": 1214,
+    "completion_tokens": 83,
+    "total_ms": 13.14
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
