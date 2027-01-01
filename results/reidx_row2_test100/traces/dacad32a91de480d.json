@@ -1,0 +1,193 @@
+{
+  "trace_id": "dacad32a91de480d",
+  "created_at": "2026-12-28T06:57:02.240090+00:00",
+  "query": "What company did Steve Jobs acquire from George Lucas that revolutionized computer animation?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.84
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.87
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16799.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.67,
+      "bm25_ms": 5.98,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:000605",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "17581cb533e90c48:L0:000602",
+          "score": 0.6134606859335019,
+          "fused": 0.6134606859335019,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "17581cb533e90c48:L0:000604",
+          "score": 0.6009984951495352,
+          "fused": 0.6009984951495352,
+          "dense_rank": 11,
+          "bm25_rank": 3
+        },
+        {
+          "id": "17581cb533e90c48:L0:000614",
+          "score": 0.5756439099943099,
+          "fused": 0.5756439099943099,
+          "dense_rank": 19,
+          "bm25_rank": 2
+        },
+        {
+          "id": "17581cb533e90c48:L0:000611",
+          "score": 0.3992451069441877,
+          "fused": 0.3992451069441877,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 7.79
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1304,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16791.13
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000605",
+    "17581cb533e90c48:L0:000602",
+    "17581cb533e90c48:L0:000604",
+    "17581cb533e90c48:L0:000614",
+    "17581cb533e90c48:L0:000611"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000605",
+    "17581cb533e90c48:L0:000602",
+    "17581cb533e90c48:L0:000604",
+    "17581cb533e90c48:L0:000614",
+    "17581cb533e90c48:L0:000611"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:57:02.241089+00:00",
+      "call_id": "fd0d72ec956f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b304a846c4557de9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dacad32a91de480d"
+    },
+    {
+      "ts": "2026-12-28T06:57:19.038813+00:00",
+      "call_id": "58e2bcd94170",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a0f3605595ebb959",
+      "prompt_tokens": 1841,
+      "completion_tokens": 70,
+      "latency_ms": 16790.15,
+      "server_ms": 16762.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dacad32a91de480d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1841,
+    "generator_prompt_tokens": 1841,
+    "completion_tokens": 70,
+    "total_ms": 16800.59
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

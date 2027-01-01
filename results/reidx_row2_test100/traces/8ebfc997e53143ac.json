@@ -1,0 +1,194 @@
+{
+  "trace_id": "8ebfc997e53143ac",
+  "created_at": "2027-01-01T10:06:07.641168+00:00",
+  "query": "Do both directors of films The Wrath Of Silence and Legend Of The Fox have the same nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.81
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12601.59
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.37,
+      "bm25_ms": 6.01,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000031",
+          "score": 0.9413450337002565,
+          "fused": 0.9413450337002565,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000057",
+          "score": 0.8209989249770959,
+          "fused": 0.8209989249770959,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000137",
+          "score": 0.4814628588134301,
+          "fused": 0.4814628588134301,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000180",
+          "score": 0.2677377145332773,
+          "fused": 0.2677377145332773,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000180",
+          "score": 0.2677377145332773,
+          "fused": 0.2677377145332773,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 9.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 326,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12591.74
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000031",
+    "b04ce6dd2d95fb80:L0:000057",
+    "317e12ccd417c0d7:L0:000137",
+    "6af2db6cb86d77e2:L0:000180",
+    "b04ce6dd2d95fb80:L0:000180"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000031",
+    "b04ce6dd2d95fb80:L0:000057",
+    "317e12ccd417c0d7:L0:000137",
+    "6af2db6cb86d77e2:L0:000180",
+    "b04ce6dd2d95fb80:L0:000180"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:06:07.643561+00:00",
+      "call_id": "36c918026425",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "357e11aac15a422d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8ebfc997e53143ac"
+    },
+    {
+      "ts": "2027-01-01T10:06:20.241951+00:00",
+      "call_id": "c89cef3bf041",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "208fcf433f8c0ff7",
+      "prompt_tokens": 901,
+      "completion_tokens": 114,
+      "latency_ms": 12591.09,
+      "server_ms": 12576.66,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8ebfc997e53143ac"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 901,
+    "generator_prompt_tokens": 901,
+    "completion_tokens": 114,
+    "total_ms": 12602.32
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, the directors of The Wrath of Silence and Legend of the Fox do not have the same nationality."
+      ]
+    }
+  }
+}

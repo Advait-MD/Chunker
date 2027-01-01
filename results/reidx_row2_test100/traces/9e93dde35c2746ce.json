@@ -1,0 +1,194 @@
+{
+  "trace_id": "9e93dde35c2746ce",
+  "created_at": "2027-01-01T09:20:35.497341+00:00",
+  "query": "What was the blue spectral vehicle Dan acquired?\n\nOptions:\n(A) A time machine.\n(B) A UFO.\n(C) An inter-dimensional cage.\n(D) A flying car.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24482.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.27,
+      "bm25_ms": 14.2,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "e7190ee11203481e:L0:000007",
+          "score": 0.8847911730296275,
+          "fused": 0.8847911730296275,
+          "dense_rank": 10,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e7190ee11203481e:L0:000003",
+          "score": 0.7091212492134117,
+          "fused": 0.7091212492134117,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e7190ee11203481e:L0:000018",
+          "score": 0.6534921742277621,
+          "fused": 0.6534921742277621,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e7190ee11203481e:L0:000016",
+          "score": 0.6398947952731485,
+          "fused": 0.6398947952731485,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "e7190ee11203481e:L0:000013",
+          "score": 0.6364799859078318,
+          "fused": 0.6364799859078318,
+          "dense_rank": 1,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 17.64
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1941,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24465.16
+    }
+  },
+  "retrieved_ids": [
+    "e7190ee11203481e:L0:000007",
+    "e7190ee11203481e:L0:000003",
+    "e7190ee11203481e:L0:000018",
+    "e7190ee11203481e:L0:000016",
+    "e7190ee11203481e:L0:000013"
+  ],
+  "filtered_ids": [
+    "e7190ee11203481e:L0:000007",
+    "e7190ee11203481e:L0:000003",
+    "e7190ee11203481e:L0:000018",
+    "e7190ee11203481e:L0:000016",
+    "e7190ee11203481e:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:20:35.499343+00:00",
+      "call_id": "952aea9ff43d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fcae755b40df44ba",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9e93dde35c2746ce"
+    },
+    {
+      "ts": "2027-01-01T09:20:59.979509+00:00",
+      "call_id": "79f4391dce6a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "38d829c852a28f6f",
+      "prompt_tokens": 2528,
+      "completion_tokens": 61,
+      "latency_ms": 24464.45,
+      "server_ms": 24441.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9e93dde35c2746ce"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2528,
+    "generator_prompt_tokens": 2528,
+    "completion_tokens": 61,
+    "total_ms": 24483.63
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

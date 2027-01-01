@@ -1,0 +1,254 @@
+{
+  "trace_id": "034d823158e04a59",
+  "created_at": "2027-01-01T07:08:34.001247+00:00",
+  "query": "What is the place of birth of the director of film Growing Up Smith?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 665.39
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1315.73
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8435.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.08,
+      "bm25_ms": 2.97,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 4,
+        "latency_ms": 657.51
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000090",
+          "score": 6.833897113800049,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.833897113800049
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000068",
+          "score": -1.9641510248184204,
+          "fused": 0.15475451920251243,
+          "dense_rank": 42,
+          "bm25_rank": 20,
+          "fused_rank": 20,
+          "rerank": -1.9641510248184204
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000179",
+          "score": -3.639535665512085,
+          "fused": 0.36257115723790445,
+          "dense_rank": 16,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -3.639535665512085
+        },
+        {
+          "id": "0eac870d43736f51:L0:000108",
+          "score": -4.7968573570251465,
+          "fused": 0.20134154998396953,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -4.7968573570251465
+        },
+        {
+          "id": "460e441179bec402:L0:000123",
+          "score": -4.8683366775512695,
+          "fused": 0.41086291120969104,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -4.8683366775512695
+        }
+      ],
+      "latency_ms": 665.33
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 652,
+      "dropped_threshold": [
+        "0eac870d43736f51:L0:000108",
+        "460e441179bec402:L0:000123"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 10,
+      "n_out": 3,
+      "tokens_out": 277,
+      "ms": 650.3,
+      "latency_ms": 650.29
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.833897113800049,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7119.74
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "6af2db6cb86d77e2:L0:000068",
+    "317e12ccd417c0d7:L0:000179",
+    "0eac870d43736f51:L0:000108",
+    "460e441179bec402:L0:000123"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "6af2db6cb86d77e2:L0:000068",
+    "317e12ccd417c0d7:L0:000179"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:08:34.002248+00:00",
+      "call_id": "8e72d4f6d204",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "034d823158e04a59"
+    },
+    {
+      "ts": "2027-01-01T07:08:34.667189+00:00",
+      "call_id": "c7ff590edb50",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "034d823158e04a59"
+    },
+    {
+      "ts": "2027-01-01T07:08:35.315388+00:00",
+      "call_id": "8ba8d9284848",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ec32c3a54af96709",
+      "n_inputs": 17,
+      "n_computed": 17,
+      "prompt_tokens": 561,
+      "completion_tokens": 0,
+      "latency_ms": 637.85,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "034d823158e04a59"
+    },
+    {
+      "ts": "2027-01-01T07:08:42.436260+00:00",
+      "call_id": "98f1f055c09f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "97acc622904e14b6",
+      "prompt_tokens": 780,
+      "completion_tokens": 54,
+      "latency_ms": 7119.25,
+      "server_ms": 7106.3,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "034d823158e04a59"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 780,
+    "generator_prompt_tokens": 780,
+    "completion_tokens": 54,
+    "total_ms": 8436.49
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The place of birth of the director of film Growing Up Smith is not provided in the given passages."
+      ]
+    }
+  }
+}

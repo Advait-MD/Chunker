@@ -1,0 +1,257 @@
+{
+  "trace_id": "3ff7065585bb49bb",
+  "created_at": "2027-01-01T11:13:45.823818+00:00",
+  "query": "Do both directors of films The Curse Of Iku and Cops And Robbers (1973 Film) have the same nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 31.68
+    },
+    {
+      "state": "DONE",
+      "t_ms": 34.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.68,
+      "bm25_ms": 8.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000130",
+          "score": 7.904547214508057,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.904547214508057
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000023",
+          "score": 5.394186973571777,
+          "fused": 0.6951552039279807,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 5.394186973571777
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000167",
+          "score": -1.278625249862671,
+          "fused": 0.26537409274918666,
+          "dense_rank": 33,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -1.278625249862671
+        },
+        {
+          "id": "0eac870d43736f51:L0:000087",
+          "score": -2.1508688926696777,
+          "fused": 0.7992341073778757,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.1508688926696777
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -3.7099783420562744,
+          "fused": 0.22089631571925172,
+          "dense_rank": 15,
+          "bm25_rank": 9,
+          "fused_rank": 7,
+          "rerank": -3.7099783420562744
+        }
+      ],
+      "latency_ms": 13.61
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 345,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 14,
+      "sentences_kept": 11,
+      "n_out": 5,
+      "tokens_out": 277,
+      "ms": 17.8,
+      "latency_ms": 17.89
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.904547214508057,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.84
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000130",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000167",
+    "0eac870d43736f51:L0:000087",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000130",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000167",
+    "0eac870d43736f51:L0:000087",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:45.824818+00:00",
+      "call_id": "f2b7d7eaa16d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2ad9b72353fc21b5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3ff7065585bb49bb"
+    },
+    {
+      "ts": "2027-01-01T11:13:45.838260+00:00",
+      "call_id": "84c57ebd74fb",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2ad9b72353fc21b5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3ff7065585bb49bb"
+    },
+    {
+      "ts": "2027-01-01T11:13:45.852672+00:00",
+      "call_id": "f4a700198d79",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "313b5bccc20a1b29",
+      "n_inputs": 13,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3ff7065585bb49bb"
+    },
+    {
+      "ts": "2027-01-01T11:13:45.856726+00:00",
+      "call_id": "9de80b8602cb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f75df0e00cb94011",
+      "prompt_tokens": 919,
+      "completion_tokens": 131,
+      "latency_ms": 1.59,
+      "server_ms": 14446.68,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3ff7065585bb49bb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 919,
+    "generator_prompt_tokens": 919,
+    "completion_tokens": 131,
+    "total_ms": 36.29
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "No, the directors of The Curse of Iku and Cops and Robbers (1973 film) do not have the same nationality.",
+        "The director of The Curse of Iku, Frank Borzage, is not specified as to nationality, while the director of Cops and Robbers (1973 film), Aram Avakian, is not specified as to nationality as well, but there is no information suggesting they share the same nationality."
+      ]
+    }
+  }
+}

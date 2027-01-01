@@ -1,0 +1,201 @@
+{
+  "trace_id": "78176b1255144c05",
+  "created_at": "2026-12-28T06:40:49.637447+00:00",
+  "query": "What martial art does the author think is best overall?\n\nOptions:\n(A) Jujistui\n(B) Tae kwon do\n(C) Karate\n(D) Different martial arts for different purposes\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.58
+    },
+    {
+      "state": "DONE",
+      "t_ms": 28906.53
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.97,
+      "bm25_ms": 12.32,
+      "n_candidates": {
+        "dense": 7,
+        "bm25": 7
+      },
+      "n_fused": 7,
+      "hits": [
+        {
+          "id": "e69f506283d8e1fc:L0:000002",
+          "score": 0.9469688431246139,
+          "fused": 0.9469688431246139,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e69f506283d8e1fc:L0:000000",
+          "score": 0.9401514445603667,
+          "fused": 0.9401514445603667,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e69f506283d8e1fc:L0:000003",
+          "score": 0.7334605291884859,
+          "fused": 0.7334605291884859,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e69f506283d8e1fc:L0:000005",
+          "score": 0.234123065185277,
+          "fused": 0.234123065185277,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        },
+        {
+          "id": "e69f506283d8e1fc:L0:000001",
+          "score": 0.21752585423362825,
+          "fused": 0.21752585423362825,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 14.44
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1936,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 28891.87
+    }
+  },
+  "retrieved_ids": [
+    "e69f506283d8e1fc:L0:000002",
+    "e69f506283d8e1fc:L0:000000",
+    "e69f506283d8e1fc:L0:000003",
+    "e69f506283d8e1fc:L0:000005",
+    "e69f506283d8e1fc:L0:000001"
+  ],
+  "filtered_ids": [
+    "e69f506283d8e1fc:L0:000002",
+    "e69f506283d8e1fc:L0:000000",
+    "e69f506283d8e1fc:L0:000003",
+    "e69f506283d8e1fc:L0:000005",
+    "e69f506283d8e1fc:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:40:49.639039+00:00",
+      "call_id": "f31b8f9e85db",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "59c39093aea7f254",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "78176b1255144c05"
+    },
+    {
+      "ts": "2026-12-28T06:41:18.542634+00:00",
+      "call_id": "17eb98a6bfa6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ee35053e521203c4",
+      "prompt_tokens": 2604,
+      "completion_tokens": 138,
+      "latency_ms": 28890.73,
+      "server_ms": 28854.26,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "78176b1255144c05"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2604,
+    "generator_prompt_tokens": 2604,
+    "completion_tokens": 138,
+    "total_ms": 28908.91
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(D) Different martial arts for different purposes.",
+        "The author suggests that each martial art has its strengths and is best for different purposes.",
+        "For instance, Tae kwon do is good for self-defense and a good aerobic workout, while karate is approachable and familiar.",
+        "Jujitsu provides a good strength workout.",
+        "The author does not recommend a single martial art as the best overall but rather suggests choosing based on individual needs and goals."
+      ]
+    }
+  }
+}

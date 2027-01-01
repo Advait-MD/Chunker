@@ -1,0 +1,150 @@
+{
+  "trace_id": "6fc4c0f33ce44f32",
+  "created_at": "2027-01-01T08:05:16.966843+00:00",
+  "query": "Which film has the director who was born earlier, Legend Of The Inca Bridge or Gangs Of New York?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 73.02
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 73.09
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19237.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 72.93
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 843,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19164.14
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000140",
+    "c73b757f0eb66f37:L0:000014",
+    "b04ce6dd2d95fb80:L0:000152",
+    "abe982d210232c3f:L0:000012",
+    "b04ce6dd2d95fb80:L0:000199"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000140",
+    "c73b757f0eb66f37:L0:000014",
+    "b04ce6dd2d95fb80:L0:000152",
+    "abe982d210232c3f:L0:000012",
+    "b04ce6dd2d95fb80:L0:000199"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:05:16.968826+00:00",
+      "call_id": "561355718e57",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "037f73e2cdedbb23",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6fc4c0f33ce44f32"
+    },
+    {
+      "ts": "2027-01-01T08:05:36.203655+00:00",
+      "call_id": "c23016f20636",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f30a1d660b6fcef3",
+      "prompt_tokens": 1549,
+      "completion_tokens": 126,
+      "latency_ms": 19162.97,
+      "server_ms": 19131.95,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6fc4c0f33ce44f32"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1549,
+    "generator_prompt_tokens": 1549,
+    "completion_tokens": 126,
+    "total_ms": 19239.54
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Gangs of New York was directed by a person born later than the director of Legend of the Inca Bridge."
+      ]
+    }
+  }
+}

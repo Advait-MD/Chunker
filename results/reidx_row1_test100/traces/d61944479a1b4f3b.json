@@ -1,0 +1,147 @@
+{
+  "trace_id": "d61944479a1b4f3b",
+  "created_at": "2026-12-28T05:56:53.349122+00:00",
+  "query": "When was the start of the battle of the birthplace of the performer of III?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.29
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.33
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9508.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 401,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9469.97
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000002",
+    "f3503d3d186f0f90:L0:000075",
+    "4b634e52029ddab4:L0:000152",
+    "e182527d2b1ecac3:L0:000078",
+    "dbcbda865eee9c7b:L0:000022"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000002",
+    "f3503d3d186f0f90:L0:000075",
+    "4b634e52029ddab4:L0:000152",
+    "e182527d2b1ecac3:L0:000078",
+    "dbcbda865eee9c7b:L0:000022"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:56:53.350120+00:00",
+      "call_id": "1dd740a8b92a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9409e325c50da2e3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d61944479a1b4f3b"
+    },
+    {
+      "ts": "2026-12-28T05:57:02.856609+00:00",
+      "call_id": "68099a1b7258",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d1646f1b19214fb6",
+      "prompt_tokens": 992,
+      "completion_tokens": 57,
+      "latency_ms": 9469.1,
+      "server_ms": 9450.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d61944479a1b4f3b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 992,
+    "generator_prompt_tokens": 992,
+    "completion_tokens": 57,
+    "total_ms": 9510.09
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

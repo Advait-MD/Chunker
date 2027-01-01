@@ -1,0 +1,191 @@
+{
+  "trace_id": "1308a634ce5e46cf",
+  "created_at": "2026-12-28T06:49:53.405669+00:00",
+  "query": "What nationality is Prince Napoléon Bonaparte's father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12464.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.77,
+      "bm25_ms": 6.79,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000147",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000147",
+          "score": 0.7373830214760824,
+          "fused": 0.7373830214760824,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "abe982d210232c3f:L0:000041",
+          "score": 0.4851702914979932,
+          "fused": 0.4851702914979932,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000000",
+          "score": 0.44038288997947206,
+          "fused": 0.44038288997947206,
+          "dense_rank": 7,
+          "bm25_rank": 4
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000035",
+          "score": 0.35725871195081216,
+          "fused": 0.35725871195081216,
+          "dense_rank": 10,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 11.95
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 572,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12452.25
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000147",
+    "4a757779abfb4ba1:L0:000147",
+    "abe982d210232c3f:L0:000041",
+    "317e12ccd417c0d7:L0:000000",
+    "c73b757f0eb66f37:L0:000035"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000147",
+    "4a757779abfb4ba1:L0:000147",
+    "abe982d210232c3f:L0:000041",
+    "317e12ccd417c0d7:L0:000000",
+    "c73b757f0eb66f37:L0:000035"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:49:53.408404+00:00",
+      "call_id": "63df95a00062",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d4a20eca3ffe89fc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1308a634ce5e46cf"
+    },
+    {
+      "ts": "2026-12-28T06:50:05.869175+00:00",
+      "call_id": "b28914e17a54",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "05270f3cf1e34cda",
+      "prompt_tokens": 1338,
+      "completion_tokens": 63,
+      "latency_ms": 12451.07,
+      "server_ms": 12429.74,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1308a634ce5e46cf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1338,
+    "generator_prompt_tokens": 1338,
+    "completion_tokens": 63,
+    "total_ms": 12466.06
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "trace_id": "9e1d26396c6542e6",
+  "created_at": "2027-01-01T07:37:32.895775+00:00",
+  "query": "Who was the great grandfather of Franklin Seaver Pratt's wife?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.19
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.33
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.75
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14.51
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.154,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6581,
+          "margin": 0.0735
+        }
+      },
+      "latency_ms": 1.16
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.89,
+      "bm25_ms": 3.74,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000097",
+          "score": 4.578013896942139,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.578013896942139
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000062",
+          "score": -3.48835825920105,
+          "fused": 0.3492560967936455,
+          "dense_rank": 8,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -3.48835825920105
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000040",
+          "score": -3.580845355987549,
+          "fused": 0.05143780726482141,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -3.580845355987549
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000003",
+          "score": -3.832946538925171,
+          "fused": 0.2337984282930684,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 8,
+          "rerank": -3.832946538925171
+        },
+        {
+          "id": "b120b09075017d08:L0:000063",
+          "score": -4.182425498962402,
+          "fused": 0.07180531218783852,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -4.182425498962402
+        }
+      ],
+      "latency_ms": 5.13
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 640,
+      "dropped_threshold": [
+        "b120b09075017d08:L0:000063"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 11,
+      "n_out": 4,
+      "tokens_out": 355,
+      "ms": 7.4,
+      "latency_ms": 7.39
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.578013896942139,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.74
+    }
+  },
+  "retrieved_ids": [
+    "c8fd2b3ea47eb07f:L0:000097",
+    "9794e842cc9565f0:L0:000062",
+    "8e50522b7cb636d8:L0:000040",
+    "bc1dba3471045f02:L0:000003",
+    "b120b09075017d08:L0:000063"
+  ],
+  "filtered_ids": [
+    "c8fd2b3ea47eb07f:L0:000097",
+    "9794e842cc9565f0:L0:000062",
+    "8e50522b7cb636d8:L0:000040",
+    "bc1dba3471045f02:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:32.897475+00:00",
+      "call_id": "917ecc1e0b03",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2483b0c183c2d2f5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9e1d26396c6542e6"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.897475+00:00",
+      "call_id": "7e8d173e4dd8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2483b0c183c2d2f5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9e1d26396c6542e6"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.902993+00:00",
+      "call_id": "b35619b5db77",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2483b0c183c2d2f5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9e1d26396c6542e6"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.908991+00:00",
+      "call_id": "0d88411664c6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bd2eb649b8c9ea00",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9e1d26396c6542e6"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.910990+00:00",
+      "call_id": "abf5ea4fa519",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "90930ba390626c6f",
+      "prompt_tokens": 945,
+      "completion_tokens": 52,
+      "latency_ms": 0.4,
+      "server_ms": 10683.15,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9e1d26396c6542e6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 945,
+    "generator_prompt_tokens": 945,
+    "completion_tokens": 52,
+    "total_ms": 15.26
+  },
+  "config_hash": "ef86f475469f",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The evidence does not provide information about the great grandfather of Franklin Seaver Pratt's wife."
+      ]
+    }
+  }
+}

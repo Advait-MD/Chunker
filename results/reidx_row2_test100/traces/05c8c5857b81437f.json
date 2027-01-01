@@ -1,0 +1,195 @@
+{
+  "trace_id": "05c8c5857b81437f",
+  "created_at": "2027-01-01T10:04:45.996454+00:00",
+  "query": "Are Justine Lupe and Mark Kistler both from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.57
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14567.2
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.42,
+      "bm25_ms": 2.93,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000153",
+          "score": 0.9728736103879467,
+          "fused": 0.9728736103879467,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000113",
+          "score": 0.3888187010189631,
+          "fused": 0.3888187010189631,
+          "dense_rank": 1,
+          "bm25_rank": 29
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000147",
+          "score": 0.37090408182663404,
+          "fused": 0.37090408182663404,
+          "dense_rank": 3,
+          "bm25_rank": 17
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000034",
+          "score": 0.3566376812834239,
+          "fused": 0.3566376812834239,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "43d5059060d4defa:L0:000006",
+          "score": 0.34395350261552876,
+          "fused": 0.34395350261552876,
+          "dense_rank": null,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 5.5
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 484,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14561.59
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000153",
+    "6af2db6cb86d77e2:L0:000113",
+    "c73b757f0eb66f37:L0:000147",
+    "6af2db6cb86d77e2:L0:000034",
+    "43d5059060d4defa:L0:000006"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000153",
+    "6af2db6cb86d77e2:L0:000113",
+    "c73b757f0eb66f37:L0:000147",
+    "6af2db6cb86d77e2:L0:000034",
+    "43d5059060d4defa:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:04:45.997453+00:00",
+      "call_id": "e965ac3993c4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b033525a53adc8b8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "05c8c5857b81437f"
+    },
+    {
+      "ts": "2027-01-01T10:05:00.562645+00:00",
+      "call_id": "c86850b4366b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7bd13ddd87a6bc77",
+      "prompt_tokens": 1116,
+      "completion_tokens": 120,
+      "latency_ms": 14560.98,
+      "server_ms": 14543.16,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "05c8c5857b81437f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1116,
+    "generator_prompt_tokens": 1116,
+    "completion_tokens": 120,
+    "total_ms": 14567.9
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, Justine Lupe and Mark Kistler are not from the same country."
+      ]
+    }
+  }
+}

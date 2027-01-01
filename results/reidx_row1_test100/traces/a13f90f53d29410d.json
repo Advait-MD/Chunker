@@ -1,0 +1,151 @@
+{
+  "trace_id": "a13f90f53d29410d",
+  "created_at": "2027-01-01T09:01:50.468143+00:00",
+  "query": "Why do some evangelical authors believe that the Antichrist will not be Jewish?\n\nOptions:\n(A) They believe that the Antichrist is Henry Kissinger\n(B) It is thought that the Antichrist will make an agreement with Israel, which would be more likely by a gentile\n(C) They think that the Antichrist will be a United States President\n(D) It is believed that the Antichrist will not come until after the upcoming turn of the century\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 93.21
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 93.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23521.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 93.11
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1873,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23427.9
+    }
+  },
+  "retrieved_ids": [
+    "1c2728bb4c4ece5f:L0:000005",
+    "1c2728bb4c4ece5f:L0:000004",
+    "1c2728bb4c4ece5f:L0:000003",
+    "1c2728bb4c4ece5f:L0:000001",
+    "1c2728bb4c4ece5f:L0:000000"
+  ],
+  "filtered_ids": [
+    "1c2728bb4c4ece5f:L0:000005",
+    "1c2728bb4c4ece5f:L0:000004",
+    "1c2728bb4c4ece5f:L0:000003",
+    "1c2728bb4c4ece5f:L0:000001",
+    "1c2728bb4c4ece5f:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:01:50.471845+00:00",
+      "call_id": "770af04f434e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8d847c1617989f5d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a13f90f53d29410d"
+    },
+    {
+      "ts": "2027-01-01T09:02:13.986596+00:00",
+      "call_id": "a18948e25330",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3dc350c2b1acff5e",
+      "prompt_tokens": 2588,
+      "completion_tokens": 84,
+      "latency_ms": 23424.59,
+      "server_ms": 23361.64,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a13f90f53d29410d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2588,
+    "generator_prompt_tokens": 2588,
+    "completion_tokens": 84,
+    "total_ms": 23524.8
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

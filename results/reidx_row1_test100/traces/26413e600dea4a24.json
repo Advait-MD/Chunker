@@ -1,0 +1,148 @@
+{
+  "trace_id": "26413e600dea4a24",
+  "created_at": "2027-01-01T08:08:30.407382+00:00",
+  "query": "The actor who plays the father in I Can Only Imagine has a wife played by who in another film?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 82.29
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 82.34
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12139.27
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 82.19
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 456,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12056.89
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "ad11b6e85f908fb3:L0:000068",
+    "dd498e0082847164:L0:000082",
+    "8679484d23bfd3a0:L0:000165",
+    "15abb5e49dced915:L0:000165"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000131",
+    "ad11b6e85f908fb3:L0:000068",
+    "dd498e0082847164:L0:000082",
+    "8679484d23bfd3a0:L0:000165",
+    "15abb5e49dced915:L0:000165"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:08:30.409805+00:00",
+      "call_id": "762d5896029d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "81f120fb3f7e1022",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "26413e600dea4a24"
+    },
+    {
+      "ts": "2027-01-01T08:08:42.545747+00:00",
+      "call_id": "703cdf8c90fc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0c24661acc9246db",
+      "prompt_tokens": 1031,
+      "completion_tokens": 77,
+      "latency_ms": 12055.9,
+      "server_ms": 12033.91,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "26413e600dea4a24"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1031,
+    "generator_prompt_tokens": 1031,
+    "completion_tokens": 77,
+    "total_ms": 12140.42
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

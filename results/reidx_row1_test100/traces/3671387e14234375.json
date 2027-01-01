@@ -1,0 +1,147 @@
+{
+  "trace_id": "3671387e14234375",
+  "created_at": "2026-12-28T06:16:46.898378+00:00",
+  "query": "Where did the director of film Search And Destroy (1995 Film) study?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.09
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 77.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 77.83
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13777.65
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 77.56
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 750,
+      "latency_ms": 0.1
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13699.37
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000024",
+    "99628090500247e3:L0:000190",
+    "53c7288bdcd3837a:L0:000081",
+    "317e12ccd417c0d7:L0:000065",
+    "99628090500247e3:L0:000200"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000024",
+    "99628090500247e3:L0:000190",
+    "53c7288bdcd3837a:L0:000081",
+    "317e12ccd417c0d7:L0:000065",
+    "99628090500247e3:L0:000200"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:16:46.901380+00:00",
+      "call_id": "389ca88c52f0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "909629fd0ad988bc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3671387e14234375"
+    },
+    {
+      "ts": "2026-12-28T06:17:00.667917+00:00",
+      "call_id": "fbe26924db35",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6c07064e19699f0d",
+      "prompt_tokens": 1404,
+      "completion_tokens": 65,
+      "latency_ms": 13690.27,
+      "server_ms": 13579.75,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3671387e14234375"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1404,
+    "generator_prompt_tokens": 1404,
+    "completion_tokens": 65,
+    "total_ms": 13783.1
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the film Search and Destroy (1995 film), David Salle, did not study at any institution mentioned in the provided evidence."
+      ]
+    }
+  }
+}

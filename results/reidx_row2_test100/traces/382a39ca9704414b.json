@@ -1,0 +1,196 @@
+{
+  "trace_id": "382a39ca9704414b",
+  "created_at": "2027-01-01T10:01:47.623968+00:00",
+  "query": "Are The Man from Snowy River II and Miracle of the White Stallions filmed in different countries?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.57
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12578.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.18,
+      "bm25_ms": 5.17,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cb96563b0747a6ba:L0:000125",
+          "score": 0.9633531664135095,
+          "fused": 0.9633531664135095,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000099",
+          "score": 0.9356173064019242,
+          "fused": 0.9356173064019242,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000036",
+          "score": 0.7424604398066867,
+          "fused": 0.7424604398066867,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000022",
+          "score": 0.7249669031870696,
+          "fused": 0.7249669031870696,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000006",
+          "score": 0.6468846854810224,
+          "fused": 0.6468846854810224,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 7.49
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 390,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12571.17
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000125",
+    "cb96563b0747a6ba:L0:000099",
+    "90976421f3f2bea2:L0:000036",
+    "9794e842cc9565f0:L0:000022",
+    "ec3410ef955c5c93:L0:000006"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000125",
+    "cb96563b0747a6ba:L0:000099",
+    "90976421f3f2bea2:L0:000036",
+    "9794e842cc9565f0:L0:000022",
+    "ec3410ef955c5c93:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:01:47.624963+00:00",
+      "call_id": "74491c43eeac",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e3a2227c7cfca377",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "382a39ca9704414b"
+    },
+    {
+      "ts": "2027-01-01T10:02:00.201654+00:00",
+      "call_id": "8cdf2c88d68a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8385d9f498822059",
+      "prompt_tokens": 995,
+      "completion_tokens": 107,
+      "latency_ms": 12570.45,
+      "server_ms": 12548.52,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "382a39ca9704414b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 995,
+    "generator_prompt_tokens": 995,
+    "completion_tokens": 107,
+    "total_ms": 12579.42
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4,
+        5,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Yes, The Man from Snowy River II and Miracle of the White Stallions were filmed in different countries."
+      ]
+    }
+  }
+}

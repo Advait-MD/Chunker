@@ -1,0 +1,149 @@
+{
+  "trace_id": "cad358c5d7584c02",
+  "created_at": "2026-12-28T06:01:39.759403+00:00",
+  "query": "Why does the author think people's satisfaction with their own teeth has gone down over time?\n\nOptions:\n(A) Dentistry has gotten more expensive and become unaffordable\n(B) Modern dental procedures are more temporary than those of the past\n(C) Younger generations have much higher expectations for dental health \n(D) The average diet today is higher in sugar and causes more dental decay\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 128.39
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 128.47
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22799.1
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 128.26
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1780,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22670.51
+    }
+  },
+  "retrieved_ids": [
+    "78b9035867828627:L0:000002",
+    "78b9035867828627:L0:000006",
+    "78b9035867828627:L0:000000",
+    "78b9035867828627:L0:000005",
+    "78b9035867828627:L0:000001"
+  ],
+  "filtered_ids": [
+    "78b9035867828627:L0:000002",
+    "78b9035867828627:L0:000006",
+    "78b9035867828627:L0:000000",
+    "78b9035867828627:L0:000005",
+    "78b9035867828627:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:01:39.837090+00:00",
+      "call_id": "13be71642784",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "88d5a86ab2261a4f",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 107,
+      "completion_tokens": 0,
+      "latency_ms": 77.01,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "cad358c5d7584c02"
+    },
+    {
+      "ts": "2026-12-28T06:02:02.557901+00:00",
+      "call_id": "f4521c934618",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "69c734732c095ac7",
+      "prompt_tokens": 2494,
+      "completion_tokens": 69,
+      "latency_ms": 22669.09,
+      "server_ms": 22628.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cad358c5d7584c02"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2494,
+    "generator_prompt_tokens": 2494,
+    "completion_tokens": 69,
+    "total_ms": 22800.89
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

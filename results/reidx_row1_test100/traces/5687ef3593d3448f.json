@@ -1,0 +1,154 @@
+{
+  "trace_id": "5687ef3593d3448f",
+  "created_at": "2027-01-01T09:06:55.216537+00:00",
+  "query": "How many different people tried to talk Chapman into staying on the moon?\n\nOptions:\n(A) 5\n(B) 2\n(C) 3\n(D) 4\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 52.04
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 52.09
+    },
+    {
+      "state": "DONE",
+      "t_ms": 29673.91
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 51.97
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1957,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 29621.79
+    }
+  },
+  "retrieved_ids": [
+    "fd3d1c6c92d6764a:L0:000001",
+    "fd3d1c6c92d6764a:L0:000009",
+    "fd3d1c6c92d6764a:L0:000012",
+    "fd3d1c6c92d6764a:L0:000003",
+    "fd3d1c6c92d6764a:L0:000002"
+  ],
+  "filtered_ids": [
+    "fd3d1c6c92d6764a:L0:000001",
+    "fd3d1c6c92d6764a:L0:000009",
+    "fd3d1c6c92d6764a:L0:000012",
+    "fd3d1c6c92d6764a:L0:000003",
+    "fd3d1c6c92d6764a:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:06:55.218537+00:00",
+      "call_id": "c602ce740fa0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f771d534904693af",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5687ef3593d3448f"
+    },
+    {
+      "ts": "2027-01-01T09:07:24.890244+00:00",
+      "call_id": "88108cefba3a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "da4ce8d630a69280",
+      "prompt_tokens": 2458,
+      "completion_tokens": 155,
+      "latency_ms": 29620.52,
+      "server_ms": 29589.89,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5687ef3593d3448f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2458,
+    "generator_prompt_tokens": 2458,
+    "completion_tokens": 155,
+    "total_ms": 29675.33
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "(D) Four different people tried to talk Chapman into staying on the Moon.",
+        "The older man, whose name is not given, suggested that research stations should be staffed by couples, implying that Chapman should stay.",
+        "Chapman himself sarcastically responded to Donley's attempt to convince him to stay, saying, 'All they're trying to do,' Chapman said sarcastically.",
+        "'They've got a fat chance.' Additionally, Klein also tried to convince Chapman to stay, saying, 'If it had been me, I would have told them just what they could do about it.'"
+      ]
+    }
+  }
+}

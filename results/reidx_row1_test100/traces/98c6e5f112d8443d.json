@@ -1,0 +1,148 @@
+{
+  "trace_id": "98c6e5f112d8443d",
+  "created_at": "2027-01-01T06:12:59.524154+00:00",
+  "query": "What type of neural network models are used?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 36.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 37.0
+    },
+    {
+      "state": "DONE",
+      "t_ms": 38.79
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 36.92
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1612,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.78
+    }
+  },
+  "retrieved_ids": [
+    "ab2938c8ce2a6415:L0:000003",
+    "ab2938c8ce2a6415:L0:000008",
+    "ab2938c8ce2a6415:L0:000000",
+    "ab2938c8ce2a6415:L0:000012",
+    "ab2938c8ce2a6415:L0:000011"
+  ],
+  "filtered_ids": [
+    "ab2938c8ce2a6415:L0:000003",
+    "ab2938c8ce2a6415:L0:000008",
+    "ab2938c8ce2a6415:L0:000000",
+    "ab2938c8ce2a6415:L0:000012",
+    "ab2938c8ce2a6415:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:12:59.525078+00:00",
+      "call_id": "559496cf495a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "813e773e69e4e88e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "98c6e5f112d8443d"
+    },
+    {
+      "ts": "2027-01-01T06:12:59.562418+00:00",
+      "call_id": "5db6c7cbad65",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1b954e5e14eaec98",
+      "prompt_tokens": 2290,
+      "completion_tokens": 100,
+      "latency_ms": 1.24,
+      "server_ms": 27378.29,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "98c6e5f112d8443d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2290,
+    "generator_prompt_tokens": 2290,
+    "completion_tokens": 100,
+    "total_ms": 39.4
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "trace_id": "0d7c41b0138044f2",
+  "created_at": "2027-01-01T10:48:19.871021+00:00",
+  "query": "Which film whose director is younger, Return Of The Hero or Home In Indiana?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.44
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11255.46
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.95,
+      "bm25_ms": 2.95,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000116",
+          "score": 8.785218238830566,
+          "fused": 0.941241053144263,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.785218238830566
+        },
+        {
+          "id": "0eac870d43736f51:L0:000168",
+          "score": 6.904687881469727,
+          "fused": 0.9996356673107416,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.904687881469727
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -6.223304748535156,
+          "fused": 0.1016610894975349,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -6.223304748535156
+        },
+        {
+          "id": "abe982d210232c3f:L0:000187",
+          "score": -7.150237083435059,
+          "fused": 0.13285830509689964,
+          "dense_rank": null,
+          "bm25_rank": 16,
+          "fused_rank": 18,
+          "rerank": -7.150237083435059
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000085",
+          "score": -7.263304233551025,
+          "fused": 0.1922864102847413,
+          "dense_rank": null,
+          "bm25_rank": 12,
+          "fused_rank": 14,
+          "rerank": -7.263304233551025
+        }
+      ],
+      "latency_ms": 7.36
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 498,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11248.0
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000116",
+    "0eac870d43736f51:L0:000168",
+    "4a757779abfb4ba1:L0:000176",
+    "abe982d210232c3f:L0:000187",
+    "317e12ccd417c0d7:L0:000085"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000116",
+    "0eac870d43736f51:L0:000168",
+    "4a757779abfb4ba1:L0:000176",
+    "abe982d210232c3f:L0:000187",
+    "317e12ccd417c0d7:L0:000085"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:48:19.873022+00:00",
+      "call_id": "e7b8f42425f6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cfbeb3d232ee5f61",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0d7c41b0138044f2"
+    },
+    {
+      "ts": "2027-01-01T10:48:31.125488+00:00",
+      "call_id": "cf864a8b362a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4681c139a84acfd4",
+      "prompt_tokens": 1109,
+      "completion_tokens": 87,
+      "latency_ms": 11247.42,
+      "server_ms": 11231.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0d7c41b0138044f2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1109,
+    "generator_prompt_tokens": 1109,
+    "completion_tokens": 87,
+    "total_ms": 11256.08
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

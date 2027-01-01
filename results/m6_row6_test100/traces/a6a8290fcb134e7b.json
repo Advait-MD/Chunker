@@ -1,0 +1,294 @@
+{
+  "trace_id": "a6a8290fcb134e7b",
+  "created_at": "2026-12-28T05:14:00.175565+00:00",
+  "query": "The BBC Footballer of the Year is a member of which team?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.36
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.7
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 21.67
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.311,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.714,
+          "margin": 0.0611
+        }
+      },
+      "latency_ms": 1.32
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.99,
+      "bm25_ms": 4.18,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "66f5caec1369ebaf:L0:000058",
+          "score": -1.452991008758545,
+          "fused": 0.12702310055494517,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -1.452991008758545
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000199",
+          "score": -2.118349075317383,
+          "fused": 0.11831529003408049,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -2.118349075317383
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000063",
+          "score": -2.1651666164398193,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.1651666164398193
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000118",
+          "score": -3.7858469486236572,
+          "fused": 0.2963900476002044,
+          "dense_rank": 32,
+          "bm25_rank": 2,
+          "fused_rank": 6,
+          "rerank": -3.7858469486236572
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000113",
+          "score": -4.513742923736572,
+          "fused": 0.25367035884666145,
+          "dense_rank": 29,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -4.513742923736572
+        }
+      ],
+      "latency_ms": 5.98
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 452,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 386,
+      "ms": 13.3,
+      "latency_ms": 13.3
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.452991008758545,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.96
+    }
+  },
+  "retrieved_ids": [
+    "66f5caec1369ebaf:L0:000058",
+    "73dfa6a9bfcab050:L0:000199",
+    "6bddce8aaad42fea:L0:000063",
+    "8679484d23bfd3a0:L0:000118",
+    "dbcbda865eee9c7b:L0:000113"
+  ],
+  "filtered_ids": [
+    "66f5caec1369ebaf:L0:000058",
+    "73dfa6a9bfcab050:L0:000199",
+    "6bddce8aaad42fea:L0:000063",
+    "8679484d23bfd3a0:L0:000118",
+    "dbcbda865eee9c7b:L0:000113"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:00.176770+00:00",
+      "call_id": "c401d2bc5b18",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b82dd230da812d43",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6a8290fcb134e7b"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.176770+00:00",
+      "call_id": "c74dc9c87601",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b82dd230da812d43",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6a8290fcb134e7b"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.183775+00:00",
+      "call_id": "68832a33169b",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b82dd230da812d43",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6a8290fcb134e7b"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.194975+00:00",
+      "call_id": "73b5aaf996e8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "53f20781d5f8e78d",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6a8290fcb134e7b"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.196976+00:00",
+      "call_id": "3b13af1067c3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d7aa2a8456dc649a",
+      "prompt_tokens": 950,
+      "completion_tokens": 45,
+      "latency_ms": 0.55,
+      "server_ms": 7611.23,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a6a8290fcb134e7b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 950,
+    "generator_prompt_tokens": 950,
+    "completion_tokens": 45,
+    "total_ms": 22.29
+  },
+  "config_hash": "61a470f360ad",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

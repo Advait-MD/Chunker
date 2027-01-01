@@ -1,0 +1,192 @@
+{
+  "trace_id": "9b4840510fa248fd",
+  "created_at": "2027-01-01T10:02:44.469082+00:00",
+  "query": "When was the director of film I Want Someone To Eat Cheese With born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.82
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15384.6
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.46,
+      "bm25_ms": 6.06,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000075",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abe982d210232c3f:L0:000084",
+          "score": 0.20576976130074148,
+          "fused": 0.20576976130074148,
+          "dense_rank": 42,
+          "bm25_rank": 2
+        },
+        {
+          "id": "abe982d210232c3f:L0:000077",
+          "score": 0.15410514048844232,
+          "fused": 0.15410514048844232,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": 0.12131994009406952,
+          "fused": 0.12131994009406952,
+          "dense_rank": 2,
+          "bm25_rank": null
+        },
+        {
+          "id": "99628090500247e3:L0:000180",
+          "score": 0.09409577566648229,
+          "fused": 0.09409577566648229,
+          "dense_rank": 31,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 9.76
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 960,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15374.69
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000075",
+    "abe982d210232c3f:L0:000084",
+    "abe982d210232c3f:L0:000077",
+    "b04ce6dd2d95fb80:L0:000152",
+    "99628090500247e3:L0:000180"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000075",
+    "abe982d210232c3f:L0:000084",
+    "abe982d210232c3f:L0:000077",
+    "b04ce6dd2d95fb80:L0:000152",
+    "99628090500247e3:L0:000180"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:02:44.471086+00:00",
+      "call_id": "8e9285b0e9d5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e03822675f75bda0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9b4840510fa248fd"
+    },
+    {
+      "ts": "2027-01-01T10:02:59.852977+00:00",
+      "call_id": "4a42b8b3f7e3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "72be7aeb5cfe17ad",
+      "prompt_tokens": 1615,
+      "completion_tokens": 82,
+      "latency_ms": 15373.71,
+      "server_ms": 15342.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9b4840510fa248fd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1615,
+    "generator_prompt_tokens": 1615,
+    "completion_tokens": 82,
+    "total_ms": 15385.88
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "trace_id": "f733240710a044c9",
+  "created_at": "2027-01-01T10:59:57.141629+00:00",
+  "query": "Which was built first Woolworth Building or 1 New York Plaza?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.12
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8.84
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.98,
+      "bm25_ms": 4.81,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "20496f59538deb41:L0:000061",
+          "score": 8.388941764831543,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.388941764831543
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000139",
+          "score": 6.903336524963379,
+          "fused": 0.7469981258744574,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 2,
+          "rerank": 6.903336524963379
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000032",
+          "score": -0.8378158807754517,
+          "fused": 0.7210240475277436,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -0.8378158807754517
+        },
+        {
+          "id": "b120b09075017d08:L0:000052",
+          "score": -1.517429232597351,
+          "fused": 0.33147618620723135,
+          "dense_rank": 15,
+          "bm25_rank": 8,
+          "fused_rank": 8,
+          "rerank": -1.517429232597351
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000097",
+          "score": -2.0611093044281006,
+          "fused": 0.5734401963500566,
+          "dense_rank": 7,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -2.0611093044281006
+        }
+      ],
+      "latency_ms": 8.09
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 589,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.68
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000061",
+    "8e50522b7cb636d8:L0:000139",
+    "90976421f3f2bea2:L0:000032",
+    "b120b09075017d08:L0:000052",
+    "5d0f6cf59ee42566:L0:000097"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:59:57.142626+00:00",
+      "call_id": "48b5101f20b1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2e68f50b77d4fd85",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f733240710a044c9"
+    },
+    {
+      "ts": "2027-01-01T10:59:57.149832+00:00",
+      "call_id": "f572e9868e08",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7f6849089a62468e",
+      "prompt_tokens": 1228,
+      "completion_tokens": 88,
+      "latency_ms": 0.22,
+      "server_ms": 13770.14,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f733240710a044c9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1228,
+    "generator_prompt_tokens": 1228,
+    "completion_tokens": 88,
+    "total_ms": 9.6
+  },
+  "config_hash": "0b48ba7418cf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, the Woolworth Building was built first."
+      ]
+    }
+  }
+}

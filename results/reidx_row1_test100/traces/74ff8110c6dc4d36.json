@@ -1,0 +1,148 @@
+{
+  "trace_id": "74ff8110c6dc4d36",
+  "created_at": "2027-01-01T08:50:05.981613+00:00",
+  "query": "When was the last time Duane Courtney's team beat the winner of the 1894-95 FA Cup?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.8
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.83
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14169.54
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 926,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14129.64
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000126",
+    "dbcbda865eee9c7b:L0:000073",
+    "cc1bdb3bf430bd0d:L0:000096",
+    "73dfa6a9bfcab050:L0:000010",
+    "4b634e52029ddab4:L0:000033"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000126",
+    "dbcbda865eee9c7b:L0:000073",
+    "cc1bdb3bf430bd0d:L0:000096",
+    "73dfa6a9bfcab050:L0:000010",
+    "4b634e52029ddab4:L0:000033"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:50:05.982615+00:00",
+      "call_id": "1e8b56a67299",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e634d9b3008ace76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "74ff8110c6dc4d36"
+    },
+    {
+      "ts": "2027-01-01T08:50:20.148993+00:00",
+      "call_id": "66203c7752bc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3305584c4379757d",
+      "prompt_tokens": 1647,
+      "completion_tokens": 85,
+      "latency_ms": 14127.9,
+      "server_ms": 14094.69,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "74ff8110c6dc4d36"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1647,
+    "generator_prompt_tokens": 1647,
+    "completion_tokens": 85,
+    "total_ms": 14172.5
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

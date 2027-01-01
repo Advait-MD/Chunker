@@ -1,0 +1,207 @@
+{
+  "trace_id": "0f8f188483ae440b",
+  "created_at": "2027-01-01T10:51:43.271628+00:00",
+  "query": "Which film was released more recently, Fine Dead Girls or Venussian Tabutasco?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.11
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12705.11
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.3,
+      "bm25_ms": 5.97,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000155",
+          "score": 9.016154289245605,
+          "fused": 0.7605043959225193,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 9.016154289245605
+        },
+        {
+          "id": "99628090500247e3:L0:000109",
+          "score": 8.063026428222656,
+          "fused": 0.9943099389054175,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.063026428222656
+        },
+        {
+          "id": "460e441179bec402:L0:000048",
+          "score": -8.177146911621094,
+          "fused": 0.4472835486927803,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -8.177146911621094
+        },
+        {
+          "id": "99628090500247e3:L0:000139",
+          "score": -8.500287055969238,
+          "fused": 0.0975091528821468,
+          "dense_rank": null,
+          "bm25_rank": 18,
+          "fused_rank": 19,
+          "rerank": -8.500287055969238
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000115",
+          "score": -9.143572807312012,
+          "fused": 0.17763613364174788,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -9.143572807312012
+        }
+      ],
+      "latency_ms": 10.99
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 515,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12693.96
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000155",
+    "99628090500247e3:L0:000109",
+    "460e441179bec402:L0:000048",
+    "99628090500247e3:L0:000139",
+    "53c7288bdcd3837a:L0:000115"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000155",
+    "99628090500247e3:L0:000109",
+    "460e441179bec402:L0:000048",
+    "99628090500247e3:L0:000139",
+    "53c7288bdcd3837a:L0:000115"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:51:43.273626+00:00",
+      "call_id": "9306b966d251",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "eb40dd025847abf7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0f8f188483ae440b"
+    },
+    {
+      "ts": "2027-01-01T10:51:55.976181+00:00",
+      "call_id": "570038cffb67",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5672671060375289",
+      "prompt_tokens": 1182,
+      "completion_tokens": 80,
+      "latency_ms": 12692.91,
+      "server_ms": 12660.01,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0f8f188483ae440b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1182,
+    "generator_prompt_tokens": 1182,
+    "completion_tokens": 80,
+    "total_ms": 12706.61
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "trace_id": "5cd3ed6e2c31420e",
+  "created_at": "2027-01-01T07:47:24.486906+00:00",
+  "query": "Where did Ernie live?\n\nOptions:\n(A) In a small town\n(B) In the country\n(C) In a medium-sized town\n(D) In a big city\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 64.88
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 64.94
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21245.89
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 64.8
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1925,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21180.92
+    }
+  },
+  "retrieved_ids": [
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000012",
+    "de9de8d3c22b17cd:L0:000014",
+    "de9de8d3c22b17cd:L0:000009"
+  ],
+  "filtered_ids": [
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000012",
+    "de9de8d3c22b17cd:L0:000014",
+    "de9de8d3c22b17cd:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:47:24.486906+00:00",
+      "call_id": "9acf6754366b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9c3dcb901a59930f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5cd3ed6e2c31420e"
+    },
+    {
+      "ts": "2027-01-01T07:47:45.731870+00:00",
+      "call_id": "a1e4379e23e8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "575b3b350abcdc18",
+      "prompt_tokens": 2455,
+      "completion_tokens": 67,
+      "latency_ms": 21179.9,
+      "server_ms": 21148.25,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5cd3ed6e2c31420e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2455,
+    "generator_prompt_tokens": 2455,
+    "completion_tokens": 67,
+    "total_ms": 21247.3
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

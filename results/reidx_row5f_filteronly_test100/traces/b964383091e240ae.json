@@ -1,0 +1,254 @@
+{
+  "trace_id": "b964383091e240ae",
+  "created_at": "2027-01-01T11:13:10.043090+00:00",
+  "query": "How many refugees emigrated to the participant of Battle of Kentish Knock?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 19.17
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 48.11
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 50.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.27,
+      "bm25_ms": 14.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ad4ace752e719bab:L0:000175",
+          "score": 1.4478250741958618,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.4478250741958618
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000135",
+          "score": -2.7264151573181152,
+          "fused": 0.2502798627162725,
+          "dense_rank": 12,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -2.7264151573181152
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000181",
+          "score": -3.2071306705474854,
+          "fused": 0.22078979986448097,
+          "dense_rank": 11,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -3.2071306705474854
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000003",
+          "score": -3.438251495361328,
+          "fused": 0.2154095289913524,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "fused_rank": 6,
+          "rerank": -3.438251495361328
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000139",
+          "score": -4.0369415283203125,
+          "fused": 0.16472859841774568,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 7,
+          "rerank": -4.0369415283203125
+        }
+      ],
+      "latency_ms": 19.07
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 711,
+      "dropped_threshold": [
+        "ce57fdde2baaba9c:L0:000139"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 21,
+      "sentences_kept": 12,
+      "n_out": 4,
+      "tokens_out": 392,
+      "ms": 28.7,
+      "latency_ms": 28.78
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.4478250741958618,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.46
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "f3503d3d186f0f90:L0:000135",
+    "dbcbda865eee9c7b:L0:000181",
+    "f109b032e24ab27a:L0:000003",
+    "ce57fdde2baaba9c:L0:000139"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "f3503d3d186f0f90:L0:000135",
+    "dbcbda865eee9c7b:L0:000181",
+    "f109b032e24ab27a:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:10.044089+00:00",
+      "call_id": "58e02d6f6728",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e1ab231730493c6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b964383091e240ae"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.064474+00:00",
+      "call_id": "7abfffb0aa5a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e1ab231730493c6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b964383091e240ae"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.087984+00:00",
+      "call_id": "dc85f1ecd859",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "86025c824ab62e3f",
+      "n_inputs": 21,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b964383091e240ae"
+    },
+    {
+      "ts": "2027-01-01T11:13:10.092987+00:00",
+      "call_id": "9096c178d063",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b2bfe300a49d01a4",
+      "prompt_tokens": 933,
+      "completion_tokens": 73,
+      "latency_ms": 1.25,
+      "server_ms": 10411.88,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b964383091e240ae"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 933,
+    "generator_prompt_tokens": 933,
+    "completion_tokens": 73,
+    "total_ms": 52.08
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

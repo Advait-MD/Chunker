@@ -1,0 +1,191 @@
+{
+  "trace_id": "a5710f3c45fd4ec1",
+  "created_at": "2027-01-01T10:09:05.310650+00:00",
+  "query": "What other county does the county where Imperial is located share a border with?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.0
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9031.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.11,
+      "bm25_ms": 6.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "e182527d2b1ecac3:L0:000154",
+          "score": 0.9110825353689056,
+          "fused": 0.9110825353689056,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000027",
+          "score": 0.9089474833696485,
+          "fused": 0.9089474833696485,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000177",
+          "score": 0.6561291193430835,
+          "fused": 0.6561291193430835,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000140",
+          "score": 0.5950789072429274,
+          "fused": 0.5950789072429274,
+          "dense_rank": 3,
+          "bm25_rank": 6
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000153",
+          "score": 0.5782362635258018,
+          "fused": 0.5782362635258018,
+          "dense_rank": 13,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 8.92
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 334,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9022.65
+    }
+  },
+  "retrieved_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "dbcbda865eee9c7b:L0:000027",
+    "ce57fdde2baaba9c:L0:000177",
+    "f3503d3d186f0f90:L0:000140",
+    "ad11b6e85f908fb3:L0:000153"
+  ],
+  "filtered_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "dbcbda865eee9c7b:L0:000027",
+    "ce57fdde2baaba9c:L0:000177",
+    "f3503d3d186f0f90:L0:000140",
+    "ad11b6e85f908fb3:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:09:05.311379+00:00",
+      "call_id": "12e426bf311d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a5710f3c45fd4ec1"
+    },
+    {
+      "ts": "2027-01-01T10:09:14.341886+00:00",
+      "call_id": "75508089cefa",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d5aa5e5431293840",
+      "prompt_tokens": 916,
+      "completion_tokens": 72,
+      "latency_ms": 9021.89,
+      "server_ms": 8997.11,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a5710f3c45fd4ec1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 916,
+    "generator_prompt_tokens": 916,
+    "completion_tokens": 72,
+    "total_ms": 9032.47
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

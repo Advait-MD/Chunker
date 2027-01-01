@@ -1,0 +1,147 @@
+{
+  "trace_id": "bb9b464d2ac34d08",
+  "created_at": "2027-01-01T07:47:04.153546+00:00",
+  "query": "What caused Blake to suspect where Sabrina was?\n\nOptions:\n(A) Many criminals had entered his mind before\n(B) He saw his office in disarray\n(C) He saw an embroidered handkerchief\n(D) Sabrina was a total stranger\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 65.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 65.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20260.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 65.62
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1941,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20194.19
+    }
+  },
+  "retrieved_ids": [
+    "e11049b9efecac12:L0:000014",
+    "e11049b9efecac12:L0:000015",
+    "e11049b9efecac12:L0:000005",
+    "e11049b9efecac12:L0:000008",
+    "e11049b9efecac12:L0:000006"
+  ],
+  "filtered_ids": [
+    "e11049b9efecac12:L0:000014",
+    "e11049b9efecac12:L0:000015",
+    "e11049b9efecac12:L0:000005",
+    "e11049b9efecac12:L0:000008",
+    "e11049b9efecac12:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:47:04.154547+00:00",
+      "call_id": "ad6f1d924f4c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "deef2388111f5fb3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bb9b464d2ac34d08"
+    },
+    {
+      "ts": "2027-01-01T07:47:24.411989+00:00",
+      "call_id": "f0f9ee7bcd4c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c8d3b647ca00e927",
+      "prompt_tokens": 2569,
+      "completion_tokens": 51,
+      "latency_ms": 20192.4,
+      "server_ms": 20121.05,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bb9b464d2ac34d08"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2569,
+    "generator_prompt_tokens": 2569,
+    "completion_tokens": 51,
+    "total_ms": 20261.79
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "trace_id": "1f28c7dad18b4f0a",
+  "created_at": "2026-12-28T06:33:50.407439+00:00",
+  "query": "When did the maker of Acura Legend, the company that makes Daihatsu Charmant, and Nissan open US assembly plants?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.41
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.59
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17343.67
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.36,
+      "bm25_ms": 12.6,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "178c7e3e6ef6ae87:L0:000114",
+          "score": 0.9533520105996499,
+          "fused": 0.9533520105996499,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000159",
+          "score": 0.6997651058817882,
+          "fused": 0.6997651058817882,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000005",
+          "score": 0.6756390907221814,
+          "fused": 0.6756390907221814,
+          "dense_rank": 10,
+          "bm25_rank": 2
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000133",
+          "score": 0.5882513940246517,
+          "fused": 0.5882513940246517,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000155",
+          "score": 0.5482431211641865,
+          "fused": 0.5482431211641865,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 17.31
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 559,
+      "latency_ms": 0.16
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17325.9
+    }
+  },
+  "retrieved_ids": [
+    "178c7e3e6ef6ae87:L0:000114",
+    "ce57fdde2baaba9c:L0:000159",
+    "8b31d5859eb3d77a:L0:000005",
+    "66f5caec1369ebaf:L0:000133",
+    "4fcce431f5d22d1d:L0:000155"
+  ],
+  "filtered_ids": [
+    "178c7e3e6ef6ae87:L0:000114",
+    "ce57fdde2baaba9c:L0:000159",
+    "8b31d5859eb3d77a:L0:000005",
+    "66f5caec1369ebaf:L0:000133",
+    "4fcce431f5d22d1d:L0:000155"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:33:50.408441+00:00",
+      "call_id": "da102e890f7d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6aed534ba8f27c5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1f28c7dad18b4f0a"
+    },
+    {
+      "ts": "2026-12-28T06:34:07.750509+00:00",
+      "call_id": "6c80057181bb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "748aeffb6c372a50",
+      "prompt_tokens": 1187,
+      "completion_tokens": 134,
+      "latency_ms": 17324.86,
+      "server_ms": 17299.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1f28c7dad18b4f0a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1187,
+    "generator_prompt_tokens": 1187,
+    "completion_tokens": 134,
+    "total_ms": 17346.01
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The 1973 oil crisis affected Toyota and Nissan, who introduced larger cars such as the Toyota Corona Mark II, the Toyota Cressida, the Mazda 616 and Datsun 810, which added passenger space and amenities."
+      ]
+    }
+  }
+}

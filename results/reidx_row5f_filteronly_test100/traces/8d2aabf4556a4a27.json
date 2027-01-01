@@ -1,0 +1,253 @@
+{
+  "trace_id": "8d2aabf4556a4a27",
+  "created_at": "2027-01-01T11:13:05.568921+00:00",
+  "query": "When is the next episode of the series that Steven the Sword Fighter is a part of being released?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.13
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 44.51
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 47.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.93,
+      "bm25_ms": 16.2,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "15abb5e49dced915:L0:000019",
+          "score": -4.1051554679870605,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -4.1051554679870605
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000142",
+          "score": -4.910339832305908,
+          "fused": 0.4472525461793604,
+          "dense_rank": 41,
+          "bm25_rank": 5,
+          "fused_rank": 9,
+          "rerank": -4.910339832305908
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000153",
+          "score": -4.991985321044922,
+          "fused": 0.650120579502326,
+          "dense_rank": 3,
+          "bm25_rank": 6,
+          "fused_rank": 2,
+          "rerank": -4.991985321044922
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000045",
+          "score": -5.580582618713379,
+          "fused": 0.25306401681950697,
+          "dense_rank": 6,
+          "bm25_rank": 31,
+          "fused_rank": 19,
+          "rerank": -5.580582618713379
+        },
+        {
+          "id": "dd498e0082847164:L0:000075",
+          "score": -5.725073337554932,
+          "fused": 0.5594586500447636,
+          "dense_rank": 5,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -5.725073337554932
+        }
+      ],
+      "latency_ms": 21.05
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 396,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 362,
+      "ms": 23.3,
+      "latency_ms": 23.3
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -4.1051554679870605,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.3
+    }
+  },
+  "retrieved_ids": [
+    "15abb5e49dced915:L0:000019",
+    "cc1bdb3bf430bd0d:L0:000142",
+    "73dfa6a9bfcab050:L0:000153",
+    "e182527d2b1ecac3:L0:000045",
+    "dd498e0082847164:L0:000075"
+  ],
+  "filtered_ids": [
+    "15abb5e49dced915:L0:000019",
+    "cc1bdb3bf430bd0d:L0:000142",
+    "73dfa6a9bfcab050:L0:000153",
+    "e182527d2b1ecac3:L0:000045",
+    "dd498e0082847164:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:05.570920+00:00",
+      "call_id": "5d00306cffa0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7dee1d6798d97840",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d2aabf4556a4a27"
+    },
+    {
+      "ts": "2027-01-01T11:13:05.591273+00:00",
+      "call_id": "5071be5b3546",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7dee1d6798d97840",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d2aabf4556a4a27"
+    },
+    {
+      "ts": "2027-01-01T11:13:05.610651+00:00",
+      "call_id": "47cc16c9288c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a861aa70de984da6",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d2aabf4556a4a27"
+    },
+    {
+      "ts": "2027-01-01T11:13:05.615652+00:00",
+      "call_id": "6ff010ae933e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "01971931782cf169",
+      "prompt_tokens": 941,
+      "completion_tokens": 45,
+      "latency_ms": 1.95,
+      "server_ms": 7808.79,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8d2aabf4556a4a27"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 941,
+    "generator_prompt_tokens": 941,
+    "completion_tokens": 45,
+    "total_ms": 49.51
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

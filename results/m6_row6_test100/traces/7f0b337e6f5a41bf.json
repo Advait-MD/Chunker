@@ -1,0 +1,318 @@
+{
+  "trace_id": "7f0b337e6f5a41bf",
+  "created_at": "2026-12-28T05:14:00.269032+00:00",
+  "query": "What league does the team that uses Dick's Sporting Goods Park play for?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "L2",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.68
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.12
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.97
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 32.23
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "SINGLE_HOP",
+      "tier": "L2",
+      "router_ms": 1.639,
+      "detail": {
+        "l1": {
+          "intent": null,
+          "top": "MULTI_HOP",
+          "similarity": 0.5958,
+          "margin": 0.0166
+        },
+        "l2": "SINGLE_HOP"
+      },
+      "latency_ms": 1.65
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.91,
+      "bm25_ms": 8.65,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ce57fdde2baaba9c:L0:000085",
+          "score": -0.9416478276252747,
+          "fused": 0.45256171826777625,
+          "dense_rank": 6,
+          "bm25_rank": 24,
+          "fused_rank": 10,
+          "rerank": -0.9416478276252747
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000129",
+          "score": -0.9820966720581055,
+          "fused": 0.41209517342486646,
+          "dense_rank": 5,
+          "bm25_rank": 27,
+          "fused_rank": 11,
+          "rerank": -0.9820966720581055
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000003",
+          "score": -1.4253629446029663,
+          "fused": 0.5000165099348112,
+          "dense_rank": 3,
+          "bm25_rank": 21,
+          "fused_rank": 8,
+          "rerank": -1.4253629446029663
+        },
+        {
+          "id": "a168352d83e925b5:L0:000009",
+          "score": -1.589511752128601,
+          "fused": 0.33927397437650025,
+          "dense_rank": null,
+          "bm25_rank": 15,
+          "fused_rank": 19,
+          "rerank": -1.589511752128601
+        },
+        {
+          "id": "a168352d83e925b5:L0:000116",
+          "score": -2.40351939201355,
+          "fused": 0.32833932372543956,
+          "dense_rank": 14,
+          "bm25_rank": 26,
+          "fused_rank": 20,
+          "rerank": -2.40351939201355
+        }
+      ],
+      "latency_ms": 10.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 625,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 26,
+      "sentences_kept": 18,
+      "n_out": 5,
+      "tokens_out": 446,
+      "ms": 18.8,
+      "latency_ms": 18.81
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -0.9416478276252747,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.23
+    }
+  },
+  "retrieved_ids": [
+    "ce57fdde2baaba9c:L0:000085",
+    "f59bbbdacaf7ffe4:L0:000129",
+    "e182527d2b1ecac3:L0:000003",
+    "a168352d83e925b5:L0:000009",
+    "a168352d83e925b5:L0:000116"
+  ],
+  "filtered_ids": [
+    "ce57fdde2baaba9c:L0:000085",
+    "f59bbbdacaf7ffe4:L0:000129",
+    "e182527d2b1ecac3:L0:000003",
+    "a168352d83e925b5:L0:000009",
+    "a168352d83e925b5:L0:000116"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:00.270031+00:00",
+      "call_id": "cacc172dee10",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "888024bbeea8d8b4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7f0b337e6f5a41bf"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.270031+00:00",
+      "call_id": "51ff060fc8d4",
+      "kind": "generate",
+      "caller": "router.l2",
+      "state": "ROUTED",
+      "model": "qwen2.5:3b",
+      "prompt_hash": "582505b3b19a2659",
+      "prompt_tokens": 424,
+      "completion_tokens": 10,
+      "latency_ms": 0.18,
+      "server_ms": 661.94,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7f0b337e6f5a41bf"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.271034+00:00",
+      "call_id": "060d5491fd2b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "888024bbeea8d8b4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7f0b337e6f5a41bf"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.281692+00:00",
+      "call_id": "14f925f32d35",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "888024bbeea8d8b4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7f0b337e6f5a41bf"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.298445+00:00",
+      "call_id": "2a99e5d768ba",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bbd120f71a8162c6",
+      "n_inputs": 26,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7f0b337e6f5a41bf"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.300446+00:00",
+      "call_id": "8368f2b89710",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8d2559e1da21dac6",
+      "prompt_tokens": 954,
+      "completion_tokens": 85,
+      "latency_ms": 0.63,
+      "server_ms": 11281.61,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7f0b337e6f5a41bf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1378,
+    "generator_prompt_tokens": 954,
+    "completion_tokens": 95,
+    "total_ms": 33.23
+  },
+  "config_hash": "61a470f360ad",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "SINGLE_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The team that uses Dick's Sporting Goods Park plays for Major League Soccer (MLS)."
+      ]
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "trace_id": "9ab1c740674e45e1",
+  "created_at": "2026-12-28T05:14:21.962270+00:00",
+  "query": "What is the place of birth of Henrik Selberg's father?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.9
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 4.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.4
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13.02
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 0.852,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.7163,
+          "margin": 0.0934
+        }
+      },
+      "latency_ms": 0.86
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.99,
+      "bm25_ms": 2.35,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000053",
+          "score": 6.186046600341797,
+          "fused": 0.7,
+          "dense_rank": 50,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.186046600341797
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000045",
+          "score": 2.540597677230835,
+          "fused": 0.6144477134762879,
+          "dense_rank": 41,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 2.540597677230835
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000037",
+          "score": 1.4574017524719238,
+          "fused": 0.6187329349249747,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.4574017524719238
+        },
+        {
+          "id": "460e441179bec402:L0:000070",
+          "score": -3.85438871383667,
+          "fused": 0.2575804655773137,
+          "dense_rank": null,
+          "bm25_rank": 8,
+          "fused_rank": 11,
+          "rerank": -3.85438871383667
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000052",
+          "score": -4.18403434753418,
+          "fused": 0.584534912839683,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -4.18403434753418
+        }
+      ],
+      "latency_ms": 3.84
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 966,
+      "dropped_threshold": [
+        "6af2db6cb86d77e2:L0:000052"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 33,
+      "sentences_kept": 29,
+      "n_out": 4,
+      "tokens_out": 547,
+      "ms": 7.6,
+      "latency_ms": 7.62
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.186046600341797,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.61
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070",
+    "6af2db6cb86d77e2:L0:000052"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "460e441179bec402:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:21.962270+00:00",
+      "call_id": "66bd47b11098",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9ab1c740674e45e1"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.963273+00:00",
+      "call_id": "fd4ba3b94869",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9ab1c740674e45e1"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.967524+00:00",
+      "call_id": "0f95108c11af",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9ab1c740674e45e1"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.973524+00:00",
+      "call_id": "a4258411236f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fb3c8770578b7979",
+      "n_inputs": 33,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9ab1c740674e45e1"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.974524+00:00",
+      "call_id": "182e2fdaeae2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "31dfcee047964bea",
+      "prompt_tokens": 1214,
+      "completion_tokens": 53,
+      "latency_ms": 0.23,
+      "server_ms": 11298.96,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9ab1c740674e45e1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1214,
+    "generator_prompt_tokens": 1214,
+    "completion_tokens": 53,
+    "total_ms": 13.54
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The place of birth of Henrik Selberg's father is not explicitly stated in the provided passages."
+      ]
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "trace_id": "3ef3662ce865435f",
+  "created_at": "2027-01-01T10:28:29.170743+00:00",
+  "query": "Which American comedian born on March 21, 1962, appeared in the movie \"Sleepless in Seattle?\"",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.75
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.68,
+      "bm25_ms": 4.51,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ec3410ef955c5c93:L0:000027",
+          "score": 7.301424503326416,
+          "fused": 0.8645123029440971,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank": 7.301424503326416
+        },
+        {
+          "id": "b120b09075017d08:L0:000150",
+          "score": 6.607762336730957,
+          "fused": 0.8622054474159442,
+          "dense_rank": 4,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 6.607762336730957
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000140",
+          "score": -4.655958652496338,
+          "fused": 0.3212342925225132,
+          "dense_rank": 5,
+          "bm25_rank": 10,
+          "fused_rank": 7,
+          "rerank": -4.655958652496338
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000032",
+          "score": -4.789793491363525,
+          "fused": 0.16896140056780903,
+          "dense_rank": 48,
+          "bm25_rank": 11,
+          "fused_rank": 15,
+          "rerank": -4.789793491363525
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000030",
+          "score": -6.159214973449707,
+          "fused": 0.15929829909709564,
+          "dense_rank": 25,
+          "bm25_rank": 17,
+          "fused_rank": 16,
+          "rerank": -6.159214973449707
+        }
+      ],
+      "latency_ms": 7.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 375,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.09
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000027",
+    "b120b09075017d08:L0:000150",
+    "bc1dba3471045f02:L0:000140",
+    "ba3cd068cf9ac2e4:L0:000032",
+    "8e50522b7cb636d8:L0:000030"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000027",
+    "b120b09075017d08:L0:000150",
+    "bc1dba3471045f02:L0:000140",
+    "ba3cd068cf9ac2e4:L0:000032",
+    "8e50522b7cb636d8:L0:000030"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:28:29.171737+00:00",
+      "call_id": "f2c4b4a277fd",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ba9c34e5cd84eeac",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3ef3662ce865435f"
+    },
+    {
+      "ts": "2027-01-01T10:28:29.179737+00:00",
+      "call_id": "5cff606c920b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bc150c7d654a07c4",
+      "prompt_tokens": 947,
+      "completion_tokens": 57,
+      "latency_ms": 0.63,
+      "server_ms": 9126.68,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3ef3662ce865435f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 947,
+    "generator_prompt_tokens": 947,
+    "completion_tokens": 57,
+    "total_ms": 9.49
+  },
+  "config_hash": "0b48ba7418cf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

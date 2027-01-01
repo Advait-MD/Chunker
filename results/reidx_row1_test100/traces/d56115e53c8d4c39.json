@@ -1,0 +1,147 @@
+{
+  "trace_id": "d56115e53c8d4c39",
+  "created_at": "2027-01-01T08:07:48.205657+00:00",
+  "query": "Which affiliate left the employer of Don Newman due to an agreement with CHBC?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 83.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 83.8
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9951.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 83.67
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 688,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9867.73
+    }
+  },
+  "retrieved_ids": [
+    "66f5caec1369ebaf:L0:000184",
+    "f3503d3d186f0f90:L0:000116",
+    "e182527d2b1ecac3:L0:000135",
+    "ad4ace752e719bab:L0:000147",
+    "4fcce431f5d22d1d:L0:000056"
+  ],
+  "filtered_ids": [
+    "66f5caec1369ebaf:L0:000184",
+    "f3503d3d186f0f90:L0:000116",
+    "e182527d2b1ecac3:L0:000135",
+    "ad4ace752e719bab:L0:000147",
+    "4fcce431f5d22d1d:L0:000056"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:07:48.209294+00:00",
+      "call_id": "cbe9a155cf11",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "365581551597c149",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d56115e53c8d4c39"
+    },
+    {
+      "ts": "2027-01-01T08:07:58.157632+00:00",
+      "call_id": "58df19118a80",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7c4191bbb0bf350e",
+      "prompt_tokens": 1282,
+      "completion_tokens": 52,
+      "latency_ms": 9867.02,
+      "server_ms": 9843.65,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d56115e53c8d4c39"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1282,
+    "generator_prompt_tokens": 1282,
+    "completion_tokens": 52,
+    "total_ms": 9952.36
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

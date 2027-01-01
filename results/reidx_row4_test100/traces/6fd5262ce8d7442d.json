@@ -1,0 +1,210 @@
+{
+  "trace_id": "6fd5262ce8d7442d",
+  "created_at": "2027-01-01T10:34:11.340117+00:00",
+  "query": "Which film whose director is younger, A Social Celebrity or A Sound Of Trumpets?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.03
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.09
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14668.09
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.6,
+      "bm25_ms": 5.59,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000081",
+          "score": 8.277242660522461,
+          "fused": 0.8366583480851737,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.277242660522461
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000135",
+          "score": 7.935848236083984,
+          "fused": 0.9157598075252289,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.935848236083984
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000014",
+          "score": -5.226302623748779,
+          "fused": 0.07187435674664171,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -5.226302623748779
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000068",
+          "score": -5.527987480163574,
+          "fused": 0.06100755196150505,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -5.527987480163574
+        },
+        {
+          "id": "0eac870d43736f51:L0:000159",
+          "score": -5.790619850158691,
+          "fused": 0.10476746193814826,
+          "dense_rank": 7,
+          "bm25_rank": 22,
+          "fused_rank": 7,
+          "rerank": -5.790619850158691
+        }
+      ],
+      "latency_ms": 11.95
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 696,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14655.95
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000081",
+    "4a757779abfb4ba1:L0:000135",
+    "c73b757f0eb66f37:L0:000014",
+    "c73b757f0eb66f37:L0:000068",
+    "0eac870d43736f51:L0:000159"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000081",
+    "4a757779abfb4ba1:L0:000135",
+    "c73b757f0eb66f37:L0:000014",
+    "c73b757f0eb66f37:L0:000068",
+    "0eac870d43736f51:L0:000159"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:34:11.342114+00:00",
+      "call_id": "f5586132c7e7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "28d913ef5a0765e2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6fd5262ce8d7442d"
+    },
+    {
+      "ts": "2027-01-01T10:34:26.006793+00:00",
+      "call_id": "c1530bc0d42c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "26ba6f8067ac1cff",
+      "prompt_tokens": 1360,
+      "completion_tokens": 97,
+      "latency_ms": 14654.8,
+      "server_ms": 14626.62,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6fd5262ce8d7442d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1360,
+    "generator_prompt_tokens": 1360,
+    "completion_tokens": 97,
+    "total_ms": 14669.4
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "A Social Celebrity was directed by Malcolm St.",
+        "Clair, while the director of A Sound of Trumpets is Henri Safran."
+      ]
+    }
+  }
+}

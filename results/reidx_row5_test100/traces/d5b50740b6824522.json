@@ -1,0 +1,280 @@
+{
+  "trace_id": "d5b50740b6824522",
+  "created_at": "2027-01-01T07:11:29.745321+00:00",
+  "query": "Do both films Masters Of The Sea (Film) and The Auction Mart have the directors from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2287.51
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2297.74
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 2300.07
+    },
+    {
+      "state": "DONE",
+      "t_ms": 2302.18
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.17,
+      "bm25_ms": 7.82,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 9,
+        "latency_ms": 2273.82
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000030",
+          "score": 7.025341510772705,
+          "fused": 0.6548707759306162,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 7.025341510772705
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000006",
+          "score": 5.226471900939941,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.226471900939941
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000010",
+          "score": -3.271378755569458,
+          "fused": 0.4901016566997252,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -3.271378755569458
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -3.8766028881073,
+          "fused": 0.11598268788444543,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -3.8766028881073
+        },
+        {
+          "id": "abe982d210232c3f:L0:000131",
+          "score": -5.305794715881348,
+          "fused": 0.1057309072180636,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -5.305794715881348
+        }
+      ],
+      "latency_ms": 2287.43
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 605,
+      "dropped_threshold": [
+        "abe982d210232c3f:L0:000131"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 5,
+      "n_out": 4,
+      "tokens_out": 158,
+      "ms": 10.1,
+      "latency_ms": 10.14
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.025341510772705,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.27
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 2.1
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000030",
+    "53c7288bdcd3837a:L0:000006",
+    "317e12ccd417c0d7:L0:000010",
+    "abe982d210232c3f:L0:000151",
+    "abe982d210232c3f:L0:000131"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000030",
+    "53c7288bdcd3837a:L0:000006",
+    "317e12ccd417c0d7:L0:000010",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:11:29.747318+00:00",
+      "call_id": "0c2da679d9a0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1bf653cc720a5718",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5b50740b6824522"
+    },
+    {
+      "ts": "2027-01-01T07:11:32.034632+00:00",
+      "call_id": "eff027e871c4",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1bf653cc720a5718",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5b50740b6824522"
+    },
+    {
+      "ts": "2027-01-01T07:11:32.040631+00:00",
+      "call_id": "15c1a7793927",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "895eec9d7128fc46",
+      "n_inputs": 14,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5b50740b6824522"
+    },
+    {
+      "ts": "2027-01-01T07:11:32.044632+00:00",
+      "call_id": "d3f4909fceae",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1f1c928df150bcb2",
+      "prompt_tokens": 687,
+      "completion_tokens": 69,
+      "latency_ms": 1.21,
+      "server_ms": 9767.3,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d5b50740b6824522"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 687,
+    "generator_prompt_tokens": 687,
+    "completion_tokens": 69,
+    "total_ms": 2303.73
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

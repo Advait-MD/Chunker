@@ -1,0 +1,150 @@
+{
+  "trace_id": "87a82d7ddf3e43de",
+  "created_at": "2027-01-01T08:23:13.422387+00:00",
+  "query": "How did the Mafia come to be in business on Mars?\n\nOptions:\n(A) By making a deal with Russia\n(B) By infiltrating the government\n(C) By accidentally finding a spaceship\n(D) By bribing a spaceship company\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 32.17
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24360.89
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 32.12
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1959,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24328.63
+    }
+  },
+  "retrieved_ids": [
+    "6029a8e36bde5e77:L0:000011",
+    "6029a8e36bde5e77:L0:000014",
+    "6029a8e36bde5e77:L0:000002",
+    "6029a8e36bde5e77:L0:000010",
+    "6029a8e36bde5e77:L0:000013"
+  ],
+  "filtered_ids": [
+    "6029a8e36bde5e77:L0:000011",
+    "6029a8e36bde5e77:L0:000014",
+    "6029a8e36bde5e77:L0:000002",
+    "6029a8e36bde5e77:L0:000010",
+    "6029a8e36bde5e77:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:23:13.423231+00:00",
+      "call_id": "4efb90d9697c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "45161038a9da4122",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "87a82d7ddf3e43de"
+    },
+    {
+      "ts": "2027-01-01T08:23:37.781784+00:00",
+      "call_id": "2832c40a10e9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cb924440e45db932",
+      "prompt_tokens": 2604,
+      "completion_tokens": 113,
+      "latency_ms": 24327.43,
+      "server_ms": 24286.05,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "87a82d7ddf3e43de"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2604,
+    "generator_prompt_tokens": 2604,
+    "completion_tokens": 113,
+    "total_ms": 24363.27
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(A) By making a deal with Russia."
+      ]
+    }
+  }
+}

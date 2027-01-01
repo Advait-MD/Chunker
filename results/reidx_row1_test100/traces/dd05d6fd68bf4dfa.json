@@ -1,0 +1,153 @@
+{
+  "trace_id": "dd05d6fd68bf4dfa",
+  "created_at": "2027-01-01T09:06:16.934419+00:00",
+  "query": "How does Dr. Harris know Braun?\n\nOptions:\n(A) Dr. Harris arrested Braun for fraud. \n(B) They went to undergraduate college together. \n(C) Braun used to work for the CIA. \n(D) Dr. Harris wrote a term paper about Braun and his business.  \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 63.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 63.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19175.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 63.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1902,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19111.85
+    }
+  },
+  "retrieved_ids": [
+    "e2aaf883e15e64c8:L0:000008",
+    "e2aaf883e15e64c8:L0:000012",
+    "e2aaf883e15e64c8:L0:000006",
+    "e2aaf883e15e64c8:L0:000009",
+    "e2aaf883e15e64c8:L0:000000"
+  ],
+  "filtered_ids": [
+    "e2aaf883e15e64c8:L0:000008",
+    "e2aaf883e15e64c8:L0:000012",
+    "e2aaf883e15e64c8:L0:000006",
+    "e2aaf883e15e64c8:L0:000009",
+    "e2aaf883e15e64c8:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:06:16.938503+00:00",
+      "call_id": "167a9b731874",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b38fbf7fe33c8ea",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dd05d6fd68bf4dfa"
+    },
+    {
+      "ts": "2027-01-01T09:06:36.109127+00:00",
+      "call_id": "cb11a29a896e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f31e5d7231dd97d5",
+      "prompt_tokens": 2417,
+      "completion_tokens": 72,
+      "latency_ms": 19111.03,
+      "server_ms": 19050.82,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dd05d6fd68bf4dfa"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2417,
+    "generator_prompt_tokens": 2417,
+    "completion_tokens": 72,
+    "total_ms": 19175.74
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(D) Dr."
+      ]
+    }
+  }
+}

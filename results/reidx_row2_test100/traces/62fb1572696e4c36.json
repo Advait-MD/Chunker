@@ -1,0 +1,192 @@
+{
+  "trace_id": "62fb1572696e4c36",
+  "created_at": "2027-01-01T09:32:01.454447+00:00",
+  "query": "Which film has the director who died earlier, Slums Of Berlin or Phantom India?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.0
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.07
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10467.68
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.08,
+      "bm25_ms": 6.56,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000002",
+          "score": 0.8834387834295747,
+          "fused": 0.8834387834295747,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abe982d210232c3f:L0:000074",
+          "score": 0.8480367072127513,
+          "fused": 0.8480367072127513,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000030",
+          "score": 0.409324201681534,
+          "fused": 0.409324201681534,
+          "dense_rank": 15,
+          "bm25_rank": 3
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000138",
+          "score": 0.2637255375102321,
+          "fused": 0.2637255375102321,
+          "dense_rank": 17,
+          "bm25_rank": 4
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000200",
+          "score": 0.17989504121427247,
+          "fused": 0.17989504121427247,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 9.93
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 456,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10457.55
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074",
+    "53c7288bdcd3837a:L0:000030",
+    "317e12ccd417c0d7:L0:000138",
+    "317e12ccd417c0d7:L0:000200"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000002",
+    "abe982d210232c3f:L0:000074",
+    "53c7288bdcd3837a:L0:000030",
+    "317e12ccd417c0d7:L0:000138",
+    "317e12ccd417c0d7:L0:000200"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:32:01.456598+00:00",
+      "call_id": "77dc7ec69717",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5dffb434f0123c10",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "62fb1572696e4c36"
+    },
+    {
+      "ts": "2027-01-01T09:32:11.921281+00:00",
+      "call_id": "1292a027382d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3bdd7947eb5e4946",
+      "prompt_tokens": 1078,
+      "completion_tokens": 71,
+      "latency_ms": 10456.5,
+      "server_ms": 10427.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "62fb1572696e4c36"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1078,
+    "generator_prompt_tokens": 1078,
+    "completion_tokens": 71,
+    "total_ms": 10468.94
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

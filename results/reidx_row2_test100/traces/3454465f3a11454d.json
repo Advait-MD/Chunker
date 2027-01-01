@@ -1,0 +1,194 @@
+{
+  "trace_id": "3454465f3a11454d",
+  "created_at": "2027-01-01T10:05:15.430491+00:00",
+  "query": "Which film has the director who died later, The Devil And Miss Jones or The Man In The Funny Suit?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.5
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17825.13
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.84,
+      "bm25_ms": 3.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000121",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000152",
+          "score": 0.8908020776202703,
+          "fused": 0.8908020776202703,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000132",
+          "score": 0.7640321375774304,
+          "fused": 0.7640321375774304,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "0eac870d43736f51:L0:000103",
+          "score": 0.7155470824929036,
+          "fused": 0.7155470824929036,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "id": "abe982d210232c3f:L0:000101",
+          "score": 0.655504681820861,
+          "fused": 0.655504681820861,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 5.43
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 859,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17819.59
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "0eac870d43736f51:L0:000103",
+    "abe982d210232c3f:L0:000101"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "0eac870d43736f51:L0:000103",
+    "abe982d210232c3f:L0:000101"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:05:15.431491+00:00",
+      "call_id": "6686105d9cc6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e5e25d40ce65e9f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3454465f3a11454d"
+    },
+    {
+      "ts": "2027-01-01T10:05:33.254825+00:00",
+      "call_id": "559c21c54181",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "65f3a2b781f1b4b1",
+      "prompt_tokens": 1525,
+      "completion_tokens": 120,
+      "latency_ms": 17818.41,
+      "server_ms": 17761.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3454465f3a11454d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1525,
+    "generator_prompt_tokens": 1525,
+    "completion_tokens": 120,
+    "total_ms": 17826.48
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Ralph Nelson died in 1992, while Norman Krasna passed away in 1988."
+      ]
+    }
+  }
+}

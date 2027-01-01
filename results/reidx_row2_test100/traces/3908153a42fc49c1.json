@@ -1,0 +1,196 @@
+{
+  "trace_id": "3908153a42fc49c1",
+  "created_at": "2027-01-01T09:45:35.263670+00:00",
+  "query": "What is the caching mechanism?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.9
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.98
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13.41
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.16,
+      "bm25_ms": 7.4,
+      "n_candidates": {
+        "dense": 28,
+        "bm25": 7
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "39c5be984918a664:L0:000016",
+          "score": 0.9770808653746409,
+          "fused": 0.9770808653746409,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "39c5be984918a664:L0:000015",
+          "score": 0.8660954685033015,
+          "fused": 0.8660954685033015,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "39c5be984918a664:L0:000000",
+          "score": 0.5479006643684001,
+          "fused": 0.5479006643684001,
+          "dense_rank": 12,
+          "bm25_rank": 3
+        },
+        {
+          "id": "39c5be984918a664:L0:000002",
+          "score": 0.4229714210850638,
+          "fused": 0.4229714210850638,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "39c5be984918a664:L0:000026",
+          "score": 0.2601935326689817,
+          "fused": 0.2601935326689817,
+          "dense_rank": 8,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 10.82
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1289,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.39
+    }
+  },
+  "retrieved_ids": [
+    "39c5be984918a664:L0:000016",
+    "39c5be984918a664:L0:000015",
+    "39c5be984918a664:L0:000000",
+    "39c5be984918a664:L0:000002",
+    "39c5be984918a664:L0:000026"
+  ],
+  "filtered_ids": [
+    "39c5be984918a664:L0:000016",
+    "39c5be984918a664:L0:000015",
+    "39c5be984918a664:L0:000000",
+    "39c5be984918a664:L0:000002",
+    "39c5be984918a664:L0:000026"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:45:35.265164+00:00",
+      "call_id": "288408e15b29",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fb8506b8f5e1765e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3908153a42fc49c1"
+    },
+    {
+      "ts": "2027-01-01T09:45:35.276378+00:00",
+      "call_id": "be9bde9e8753",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "851c9c3c4d10ea47",
+      "prompt_tokens": 1915,
+      "completion_tokens": 231,
+      "latency_ms": 1.21,
+      "server_ms": 35214.18,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3908153a42fc49c1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1915,
+    "generator_prompt_tokens": 1915,
+    "completion_tokens": 231,
+    "total_ms": 14.71
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        5,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The caching mechanism is based on the assumption that words in recent history are more likely to appear again.",
+        "It involves storing the outputs and states of language models for future prediction given the same contextual history."
+      ]
+    }
+  }
+}

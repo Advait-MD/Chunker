@@ -1,0 +1,209 @@
+{
+  "trace_id": "d7a4f82a08744330",
+  "created_at": "2027-01-01T10:50:59.801020+00:00",
+  "query": "Which film has the director who is older, A Medal For Benny or King Of Chinatown?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.3
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.36
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16920.99
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.37,
+      "bm25_ms": 4.93,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "317e12ccd417c0d7:L0:000014",
+          "score": 9.0175142288208,
+          "fused": 0.9996810236419136,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 9.0175142288208
+        },
+        {
+          "id": "abe982d210232c3f:L0:000012",
+          "score": 8.739921569824219,
+          "fused": 0.7424424286020364,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.739921569824219
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -4.358937740325928,
+          "fused": 0.08461039363625424,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -4.358937740325928
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000014",
+          "score": -4.695544242858887,
+          "fused": 0.08921262471358933,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -4.695544242858887
+        },
+        {
+          "id": "0eac870d43736f51:L0:000159",
+          "score": -5.853910446166992,
+          "fused": 0.08284105455487033,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -5.853910446166992
+        }
+      ],
+      "latency_ms": 10.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 955,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16910.56
+    }
+  },
+  "retrieved_ids": [
+    "317e12ccd417c0d7:L0:000014",
+    "abe982d210232c3f:L0:000012",
+    "b04ce6dd2d95fb80:L0:000152",
+    "c73b757f0eb66f37:L0:000014",
+    "0eac870d43736f51:L0:000159"
+  ],
+  "filtered_ids": [
+    "317e12ccd417c0d7:L0:000014",
+    "abe982d210232c3f:L0:000012",
+    "b04ce6dd2d95fb80:L0:000152",
+    "c73b757f0eb66f37:L0:000014",
+    "0eac870d43736f51:L0:000159"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:50:59.803021+00:00",
+      "call_id": "223d2afdbee4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "29247519eb2f51dd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d7a4f82a08744330"
+    },
+    {
+      "ts": "2027-01-01T10:51:16.721481+00:00",
+      "call_id": "e28bb1c5875b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "91af46c9dd574166",
+      "prompt_tokens": 1665,
+      "completion_tokens": 98,
+      "latency_ms": 16909.57,
+      "server_ms": 16880.02,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d7a4f82a08744330"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1665,
+    "generator_prompt_tokens": 1665,
+    "completion_tokens": 98,
+    "total_ms": 16922.32
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, the director of A Medal for Benny, Irving Pichel, is older than the director of King of Chinatown, Nick Grinde."
+      ]
+    }
+  }
+}

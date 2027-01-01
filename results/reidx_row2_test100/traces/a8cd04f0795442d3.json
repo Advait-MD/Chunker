@@ -1,0 +1,192 @@
+{
+  "trace_id": "a8cd04f0795442d3",
+  "created_at": "2027-01-01T06:10:34.957962+00:00",
+  "query": "How does Musashi's concept of 'the Void' relate to the software engineering principle of clean, minimal component design in React?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 24.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 24.48
+    },
+    {
+      "state": "DONE",
+      "t_ms": 34166.82
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 9.47,
+      "bm25_ms": 14.54,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000233",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000236",
+          "score": 0.5864913297010008,
+          "fused": 0.5864913297010008,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000237",
+          "score": 0.4817943142251981,
+          "fused": 0.4817943142251981,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000114",
+          "score": 0.4644694519054214,
+          "fused": 0.4644694519054214,
+          "dense_rank": 15,
+          "bm25_rank": 5
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000313",
+          "score": 0.3845379449263957,
+          "fused": 0.3845379449263957,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 24.31
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1509,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 34142.29
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000233",
+    "cd94466555d7bec7:L0:000236",
+    "cd94466555d7bec7:L0:000237",
+    "cd94466555d7bec7:L0:000114",
+    "cd94466555d7bec7:L0:000313"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000233",
+    "cd94466555d7bec7:L0:000236",
+    "cd94466555d7bec7:L0:000237",
+    "cd94466555d7bec7:L0:000114",
+    "cd94466555d7bec7:L0:000313"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:10:34.965184+00:00",
+      "call_id": "ddf85e3a82f6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "76f866d6f936d32e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a8cd04f0795442d3"
+    },
+    {
+      "ts": "2027-01-01T06:11:09.123294+00:00",
+      "call_id": "782dba46919e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ea15c53f70438448",
+      "prompt_tokens": 1972,
+      "completion_tokens": 155,
+      "latency_ms": 34141.15,
+      "server_ms": 34117.11,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a8cd04f0795442d3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1972,
+    "generator_prompt_tokens": 1972,
+    "completion_tokens": 155,
+    "total_ms": 34167.96
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

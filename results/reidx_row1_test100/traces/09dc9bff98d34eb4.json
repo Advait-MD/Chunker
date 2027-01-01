@@ -1,0 +1,151 @@
+{
+  "trace_id": "09dc9bff98d34eb4",
+  "created_at": "2027-01-01T08:09:19.052565+00:00",
+  "query": "Why did Roncalli leave the city where the creator of The Entombment died?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.19
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.22
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19919.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.14
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 601,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19880.3
+    }
+  },
+  "retrieved_ids": [
+    "15abb5e49dced915:L0:000059",
+    "6bddce8aaad42fea:L0:000008",
+    "ce57fdde2baaba9c:L0:000022",
+    "ad4ace752e719bab:L0:000070",
+    "ad4ace752e719bab:L0:000145"
+  ],
+  "filtered_ids": [
+    "15abb5e49dced915:L0:000059",
+    "6bddce8aaad42fea:L0:000008",
+    "ce57fdde2baaba9c:L0:000022",
+    "ad4ace752e719bab:L0:000070",
+    "ad4ace752e719bab:L0:000145"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:09:19.053565+00:00",
+      "call_id": "1e2eee0147b6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "02b9f7a93bc11b7c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "09dc9bff98d34eb4"
+    },
+    {
+      "ts": "2027-01-01T08:09:38.970679+00:00",
+      "call_id": "4f8a1e6d291c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f9bbc04fb9c6afd8",
+      "prompt_tokens": 1230,
+      "completion_tokens": 157,
+      "latency_ms": 19879.29,
+      "server_ms": 19858.91,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "09dc9bff98d34eb4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1230,
+    "generator_prompt_tokens": 1230,
+    "completion_tokens": 157,
+    "total_ms": 19920.95
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Roncalli did not leave Venice due to Titian's death."
+      ]
+    }
+  }
+}

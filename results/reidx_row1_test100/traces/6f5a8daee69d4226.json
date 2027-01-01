@@ -1,0 +1,147 @@
+{
+  "trace_id": "6f5a8daee69d4226",
+  "created_at": "2027-01-01T08:08:58.692910+00:00",
+  "query": "When did the place where the head of the catholic region named after the same saint as the Dakovo Cathedral become its own country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 48.0
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 48.04
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11287.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 47.94
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 476,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11239.26
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000088",
+    "8b31d5859eb3d77a:L0:000032",
+    "e182527d2b1ecac3:L0:000014",
+    "4b634e52029ddab4:L0:000172",
+    "6683bfc7dec06e2a:L0:000070"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000088",
+    "8b31d5859eb3d77a:L0:000032",
+    "e182527d2b1ecac3:L0:000014",
+    "4b634e52029ddab4:L0:000172",
+    "6683bfc7dec06e2a:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:08:58.694156+00:00",
+      "call_id": "9c41d8104c56",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bc39ca74381d4693",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6f5a8daee69d4226"
+    },
+    {
+      "ts": "2027-01-01T08:09:09.980009+00:00",
+      "call_id": "101c9685aee1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "aabc5a2e6a5c0772",
+      "prompt_tokens": 1142,
+      "completion_tokens": 77,
+      "latency_ms": 11238.72,
+      "server_ms": 11224.13,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6f5a8daee69d4226"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1142,
+    "generator_prompt_tokens": 1142,
+    "completion_tokens": 77,
+    "total_ms": 11287.98
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

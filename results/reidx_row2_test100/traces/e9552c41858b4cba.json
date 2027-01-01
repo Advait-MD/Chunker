@@ -1,0 +1,191 @@
+{
+  "trace_id": "e9552c41858b4cba",
+  "created_at": "2026-12-28T06:32:25.998614+00:00",
+  "query": "Who was Suzanne Farrington's mother's spouse?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 31.0
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10101.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 7.69,
+      "bm25_ms": 21.02,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f3503d3d186f0f90:L0:000048",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000198",
+          "score": 0.20912429469334878,
+          "fused": 0.20912429469334878,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000112",
+          "score": 0.2001284955052691,
+          "fused": 0.2001284955052691,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000031",
+          "score": 0.17870358772949468,
+          "fused": 0.17870358772949468,
+          "dense_rank": 19,
+          "bm25_rank": 5
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000016",
+          "score": 0.16350938986630442,
+          "fused": 0.16350938986630442,
+          "dense_rank": 42,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 30.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 446,
+      "latency_ms": 0.28
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10069.98
+    }
+  },
+  "retrieved_ids": [
+    "f3503d3d186f0f90:L0:000048",
+    "4fcce431f5d22d1d:L0:000198",
+    "6683bfc7dec06e2a:L0:000112",
+    "5a1a5bbda9db013e:L0:000031",
+    "f109b032e24ab27a:L0:000016"
+  ],
+  "filtered_ids": [
+    "f3503d3d186f0f90:L0:000048",
+    "4fcce431f5d22d1d:L0:000198",
+    "6683bfc7dec06e2a:L0:000112",
+    "5a1a5bbda9db013e:L0:000031",
+    "f109b032e24ab27a:L0:000016"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:32:26.001618+00:00",
+      "call_id": "d8e1c2d4c13c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9519307b27641d86",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e9552c41858b4cba"
+    },
+    {
+      "ts": "2026-12-28T06:32:36.098803+00:00",
+      "call_id": "639c94746b19",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c3cbc03aa1c1726f",
+      "prompt_tokens": 1079,
+      "completion_tokens": 54,
+      "latency_ms": 10068.05,
+      "server_ms": 10019.23,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e9552c41858b4cba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1079,
+    "generator_prompt_tokens": 1079,
+    "completion_tokens": 54,
+    "total_ms": 10104.66
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

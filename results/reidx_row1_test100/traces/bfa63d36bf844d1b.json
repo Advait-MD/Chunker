@@ -1,0 +1,148 @@
+{
+  "trace_id": "bfa63d36bf844d1b",
+  "created_at": "2027-01-01T06:19:52.666270+00:00",
+  "query": "Who led the movement against communism, in the country where, along with the nation that Ágnes Konkoly is from, many expelled French Jews relocated to?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.43
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.46
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13743.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.38
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 862,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13704.51
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000077",
+    "cc1bdb3bf430bd0d:L0:000119",
+    "66f5caec1369ebaf:L0:000013",
+    "4b634e52029ddab4:L0:000193",
+    "dd498e0082847164:L0:000149"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000077",
+    "cc1bdb3bf430bd0d:L0:000119",
+    "66f5caec1369ebaf:L0:000013",
+    "4b634e52029ddab4:L0:000193",
+    "dd498e0082847164:L0:000149"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:19:52.667415+00:00",
+      "call_id": "728f970f20f3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a47d3a9c6023e117",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bfa63d36bf844d1b"
+    },
+    {
+      "ts": "2027-01-01T06:20:06.408352+00:00",
+      "call_id": "0cd00c862a1e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9c876df8fdb28b88",
+      "prompt_tokens": 1552,
+      "completion_tokens": 74,
+      "latency_ms": 13703.89,
+      "server_ms": 13683.79,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bfa63d36bf844d1b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1552,
+    "generator_prompt_tokens": 1552,
+    "completion_tokens": 74,
+    "total_ms": 13743.65
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

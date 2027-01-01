@@ -1,0 +1,147 @@
+{
+  "trace_id": "f2eb49cb1a064c0c",
+  "created_at": "2026-12-28T06:20:37.386385+00:00",
+  "query": "Who was the co-founder of Apple alongside Steve Jobs who built the Apple I computer?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 41.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 41.91
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14121.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 41.3
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1280,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14079.53
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000013",
+    "17581cb533e90c48:L0:000234",
+    "17581cb533e90c48:L0:001372",
+    "17581cb533e90c48:L0:001098",
+    "17581cb533e90c48:L0:000503"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000013",
+    "17581cb533e90c48:L0:000234",
+    "17581cb533e90c48:L0:001372",
+    "17581cb533e90c48:L0:001098",
+    "17581cb533e90c48:L0:000503"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:20:37.388266+00:00",
+      "call_id": "1c94a942e05d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "112262226ce1ac29",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f2eb49cb1a064c0c"
+    },
+    {
+      "ts": "2026-12-28T06:20:51.504976+00:00",
+      "call_id": "2db8253bfb4c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "24609196d6996445",
+      "prompt_tokens": 1888,
+      "completion_tokens": 45,
+      "latency_ms": 14076.05,
+      "server_ms": 13963.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f2eb49cb1a064c0c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1888,
+    "generator_prompt_tokens": 1888,
+    "completion_tokens": 45,
+    "total_ms": 14127.95
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

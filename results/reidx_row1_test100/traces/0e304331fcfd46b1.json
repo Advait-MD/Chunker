@@ -1,0 +1,147 @@
+{
+  "trace_id": "0e304331fcfd46b1",
+  "created_at": "2027-01-01T07:51:25.466661+00:00",
+  "query": "According to Walter Isaacson, what was Steve Jobs' favorite song by the music artist Taylor Swift?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 33.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 33.82
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8049.9
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 33.74
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 490,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8016.05
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:000001",
+    "17581cb533e90c48:L0:000031",
+    "17581cb533e90c48:L0:000733",
+    "17581cb533e90c48:L0:001470"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:000001",
+    "17581cb533e90c48:L0:000031",
+    "17581cb533e90c48:L0:000733",
+    "17581cb533e90c48:L0:001470"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:51:25.467658+00:00",
+      "call_id": "d0dd10304598",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aec9682081cef7c8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0e304331fcfd46b1"
+    },
+    {
+      "ts": "2027-01-01T07:51:33.515642+00:00",
+      "call_id": "660a5073d6f2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c9ac6df3691cfae5",
+      "prompt_tokens": 990,
+      "completion_tokens": 45,
+      "latency_ms": 8015.32,
+      "server_ms": 7996.23,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0e304331fcfd46b1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 990,
+    "generator_prompt_tokens": 990,
+    "completion_tokens": 45,
+    "total_ms": 8050.78
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

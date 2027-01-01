@@ -1,0 +1,147 @@
+{
+  "trace_id": "64c6bc8ec62f407f",
+  "created_at": "2027-01-01T08:25:39.127392+00:00",
+  "query": "How does Emerson's ship first enter the story?\n\nOptions:\n(A) Using the cones and the block, which generate energy, Urg constructed a tractor beam and pulled Emerson's ship down to the surface.\n(B) Emerson's ship crash lands on Urg, and Irgi finds it while traveling aimlessly, sunk in depressed loneliness.\n(C) Earth had contacted Urg to let them know that they were sending a mission to Urg, so it was no surprise to anyone.\n(D) Irgi notices it from a distance while speaking his loneliness to the universe.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.32
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19829.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 30.27
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1919,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19799.05
+    }
+  },
+  "retrieved_ids": [
+    "cdac54a394a2e3f9:L0:000002",
+    "cdac54a394a2e3f9:L0:000005",
+    "cdac54a394a2e3f9:L0:000011",
+    "cdac54a394a2e3f9:L0:000010",
+    "cdac54a394a2e3f9:L0:000006"
+  ],
+  "filtered_ids": [
+    "cdac54a394a2e3f9:L0:000002",
+    "cdac54a394a2e3f9:L0:000005",
+    "cdac54a394a2e3f9:L0:000011",
+    "cdac54a394a2e3f9:L0:000010",
+    "cdac54a394a2e3f9:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:25:39.128242+00:00",
+      "call_id": "d6e370dae60b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee36553bd056127a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64c6bc8ec62f407f"
+    },
+    {
+      "ts": "2027-01-01T08:25:58.955632+00:00",
+      "call_id": "8605d0681143",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d9a7a88fd99822f4",
+      "prompt_tokens": 2601,
+      "completion_tokens": 67,
+      "latency_ms": 19798.35,
+      "server_ms": 19761.36,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "64c6bc8ec62f407f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2601,
+    "generator_prompt_tokens": 2601,
+    "completion_tokens": 67,
+    "total_ms": 19830.07
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

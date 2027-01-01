@@ -1,0 +1,150 @@
+{
+  "trace_id": "da219e7250e34c27",
+  "created_at": "2026-12-28T06:00:49.313824+00:00",
+  "query": "Why was Ronnie hoping that something bad would happen to his father?\n\nOptions:\n(A) So that his father would not hit Ronnie's mother anymore\n(B) So that his father would not find out that Ronnie was secretly reading\n(C) So that him and his mother could return to reading books with one another\n(D) So that Mr. Davis could move into Ronnie's house\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 141.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 141.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23462.3
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 141.49
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1976,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23320.6
+    }
+  },
+  "retrieved_ids": [
+    "2e3993d4866f16ac:L0:000003",
+    "2e3993d4866f16ac:L0:000002",
+    "2e3993d4866f16ac:L0:000006",
+    "2e3993d4866f16ac:L0:000001",
+    "2e3993d4866f16ac:L0:000007"
+  ],
+  "filtered_ids": [
+    "2e3993d4866f16ac:L0:000003",
+    "2e3993d4866f16ac:L0:000002",
+    "2e3993d4866f16ac:L0:000006",
+    "2e3993d4866f16ac:L0:000001",
+    "2e3993d4866f16ac:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:00:49.383653+00:00",
+      "call_id": "75aa962eb26d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8e6f7d2da39223cc",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 108,
+      "completion_tokens": 0,
+      "latency_ms": 68.58,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "da219e7250e34c27"
+    },
+    {
+      "ts": "2026-12-28T06:01:12.775134+00:00",
+      "call_id": "e755a4c9aeb9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "78e7a166af907a40",
+      "prompt_tokens": 2498,
+      "completion_tokens": 80,
+      "latency_ms": 23318.96,
+      "server_ms": 23283.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "da219e7250e34c27"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2498,
+    "generator_prompt_tokens": 2498,
+    "completion_tokens": 80,
+    "total_ms": 23464.08
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "trace_id": "78debc5a0f4042d5",
+  "created_at": "2027-01-01T08:46:40.599958+00:00",
+  "query": "What other county does the county where Imperial is located share a border with?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.22
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.25
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 7229.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.17
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 446,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7190.21
+    }
+  },
+  "retrieved_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "dbcbda865eee9c7b:L0:000027",
+    "f3503d3d186f0f90:L0:000140",
+    "8b31d5859eb3d77a:L0:000144",
+    "15abb5e49dced915:L0:000118"
+  ],
+  "filtered_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "dbcbda865eee9c7b:L0:000027",
+    "f3503d3d186f0f90:L0:000140",
+    "8b31d5859eb3d77a:L0:000144",
+    "15abb5e49dced915:L0:000118"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:46:40.600957+00:00",
+      "call_id": "a678b92093ec",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "78debc5a0f4042d5"
+    },
+    {
+      "ts": "2027-01-01T08:46:47.828974+00:00",
+      "call_id": "2c8cd82db46c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f235a8c9f68da678",
+      "prompt_tokens": 1041,
+      "completion_tokens": 36,
+      "latency_ms": 7189.2,
+      "server_ms": 7174.44,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "78debc5a0f4042d5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1041,
+    "generator_prompt_tokens": 1041,
+    "completion_tokens": 36,
+    "total_ms": 7230.41
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Abstained"
+      ]
+    }
+  }
+}

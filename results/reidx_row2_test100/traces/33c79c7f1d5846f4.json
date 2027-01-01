@@ -1,0 +1,191 @@
+{
+  "trace_id": "33c79c7f1d5846f4",
+  "created_at": "2026-12-28T06:50:41.390720+00:00",
+  "query": "What is the place of birth of Henrik Selberg's father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 4.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 4.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11992.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.83,
+      "bm25_ms": 2.11,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000053",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000045",
+          "score": 0.8527547353335472,
+          "fused": 0.8527547353335472,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000037",
+          "score": 0.8471494145648849,
+          "fused": 0.8471494145648849,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000052",
+          "score": 0.6799536846406934,
+          "fused": 0.6799536846406934,
+          "dense_rank": 7,
+          "bm25_rank": 4
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000053",
+          "score": 0.5023719945476726,
+          "fused": 0.5023719945476726,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 4.07
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 908,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11987.85
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "6af2db6cb86d77e2:L0:000052",
+    "6af2db6cb86d77e2:L0:000053"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000053",
+    "6af2db6cb86d77e2:L0:000045",
+    "317e12ccd417c0d7:L0:000037",
+    "6af2db6cb86d77e2:L0:000052",
+    "6af2db6cb86d77e2:L0:000053"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:50:41.391720+00:00",
+      "call_id": "57a248103d3b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ee227ff7e8584ecb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "33c79c7f1d5846f4"
+    },
+    {
+      "ts": "2026-12-28T06:50:53.382636+00:00",
+      "call_id": "665e38ea6e2c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "56b41b11cc430e3e",
+      "prompt_tokens": 1542,
+      "completion_tokens": 59,
+      "latency_ms": 11987.28,
+      "server_ms": 11964.16,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "33c79c7f1d5846f4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1542,
+    "generator_prompt_tokens": 1542,
+    "completion_tokens": 59,
+    "total_ms": 11992.66
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

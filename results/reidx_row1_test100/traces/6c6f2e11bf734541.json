@@ -1,0 +1,151 @@
+{
+  "trace_id": "6c6f2e11bf734541",
+  "created_at": "2027-01-01T08:00:12.258836+00:00",
+  "query": "Which film has the director died later, The Man From Lost River or Mcveagh Of The South Seas?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 32.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.94
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12520.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 32.86
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 414,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12487.82
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "317e12ccd417c0d7:L0:000020",
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000170"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "317e12ccd417c0d7:L0:000020",
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000170"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:00:12.259835+00:00",
+      "call_id": "bcb0252269be",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7b2e5fb25cbebd50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c6f2e11bf734541"
+    },
+    {
+      "ts": "2027-01-01T08:00:24.778619+00:00",
+      "call_id": "b45aec54fabf",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5be7c21746c06dbc",
+      "prompt_tokens": 1028,
+      "completion_tokens": 104,
+      "latency_ms": 12487.21,
+      "server_ms": 12467.34,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c6f2e11bf734541"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1028,
+    "generator_prompt_tokens": 1028,
+    "completion_tokens": 104,
+    "total_ms": 12521.37
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The Man from Lost River was directed by Frank Lloyd in 1921, while McVeagh of the South Seas was directed by Harry Carey in 1914.",
+        "There is no information about the directors' lifespans in the provided passages, so this question cannot be answered based on the given information."
+      ]
+    }
+  }
+}

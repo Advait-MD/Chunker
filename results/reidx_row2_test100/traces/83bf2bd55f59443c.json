@@ -1,0 +1,193 @@
+{
+  "trace_id": "83bf2bd55f59443c",
+  "created_at": "2027-01-01T10:23:12.697679+00:00",
+  "query": "Why did they choose Mr. Braun to make the decision about the object?\n\nOptions:\n(A) He was a good gambler\n(B) He was going to run for Congress\n(C) We do not get a reason\n(D) His family was in the city so it mattered more\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.56
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.6
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18677.01
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.78,
+      "bm25_ms": 9.64,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "e2aaf883e15e64c8:L0:000006",
+          "score": 0.9544849420743602,
+          "fused": 0.9544849420743602,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000017",
+          "score": 0.895273100806327,
+          "fused": 0.895273100806327,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000013",
+          "score": 0.8911488955576964,
+          "fused": 0.8911488955576964,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000009",
+          "score": 0.8626002569641844,
+          "fused": 0.8626002569641844,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e2aaf883e15e64c8:L0:000011",
+          "score": 0.8430182665312462,
+          "fused": 0.8430182665312462,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 11.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1967,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18665.38
+    }
+  },
+  "retrieved_ids": [
+    "e2aaf883e15e64c8:L0:000006",
+    "e2aaf883e15e64c8:L0:000017",
+    "e2aaf883e15e64c8:L0:000013",
+    "e2aaf883e15e64c8:L0:000009",
+    "e2aaf883e15e64c8:L0:000011"
+  ],
+  "filtered_ids": [
+    "e2aaf883e15e64c8:L0:000006",
+    "e2aaf883e15e64c8:L0:000017",
+    "e2aaf883e15e64c8:L0:000013",
+    "e2aaf883e15e64c8:L0:000009",
+    "e2aaf883e15e64c8:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:23:12.698689+00:00",
+      "call_id": "982c8bd5c45f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cf910fe07d6e55ff",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "83bf2bd55f59443c"
+    },
+    {
+      "ts": "2027-01-01T10:23:31.374568+00:00",
+      "call_id": "bc730c321efc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9da1cc98fa52916b",
+      "prompt_tokens": 2487,
+      "completion_tokens": 61,
+      "latency_ms": 18664.81,
+      "server_ms": 18641.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "83bf2bd55f59443c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2487,
+    "generator_prompt_tokens": 2487,
+    "completion_tokens": 61,
+    "total_ms": 18677.61
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

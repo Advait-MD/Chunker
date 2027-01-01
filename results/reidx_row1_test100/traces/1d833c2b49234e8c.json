@@ -1,0 +1,148 @@
+{
+  "trace_id": "1d833c2b49234e8c",
+  "created_at": "2027-01-01T09:08:24.665948+00:00",
+  "query": "Why was Mr. Spurling able to speak in a hostile tone?\n\nOptions:\n(A) He was secretly martian himself\n(B) He had lived on Mars for too long \n(C) He had never undergone the ethical conditioning\n(D) He was a \"senile delinquent\" and had outgrown his ethical conditioning\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 64.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 64.3
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21549.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 64.17
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1977,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21484.97
+    }
+  },
+  "retrieved_ids": [
+    "1a6b8d0c61ffb689:L0:000010",
+    "1a6b8d0c61ffb689:L0:000012",
+    "1a6b8d0c61ffb689:L0:000011",
+    "1a6b8d0c61ffb689:L0:000015",
+    "1a6b8d0c61ffb689:L0:000003"
+  ],
+  "filtered_ids": [
+    "1a6b8d0c61ffb689:L0:000010",
+    "1a6b8d0c61ffb689:L0:000012",
+    "1a6b8d0c61ffb689:L0:000011",
+    "1a6b8d0c61ffb689:L0:000015",
+    "1a6b8d0c61ffb689:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:08:24.668432+00:00",
+      "call_id": "257abd3b695a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5f2a8ab9e70d889d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1d833c2b49234e8c"
+    },
+    {
+      "ts": "2027-01-01T09:08:46.214091+00:00",
+      "call_id": "6aafd7491ecc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2dd8ddeaf49ff147",
+      "prompt_tokens": 2682,
+      "completion_tokens": 58,
+      "latency_ms": 21483.41,
+      "server_ms": 21452.2,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1d833c2b49234e8c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2682,
+    "generator_prompt_tokens": 2682,
+    "completion_tokens": 58,
+    "total_ms": 21552.01
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

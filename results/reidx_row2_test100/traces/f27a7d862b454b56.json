@@ -1,0 +1,193 @@
+{
+  "trace_id": "f27a7d862b454b56",
+  "created_at": "2027-01-01T10:26:16.516604+00:00",
+  "query": "Why was Deirdre sad after she left the bench?\n\nOptions:\n(A) Because Eldoria had died.\n(B) Because the young man did not ask her to prom.\n(C) Because her parents died of dysentery.\n(D) Because she was going to be separated from Blake.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.92
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19230.03
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.59,
+      "bm25_ms": 18.06,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 18
+      },
+      "n_fused": 18,
+      "hits": [
+        {
+          "id": "e11049b9efecac12:L0:000002",
+          "score": 0.9016480218740057,
+          "fused": 0.9016480218740057,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e11049b9efecac12:L0:000009",
+          "score": 0.7899533083858498,
+          "fused": 0.7899533083858498,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e11049b9efecac12:L0:000010",
+          "score": 0.7575071826199236,
+          "fused": 0.7575071826199236,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e11049b9efecac12:L0:000003",
+          "score": 0.5147825956081871,
+          "fused": 0.5147825956081871,
+          "dense_rank": 3,
+          "bm25_rank": 6
+        },
+        {
+          "id": "e11049b9efecac12:L0:000008",
+          "score": 0.49565311856911953,
+          "fused": 0.49565311856911953,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 20.81
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1903,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19209.05
+    }
+  },
+  "retrieved_ids": [
+    "e11049b9efecac12:L0:000002",
+    "e11049b9efecac12:L0:000009",
+    "e11049b9efecac12:L0:000010",
+    "e11049b9efecac12:L0:000003",
+    "e11049b9efecac12:L0:000008"
+  ],
+  "filtered_ids": [
+    "e11049b9efecac12:L0:000002",
+    "e11049b9efecac12:L0:000009",
+    "e11049b9efecac12:L0:000010",
+    "e11049b9efecac12:L0:000003",
+    "e11049b9efecac12:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:26:16.517607+00:00",
+      "call_id": "443fb8c4283b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a9b3d691ba2ddcd3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f27a7d862b454b56"
+    },
+    {
+      "ts": "2027-01-01T10:26:35.745514+00:00",
+      "call_id": "6e000e761350",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b23a986e5389a743",
+      "prompt_tokens": 2510,
+      "completion_tokens": 52,
+      "latency_ms": 19207.57,
+      "server_ms": 19127.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f27a7d862b454b56"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2510,
+    "generator_prompt_tokens": 2510,
+    "completion_tokens": 52,
+    "total_ms": 19231.89
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3
+      ],
+      "uncited_sentences": [
+        "(D) Because she was going to be separated from Blake."
+      ]
+    }
+  }
+}

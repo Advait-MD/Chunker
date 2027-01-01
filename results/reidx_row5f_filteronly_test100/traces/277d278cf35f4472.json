@@ -1,0 +1,253 @@
+{
+  "trace_id": "277d278cf35f4472",
+  "created_at": "2027-01-01T11:13:52.747394+00:00",
+  "query": "Where does the director of film The Witnesses work at?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.86
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 68.55
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 74.13
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.77,
+      "bm25_ms": 7.86,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000158",
+          "score": -3.2181148529052734,
+          "fused": 0.2918208498892457,
+          "dense_rank": 4,
+          "bm25_rank": 41,
+          "fused_rank": 15,
+          "rerank": -3.2181148529052734
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000069",
+          "score": -3.447598934173584,
+          "fused": 0.24680731931722957,
+          "dense_rank": null,
+          "bm25_rank": 12,
+          "fused_rank": 18,
+          "rerank": -3.447598934173584
+        },
+        {
+          "id": "abe982d210232c3f:L0:000202",
+          "score": -3.5712525844573975,
+          "fused": 0.22737504738812436,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 20,
+          "rerank": -3.5712525844573975
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -4.585384368896484,
+          "fused": 0.27534665715783235,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.585384368896484
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000177",
+          "score": -4.932206153869629,
+          "fused": 0.380832947044226,
+          "dense_rank": 5,
+          "bm25_rank": 21,
+          "fused_rank": 9,
+          "rerank": -4.932206153869629
+        }
+      ],
+      "latency_ms": 15.7
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 527,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 7,
+      "n_out": 5,
+      "tokens_out": 231,
+      "ms": 52.4,
+      "latency_ms": 52.53
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -3.2181148529052734,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 5.48
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000158",
+    "53c7288bdcd3837a:L0:000069",
+    "abe982d210232c3f:L0:000202",
+    "abe982d210232c3f:L0:000151",
+    "317e12ccd417c0d7:L0:000177"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000158",
+    "53c7288bdcd3837a:L0:000069",
+    "abe982d210232c3f:L0:000202",
+    "abe982d210232c3f:L0:000151",
+    "317e12ccd417c0d7:L0:000177"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:52.749392+00:00",
+      "call_id": "290ebf349a5f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a60c496bd630a79b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "277d278cf35f4472"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.766210+00:00",
+      "call_id": "bc97b96222e5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a60c496bd630a79b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "277d278cf35f4472"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.809387+00:00",
+      "call_id": "fead3d29dd20",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6befc63718f965b5",
+      "n_inputs": 16,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "277d278cf35f4472"
+    },
+    {
+      "ts": "2027-01-01T11:13:52.818648+00:00",
+      "call_id": "97a3976459fb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fb4d4ba3298d914c",
+      "prompt_tokens": 788,
+      "completion_tokens": 53,
+      "latency_ms": 2.48,
+      "server_ms": 7010.28,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "277d278cf35f4472"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 788,
+    "generator_prompt_tokens": 788,
+    "completion_tokens": 53,
+    "total_ms": 77.85
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The information provided does not specify the director of the film 'The Witnesses' or their workplace."
+      ]
+    }
+  }
+}

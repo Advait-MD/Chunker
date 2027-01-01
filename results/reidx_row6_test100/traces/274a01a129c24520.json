@@ -1,0 +1,319 @@
+{
+  "trace_id": "274a01a129c24520",
+  "created_at": "2027-01-01T07:37:32.683800+00:00",
+  "query": "What country is the theme park served by the Huis Ten Bosch train service themed on?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.53
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.23
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 15.22
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15.55
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.487,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6968,
+          "margin": 0.0273
+        }
+      },
+      "latency_ms": 1.49
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.97,
+      "bm25_ms": 5.5,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "634431bb1e27714f:L0:000100",
+          "score": 5.558681964874268,
+          "fused": 0.957617103810823,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.558681964874268
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000049",
+          "score": 4.841887474060059,
+          "fused": 0.816816550788487,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 4.841887474060059
+        },
+        {
+          "id": "b120b09075017d08:L0:000084",
+          "score": -0.2618727385997772,
+          "fused": 0.47835888319654274,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 3,
+          "rerank": -0.2618727385997772
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000195",
+          "score": -1.3934906721115112,
+          "fused": 0.39642631033629794,
+          "dense_rank": 7,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -1.3934906721115112
+        },
+        {
+          "id": "b120b09075017d08:L0:000030",
+          "score": -1.798874020576477,
+          "fused": 0.44262825025239627,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -1.798874020576477
+        }
+      ],
+      "latency_ms": 7.44
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 296,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 9,
+      "n_out": 5,
+      "tokens_out": 296,
+      "ms": 5.2,
+      "latency_ms": 5.2
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.558681964874268,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.98
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.33
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000100",
+    "81fc433d55d23b4c:L0:000049",
+    "b120b09075017d08:L0:000084",
+    "90976421f3f2bea2:L0:000195",
+    "b120b09075017d08:L0:000030"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000100",
+    "81fc433d55d23b4c:L0:000049",
+    "b120b09075017d08:L0:000084",
+    "90976421f3f2bea2:L0:000195",
+    "b120b09075017d08:L0:000030"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:32.684803+00:00",
+      "call_id": "0581f3e7392a",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d2c4a8b00d15b40",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "274a01a129c24520"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.686189+00:00",
+      "call_id": "4276769d6216",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d2c4a8b00d15b40",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "274a01a129c24520"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.693188+00:00",
+      "call_id": "1517a4691dd1",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d2c4a8b00d15b40",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "274a01a129c24520"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.697188+00:00",
+      "call_id": "879941ec37e4",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c587d6eed0368a83",
+      "n_inputs": 7,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "274a01a129c24520"
+    },
+    {
+      "ts": "2027-01-01T07:37:32.699327+00:00",
+      "call_id": "e600a0bcb3f9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7085b00828440a07",
+      "prompt_tokens": 892,
+      "completion_tokens": 51,
+      "latency_ms": 0.64,
+      "server_ms": 8442.57,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "274a01a129c24520"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 892,
+    "generator_prompt_tokens": 892,
+    "completion_tokens": 51,
+    "total_ms": 16.62
+  },
+  "config_hash": "ef86f475469f",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

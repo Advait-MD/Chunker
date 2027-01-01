@@ -1,0 +1,156 @@
+{
+  "trace_id": "71c6bc2505c6427e",
+  "created_at": "2026-12-28T05:58:48.130676+00:00",
+  "query": "Why does they author write about these two different movies within the same article?\n\nOptions:\n(A) The movies have a similar theme\n(B) The directors have a similar process\n(C) The directors worked together\n(D) The movies have similar criticisms\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 114.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 114.09
+    },
+    {
+      "state": "DONE",
+      "t_ms": 31120.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 113.98
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1831,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 31006.26
+    }
+  },
+  "retrieved_ids": [
+    "33f3974d6e263a41:L0:000006",
+    "33f3974d6e263a41:L0:000001",
+    "33f3974d6e263a41:L0:000004",
+    "33f3974d6e263a41:L0:000005",
+    "33f3974d6e263a41:L0:000003"
+  ],
+  "filtered_ids": [
+    "33f3974d6e263a41:L0:000006",
+    "33f3974d6e263a41:L0:000001",
+    "33f3974d6e263a41:L0:000004",
+    "33f3974d6e263a41:L0:000005",
+    "33f3974d6e263a41:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:58:48.192737+00:00",
+      "call_id": "ea521aa6906e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9c8facafce266ac2",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 80,
+      "completion_tokens": 0,
+      "latency_ms": 60.57,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "71c6bc2505c6427e"
+    },
+    {
+      "ts": "2026-12-28T05:59:19.250873+00:00",
+      "call_id": "f49d696f49b4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d9a57f7c829b69e9",
+      "prompt_tokens": 2531,
+      "completion_tokens": 171,
+      "latency_ms": 31005.28,
+      "server_ms": 30984.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "71c6bc2505c6427e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2531,
+    "generator_prompt_tokens": 2531,
+    "completion_tokens": 171,
+    "total_ms": 31121.05
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(B) The directors have a similar process.",
+        "The author writes about these two different movies within the same article because both Errol Morris and Mike Leigh have a similar process of working on their projects.",
+        "Morris's Mr.",
+        "Death: The Rise and Fall of Fred D.",
+        "Leuchter, Jr. and Leigh's Topsy-Turvy both show the directors' approach of not having a clear idea of what they want the project to be from the start, and sometimes not having a clear idea at the end.",
+        "Morris's technique of standing back and maintaining a fixed distance while his subjects hang themselves is compared to Leigh's technique in Topsy-Turvy."
+      ]
+    }
+  }
+}

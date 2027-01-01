@@ -1,0 +1,280 @@
+{
+  "trace_id": "fe673bf1069c48fb",
+  "created_at": "2027-01-01T06:59:41.394840+00:00",
+  "query": "What is the name of the film directed by Alex Cox  adapted from a 1606 play starring Diana Quick as the Dutchess?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1389.98
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2079.99
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 2082.11
+    },
+    {
+      "state": "DONE",
+      "t_ms": 2082.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.65,
+      "bm25_ms": 11.97,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 4,
+        "latency_ms": 1372.4
+      },
+      "hits": [
+        {
+          "id": "90976421f3f2bea2:L0:000138",
+          "score": 6.740218639373779,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.740218639373779
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000049",
+          "score": 0.4759783148765564,
+          "fused": 0.28524600714406434,
+          "dense_rank": 17,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": 0.4759783148765564
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000182",
+          "score": -0.5101070404052734,
+          "fused": 0.26484458288167645,
+          "dense_rank": 13,
+          "bm25_rank": 7,
+          "fused_rank": 6,
+          "rerank": -0.5101070404052734
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000122",
+          "score": -1.5781053304672241,
+          "fused": 0.23578087646160462,
+          "dense_rank": 11,
+          "bm25_rank": 9,
+          "fused_rank": 10,
+          "rerank": -1.5781053304672241
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000027",
+          "score": -3.6069467067718506,
+          "fused": 0.2515909937443895,
+          "dense_rank": 4,
+          "bm25_rank": 10,
+          "fused_rank": 8,
+          "rerank": -3.6069467067718506
+        }
+      ],
+      "latency_ms": 1389.89
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 483,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 412,
+      "ms": 689.9,
+      "latency_ms": 689.92
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.740218639373779,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.09
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.62
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000138",
+    "8e50522b7cb636d8:L0:000049",
+    "8e50522b7cb636d8:L0:000182",
+    "bc1dba3471045f02:L0:000122",
+    "cb96563b0747a6ba:L0:000027"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000138",
+    "8e50522b7cb636d8:L0:000049",
+    "8e50522b7cb636d8:L0:000182",
+    "bc1dba3471045f02:L0:000122",
+    "cb96563b0747a6ba:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:59:41.395841+00:00",
+      "call_id": "51fa0d705eb7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01b05e371281fc5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe673bf1069c48fb"
+    },
+    {
+      "ts": "2027-01-01T06:59:42.786413+00:00",
+      "call_id": "db1293e95897",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01b05e371281fc5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe673bf1069c48fb"
+    },
+    {
+      "ts": "2027-01-01T06:59:43.472486+00:00",
+      "call_id": "7b87f49619ee",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "62e93dd2196bc398",
+      "n_inputs": 18,
+      "n_computed": 18,
+      "prompt_tokens": 638,
+      "completion_tokens": 0,
+      "latency_ms": 673.55,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fe673bf1069c48fb"
+    },
+    {
+      "ts": "2027-01-01T06:59:43.476486+00:00",
+      "call_id": "9939e1e406ec",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ae14404014c02be6",
+      "prompt_tokens": 1009,
+      "completion_tokens": 74,
+      "latency_ms": 1.2,
+      "server_ms": 10129.18,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fe673bf1069c48fb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1009,
+    "generator_prompt_tokens": 1009,
+    "completion_tokens": 74,
+    "total_ms": 2084.1
+  },
+  "config_hash": "3467a1e044c1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        2
+      ],
+      "uncited_sentences": []
+    }
+  }
+}

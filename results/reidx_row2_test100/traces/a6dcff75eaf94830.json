@@ -1,0 +1,191 @@
+{
+  "trace_id": "a6dcff75eaf94830",
+  "created_at": "2027-01-01T09:15:58.775119+00:00",
+  "query": "Who is the CEO of FleetBoston Financial's purchaser?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.29
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.32
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8572.01
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.02,
+      "bm25_ms": 4.1,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "15abb5e49dced915:L0:000036",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000099",
+          "score": 0.6633643180825735,
+          "fused": 0.6633643180825735,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000057",
+          "score": 0.611799793447834,
+          "fused": 0.611799793447834,
+          "dense_rank": 13,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000018",
+          "score": 0.5534333059817371,
+          "fused": 0.5534333059817371,
+          "dense_rank": 3,
+          "bm25_rank": 8
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000129",
+          "score": 0.5511897477352937,
+          "fused": 0.5511897477352937,
+          "dense_rank": 14,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 6.25
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 375,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8565.67
+    }
+  },
+  "retrieved_ids": [
+    "15abb5e49dced915:L0:000036",
+    "5a1a5bbda9db013e:L0:000099",
+    "e182527d2b1ecac3:L0:000057",
+    "5a1a5bbda9db013e:L0:000018",
+    "66f5caec1369ebaf:L0:000129"
+  ],
+  "filtered_ids": [
+    "15abb5e49dced915:L0:000036",
+    "5a1a5bbda9db013e:L0:000099",
+    "e182527d2b1ecac3:L0:000057",
+    "5a1a5bbda9db013e:L0:000018",
+    "66f5caec1369ebaf:L0:000129"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:15:58.776123+00:00",
+      "call_id": "de52e0259483",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "be41468c14c6e58b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6dcff75eaf94830"
+    },
+    {
+      "ts": "2027-01-01T09:16:07.346055+00:00",
+      "call_id": "b132fcffe5d6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8479542a72737125",
+      "prompt_tokens": 962,
+      "completion_tokens": 63,
+      "latency_ms": 8565.13,
+      "server_ms": 8542.31,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a6dcff75eaf94830"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 962,
+    "generator_prompt_tokens": 962,
+    "completion_tokens": 63,
+    "total_ms": 8572.62
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The CEO of Bank of America, which purchased FleetBoston Financial, is not explicitly mentioned in the provided passages."
+      ]
+    }
+  }
+}

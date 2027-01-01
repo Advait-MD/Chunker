@@ -1,0 +1,150 @@
+{
+  "trace_id": "9a8b92cba0c349db",
+  "created_at": "2026-12-28T06:12:39.478941+00:00",
+  "query": "Saltillo Engine is an engine plant in Ramos Arizpe that belongs to the American subsidiary of what company?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.21
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 725.42
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 725.5
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12143.14
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 725.1
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 431,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11417.42
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000095",
+    "20496f59538deb41:L0:000085",
+    "81fc433d55d23b4c:L0:000062",
+    "c8fd2b3ea47eb07f:L0:000143",
+    "90976421f3f2bea2:L0:000165"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000095",
+    "20496f59538deb41:L0:000085",
+    "81fc433d55d23b4c:L0:000062",
+    "c8fd2b3ea47eb07f:L0:000143",
+    "90976421f3f2bea2:L0:000165"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:12:39.481937+00:00",
+      "call_id": "8aa0fb9ea896",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8a4e884e27082c53",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9a8b92cba0c349db"
+    },
+    {
+      "ts": "2026-12-28T06:12:51.619348+00:00",
+      "call_id": "2dfde9b9b46a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d350d6d7083695a8",
+      "prompt_tokens": 1027,
+      "completion_tokens": 76,
+      "latency_ms": 11413.96,
+      "server_ms": 11351.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9a8b92cba0c349db"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1027,
+    "generator_prompt_tokens": 1027,
+    "completion_tokens": 76,
+    "total_ms": 12147.08
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "."
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "trace_id": "84ac467bddd64602",
+  "created_at": "2026-12-28T05:55:10.134025+00:00",
+  "query": "When did the maker of Acura Legend, the company that makes Daihatsu Charmant, and Nissan open US assembly plants?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 103.03
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 103.08
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13536.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 102.94
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 453,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13433.38
+    }
+  },
+  "retrieved_ids": [
+    "ce57fdde2baaba9c:L0:000159",
+    "178c7e3e6ef6ae87:L0:000114",
+    "4fcce431f5d22d1d:L0:000155",
+    "f109b032e24ab27a:L0:000061",
+    "f109b032e24ab27a:L0:000032"
+  ],
+  "filtered_ids": [
+    "ce57fdde2baaba9c:L0:000159",
+    "178c7e3e6ef6ae87:L0:000114",
+    "4fcce431f5d22d1d:L0:000155",
+    "f109b032e24ab27a:L0:000061",
+    "f109b032e24ab27a:L0:000032"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:55:10.138026+00:00",
+      "call_id": "8f9cc293fb1e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6aed534ba8f27c5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "84ac467bddd64602"
+    },
+    {
+      "ts": "2026-12-28T05:55:23.669898+00:00",
+      "call_id": "b79d807c599c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "318d04173ba38deb",
+      "prompt_tokens": 1049,
+      "completion_tokens": 88,
+      "latency_ms": 13432.23,
+      "server_ms": 13402.72,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "84ac467bddd64602"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1049,
+    "generator_prompt_tokens": 1049,
+    "completion_tokens": 88,
+    "total_ms": 13537.86
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "The maker of Acura Legend, Honda, opened US assembly plants.",
+        "However, the evidence does not provide specific dates for when Honda, Daihatsu, or Nissan opened their US assembly plants."
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "trace_id": "1ca91e39d85b40f9",
+  "created_at": "2027-01-01T08:34:18.370546+00:00",
+  "query": "The Nike Mercurial Vapor is endorsed by a Stoke City football player who also plays for what national team?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.94
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8764.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 35.86
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 249,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8728.8
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000013",
+    "bc1dba3471045f02:L0:000046",
+    "20496f59538deb41:L0:000146",
+    "ec3410ef955c5c93:L0:000177",
+    "ba3cd068cf9ac2e4:L0:000173"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000013",
+    "bc1dba3471045f02:L0:000046",
+    "20496f59538deb41:L0:000146",
+    "ec3410ef955c5c93:L0:000177",
+    "ba3cd068cf9ac2e4:L0:000173"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:34:18.371544+00:00",
+      "call_id": "16fa3dae128e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "94b7dc7db583e441",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1ca91e39d85b40f9"
+    },
+    {
+      "ts": "2027-01-01T08:34:27.134801+00:00",
+      "call_id": "35b6816ab28a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ec6cc42a5fc393c6",
+      "prompt_tokens": 860,
+      "completion_tokens": 68,
+      "latency_ms": 8728.19,
+      "server_ms": 8713.92,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1ca91e39d85b40f9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 860,
+    "generator_prompt_tokens": 860,
+    "completion_tokens": 68,
+    "total_ms": 8765.81
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

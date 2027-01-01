@@ -1,0 +1,192 @@
+{
+  "trace_id": "6e32882057334045",
+  "created_at": "2027-01-01T10:23:31.376569+00:00",
+  "query": "Why might a person not be the hugest fan of Captain?\n\nOptions:\n(A) He's actively racist with regard to his crew members\n(B) He's actively sexist with regard to his crew members\n(C) He's overconfident at times and can be rude\n(D) He doesn't listen to his crew most of the time\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22350.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.53,
+      "bm25_ms": 10.85,
+      "n_candidates": {
+        "dense": 16,
+        "bm25": 16
+      },
+      "n_fused": 16,
+      "hits": [
+        {
+          "id": "6d0843964e6eab53:L0:000002",
+          "score": 0.9573848177116111,
+          "fused": 0.9573848177116111,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6d0843964e6eab53:L0:000005",
+          "score": 0.5646544600129456,
+          "fused": 0.5646544600129456,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6d0843964e6eab53:L0:000006",
+          "score": 0.5551011957533194,
+          "fused": 0.5551011957533194,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6d0843964e6eab53:L0:000007",
+          "score": 0.5348131936075776,
+          "fused": 0.5348131936075776,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "id": "6d0843964e6eab53:L0:000001",
+          "score": 0.455010574625255,
+          "fused": 0.455010574625255,
+          "dense_rank": 3,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 12.48
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1964,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22338.04
+    }
+  },
+  "retrieved_ids": [
+    "6d0843964e6eab53:L0:000002",
+    "6d0843964e6eab53:L0:000005",
+    "6d0843964e6eab53:L0:000006",
+    "6d0843964e6eab53:L0:000007",
+    "6d0843964e6eab53:L0:000001"
+  ],
+  "filtered_ids": [
+    "6d0843964e6eab53:L0:000002",
+    "6d0843964e6eab53:L0:000005",
+    "6d0843964e6eab53:L0:000006",
+    "6d0843964e6eab53:L0:000007",
+    "6d0843964e6eab53:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:23:31.377567+00:00",
+      "call_id": "0a11857b5e48",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "844a9664e1c26ff5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6e32882057334045"
+    },
+    {
+      "ts": "2027-01-01T10:23:53.725908+00:00",
+      "call_id": "299bccd9e861",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "71ede4bdb1b29f40",
+      "prompt_tokens": 2584,
+      "completion_tokens": 66,
+      "latency_ms": 22337.02,
+      "server_ms": 22295.73,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6e32882057334045"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2584,
+    "generator_prompt_tokens": 2584,
+    "completion_tokens": 66,
+    "total_ms": 22352.19
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "trace_id": "70d60b8988b041a1",
+  "created_at": "2027-01-01T08:27:25.501490+00:00",
+  "query": "Why could Ingrid not tell Maitland what year it was?\n\nOptions:\n(A) She was not allowed to\n(B) She didn't know\n(C) She didn't speak fluent English\n(D) She was unwilling to\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 136.42
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 136.49
+    },
+    {
+      "state": "DONE",
+      "t_ms": 32464.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 136.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1930,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 32327.71
+    }
+  },
+  "retrieved_ids": [
+    "7b80582cae4e102a:L0:000012",
+    "7b80582cae4e102a:L0:000006",
+    "7b80582cae4e102a:L0:000009",
+    "7b80582cae4e102a:L0:000011",
+    "7b80582cae4e102a:L0:000010"
+  ],
+  "filtered_ids": [
+    "7b80582cae4e102a:L0:000012",
+    "7b80582cae4e102a:L0:000006",
+    "7b80582cae4e102a:L0:000009",
+    "7b80582cae4e102a:L0:000011",
+    "7b80582cae4e102a:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:27:25.543871+00:00",
+      "call_id": "f5c0fa2a2b7a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e7b7f43cc13f8e94",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "70d60b8988b041a1"
+    },
+    {
+      "ts": "2027-01-01T08:27:57.962996+00:00",
+      "call_id": "8471eaf1e033",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e0de72c4f434496e",
+      "prompt_tokens": 2558,
+      "completion_tokens": 47,
+      "latency_ms": 32325.68,
+      "server_ms": 32233.99,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "70d60b8988b041a1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2558,
+    "generator_prompt_tokens": 2558,
+    "completion_tokens": 47,
+    "total_ms": 32466.16
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3,
+        5
+      ],
+      "uncited_sentences": [
+        "(B) She didn't know"
+      ]
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "trace_id": "8e26d4904d764b6c",
+  "created_at": "2027-01-01T11:12:47.661289+00:00",
+  "query": "Does the query-bag matching model use a neural network?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 29.04
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 125.52
+    },
+    {
+      "state": "DONE",
+      "t_ms": 129.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.86,
+      "bm25_ms": 20.95,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "rerank": {
+        "n": 17,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "e224741dbc7dbcc7:L0:000001",
+          "score": 4.11726713180542,
+          "fused": 0.9432364025671134,
+          "dense_rank": 7,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.11726713180542
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000004",
+          "score": 0.8981919288635254,
+          "fused": 0.8279546400122275,
+          "dense_rank": 2,
+          "bm25_rank": 7,
+          "fused_rank": 6,
+          "rerank": 0.8981919288635254
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000008",
+          "score": 0.6575284600257874,
+          "fused": 0.7994383595319465,
+          "dense_rank": 6,
+          "bm25_rank": 8,
+          "fused_rank": 7,
+          "rerank": 0.6575284600257874
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000000",
+          "score": 0.22847415506839752,
+          "fused": 0.8448431388326043,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 5,
+          "rerank": 0.22847415506839752
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000015",
+          "score": -0.01828170195221901,
+          "fused": 0.8568449358827179,
+          "dense_rank": 3,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -0.01828170195221901
+        }
+      ],
+      "latency_ms": 28.91
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1210,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 44,
+      "sentences_kept": 44,
+      "n_out": 5,
+      "tokens_out": 1210,
+      "ms": 96.3,
+      "latency_ms": 96.39
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.11726713180542,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 4.06
+    }
+  },
+  "retrieved_ids": [
+    "e224741dbc7dbcc7:L0:000001",
+    "e224741dbc7dbcc7:L0:000004",
+    "e224741dbc7dbcc7:L0:000008",
+    "e224741dbc7dbcc7:L0:000000",
+    "e224741dbc7dbcc7:L0:000015"
+  ],
+  "filtered_ids": [
+    "e224741dbc7dbcc7:L0:000001",
+    "e224741dbc7dbcc7:L0:000004",
+    "e224741dbc7dbcc7:L0:000008",
+    "e224741dbc7dbcc7:L0:000000",
+    "e224741dbc7dbcc7:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:12:47.664291+00:00",
+      "call_id": "b6856bd29789",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0016eb0cebc51b9b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8e26d4904d764b6c"
+    },
+    {
+      "ts": "2027-01-01T11:12:47.693784+00:00",
+      "call_id": "d488808ea872",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0016eb0cebc51b9b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8e26d4904d764b6c"
+    },
+    {
+      "ts": "2027-01-01T11:12:47.781333+00:00",
+      "call_id": "272209fd6daf",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "861a887073adc189",
+      "n_inputs": 44,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8e26d4904d764b6c"
+    },
+    {
+      "ts": "2027-01-01T11:12:47.788958+00:00",
+      "call_id": "7e734ca36133",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7001c39976034d9c",
+      "prompt_tokens": 1778,
+      "completion_tokens": 56,
+      "latency_ms": 2.25,
+      "server_ms": 15456.32,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8e26d4904d764b6c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1778,
+    "generator_prompt_tokens": 1778,
+    "completion_tokens": 56,
+    "total_ms": 132.22
+  },
+  "config_hash": "231e2b044cd8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2
+      ],
+      "uncited_sentences": [
+        "Yes, the query-bag matching model uses the hCNN model, which is a CNN-based matching model."
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "trace_id": "72e7efbaed484234",
+  "created_at": "2026-12-28T06:06:39.668068+00:00",
+  "query": "Why won't people believe that Parks' is an extraterrestrial?\n\nOptions:\n(A) He has too good of a disguise\n(B) He refuses to provide any proof besides his work\n(C) He has a head injury \n(D) He looks and sounds like a human\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.09
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 116.9
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 116.97
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20719.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 116.77
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1970,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20602.68
+    }
+  },
+  "retrieved_ids": [
+    "5ba241a125380610:L0:000005",
+    "5ba241a125380610:L0:000007",
+    "5ba241a125380610:L0:000001",
+    "5ba241a125380610:L0:000004",
+    "5ba241a125380610:L0:000008"
+  ],
+  "filtered_ids": [
+    "5ba241a125380610:L0:000005",
+    "5ba241a125380610:L0:000007",
+    "5ba241a125380610:L0:000001",
+    "5ba241a125380610:L0:000004",
+    "5ba241a125380610:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:06:39.750273+00:00",
+      "call_id": "8f1359191e1b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "76fba85c804eaf54",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 88,
+      "completion_tokens": 0,
+      "latency_ms": 81.46,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "72e7efbaed484234"
+    },
+    {
+      "ts": "2026-12-28T06:07:00.385454+00:00",
+      "call_id": "f03aa85c48eb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b3ff880282c381ea",
+      "prompt_tokens": 2440,
+      "completion_tokens": 56,
+      "latency_ms": 20600.27,
+      "server_ms": 20542.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "72e7efbaed484234"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2440,
+    "generator_prompt_tokens": 2440,
+    "completion_tokens": 56,
+    "total_ms": 20726.21
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

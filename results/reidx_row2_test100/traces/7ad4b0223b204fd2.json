@@ -1,0 +1,192 @@
+{
+  "trace_id": "7ad4b0223b204fd2",
+  "created_at": "2027-01-01T09:30:31.890900+00:00",
+  "query": "Which film has the director who was born later, Aloha, Bobby And Rose or The Elusive Avengers?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.72
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.78
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11817.67
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.86,
+      "bm25_ms": 6.51,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000056",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "0eac870d43736f51:L0:000180",
+          "score": 0.7041847139036757,
+          "fused": 0.7041847139036757,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000022",
+          "score": 0.6560496734656689,
+          "fused": 0.6560496734656689,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "id": "99628090500247e3:L0:000120",
+          "score": 0.6280706328816188,
+          "fused": 0.6280706328816188,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000009",
+          "score": 0.5983734631566697,
+          "fused": 0.5983734631566697,
+          "dense_rank": null,
+          "bm25_rank": 2
+        }
+      ],
+      "latency_ms": 10.65
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 366,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11806.85
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000056",
+    "0eac870d43736f51:L0:000180",
+    "53c7288bdcd3837a:L0:000022",
+    "99628090500247e3:L0:000120",
+    "53c7288bdcd3837a:L0:000009"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000056",
+    "0eac870d43736f51:L0:000180",
+    "53c7288bdcd3837a:L0:000022",
+    "99628090500247e3:L0:000120",
+    "53c7288bdcd3837a:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:30:31.893239+00:00",
+      "call_id": "e5fdb3c5e258",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "209c7cb55f3f7ae9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7ad4b0223b204fd2"
+    },
+    {
+      "ts": "2027-01-01T09:30:43.707559+00:00",
+      "call_id": "3214c93fff04",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bc8fbeb0d4ab4074",
+      "prompt_tokens": 1004,
+      "completion_tokens": 82,
+      "latency_ms": 11805.7,
+      "server_ms": 11781.44,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7ad4b0223b204fd2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1004,
+    "generator_prompt_tokens": 1004,
+    "completion_tokens": 82,
+    "total_ms": 11819.14
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

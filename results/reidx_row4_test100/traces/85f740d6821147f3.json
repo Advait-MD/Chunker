@@ -1,0 +1,209 @@
+{
+  "trace_id": "85f740d6821147f3",
+  "created_at": "2027-01-01T10:39:27.318748+00:00",
+  "query": "Do they compare to non-lexicon methods?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.08
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.89,
+      "bm25_ms": 6.8,
+      "n_candidates": {
+        "dense": 13,
+        "bm25": 10
+      },
+      "n_fused": 13,
+      "rerank": {
+        "n": 13,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "d4a3708bcec8b7c9:L0:000008",
+          "score": -2.5742053985595703,
+          "fused": 0.6113319532915524,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -2.5742053985595703
+        },
+        {
+          "id": "d4a3708bcec8b7c9:L0:000004",
+          "score": -3.988399028778076,
+          "fused": 0.459188169024222,
+          "dense_rank": 11,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -3.988399028778076
+        },
+        {
+          "id": "d4a3708bcec8b7c9:L0:000002",
+          "score": -4.080083847045898,
+          "fused": 0.31116175722537337,
+          "dense_rank": 6,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -4.080083847045898
+        },
+        {
+          "id": "d4a3708bcec8b7c9:L0:000000",
+          "score": -4.2528791427612305,
+          "fused": 0.5094812976817564,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -4.2528791427612305
+        },
+        {
+          "id": "d4a3708bcec8b7c9:L0:000003",
+          "score": -4.73728609085083,
+          "fused": 0.9348771429968855,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -4.73728609085083
+        }
+      ],
+      "latency_ms": 11.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1088,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.88
+    }
+  },
+  "retrieved_ids": [
+    "d4a3708bcec8b7c9:L0:000008",
+    "d4a3708bcec8b7c9:L0:000004",
+    "d4a3708bcec8b7c9:L0:000002",
+    "d4a3708bcec8b7c9:L0:000000",
+    "d4a3708bcec8b7c9:L0:000003"
+  ],
+  "filtered_ids": [
+    "d4a3708bcec8b7c9:L0:000008",
+    "d4a3708bcec8b7c9:L0:000004",
+    "d4a3708bcec8b7c9:L0:000002",
+    "d4a3708bcec8b7c9:L0:000000",
+    "d4a3708bcec8b7c9:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:39:27.321164+00:00",
+      "call_id": "6d3bb99595a8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "821f70b9065686b2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "85f740d6821147f3"
+    },
+    {
+      "ts": "2027-01-01T10:39:27.331013+00:00",
+      "call_id": "7af746e31018",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ca449b11afc0fea1",
+      "prompt_tokens": 1749,
+      "completion_tokens": 66,
+      "latency_ms": 1.0,
+      "server_ms": 23614.94,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "85f740d6821147f3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1749,
+    "generator_prompt_tokens": 1749,
+    "completion_tokens": 66,
+    "total_ms": 14.59
+  },
+  "config_hash": "a9d953bb2573",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Yes, they compare to non-lexicon methods."
+      ]
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "trace_id": "5bda067b815d4df3",
+  "created_at": "2027-01-01T11:13:23.966698+00:00",
+  "query": "What is the relationship like between Peggy and Paula?\n\nOptions:\n(A) Amicable acquaintances\n(B) Old friends\n(C) Competitive actors\n(D) Housemates\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 18.38
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 86.71
+    },
+    {
+      "state": "DONE",
+      "t_ms": 90.09
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.52,
+      "bm25_ms": 13.83,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 18
+      },
+      "n_fused": 18,
+      "rerank": {
+        "n": 18,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "fd902a71f7d888d8:L0:000015",
+          "score": -0.11961372196674347,
+          "fused": 0.9954250937490254,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -0.11961372196674347
+        },
+        {
+          "id": "fd902a71f7d888d8:L0:000008",
+          "score": -0.8212389349937439,
+          "fused": 0.48161564908294585,
+          "dense_rank": 4,
+          "bm25_rank": 9,
+          "fused_rank": 8,
+          "rerank": -0.8212389349937439
+        },
+        {
+          "id": "fd902a71f7d888d8:L0:000005",
+          "score": -1.1824785470962524,
+          "fused": 0.5167116314144155,
+          "dense_rank": 1,
+          "bm25_rank": 10,
+          "fused_rank": 5,
+          "rerank": -1.1824785470962524
+        },
+        {
+          "id": "fd902a71f7d888d8:L0:000014",
+          "score": -1.429058313369751,
+          "fused": 0.818594089391959,
+          "dense_rank": 13,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.429058313369751
+        },
+        {
+          "id": "fd902a71f7d888d8:L0:000016",
+          "score": -1.847976803779602,
+          "fused": 0.7284390697718564,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -1.847976803779602
+        }
+      ],
+      "latency_ms": 18.31
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1944,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 60,
+      "sentences_kept": 53,
+      "n_out": 5,
+      "tokens_out": 1787,
+      "ms": 68.2,
+      "latency_ms": 68.24
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -0.11961372196674347,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.34
+    }
+  },
+  "retrieved_ids": [
+    "fd902a71f7d888d8:L0:000015",
+    "fd902a71f7d888d8:L0:000008",
+    "fd902a71f7d888d8:L0:000005",
+    "fd902a71f7d888d8:L0:000014",
+    "fd902a71f7d888d8:L0:000016"
+  ],
+  "filtered_ids": [
+    "fd902a71f7d888d8:L0:000015",
+    "fd902a71f7d888d8:L0:000008",
+    "fd902a71f7d888d8:L0:000005",
+    "fd902a71f7d888d8:L0:000014",
+    "fd902a71f7d888d8:L0:000016"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:23.967698+00:00",
+      "call_id": "70a69d565010",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e5616b8d481b7e6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5bda067b815d4df3"
+    },
+    {
+      "ts": "2027-01-01T11:13:23.987523+00:00",
+      "call_id": "1d69e3838095",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e5616b8d481b7e6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5bda067b815d4df3"
+    },
+    {
+      "ts": "2027-01-01T11:13:24.046558+00:00",
+      "call_id": "e308267c374f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "17a6cb8d34070d4d",
+      "n_inputs": 60,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5bda067b815d4df3"
+    },
+    {
+      "ts": "2027-01-01T11:13:24.056038+00:00",
+      "call_id": "25e581171820",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8f19f8780bd900ca",
+      "prompt_tokens": 2271,
+      "completion_tokens": 85,
+      "latency_ms": 2.25,
+      "server_ms": 20830.19,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5bda067b815d4df3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 2271,
+    "generator_prompt_tokens": 2271,
+    "completion_tokens": 85,
+    "total_ms": 91.56
+  },
+  "config_hash": "d325ae11cde5",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Peggy and Paula have a friendly and encouraging relationship."
+      ]
+    }
+  }
+}

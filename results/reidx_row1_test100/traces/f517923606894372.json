@@ -1,0 +1,150 @@
+{
+  "trace_id": "f517923606894372",
+  "created_at": "2026-12-28T05:46:44.564177+00:00",
+  "query": "What are the baseline models?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 73.13
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 73.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18843.65
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 73.02
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 820,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18770.42
+    }
+  },
+  "retrieved_ids": [
+    "107b2a26a3716ca7:L0:000018",
+    "107b2a26a3716ca7:L0:000022",
+    "107b2a26a3716ca7:L0:000019",
+    "107b2a26a3716ca7:L0:000030",
+    "107b2a26a3716ca7:L0:000027"
+  ],
+  "filtered_ids": [
+    "107b2a26a3716ca7:L0:000018",
+    "107b2a26a3716ca7:L0:000022",
+    "107b2a26a3716ca7:L0:000019",
+    "107b2a26a3716ca7:L0:000030",
+    "107b2a26a3716ca7:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:46:44.567676+00:00",
+      "call_id": "284d371e344c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c41eae46799badfd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f517923606894372"
+    },
+    {
+      "ts": "2026-12-28T05:47:03.407469+00:00",
+      "call_id": "092262cbec8c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1a559184f2df2212",
+      "prompt_tokens": 1423,
+      "completion_tokens": 127,
+      "latency_ms": 18769.77,
+      "server_ms": 18752.18,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f517923606894372"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1423,
+    "generator_prompt_tokens": 1423,
+    "completion_tokens": 127,
+    "total_ms": 18844.24
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The baseline models include an MLE model trained on the Conceptual Captions training split alone, referred to as Baseline."
+      ]
+    }
+  }
+}

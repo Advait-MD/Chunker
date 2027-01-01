@@ -1,0 +1,191 @@
+{
+  "trace_id": "88ff927ccc484e28",
+  "created_at": "2027-01-01T10:01:33.497013+00:00",
+  "query": "Which award David Hersey had got for Equus a play by Peter Shaffer ?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.87
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14.53
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.5,
+      "bm25_ms": 8.0,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000156",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000139",
+          "score": 0.9445683153832747,
+          "fused": 0.9445683153832747,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000004",
+          "score": 0.7995538123954206,
+          "fused": 0.7995538123954206,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000103",
+          "score": 0.7975993907639845,
+          "fused": 0.7975993907639845,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "id": "20496f59538deb41:L0:000179",
+          "score": 0.4282172855750503,
+          "fused": 0.4282172855750503,
+          "dense_rank": 5,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 11.8
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 341,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.54
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000156",
+    "bc1dba3471045f02:L0:000139",
+    "c8fd2b3ea47eb07f:L0:000004",
+    "ec3410ef955c5c93:L0:000103",
+    "20496f59538deb41:L0:000179"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000156",
+    "bc1dba3471045f02:L0:000139",
+    "c8fd2b3ea47eb07f:L0:000004",
+    "ec3410ef955c5c93:L0:000103",
+    "20496f59538deb41:L0:000179"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:01:33.499014+00:00",
+      "call_id": "352385bc5a1b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8e43fb150ff5e528",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "88ff927ccc484e28"
+    },
+    {
+      "ts": "2027-01-01T10:01:33.511393+00:00",
+      "call_id": "36ab9d25f5ea",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a7642f47edbcd248",
+      "prompt_tokens": 947,
+      "completion_tokens": 60,
+      "latency_ms": 1.27,
+      "server_ms": 8359.73,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "88ff927ccc484e28"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 947,
+    "generator_prompt_tokens": 947,
+    "completion_tokens": 60,
+    "total_ms": 16.39
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

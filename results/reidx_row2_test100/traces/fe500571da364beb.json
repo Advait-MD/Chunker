@@ -1,0 +1,192 @@
+{
+  "trace_id": "fe500571da364beb",
+  "created_at": "2027-01-01T10:01:33.522622+00:00",
+  "query": "What mine was operated by Royal Oak Mines at at earlier date, Kemess Mine or Colomac Mine?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.96
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14094.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.07,
+      "bm25_ms": 9.55,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "8e50522b7cb636d8:L0:000026",
+          "score": 0.9944929082586137,
+          "fused": 0.9944929082586137,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000016",
+          "score": 0.931767228307427,
+          "fused": 0.931767228307427,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000084",
+          "score": 0.5124442066613667,
+          "fused": 0.5124442066613667,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000129",
+          "score": 0.5100895764862388,
+          "fused": 0.5100895764862388,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000019",
+          "score": 0.4417307237454337,
+          "fused": 0.4417307237454337,
+          "dense_rank": 4,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 12.9
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 708,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14081.39
+    }
+  },
+  "retrieved_ids": [
+    "8e50522b7cb636d8:L0:000026",
+    "634431bb1e27714f:L0:000016",
+    "9794e842cc9565f0:L0:000084",
+    "81fc433d55d23b4c:L0:000129",
+    "bc1dba3471045f02:L0:000019"
+  ],
+  "filtered_ids": [
+    "8e50522b7cb636d8:L0:000026",
+    "634431bb1e27714f:L0:000016",
+    "9794e842cc9565f0:L0:000084",
+    "81fc433d55d23b4c:L0:000129",
+    "bc1dba3471045f02:L0:000019"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:01:33.524184+00:00",
+      "call_id": "cbcb3c76c83b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "da74fc3c720ffcd4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe500571da364beb"
+    },
+    {
+      "ts": "2027-01-01T10:01:47.616396+00:00",
+      "call_id": "1f6256820539",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9ce7a0398ecf9082",
+      "prompt_tokens": 1346,
+      "completion_tokens": 92,
+      "latency_ms": 14080.77,
+      "server_ms": 14061.33,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fe500571da364beb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1346,
+    "generator_prompt_tokens": 1346,
+    "completion_tokens": 92,
+    "total_ms": 14095.02
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

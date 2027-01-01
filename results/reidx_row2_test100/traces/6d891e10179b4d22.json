@@ -1,0 +1,192 @@
+{
+  "trace_id": "6d891e10179b4d22",
+  "created_at": "2027-01-01T10:04:05.032802+00:00",
+  "query": "Which film came out earlier, La Marca De Satanás or Sofia'S Last Ambulance?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.53
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10076.8
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.63,
+      "bm25_ms": 7.49,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000171",
+          "score": 0.9863815300059788,
+          "fused": 0.9863815300059788,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "0eac870d43736f51:L0:000051",
+          "score": 0.9429140711409705,
+          "fused": 0.9429140711409705,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000136",
+          "score": 0.3811694389996094,
+          "fused": 0.3811694389996094,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000179",
+          "score": 0.32500342947078187,
+          "fused": 0.32500342947078187,
+          "dense_rank": 9,
+          "bm25_rank": 4
+        },
+        {
+          "id": "abe982d210232c3f:L0:000136",
+          "score": 0.25953904857585763,
+          "fused": 0.25953904857585763,
+          "dense_rank": 13,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 11.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 217,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10065.21
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000171",
+    "0eac870d43736f51:L0:000051",
+    "b04ce6dd2d95fb80:L0:000136",
+    "c73b757f0eb66f37:L0:000179",
+    "abe982d210232c3f:L0:000136"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000171",
+    "0eac870d43736f51:L0:000051",
+    "b04ce6dd2d95fb80:L0:000136",
+    "c73b757f0eb66f37:L0:000179",
+    "abe982d210232c3f:L0:000136"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:04:05.034802+00:00",
+      "call_id": "b38e3315b9d0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6d891e10179b4d22"
+    },
+    {
+      "ts": "2027-01-01T10:04:15.109026+00:00",
+      "call_id": "6efc955c5edc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1ef1aec43a708018",
+      "prompt_tokens": 820,
+      "completion_tokens": 79,
+      "latency_ms": 10064.2,
+      "server_ms": 10038.22,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6d891e10179b4d22"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 820,
+    "generator_prompt_tokens": 820,
+    "completion_tokens": 79,
+    "total_ms": 10078.11
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

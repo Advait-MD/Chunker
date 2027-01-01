@@ -1,0 +1,341 @@
+{
+  "trace_id": "db111d6ee15c46fb",
+  "created_at": "2027-01-01T11:14:02.581319+00:00",
+  "query": "What is the official currency and capital city of the planet Mars according to the provided documents?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.08
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 26.56
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 212.29
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 215.81
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 239.37
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 299.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.31,
+      "bm25_ms": 19.45,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000637",
+          "score": -7.482512474060059,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -7.482512474060059
+        },
+        {
+          "id": "f9add743188fc69e:L0:000643",
+          "score": -8.007351875305176,
+          "fused": 0.25111479469372244,
+          "dense_rank": null,
+          "bm25_rank": 15,
+          "fused_rank": 17,
+          "rerank": -8.007351875305176
+        },
+        {
+          "id": "f9add743188fc69e:L0:000140",
+          "score": -8.069180488586426,
+          "fused": 0.4709023301194393,
+          "dense_rank": null,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -8.069180488586426
+        },
+        {
+          "id": "17581cb533e90c48:L0:000605",
+          "score": -8.115974426269531,
+          "fused": 0.2708305267160978,
+          "dense_rank": null,
+          "bm25_rank": 14,
+          "fused_rank": 16,
+          "rerank": -8.115974426269531
+        },
+        {
+          "id": "17581cb533e90c48:L0:000910",
+          "score": -8.128748893737793,
+          "fused": 0.5793764769364187,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -8.128748893737793
+        }
+      ],
+      "latency_ms": 26.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1292,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 81,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 285,
+      "ms": 185.5,
+      "latency_ms": 185.61
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -7.482512474060059,
+      "latency_ms": 0.02
+    },
+    "rewrite_retry": {
+      "query": "official currency capital city Mars documents",
+      "n_new": 5,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 1292,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 81,
+        "sentences_kept": 17,
+        "n_out": 5,
+        "tokens_out": 285,
+        "ms": 59.9
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -7.482512474060059
+      },
+      "latency_ms": 87.03
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000637",
+    "f9add743188fc69e:L0:000643",
+    "f9add743188fc69e:L0:000140",
+    "17581cb533e90c48:L0:000605",
+    "17581cb533e90c48:L0:000910"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000637",
+    "f9add743188fc69e:L0:000643",
+    "f9add743188fc69e:L0:000140",
+    "17581cb533e90c48:L0:000605",
+    "17581cb533e90c48:L0:000910"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:14:02.584319+00:00",
+      "call_id": "d0740da7e7cc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09afee7f3102a386",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.610979+00:00",
+      "call_id": "d7a0d4d7c528",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09afee7f3102a386",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.780191+00:00",
+      "call_id": "b8f471591021",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "689f83621d14fa51",
+      "n_inputs": 81,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.796207+00:00",
+      "call_id": "8012786a409a",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7348338ae76c743b",
+      "prompt_tokens": 118,
+      "completion_tokens": 12,
+      "latency_ms": 1.53,
+      "server_ms": 8157.8,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.799723+00:00",
+      "call_id": "2af014769535",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b0a835c72fe75e8a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.825395+00:00",
+      "call_id": "b66fcf5b4601",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09afee7f3102a386",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    },
+    {
+      "ts": "2027-01-01T11:14:02.872341+00:00",
+      "call_id": "95ee08d3b532",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "689f83621d14fa51",
+      "n_inputs": 81,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.02,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db111d6ee15c46fb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 118,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 12,
+    "total_ms": 301.38
+  },
+  "config_hash": "332bf5a2623a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

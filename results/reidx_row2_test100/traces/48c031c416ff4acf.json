@@ -1,0 +1,194 @@
+{
+  "trace_id": "48c031c416ff4acf",
+  "created_at": "2026-12-28T06:44:32.295525+00:00",
+  "query": "Were Halldór Laxness and Timothy Leary from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10798.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.87,
+      "bm25_ms": 7.59,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "634431bb1e27714f:L0:000160",
+          "score": 0.949033570575015,
+          "fused": 0.949033570575015,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "634431bb1e27714f:L0:000055",
+          "score": 0.933075308482431,
+          "fused": 0.933075308482431,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000037",
+          "score": 0.9083746330636921,
+          "fused": 0.9083746330636921,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000000",
+          "score": 0.8877044658369506,
+          "fused": 0.8877044658369506,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000070",
+          "score": 0.69840971962267,
+          "fused": 0.69840971962267,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 10.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 349,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10787.57
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000160",
+    "634431bb1e27714f:L0:000055",
+    "81fc433d55d23b4c:L0:000037",
+    "c8fd2b3ea47eb07f:L0:000000",
+    "81fc433d55d23b4c:L0:000070"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000160",
+    "634431bb1e27714f:L0:000055",
+    "81fc433d55d23b4c:L0:000037",
+    "c8fd2b3ea47eb07f:L0:000000",
+    "81fc433d55d23b4c:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:44:32.297761+00:00",
+      "call_id": "cda059884ff0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "605ebb7808be0b69",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "48c031c416ff4acf"
+    },
+    {
+      "ts": "2026-12-28T06:44:43.094104+00:00",
+      "call_id": "33b082550f50",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a535532022c06d85",
+      "prompt_tokens": 1016,
+      "completion_tokens": 66,
+      "latency_ms": 10786.57,
+      "server_ms": 10756.96,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "48c031c416ff4acf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1016,
+    "generator_prompt_tokens": 1016,
+    "completion_tokens": 66,
+    "total_ms": 10800.27
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        4,
+        5,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

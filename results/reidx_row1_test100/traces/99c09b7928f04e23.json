@@ -1,0 +1,156 @@
+{
+  "trace_id": "99c09b7928f04e23",
+  "created_at": "2026-12-28T06:25:39.322594+00:00",
+  "query": "What sequence of events led Steve Jobs to be ousted from Apple in 1985 by John Sculley and the board?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 48.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 48.39
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 35577.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 48.1
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1661,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 35528.18
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:000501",
+    "17581cb533e90c48:L0:000513",
+    "17581cb533e90c48:L0:000741",
+    "17581cb533e90c48:L0:001423",
+    "17581cb533e90c48:L0:000738"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:000501",
+    "17581cb533e90c48:L0:000513",
+    "17581cb533e90c48:L0:000741",
+    "17581cb533e90c48:L0:001423",
+    "17581cb533e90c48:L0:000738"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:25:39.324158+00:00",
+      "call_id": "37fe4653f2b7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "38aa219e6e345755",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "99c09b7928f04e23"
+    },
+    {
+      "ts": "2026-12-28T06:26:14.893915+00:00",
+      "call_id": "287fec875454",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eff70c385d0fc555",
+      "prompt_tokens": 2389,
+      "completion_tokens": 201,
+      "latency_ms": 35521.82,
+      "server_ms": 35356.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "99c09b7928f04e23"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2389,
+    "generator_prompt_tokens": 2389,
+    "completion_tokens": 201,
+    "total_ms": 35585.01
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "In early 1985, the board became increasingly alarmed at the turmoil at Apple, and Arthur Rock and some other directors delivered a stern lecture to Sculley, telling him to start running the company with more authority.",
+        "They also told Jobs to fix the Macintosh division.",
+        "Afterward, Jobs' mood swings and abuse of those around him worsened.",
+        "Middle-level managers began to rise up against him, and the marketing chief Mike Murray sought a private meeting with Sculley, who Jobs joined.",
+        "Murray asked Sculley to remove Jobs from managing the Macintosh division.",
+        "Sculley refused, but Jobs decided to use Sculley’s absence to execute his coup.",
+        "He took a lot of people on walks to share his plans and told Mike Murray,"
+      ]
+    }
+  }
+}

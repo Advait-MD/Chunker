@@ -1,0 +1,149 @@
+{
+  "trace_id": "0e2a2fb7ee2b479d",
+  "created_at": "2026-12-28T05:53:58.983404+00:00",
+  "query": "What year did the city were Hans-Joachim Merker was born end?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 85.52
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 85.57
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14093.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 85.44
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 760,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14007.44
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000073",
+    "6683bfc7dec06e2a:L0:000070",
+    "f3503d3d186f0f90:L0:000054",
+    "4b634e52029ddab4:L0:000189",
+    "4b634e52029ddab4:L0:000141"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000073",
+    "6683bfc7dec06e2a:L0:000070",
+    "f3503d3d186f0f90:L0:000054",
+    "4b634e52029ddab4:L0:000189",
+    "4b634e52029ddab4:L0:000141"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:53:58.985405+00:00",
+      "call_id": "d9cfc796b699",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3786188380726901",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0e2a2fb7ee2b479d"
+    },
+    {
+      "ts": "2026-12-28T05:54:13.076069+00:00",
+      "call_id": "eda848e1840e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "21c5beef1211c32b",
+      "prompt_tokens": 1478,
+      "completion_tokens": 67,
+      "latency_ms": 14006.4,
+      "server_ms": 13976.42,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0e2a2fb7ee2b479d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1478,
+    "generator_prompt_tokens": 1478,
+    "completion_tokens": 67,
+    "total_ms": 14094.7
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The city where Hans-Joachim Merker was born is Merseburg, which does not have a specific end year mentioned in the provided passages."
+      ]
+    }
+  }
+}

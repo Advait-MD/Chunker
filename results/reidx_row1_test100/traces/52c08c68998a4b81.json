@@ -1,0 +1,153 @@
+{
+  "trace_id": "52c08c68998a4b81",
+  "created_at": "2026-12-28T06:03:18.353117+00:00",
+  "query": "What is the likely outcome of the polo game?\n\nOptions:\n(A) Don’t know enough about their abilities to say\n(B) Sector twenty-three wins\n(C) Sector thirty-seven wins\n(D) They will likely call a truce\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 305.02
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 305.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22268.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 304.92
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1637,
+      "latency_ms": 0.1
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21962.97
+    }
+  },
+  "retrieved_ids": [
+    "d0e00aef59ec5db1:L0:000009",
+    "d0e00aef59ec5db1:L0:000017",
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000006",
+    "d0e00aef59ec5db1:L0:000008"
+  ],
+  "filtered_ids": [
+    "d0e00aef59ec5db1:L0:000009",
+    "d0e00aef59ec5db1:L0:000017",
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000006",
+    "d0e00aef59ec5db1:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:03:18.455457+00:00",
+      "call_id": "e335a8af59e6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e3b27a8a804567da",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 80,
+      "completion_tokens": 0,
+      "latency_ms": 101.38,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "52c08c68998a4b81"
+    },
+    {
+      "ts": "2026-12-28T06:03:40.619045+00:00",
+      "call_id": "f193f404bfcf",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "df054d09ebd7a5db",
+      "prompt_tokens": 2156,
+      "completion_tokens": 111,
+      "latency_ms": 21960.05,
+      "server_ms": 21914.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "52c08c68998a4b81"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2156,
+    "generator_prompt_tokens": 2156,
+    "completion_tokens": 111,
+    "total_ms": 22272.4
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3
+      ],
+      "uncited_sentences": [
+        "The outcome of the space polo game is not explicitly stated in the passages.",
+        "However, the text suggests that the game is a tournament in a feud between sectors Twenty-Three and Thirty-Seven.",
+        "Given the context, it is likely that the feud will continue after the game, but the specific outcome is not mentioned."
+      ]
+    }
+  }
+}

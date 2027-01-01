@@ -1,0 +1,194 @@
+{
+  "trace_id": "85c0c41a3aea4170",
+  "created_at": "2027-01-01T09:31:07.249304+00:00",
+  "query": "Which film has the director died later, The Man From Lost River or Mcveagh Of The South Seas?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.15
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.18
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11781.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.92,
+      "bm25_ms": 3.08,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000171",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000128",
+          "score": 0.752935684105078,
+          "fused": 0.752935684105078,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000069",
+          "score": 0.3762795111800659,
+          "fused": 0.3762795111800659,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000025",
+          "score": 0.31124494306522926,
+          "fused": 0.31124494306522926,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "460e441179bec402:L0:000026",
+          "score": 0.28217755040283576,
+          "fused": 0.28217755040283576,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 5.12
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 384,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11776.06
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "c73b757f0eb66f37:L0:000069",
+    "6af2db6cb86d77e2:L0:000025",
+    "460e441179bec402:L0:000026"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000171",
+    "b04ce6dd2d95fb80:L0:000128",
+    "c73b757f0eb66f37:L0:000069",
+    "6af2db6cb86d77e2:L0:000025",
+    "460e441179bec402:L0:000026"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:31:07.250304+00:00",
+      "call_id": "de8f7da1d0f1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7b2e5fb25cbebd50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "85c0c41a3aea4170"
+    },
+    {
+      "ts": "2027-01-01T09:31:19.029944+00:00",
+      "call_id": "158f3ca47205",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e8c3464bb66308de",
+      "prompt_tokens": 987,
+      "completion_tokens": 102,
+      "latency_ms": 11775.44,
+      "server_ms": 11737.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "85c0c41a3aea4170"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 987,
+    "generator_prompt_tokens": 987,
+    "completion_tokens": 102,
+    "total_ms": 11782.01
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The Man from Lost River was directed by Frank Lloyd, who is not mentioned to have died later than the director of McVeagh of the South Seas, Harry Carey."
+      ]
+    }
+  }
+}

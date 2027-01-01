@@ -1,0 +1,147 @@
+{
+  "trace_id": "76472da6842a42fc",
+  "created_at": "2027-01-01T07:55:38.249553+00:00",
+  "query": "who was the anthropologist who thought that the plaster casts that were discovered by Paul Freeman were a critical piece of evidence?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11639.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 75.69
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 472,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11563.87
+    }
+  },
+  "retrieved_ids": [
+    "b120b09075017d08:L0:000007",
+    "cb96563b0747a6ba:L0:000129",
+    "634431bb1e27714f:L0:000160",
+    "8e50522b7cb636d8:L0:000130",
+    "ba3cd068cf9ac2e4:L0:000003"
+  ],
+  "filtered_ids": [
+    "b120b09075017d08:L0:000007",
+    "cb96563b0747a6ba:L0:000129",
+    "634431bb1e27714f:L0:000160",
+    "8e50522b7cb636d8:L0:000130",
+    "ba3cd068cf9ac2e4:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:55:38.252552+00:00",
+      "call_id": "e82ecbea1b9c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6d2bc1d21c6b7362",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "76472da6842a42fc"
+    },
+    {
+      "ts": "2027-01-01T07:55:49.888312+00:00",
+      "call_id": "d566b006367e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "07c9f1d0ab6c5a39",
+      "prompt_tokens": 1108,
+      "completion_tokens": 81,
+      "latency_ms": 11562.98,
+      "server_ms": 11540.88,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "76472da6842a42fc"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1108,
+    "generator_prompt_tokens": 1108,
+    "completion_tokens": 81,
+    "total_ms": 11640.48
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

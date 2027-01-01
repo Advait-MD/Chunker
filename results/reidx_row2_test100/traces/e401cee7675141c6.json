@@ -1,0 +1,191 @@
+{
+  "trace_id": "e401cee7675141c6",
+  "created_at": "2027-01-01T09:22:38.899286+00:00",
+  "query": "What is the official currency and capital city of the planet Mars according to the provided documents?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.56
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 17.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.78,
+      "bm25_ms": 9.28,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000652",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "17581cb533e90c48:L0:000910",
+          "score": 0.5793764769364187,
+          "fused": 0.5793764769364187,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "54e450272e768455:L0:000014",
+          "score": 0.5446138554960251,
+          "fused": 0.5446138554960251,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "17581cb533e90c48:L0:000277",
+          "score": 0.5416152404358248,
+          "fused": 0.5416152404358248,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "f9add743188fc69e:L0:000653",
+          "score": 0.5236099332645854,
+          "fused": 0.5236099332645854,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 13.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1481,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.69
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000652",
+    "17581cb533e90c48:L0:000910",
+    "54e450272e768455:L0:000014",
+    "17581cb533e90c48:L0:000277",
+    "f9add743188fc69e:L0:000653"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000652",
+    "17581cb533e90c48:L0:000910",
+    "54e450272e768455:L0:000014",
+    "17581cb533e90c48:L0:000277",
+    "f9add743188fc69e:L0:000653"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:22:38.901286+00:00",
+      "call_id": "9c9e05af8b0c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09afee7f3102a386",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e401cee7675141c6"
+    },
+    {
+      "ts": "2027-01-01T09:22:38.915274+00:00",
+      "call_id": "6431e046956d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "07200f1e94352bbd",
+      "prompt_tokens": 2231,
+      "completion_tokens": 45,
+      "latency_ms": 2.52,
+      "server_ms": 15720.7,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e401cee7675141c6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2231,
+    "generator_prompt_tokens": 2231,
+    "completion_tokens": 45,
+    "total_ms": 18.5
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

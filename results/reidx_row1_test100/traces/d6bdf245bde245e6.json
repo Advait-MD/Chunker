@@ -1,0 +1,147 @@
+{
+  "trace_id": "d6bdf245bde245e6",
+  "created_at": "2027-01-01T06:19:11.027076+00:00",
+  "query": "Who is the spouse of the other president Jenkins Orphanage played for that wasn't Taft?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 82.69
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 82.76
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11453.1
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 82.61
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 812,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11370.29
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000004",
+    "ce57fdde2baaba9c:L0:000153",
+    "73dfa6a9bfcab050:L0:000050",
+    "ce290c1e5d5c6641:L0:000105",
+    "6683bfc7dec06e2a:L0:000075"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000004",
+    "ce57fdde2baaba9c:L0:000153",
+    "73dfa6a9bfcab050:L0:000050",
+    "ce290c1e5d5c6641:L0:000105",
+    "6683bfc7dec06e2a:L0:000075"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:19:11.028531+00:00",
+      "call_id": "163e601e2683",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "879112846c0e0e67",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d6bdf245bde245e6"
+    },
+    {
+      "ts": "2027-01-01T06:19:22.478405+00:00",
+      "call_id": "b8af7cf9a786",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "225f059dc9b56063",
+      "prompt_tokens": 1529,
+      "completion_tokens": 45,
+      "latency_ms": 11369.14,
+      "server_ms": 11344.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d6bdf245bde245e6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1529,
+    "generator_prompt_tokens": 1529,
+    "completion_tokens": 45,
+    "total_ms": 11454.32
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

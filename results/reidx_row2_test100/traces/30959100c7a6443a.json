@@ -1,0 +1,192 @@
+{
+  "trace_id": "30959100c7a6443a",
+  "created_at": "2027-01-01T10:12:09.976844+00:00",
+  "query": "What team is the person with the highest point average in NBA history on?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.89
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.93
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12699.2
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.04,
+      "bm25_ms": 5.67,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f109b032e24ab27a:L0:000124",
+          "score": 0.8373967286297738,
+          "fused": 0.8373967286297738,
+          "dense_rank": 12,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000092",
+          "score": 0.7876798049060016,
+          "fused": 0.7876798049060016,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000009",
+          "score": 0.5709348888598553,
+          "fused": 0.5709348888598553,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        },
+        {
+          "id": "15abb5e49dced915:L0:000071",
+          "score": 0.5597419577136692,
+          "fused": 0.5597419577136692,
+          "dense_rank": 8,
+          "bm25_rank": 5
+        },
+        {
+          "id": "15abb5e49dced915:L0:000114",
+          "score": 0.5050303837898165,
+          "fused": 0.5050303837898165,
+          "dense_rank": 6,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 7.85
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 756,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12691.25
+    }
+  },
+  "retrieved_ids": [
+    "f109b032e24ab27a:L0:000124",
+    "6bddce8aaad42fea:L0:000092",
+    "dbcbda865eee9c7b:L0:000009",
+    "15abb5e49dced915:L0:000071",
+    "15abb5e49dced915:L0:000114"
+  ],
+  "filtered_ids": [
+    "f109b032e24ab27a:L0:000124",
+    "6bddce8aaad42fea:L0:000092",
+    "dbcbda865eee9c7b:L0:000009",
+    "15abb5e49dced915:L0:000071",
+    "15abb5e49dced915:L0:000114"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:12:09.977853+00:00",
+      "call_id": "4492e843a59f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c2c02599411ac5b9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "30959100c7a6443a"
+    },
+    {
+      "ts": "2027-01-01T10:12:22.675576+00:00",
+      "call_id": "013a505e4677",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "490a93eafa6ef707",
+      "prompt_tokens": 1455,
+      "completion_tokens": 78,
+      "latency_ms": 12690.72,
+      "server_ms": 12666.57,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "30959100c7a6443a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1455,
+    "generator_prompt_tokens": 1455,
+    "completion_tokens": 78,
+    "total_ms": 12699.77
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

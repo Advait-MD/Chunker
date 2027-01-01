@@ -1,0 +1,147 @@
+{
+  "trace_id": "4eb543dd8b614429",
+  "created_at": "2027-01-01T08:46:02.059676+00:00",
+  "query": "When did the place where Mater et Magistra's author died become its own country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.41
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.44
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11422.22
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.36
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 525,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11382.67
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "4b634e52029ddab4:L0:000172",
+    "6683bfc7dec06e2a:L0:000070",
+    "73dfa6a9bfcab050:L0:000002",
+    "4b634e52029ddab4:L0:000088"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "4b634e52029ddab4:L0:000172",
+    "6683bfc7dec06e2a:L0:000070",
+    "73dfa6a9bfcab050:L0:000002",
+    "4b634e52029ddab4:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:46:02.060676+00:00",
+      "call_id": "6aa7d2cea7ed",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a922db9fb036d3fb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4eb543dd8b614429"
+    },
+    {
+      "ts": "2027-01-01T08:46:13.479090+00:00",
+      "call_id": "9f304c52d266",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e6822f5f53613063",
+      "prompt_tokens": 1189,
+      "completion_tokens": 73,
+      "latency_ms": 11379.48,
+      "server_ms": 11332.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4eb543dd8b614429"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1189,
+    "generator_prompt_tokens": 1189,
+    "completion_tokens": 73,
+    "total_ms": 11426.81
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

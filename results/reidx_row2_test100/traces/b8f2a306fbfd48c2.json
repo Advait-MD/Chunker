@@ -1,0 +1,194 @@
+{
+  "trace_id": "b8f2a306fbfd48c2",
+  "created_at": "2027-01-01T10:00:28.229627+00:00",
+  "query": "What actor replaced the Welch actor born in 1978 who played Robin Hood in the first season of \"Once upon a Time\"?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.57
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.63
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 15695.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.64,
+      "bm25_ms": 13.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ec3410ef955c5c93:L0:000178",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000063",
+          "score": 0.41128685642870366,
+          "fused": 0.41128685642870366,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "b120b09075017d08:L0:000045",
+          "score": 0.3687212549523161,
+          "fused": 0.3687212549523161,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000200",
+          "score": 0.34507820385946375,
+          "fused": 0.34507820385946375,
+          "dense_rank": 11,
+          "bm25_rank": 5
+        },
+        {
+          "id": "634431bb1e27714f:L0:000119",
+          "score": 0.3086659215754704,
+          "fused": 0.3086659215754704,
+          "dense_rank": null,
+          "bm25_rank": 2
+        }
+      ],
+      "latency_ms": 17.5
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 599,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15677.51
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000178",
+    "ba3cd068cf9ac2e4:L0:000063",
+    "b120b09075017d08:L0:000045",
+    "81fc433d55d23b4c:L0:000200",
+    "634431bb1e27714f:L0:000119"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000178",
+    "ba3cd068cf9ac2e4:L0:000063",
+    "b120b09075017d08:L0:000045",
+    "81fc433d55d23b4c:L0:000200",
+    "634431bb1e27714f:L0:000119"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:00:28.231629+00:00",
+      "call_id": "b3b29c02a25b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0678e8bb28b4f4ca",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b8f2a306fbfd48c2"
+    },
+    {
+      "ts": "2027-01-01T10:00:43.923784+00:00",
+      "call_id": "be82cf90f697",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ee57115d70e7d5ac",
+      "prompt_tokens": 1250,
+      "completion_tokens": 117,
+      "latency_ms": 15676.41,
+      "server_ms": 15652.54,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b8f2a306fbfd48c2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1250,
+    "generator_prompt_tokens": 1250,
+    "completion_tokens": 117,
+    "total_ms": 15696.71
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "There is no information about an actor replacing a Welch actor born in 1978 who played Robin Hood in the first season of 'Once Upon a Time' in the provided passages."
+      ]
+    }
+  }
+}

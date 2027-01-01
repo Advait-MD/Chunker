@@ -1,0 +1,295 @@
+{
+  "trace_id": "28ee4f8e191c4a52",
+  "created_at": "2026-12-28T05:14:22.772633+00:00",
+  "query": "Who is the maternal grandmother of Flavia Julia Constantia?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.85
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 4.92
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.11
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10.12
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 0.813,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6427,
+          "margin": 0.0654
+        }
+      },
+      "latency_ms": 0.82
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.89,
+      "bm25_ms": 2.72,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 39
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000096",
+          "score": 3.8941361904144287,
+          "fused": 0.7945162831216871,
+          "dense_rank": 22,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 3.8941361904144287
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000190",
+          "score": 0.08022211492061615,
+          "fused": 0.6048086430527959,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 0.08022211492061615
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000127",
+          "score": -4.569405555725098,
+          "fused": 0.5295223413902392,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -4.569405555725098
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000063",
+          "score": -5.764386177062988,
+          "fused": 0.2593180212687364,
+          "dense_rank": 9,
+          "bm25_rank": 24,
+          "fused_rank": 10,
+          "rerank": -5.764386177062988
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000044",
+          "score": -6.409527778625488,
+          "fused": 0.1872568397941384,
+          "dense_rank": null,
+          "bm25_rank": 14,
+          "fused_rank": 20,
+          "rerank": -6.409527778625488
+        }
+      ],
+      "latency_ms": 4.05
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 613,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000127",
+        "c73b757f0eb66f37:L0:000063",
+        "317e12ccd417c0d7:L0:000044"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 14,
+      "sentences_kept": 14,
+      "n_out": 2,
+      "tokens_out": 386,
+      "ms": 4.1,
+      "latency_ms": 4.15
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.8941361904144287,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.99
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000096",
+    "b04ce6dd2d95fb80:L0:000190",
+    "b04ce6dd2d95fb80:L0:000127",
+    "c73b757f0eb66f37:L0:000063",
+    "317e12ccd417c0d7:L0:000044"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000096",
+    "b04ce6dd2d95fb80:L0:000190"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:22.772633+00:00",
+      "call_id": "43fb1198fd19",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "21ce9d0897097991",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "28ee4f8e191c4a52"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.773633+00:00",
+      "call_id": "20d8087076b3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "21ce9d0897097991",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "28ee4f8e191c4a52"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.777634+00:00",
+      "call_id": "7de37732cd98",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "21ce9d0897097991",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "28ee4f8e191c4a52"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.780633+00:00",
+      "call_id": "2b6af8dce8bb",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7d34e7d07e95acff",
+      "n_inputs": 14,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "28ee4f8e191c4a52"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.781633+00:00",
+      "call_id": "ae4ffe8691a5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4e153c5cea0063fa",
+      "prompt_tokens": 902,
+      "completion_tokens": 45,
+      "latency_ms": 0.37,
+      "server_ms": 7458.4,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "28ee4f8e191c4a52"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 902,
+    "generator_prompt_tokens": 902,
+    "completion_tokens": 45,
+    "total_ms": 11.09
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

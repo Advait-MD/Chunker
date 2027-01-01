@@ -1,0 +1,209 @@
+{
+  "trace_id": "ecebcfddf1964bd4",
+  "created_at": "2027-01-01T10:50:43.777044+00:00",
+  "query": "Which film has the director who was born later, I'Ll Take Sweden or His Majesty, The American?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.08
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16010.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.33,
+      "bm25_ms": 6.56,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "abe982d210232c3f:L0:000144",
+          "score": 8.066634178161621,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.066634178161621
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000057",
+          "score": 7.691614627838135,
+          "fused": 0.4898023240569681,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 7.691614627838135
+        },
+        {
+          "id": "460e441179bec402:L0:000052",
+          "score": 2.317965269088745,
+          "fused": 0.30932717412380417,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": 2.317965269088745
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000034",
+          "score": -4.323960304260254,
+          "fused": 0.23887073878156995,
+          "dense_rank": 16,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -4.323960304260254
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -4.3658952713012695,
+          "fused": 0.15084821652290054,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 7,
+          "rerank": -4.3658952713012695
+        }
+      ],
+      "latency_ms": 11.02
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 667,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15998.95
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000144",
+    "6af2db6cb86d77e2:L0:000057",
+    "460e441179bec402:L0:000052",
+    "53c7288bdcd3837a:L0:000034",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000144",
+    "6af2db6cb86d77e2:L0:000057",
+    "460e441179bec402:L0:000052",
+    "53c7288bdcd3837a:L0:000034",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:50:43.778516+00:00",
+      "call_id": "ac0090cb83d1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8a0c17ac2de93645",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ecebcfddf1964bd4"
+    },
+    {
+      "ts": "2027-01-01T10:50:59.786131+00:00",
+      "call_id": "9609ef508a14",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "81884544e2f07ff5",
+      "prompt_tokens": 1289,
+      "completion_tokens": 103,
+      "latency_ms": 15997.88,
+      "server_ms": 15944.17,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ecebcfddf1964bd4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1289,
+    "generator_prompt_tokens": 1289,
+    "completion_tokens": 103,
+    "total_ms": 16011.45
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Frederick de Cordova was born later than Joseph Henabery."
+      ]
+    }
+  }
+}

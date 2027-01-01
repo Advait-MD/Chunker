@@ -1,0 +1,192 @@
+{
+  "trace_id": "5e854b2ad6144594",
+  "created_at": "2027-01-01T10:03:42.041308+00:00",
+  "query": "Which film was released more recently, Paul Temple'S Triumph or The Quick And The Undead?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.13
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.43
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11752.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.99,
+      "bm25_ms": 3.12,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000147",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "0eac870d43736f51:L0:000157",
+          "score": 0.8668847259822359,
+          "fused": 0.8668847259822359,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "0eac870d43736f51:L0:000098",
+          "score": 0.534156069929714,
+          "fused": 0.534156069929714,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000100",
+          "score": 0.42599482435311453,
+          "fused": 0.42599482435311453,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        },
+        {
+          "id": "abe982d210232c3f:L0:000104",
+          "score": 0.3847120912725996,
+          "fused": 0.3847120912725996,
+          "dense_rank": 13,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 5.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 622,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11746.86
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000147",
+    "0eac870d43736f51:L0:000157",
+    "0eac870d43736f51:L0:000098",
+    "6af2db6cb86d77e2:L0:000100",
+    "abe982d210232c3f:L0:000104"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000147",
+    "0eac870d43736f51:L0:000157",
+    "0eac870d43736f51:L0:000098",
+    "6af2db6cb86d77e2:L0:000100",
+    "abe982d210232c3f:L0:000104"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:03:42.042406+00:00",
+      "call_id": "9de7cdbbd2dc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d297350c6e3efdb5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5e854b2ad6144594"
+    },
+    {
+      "ts": "2027-01-01T10:03:53.792564+00:00",
+      "call_id": "af1735379716",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2b3942b2d115d27a",
+      "prompt_tokens": 1240,
+      "completion_tokens": 83,
+      "latency_ms": 11746.15,
+      "server_ms": 11699.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5e854b2ad6144594"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1240,
+    "generator_prompt_tokens": 1240,
+    "completion_tokens": 83,
+    "total_ms": 11752.92
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

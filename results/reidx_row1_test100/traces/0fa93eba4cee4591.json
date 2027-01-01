@@ -1,0 +1,148 @@
+{
+  "trace_id": "0fa93eba4cee4591",
+  "created_at": "2026-12-28T05:57:02.954784+00:00",
+  "query": "What is the distance in miles from Nashville to the place where Hemlock Semiconductor produces electronic components?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 81.69
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 81.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16502.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 81.61
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 575,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16420.76
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "5a1a5bbda9db013e:L0:000017",
+    "6683bfc7dec06e2a:L0:000096",
+    "f109b032e24ab27a:L0:000174",
+    "ad4ace752e719bab:L0:000163"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "5a1a5bbda9db013e:L0:000017",
+    "6683bfc7dec06e2a:L0:000096",
+    "f109b032e24ab27a:L0:000174",
+    "ad4ace752e719bab:L0:000163"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:57:02.956133+00:00",
+      "call_id": "a09b64335218",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2b41fa7ac1635b2e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0fa93eba4cee4591"
+    },
+    {
+      "ts": "2026-12-28T05:57:19.456773+00:00",
+      "call_id": "d2cdf9652746",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "651681751af18e07",
+      "prompt_tokens": 1162,
+      "completion_tokens": 97,
+      "latency_ms": 16419.77,
+      "server_ms": 16394.83,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0fa93eba4cee4591"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1162,
+    "generator_prompt_tokens": 1162,
+    "completion_tokens": 97,
+    "total_ms": 16503.94
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

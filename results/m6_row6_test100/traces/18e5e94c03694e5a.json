@@ -1,0 +1,296 @@
+{
+  "trace_id": "18e5e94c03694e5a",
+  "created_at": "2026-12-28T05:14:00.503249+00:00",
+  "query": "What other county does the county where Imperial is located share a border with?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.36
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.78
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14.48
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.326,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6663,
+          "margin": 0.0523
+        }
+      },
+      "latency_ms": 1.33
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.07,
+      "bm25_ms": 6.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "e182527d2b1ecac3:L0:000154",
+          "score": 0.7744317650794983,
+          "fused": 0.6110825353689057,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.7744317650794983
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000177",
+          "score": -1.3007168769836426,
+          "fused": 0.9561291193430834,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": -1.3007168769836426
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000153",
+          "score": -2.6651017665863037,
+          "fused": 0.4517015488768489,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -2.6651017665863037
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000140",
+          "score": -4.651171684265137,
+          "fused": 0.5339380307645817,
+          "dense_rank": 5,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -4.651171684265137
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000120",
+          "score": -4.710269451141357,
+          "fused": 0.2792226308205604,
+          "dense_rank": null,
+          "bm25_rank": 15,
+          "fused_rank": 17,
+          "rerank": -4.710269451141357
+        }
+      ],
+      "latency_ms": 8.45
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 284,
+      "dropped_threshold": [
+        "f3503d3d186f0f90:L0:000140",
+        "f59bbbdacaf7ffe4:L0:000120"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 8,
+      "n_out": 3,
+      "tokens_out": 144,
+      "ms": 3.9,
+      "latency_ms": 3.91
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 0.7744317650794983,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.69
+    }
+  },
+  "retrieved_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "ce57fdde2baaba9c:L0:000177",
+    "ad11b6e85f908fb3:L0:000153",
+    "f3503d3d186f0f90:L0:000140",
+    "f59bbbdacaf7ffe4:L0:000120"
+  ],
+  "filtered_ids": [
+    "e182527d2b1ecac3:L0:000154",
+    "ce57fdde2baaba9c:L0:000177",
+    "ad11b6e85f908fb3:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:00.504248+00:00",
+      "call_id": "c41a3450fe6b",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "18e5e94c03694e5a"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.505246+00:00",
+      "call_id": "01bb890c037f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "18e5e94c03694e5a"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.513782+00:00",
+      "call_id": "4111d114afdf",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3b7e683a1001faa3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "18e5e94c03694e5a"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.517011+00:00",
+      "call_id": "ec219732056d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "84abc62d34d00725",
+      "n_inputs": 9,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "18e5e94c03694e5a"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.517011+00:00",
+      "call_id": "54d398723dbb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f3b984babe5570fa",
+      "prompt_tokens": 617,
+      "completion_tokens": 107,
+      "latency_ms": 0.33,
+      "server_ms": 10940.57,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "18e5e94c03694e5a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 617,
+    "generator_prompt_tokens": 617,
+    "completion_tokens": 107,
+    "total_ms": 15.01
+  },
+  "config_hash": "61a470f360ad",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The county where Imperial is located, Pecos County, shares a border with Brewster County, although this is not explicitly stated in the provided passages.",
+        "However, based on the geographical context and the fact that Imperial is in Texas, it is reasonable to infer that Pecos County shares a border with Brewster County, which is a neighboring county in Texas."
+      ]
+    }
+  }
+}

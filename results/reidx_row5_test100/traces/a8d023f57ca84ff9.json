@@ -1,0 +1,280 @@
+{
+  "trace_id": "a8d023f57ca84ff9",
+  "created_at": "2027-01-01T07:16:00.855793+00:00",
+  "query": "Who lived longer, Neil Lloyd Macky or Domenico Cosselli?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 786.82
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1583.22
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1584.48
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1585.15
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.58,
+      "bm25_ms": 2.13,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 781.59
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000145",
+          "score": 6.77524995803833,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.77524995803833
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000069",
+          "score": 5.559709072113037,
+          "fused": 0.7788659700821281,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": 5.559709072113037
+        },
+        {
+          "id": "460e441179bec402:L0:000038",
+          "score": 1.2447893619537354,
+          "fused": 0.7884468737743413,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.2447893619537354
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000185",
+          "score": -6.295029163360596,
+          "fused": 0.26974168846407015,
+          "dense_rank": 18,
+          "bm25_rank": 9,
+          "fused_rank": 9,
+          "rerank": -6.295029163360596
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000193",
+          "score": -8.109310150146484,
+          "fused": 0.503284757387478,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -8.109310150146484
+        }
+      ],
+      "latency_ms": 786.76
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 640,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000185",
+        "6af2db6cb86d77e2:L0:000193"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 22,
+      "sentences_kept": 6,
+      "n_out": 3,
+      "tokens_out": 131,
+      "ms": 796.3,
+      "latency_ms": 796.36
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.77524995803833,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.24
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.67
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000145",
+    "6af2db6cb86d77e2:L0:000069",
+    "460e441179bec402:L0:000038",
+    "4a757779abfb4ba1:L0:000185",
+    "6af2db6cb86d77e2:L0:000193"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000145",
+    "6af2db6cb86d77e2:L0:000069",
+    "460e441179bec402:L0:000038"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:16:00.857025+00:00",
+      "call_id": "76e018400476",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7878f17b114874c1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a8d023f57ca84ff9"
+    },
+    {
+      "ts": "2027-01-01T07:16:01.644004+00:00",
+      "call_id": "2a061821ef82",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7878f17b114874c1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a8d023f57ca84ff9"
+    },
+    {
+      "ts": "2027-01-01T07:16:02.438294+00:00",
+      "call_id": "6453bb755a70",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ab21cf9fc0447d71",
+      "n_inputs": 22,
+      "n_computed": 22,
+      "prompt_tokens": 733,
+      "completion_tokens": 0,
+      "latency_ms": 786.35,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a8d023f57ca84ff9"
+    },
+    {
+      "ts": "2027-01-01T07:16:02.440295+00:00",
+      "call_id": "51f2a83d63b6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3724617ba9550a35",
+      "prompt_tokens": 641,
+      "completion_tokens": 93,
+      "latency_ms": 0.84,
+      "server_ms": 10372.92,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a8d023f57ca84ff9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 641,
+    "generator_prompt_tokens": 641,
+    "completion_tokens": 93,
+    "total_ms": 1585.74
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

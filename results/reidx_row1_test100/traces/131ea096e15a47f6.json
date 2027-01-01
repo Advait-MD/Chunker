@@ -1,0 +1,147 @@
+{
+  "trace_id": "131ea096e15a47f6",
+  "created_at": "2027-01-01T08:44:44.863318+00:00",
+  "query": "Who is Badi-Al Zaman Mirza Safavi's mother-in-law?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 97.08
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 97.16
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12080.14
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 96.96
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 515,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11982.9
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000141",
+    "99628090500247e3:L0:000177",
+    "b04ce6dd2d95fb80:L0:000078",
+    "0eac870d43736f51:L0:000007",
+    "53c7288bdcd3837a:L0:000184"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000141",
+    "99628090500247e3:L0:000177",
+    "b04ce6dd2d95fb80:L0:000078",
+    "0eac870d43736f51:L0:000007",
+    "53c7288bdcd3837a:L0:000184"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:44:44.865320+00:00",
+      "call_id": "8e16c4718ec5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d04cc01eb4438411",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "131ea096e15a47f6"
+    },
+    {
+      "ts": "2027-01-01T08:44:56.940891+00:00",
+      "call_id": "238705085934",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7d314a02437e0431",
+      "prompt_tokens": 1204,
+      "completion_tokens": 74,
+      "latency_ms": 11980.2,
+      "server_ms": 11940.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "131ea096e15a47f6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1204,
+    "generator_prompt_tokens": 1204,
+    "completion_tokens": 74,
+    "total_ms": 12083.55
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

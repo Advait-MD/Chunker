@@ -1,0 +1,149 @@
+{
+  "trace_id": "364c0c7fcc554ba5",
+  "created_at": "2027-01-01T08:33:09.030061+00:00",
+  "query": "The 249th episode of \"The Simpsons\" was aired on what date?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 42.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 42.58
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12085.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 42.48
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 650,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12042.67
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000100",
+    "81fc433d55d23b4c:L0:000148",
+    "81fc433d55d23b4c:L0:000092",
+    "20496f59538deb41:L0:000157",
+    "838c0e0106e6f015:L0:000153"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000100",
+    "81fc433d55d23b4c:L0:000148",
+    "81fc433d55d23b4c:L0:000092",
+    "20496f59538deb41:L0:000157",
+    "838c0e0106e6f015:L0:000153"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:33:09.032059+00:00",
+      "call_id": "49e915a4ed73",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "45ff1bb8e0d528ac",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "364c0c7fcc554ba5"
+    },
+    {
+      "ts": "2027-01-01T08:33:21.114211+00:00",
+      "call_id": "8094ecda9dfb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "917e52297d323b79",
+      "prompt_tokens": 1277,
+      "completion_tokens": 71,
+      "latency_ms": 12041.73,
+      "server_ms": 12011.69,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "364c0c7fcc554ba5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1277,
+    "generator_prompt_tokens": 1277,
+    "completion_tokens": 71,
+    "total_ms": 12086.27
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3
+      ],
+      "uncited_sentences": [
+        "The 249th episode of 'The Simpsons', 'Take My Wife', aired on May 17, 2015."
+      ]
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "trace_id": "14f59d5781cf4e6f",
+  "created_at": "2026-12-28T05:14:21.937177+00:00",
+  "query": "Which film has the director born later, Occhio, Malocchio, Prezzemolo E Finocchio or Jailhouse Rock (Film)?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.68
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.61
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14.4
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 14.45
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 15.05
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 15.05
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15.06
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.042,
+      "detail": {
+        "rules": [
+          "multihop_which_or"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.05
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.09,
+      "bm25_ms": 4.03,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000132",
+          "score": 7.327138900756836,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.327138900756836
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000047",
+          "score": 5.9076972007751465,
+          "fused": 0.12138206543146111,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 5.9076972007751465
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000048",
+          "score": 0.2837055027484894,
+          "fused": 0.14227328669940592,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.2837055027484894
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -3.6866884231567383,
+          "fused": 0.09664499550320764,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 8,
+          "rerank": -3.6866884231567383
+        },
+        {
+          "id": "99628090500247e3:L0:000128",
+          "score": -5.560383319854736,
+          "fused": 0.046744280210139655,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -5.560383319854736
+        }
+      ],
+      "latency_ms": 5.59
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1102,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000128"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 31,
+      "sentences_kept": 17,
+      "n_out": 4,
+      "tokens_out": 660,
+      "ms": 7.9,
+      "latency_ms": 7.88
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.327138900756836,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.78
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": false,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 0.65
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000132",
+    "317e12ccd417c0d7:L0:000047",
+    "317e12ccd417c0d7:L0:000048",
+    "b04ce6dd2d95fb80:L0:000152",
+    "99628090500247e3:L0:000128"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000132",
+    "317e12ccd417c0d7:L0:000047",
+    "317e12ccd417c0d7:L0:000048",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:21.938177+00:00",
+      "call_id": "9bffda5b5f12",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "230db882d354e675",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14f59d5781cf4e6f"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.944176+00:00",
+      "call_id": "6e955d0b4898",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "230db882d354e675",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14f59d5781cf4e6f"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.949177+00:00",
+      "call_id": "ca65f45a0734",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bd7491006c549d50",
+      "n_inputs": 31,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "14f59d5781cf4e6f"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.951177+00:00",
+      "call_id": "917a2916650c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "40708cde6b15857a",
+      "prompt_tokens": 1331,
+      "completion_tokens": 146,
+      "latency_ms": 0.25,
+      "server_ms": 25153.42,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "14f59d5781cf4e6f"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.952178+00:00",
+      "call_id": "9111cc05d97a",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1b01d73f2cb35cde",
+      "prompt_tokens": 1470,
+      "completion_tokens": 118,
+      "latency_ms": 0.22,
+      "server_ms": 15233.73,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "14f59d5781cf4e6f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 2801,
+    "generator_prompt_tokens": 1331,
+    "completion_tokens": 264,
+    "total_ms": 15.6
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "Occhio, malocchio, prezzemolo e finocchio, directed by Sergio Martino, has a director born later than Jailhouse Rock (Film), which was directed by Richard Thorpe.",
+        "Sergio Martino was born on October 29, 1929, while Richard Thorpe's birth date is not provided in the given passages, but he directed Jailhouse Rock in 1957, making him likely older than Sergio Martino."
+      ]
+    }
+  }
+}

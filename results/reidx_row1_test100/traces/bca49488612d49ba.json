@@ -1,0 +1,147 @@
+{
+  "trace_id": "bca49488612d49ba",
+  "created_at": "2026-12-28T06:18:17.702736+00:00",
+  "query": "Where was the director of film War Of The Buttons (1994 Film) born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 41.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 41.33
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13237.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 41.12
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 867,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13196.21
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000035",
+    "b04ce6dd2d95fb80:L0:000043",
+    "4a757779abfb4ba1:L0:000145",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000035",
+    "b04ce6dd2d95fb80:L0:000043",
+    "4a757779abfb4ba1:L0:000145",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:18:17.703736+00:00",
+      "call_id": "321b25485882",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5a7cdd7d6bf8b580",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bca49488612d49ba"
+    },
+    {
+      "ts": "2026-12-28T06:18:30.937336+00:00",
+      "call_id": "5f434e398527",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cd5178a21b2244f7",
+      "prompt_tokens": 1567,
+      "completion_tokens": 67,
+      "latency_ms": 13193.47,
+      "server_ms": 13150.83,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bca49488612d49ba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1567,
+    "generator_prompt_tokens": 1567,
+    "completion_tokens": 67,
+    "total_ms": 13240.32
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the 1994 film War of the Buttons, John Roberts, is not mentioned to be born in any specific place in the provided passages."
+      ]
+    }
+  }
+}

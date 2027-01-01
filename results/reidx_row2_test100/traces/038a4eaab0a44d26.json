@@ -1,0 +1,191 @@
+{
+  "trace_id": "038a4eaab0a44d26",
+  "created_at": "2027-01-01T09:58:59.462209+00:00",
+  "query": "The band who released the debut album \"Tinted Windows\" had their first performance in what city?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.34
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.42
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12262.68
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.25,
+      "bm25_ms": 10.7,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "9794e842cc9565f0:L0:000086",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000191",
+          "score": 0.84747814914402,
+          "fused": 0.84747814914402,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000008",
+          "score": 0.4131326343338869,
+          "fused": 0.4131326343338869,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "634431bb1e27714f:L0:000159",
+          "score": 0.3337887266549316,
+          "fused": 0.3337887266549316,
+          "dense_rank": 33,
+          "bm25_rank": 3
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000059",
+          "score": 0.3327861335640037,
+          "fused": 0.3327861335640037,
+          "dense_rank": 19,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 14.27
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 755,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12248.19
+    }
+  },
+  "retrieved_ids": [
+    "9794e842cc9565f0:L0:000086",
+    "634431bb1e27714f:L0:000191",
+    "cc2399aca11eb631:L0:000008",
+    "634431bb1e27714f:L0:000159",
+    "81fc433d55d23b4c:L0:000059"
+  ],
+  "filtered_ids": [
+    "9794e842cc9565f0:L0:000086",
+    "634431bb1e27714f:L0:000191",
+    "cc2399aca11eb631:L0:000008",
+    "634431bb1e27714f:L0:000159",
+    "81fc433d55d23b4c:L0:000059"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:58:59.463211+00:00",
+      "call_id": "1eec2df6bb48",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e0a9076811db5d1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "038a4eaab0a44d26"
+    },
+    {
+      "ts": "2027-01-01T09:59:11.723779+00:00",
+      "call_id": "b3593af344f0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d58c7512c5341be1",
+      "prompt_tokens": 1421,
+      "completion_tokens": 61,
+      "latency_ms": 12246.93,
+      "server_ms": 12218.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "038a4eaab0a44d26"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1421,
+    "generator_prompt_tokens": 1421,
+    "completion_tokens": 61,
+    "total_ms": 12264.41
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

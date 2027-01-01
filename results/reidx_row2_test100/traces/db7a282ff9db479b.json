@@ -1,0 +1,191 @@
+{
+  "trace_id": "db7a282ff9db479b",
+  "created_at": "2026-12-28T06:48:47.889590+00:00",
+  "query": "Saltillo Engine is an engine plant in Ramos Arizpe that belongs to the American subsidiary of what company?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 14.13
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10952.16
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.59,
+      "bm25_ms": 9.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cb96563b0747a6ba:L0:000095",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000041",
+          "score": 0.48115630997525755,
+          "fused": 0.48115630997525755,
+          "dense_rank": 9,
+          "bm25_rank": 2
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000062",
+          "score": 0.4423278380206527,
+          "fused": 0.4423278380206527,
+          "dense_rank": 3,
+          "bm25_rank": 9
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000079",
+          "score": 0.4330255794373401,
+          "fused": 0.4330255794373401,
+          "dense_rank": 17,
+          "bm25_rank": 3
+        },
+        {
+          "id": "634431bb1e27714f:L0:000161",
+          "score": 0.4071444868274147,
+          "fused": 0.4071444868274147,
+          "dense_rank": 11,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 13.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 483,
+      "latency_ms": 0.27
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10937.99
+    }
+  },
+  "retrieved_ids": [
+    "cb96563b0747a6ba:L0:000095",
+    "c8fd2b3ea47eb07f:L0:000041",
+    "81fc433d55d23b4c:L0:000062",
+    "ba3cd068cf9ac2e4:L0:000079",
+    "634431bb1e27714f:L0:000161"
+  ],
+  "filtered_ids": [
+    "cb96563b0747a6ba:L0:000095",
+    "c8fd2b3ea47eb07f:L0:000041",
+    "81fc433d55d23b4c:L0:000062",
+    "ba3cd068cf9ac2e4:L0:000079",
+    "634431bb1e27714f:L0:000161"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:48:47.891590+00:00",
+      "call_id": "05b62d228b00",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8a4e884e27082c53",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "db7a282ff9db479b"
+    },
+    {
+      "ts": "2026-12-28T06:48:58.840573+00:00",
+      "call_id": "a03e477471ab",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f7339227a3f98001",
+      "prompt_tokens": 1143,
+      "completion_tokens": 60,
+      "latency_ms": 10936.81,
+      "server_ms": 10878.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "db7a282ff9db479b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1143,
+    "generator_prompt_tokens": 1143,
+    "completion_tokens": 60,
+    "total_ms": 10953.63
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "trace_id": "6ac34c441f444799",
+  "created_at": "2027-01-01T06:13:33.623319+00:00",
+  "query": "Does their model use MFCC?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 895.72
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 895.75
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17235.73
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 895.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1322,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16339.95
+    }
+  },
+  "retrieved_ids": [
+    "c65c414c3e5ee33e:L0:000007",
+    "c65c414c3e5ee33e:L0:000014",
+    "c65c414c3e5ee33e:L0:000006",
+    "c65c414c3e5ee33e:L0:000003",
+    "c65c414c3e5ee33e:L0:000001"
+  ],
+  "filtered_ids": [
+    "c65c414c3e5ee33e:L0:000007",
+    "c65c414c3e5ee33e:L0:000014",
+    "c65c414c3e5ee33e:L0:000006",
+    "c65c414c3e5ee33e:L0:000003",
+    "c65c414c3e5ee33e:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:13:34.474515+00:00",
+      "call_id": "3225e0f03932",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b5f8b25da16161c3",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 14,
+      "completion_tokens": 0,
+      "latency_ms": 851.04,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "6ac34c441f444799"
+    },
+    {
+      "ts": "2027-01-01T06:13:50.858699+00:00",
+      "call_id": "b52957c69917",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b752dd8d602a6ada",
+      "prompt_tokens": 2006,
+      "completion_tokens": 73,
+      "latency_ms": 16339.39,
+      "server_ms": 16323.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6ac34c441f444799"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2006,
+    "generator_prompt_tokens": 2006,
+    "completion_tokens": 73,
+    "total_ms": 17236.47
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, their model does not use MFCC."
+      ]
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "trace_id": "5d5f3794635044b7",
+  "created_at": "2027-01-01T10:45:49.442053+00:00",
+  "query": "What Disney movie was the wrestler with the real name of John William Minton in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.28
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11790.04
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.55,
+      "bm25_ms": 3.06,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "bc1dba3471045f02:L0:000192",
+          "score": 2.2111570835113525,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.2111570835113525
+        },
+        {
+          "id": "20496f59538deb41:L0:000081",
+          "score": -3.311690330505371,
+          "fused": 0.12187679688718032,
+          "dense_rank": 6,
+          "bm25_rank": 41,
+          "fused_rank": 17,
+          "rerank": -3.311690330505371
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000099",
+          "score": -4.347813129425049,
+          "fused": 0.14883036507696132,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -4.347813129425049
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000031",
+          "score": -4.653614521026611,
+          "fused": 0.11983752587385356,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -4.653614521026611
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000154",
+          "score": -5.421822547912598,
+          "fused": 0.16945771561241454,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 13,
+          "rerank": -5.421822547912598
+        }
+      ],
+      "latency_ms": 5.22
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 505,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11784.73
+    }
+  },
+  "retrieved_ids": [
+    "bc1dba3471045f02:L0:000192",
+    "20496f59538deb41:L0:000081",
+    "cb96563b0747a6ba:L0:000099",
+    "c8fd2b3ea47eb07f:L0:000031",
+    "c8fd2b3ea47eb07f:L0:000154"
+  ],
+  "filtered_ids": [
+    "bc1dba3471045f02:L0:000192",
+    "20496f59538deb41:L0:000081",
+    "cb96563b0747a6ba:L0:000099",
+    "c8fd2b3ea47eb07f:L0:000031",
+    "c8fd2b3ea47eb07f:L0:000154"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:45:49.443057+00:00",
+      "call_id": "0882a167d288",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "64e6b49e351c3d18",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5d5f3794635044b7"
+    },
+    {
+      "ts": "2027-01-01T10:46:01.231518+00:00",
+      "call_id": "f83fc15208fd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "05b843bde06aa51a",
+      "prompt_tokens": 1132,
+      "completion_tokens": 74,
+      "latency_ms": 11783.87,
+      "server_ms": 11763.91,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5d5f3794635044b7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1132,
+    "generator_prompt_tokens": 1132,
+    "completion_tokens": 74,
+    "total_ms": 11791.2
+  },
+  "config_hash": "0b48ba7418cf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "trace_id": "cb8675a8e1c34020",
+  "created_at": "2027-01-01T07:53:28.004211+00:00",
+  "query": "Which member of The New Russian School was both a doctor and a chemist besides being a composer?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 36.22
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 36.25
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9221.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 36.16
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 467,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9184.75
+    }
+  },
+  "retrieved_ids": [
+    "8e50522b7cb636d8:L0:000168",
+    "634431bb1e27714f:L0:000052",
+    "838c0e0106e6f015:L0:000114",
+    "634431bb1e27714f:L0:000117",
+    "c8fd2b3ea47eb07f:L0:000174"
+  ],
+  "filtered_ids": [
+    "8e50522b7cb636d8:L0:000168",
+    "634431bb1e27714f:L0:000052",
+    "838c0e0106e6f015:L0:000114",
+    "634431bb1e27714f:L0:000117",
+    "c8fd2b3ea47eb07f:L0:000174"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:53:28.006208+00:00",
+      "call_id": "2baf54000973",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bd4da78097b4c99b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cb8675a8e1c34020"
+    },
+    {
+      "ts": "2027-01-01T07:53:37.225382+00:00",
+      "call_id": "4ee8bc7c577c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7dc36357a676b63c",
+      "prompt_tokens": 1157,
+      "completion_tokens": 57,
+      "latency_ms": 9184.16,
+      "server_ms": 9167.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cb8675a8e1c34020"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1157,
+    "generator_prompt_tokens": 1157,
+    "completion_tokens": 57,
+    "total_ms": 9221.72
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "Alexander Borodin was a Russian Romantic composer of Georgian origin, as well as a doctor and chemist."
+      ]
+    }
+  }
+}

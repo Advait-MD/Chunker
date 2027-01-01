@@ -1,0 +1,198 @@
+{
+  "trace_id": "2cb60a27d2a34210",
+  "created_at": "2027-01-01T09:20:59.981508+00:00",
+  "query": "Does Corisande love Ludovick?\n\nOptions:\n(A) No, she used him for her ends\n(B) Yes, her uncle said so\n(C) Yes, they got married\n(D) No, she wanted to be President\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.15
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22115.6
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.97,
+      "bm25_ms": 9.04,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "2968a513e75b0147:L0:000017",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "2968a513e75b0147:L0:000018",
+          "score": 0.8950256673116339,
+          "fused": 0.8950256673116339,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "2968a513e75b0147:L0:000005",
+          "score": 0.6687416631023666,
+          "fused": 0.6687416631023666,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "id": "2968a513e75b0147:L0:000010",
+          "score": 0.6514495229111812,
+          "fused": 0.6514495229111812,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        },
+        {
+          "id": "2968a513e75b0147:L0:000009",
+          "score": 0.5983458903610313,
+          "fused": 0.5983458903610313,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 11.11
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1875,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22104.38
+    }
+  },
+  "retrieved_ids": [
+    "2968a513e75b0147:L0:000017",
+    "2968a513e75b0147:L0:000018",
+    "2968a513e75b0147:L0:000005",
+    "2968a513e75b0147:L0:000010",
+    "2968a513e75b0147:L0:000009"
+  ],
+  "filtered_ids": [
+    "2968a513e75b0147:L0:000017",
+    "2968a513e75b0147:L0:000018",
+    "2968a513e75b0147:L0:000005",
+    "2968a513e75b0147:L0:000010",
+    "2968a513e75b0147:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:20:59.982858+00:00",
+      "call_id": "7755f3c7a3da",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "afd4f226448d84cc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2cb60a27d2a34210"
+    },
+    {
+      "ts": "2027-01-01T09:21:22.096363+00:00",
+      "call_id": "7658628f4a71",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cece80e541893ba9",
+      "prompt_tokens": 2483,
+      "completion_tokens": 99,
+      "latency_ms": 22103.52,
+      "server_ms": 22080.27,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2cb60a27d2a34210"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2483,
+    "generator_prompt_tokens": 2483,
+    "completion_tokens": 99,
+    "total_ms": 22116.5
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(C) Yes, they got married.",
+        "However, there are hints that Corisande's love for Ludovick might be complicated.",
+        "For instance, she uses him as a secret weapon and later poisons him, suggesting that her feelings are not entirely pure."
+      ]
+    }
+  }
+}

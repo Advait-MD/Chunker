@@ -1,0 +1,192 @@
+{
+  "trace_id": "2c3626143d144306",
+  "created_at": "2026-12-28T06:53:34.271191+00:00",
+  "query": "Who wrote 'The Road to React'?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14640.03
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.35,
+      "bm25_ms": 4.97,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000000",
+          "score": 0.9436821934150486,
+          "fused": 0.9436821934150486,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000003",
+          "score": 0.8993989614135922,
+          "fused": 0.8993989614135922,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000311",
+          "score": 0.6401613845252982,
+          "fused": 0.6401613845252982,
+          "dense_rank": 42,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000315",
+          "score": 0.5719334110465718,
+          "fused": 0.5719334110465718,
+          "dense_rank": 10,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000017",
+          "score": 0.42388992587938257,
+          "fused": 0.42388992587938257,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 8.61
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1268,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14631.13
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000000",
+    "cd94466555d7bec7:L0:000003",
+    "cd94466555d7bec7:L0:000311",
+    "cd94466555d7bec7:L0:000315",
+    "cd94466555d7bec7:L0:000017"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000000",
+    "cd94466555d7bec7:L0:000003",
+    "cd94466555d7bec7:L0:000311",
+    "cd94466555d7bec7:L0:000315",
+    "cd94466555d7bec7:L0:000017"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:53:34.272189+00:00",
+      "call_id": "7ee766b29d11",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aaa30cdae4da5d13",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2c3626143d144306"
+    },
+    {
+      "ts": "2026-12-28T06:53:48.909311+00:00",
+      "call_id": "2e4ad2e718a4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f2670f69d16a0377",
+      "prompt_tokens": 1751,
+      "completion_tokens": 59,
+      "latency_ms": 14629.41,
+      "server_ms": 14597.29,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2c3626143d144306"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1751,
+    "generator_prompt_tokens": 1751,
+    "completion_tokens": 59,
+    "total_ms": 14641.57
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

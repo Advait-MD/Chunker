@@ -1,0 +1,151 @@
+{
+  "trace_id": "be9dd488e2104ae1",
+  "created_at": "2027-01-01T07:45:32.510278+00:00",
+  "query": "What were the consequences of Asa meeting Kershaw and Furston?\n\nOptions:\n(A) Furston saved Kershaw and Asa's life after running into the Slider.\n(B) Kershaw and Furston taught Asa how to deal with Dorr and his devious tactics. \n(C) Kershaw and Furston discouraged Asa's hopes of being a successful muck man.\n(D) Kershaw and Furston were essential in helping Asa assimilate to his job as a muck man.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.89
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22007.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.8
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1919,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21967.24
+    }
+  },
+  "retrieved_ids": [
+    "f79ed1ee0196e8de:L0:000008",
+    "f79ed1ee0196e8de:L0:000007",
+    "f79ed1ee0196e8de:L0:000005",
+    "f79ed1ee0196e8de:L0:000006",
+    "f79ed1ee0196e8de:L0:000009"
+  ],
+  "filtered_ids": [
+    "f79ed1ee0196e8de:L0:000008",
+    "f79ed1ee0196e8de:L0:000007",
+    "f79ed1ee0196e8de:L0:000005",
+    "f79ed1ee0196e8de:L0:000006",
+    "f79ed1ee0196e8de:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:45:32.510278+00:00",
+      "call_id": "fec6f7615cfe",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "92ad253d60fd2767",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "be9dd488e2104ae1"
+    },
+    {
+      "ts": "2027-01-01T07:45:54.516185+00:00",
+      "call_id": "ea81af9665ae",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1bf2f65057b4c57c",
+      "prompt_tokens": 2637,
+      "completion_tokens": 82,
+      "latency_ms": 21965.6,
+      "server_ms": 21942.68,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "be9dd488e2104ae1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2637,
+    "generator_prompt_tokens": 2637,
+    "completion_tokens": 82,
+    "total_ms": 22008.62
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

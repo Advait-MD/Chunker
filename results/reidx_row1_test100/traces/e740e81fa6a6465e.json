@@ -1,0 +1,152 @@
+{
+  "trace_id": "e740e81fa6a6465e",
+  "created_at": "2027-01-01T08:20:02.041577+00:00",
+  "query": "Why didn't Joey get a new dog when Charlie disappeared?\n\nOptions:\n(A) Joey refused to believe that Charlie was actually gone\n(B) Joey's mother would not let him get another dog \n(C) Joey did not like any other dogs that he met\n(D) Joey did not want to get a new dog to honor Charlie\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 71.88
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 71.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 26755.66
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 71.79
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1798,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 26683.68
+    }
+  },
+  "retrieved_ids": [
+    "d229f0b1fa6722b4:L0:000007",
+    "d229f0b1fa6722b4:L0:000008",
+    "d229f0b1fa6722b4:L0:000010",
+    "d229f0b1fa6722b4:L0:000011",
+    "d229f0b1fa6722b4:L0:000020"
+  ],
+  "filtered_ids": [
+    "d229f0b1fa6722b4:L0:000007",
+    "d229f0b1fa6722b4:L0:000008",
+    "d229f0b1fa6722b4:L0:000010",
+    "d229f0b1fa6722b4:L0:000011",
+    "d229f0b1fa6722b4:L0:000020"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:20:02.044420+00:00",
+      "call_id": "3a73008fd8bf",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "167a91f59a5b6db7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e740e81fa6a6465e"
+    },
+    {
+      "ts": "2027-01-01T08:20:28.797144+00:00",
+      "call_id": "e2e46373683b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a737de4be63c5ded",
+      "prompt_tokens": 2339,
+      "completion_tokens": 149,
+      "latency_ms": 26682.93,
+      "server_ms": 26657.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e740e81fa6a6465e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2339,
+    "generator_prompt_tokens": 2339,
+    "completion_tokens": 149,
+    "total_ms": 26756.28
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "(D) Joey did not want to get a new dog to honor Charlie because Doc explained that the dog had offered Joey two things that no one else in the world could—security and independence.",
+        "With Charlie keeping him company he felt secure, and he was independent of the kids who could run and play because he had Charlie to play with.",
+        "If he took another dog now he'd be giving up more than Charlie.",
+        "He'd be giving up everything that Charlie had meant to him, then there wouldn't be any point in living."
+      ]
+    }
+  }
+}

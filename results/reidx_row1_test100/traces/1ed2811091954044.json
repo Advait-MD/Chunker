@@ -1,0 +1,147 @@
+{
+  "trace_id": "1ed2811091954044",
+  "created_at": "2027-01-01T08:43:46.305085+00:00",
+  "query": "Which film was released first, Taxi! or What'S Your Hurry??",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 96.99
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 97.06
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9105.54
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 96.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 555,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9008.43
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000200",
+    "53c7288bdcd3837a:L0:000115",
+    "6af2db6cb86d77e2:L0:000078",
+    "0eac870d43736f51:L0:000161"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000200",
+    "53c7288bdcd3837a:L0:000115",
+    "6af2db6cb86d77e2:L0:000078",
+    "0eac870d43736f51:L0:000161"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:43:46.309281+00:00",
+      "call_id": "1f576883095c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6346a3641198349",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1ed2811091954044"
+    },
+    {
+      "ts": "2027-01-01T08:43:55.409613+00:00",
+      "call_id": "d37552868fd6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6d930f7634d04650",
+      "prompt_tokens": 1217,
+      "completion_tokens": 45,
+      "latency_ms": 9007.04,
+      "server_ms": 8971.55,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1ed2811091954044"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1217,
+    "generator_prompt_tokens": 1217,
+    "completion_tokens": 45,
+    "total_ms": 9107.28
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

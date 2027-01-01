@@ -1,0 +1,196 @@
+{
+  "trace_id": "e08f1a9b485b47aa",
+  "created_at": "2027-01-01T09:48:45.606983+00:00",
+  "query": "Which is not true?\n\nOptions:\n(A) Some ballparks are subsidized by taxpayers\n(B) People get more affordable tickets because the ballpark is subsidized\n(C) Some ballparks are built in urban locations\n(D) Some team owners pay to build their own ballparks\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.61
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14.36
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.58,
+      "bm25_ms": 10.86,
+      "n_candidates": {
+        "dense": 7,
+        "bm25": 7
+      },
+      "n_fused": 7,
+      "hits": [
+        {
+          "id": "dedb8964eb5aff3f:L0:000006",
+          "score": 0.9461766857413861,
+          "fused": 0.9461766857413861,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "dedb8964eb5aff3f:L0:000003",
+          "score": 0.7698406192825893,
+          "fused": 0.7698406192825893,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dedb8964eb5aff3f:L0:000004",
+          "score": 0.5075211877012242,
+          "fused": 0.5075211877012242,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "dedb8964eb5aff3f:L0:000005",
+          "score": 0.5054802607679205,
+          "fused": 0.5054802607679205,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        },
+        {
+          "id": "dedb8964eb5aff3f:L0:000002",
+          "score": 0.4395975601369364,
+          "fused": 0.4395975601369364,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 12.57
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1801,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.7
+    }
+  },
+  "retrieved_ids": [
+    "dedb8964eb5aff3f:L0:000006",
+    "dedb8964eb5aff3f:L0:000003",
+    "dedb8964eb5aff3f:L0:000004",
+    "dedb8964eb5aff3f:L0:000005",
+    "dedb8964eb5aff3f:L0:000002"
+  ],
+  "filtered_ids": [
+    "dedb8964eb5aff3f:L0:000006",
+    "dedb8964eb5aff3f:L0:000003",
+    "dedb8964eb5aff3f:L0:000004",
+    "dedb8964eb5aff3f:L0:000005",
+    "dedb8964eb5aff3f:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:48:45.607984+00:00",
+      "call_id": "f95b4c3ffe38",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c866d7bf3f79ed7a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e08f1a9b485b47aa"
+    },
+    {
+      "ts": "2027-01-01T09:48:45.620944+00:00",
+      "call_id": "a28dda8426c2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d4a4843531a2c6ee",
+      "prompt_tokens": 2443,
+      "completion_tokens": 95,
+      "latency_ms": 1.18,
+      "server_ms": 28379.67,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e08f1a9b485b47aa"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2443,
+    "generator_prompt_tokens": 2443,
+    "completion_tokens": 95,
+    "total_ms": 15.1
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "(B) People get more affordable tickets because the ballpark is subsidized.",
+        "This is not true.",
+        "Independent economists discount the claim that new stadiums spur regional economic growth, and the average admission price (not counting club seats and suites) rises about 35 percent when a team moves into new digs."
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "trace_id": "331a985dc9424b4e",
+  "created_at": "2026-12-28T06:52:57.939315+00:00",
+  "query": "Where was the director of film War Of The Buttons (1994 Film) born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.64
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.79
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 19450.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.18,
+      "bm25_ms": 3.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000116",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abe982d210232c3f:L0:000035",
+          "score": 0.770306823091425,
+          "fused": 0.770306823091425,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000043",
+          "score": 0.7280777217254306,
+          "fused": 0.7280777217254306,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000145",
+          "score": 0.7133649524596325,
+          "fused": 0.7133649524596325,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000092",
+          "score": 0.44183817278345794,
+          "fused": 0.44183817278345794,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 5.59
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 539,
+      "latency_ms": 0.14
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19445.06
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000035",
+    "b04ce6dd2d95fb80:L0:000043",
+    "4a757779abfb4ba1:L0:000145",
+    "b04ce6dd2d95fb80:L0:000092"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000116",
+    "abe982d210232c3f:L0:000035",
+    "b04ce6dd2d95fb80:L0:000043",
+    "4a757779abfb4ba1:L0:000145",
+    "b04ce6dd2d95fb80:L0:000092"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:52:57.940410+00:00",
+      "call_id": "e774381e5a77",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5a7cdd7d6bf8b580",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "331a985dc9424b4e"
+    },
+    {
+      "ts": "2026-12-28T06:53:17.388556+00:00",
+      "call_id": "1e2d1aba78e3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3ed5b5539ff5c332",
+      "prompt_tokens": 1183,
+      "completion_tokens": 67,
+      "latency_ms": 19443.85,
+      "server_ms": 19391.3,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "331a985dc9424b4e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1183,
+    "generator_prompt_tokens": 1183,
+    "completion_tokens": 67,
+    "total_ms": 19452.74
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the 1994 film War of the Buttons, John Roberts, was not mentioned to be born in any specific location in the provided passages."
+      ]
+    }
+  }
+}

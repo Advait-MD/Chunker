@@ -1,0 +1,321 @@
+{
+  "trace_id": "8134400033fd4a9e",
+  "created_at": "2027-01-01T07:03:30.365641+00:00",
+  "query": "Which has more species, Lysiloma or Hydrocotyle umbellata?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1153.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1708.56
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1709.86
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 1709.9
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1711.92
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1711.92
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.74,
+      "bm25_ms": 2.65,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 4,
+        "latency_ms": 1147.69
+      },
+      "hits": [
+        {
+          "id": "ec3410ef955c5c93:L0:000200",
+          "score": 7.9505696296691895,
+          "fused": 0.5344653541499592,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "fused_rank": 3,
+          "rerank": 7.9505696296691895
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000126",
+          "score": 7.381977081298828,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.381977081298828
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000122",
+          "score": -2.380230665206909,
+          "fused": 0.557759015985823,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.380230665206909
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000044",
+          "score": -2.3880112171173096,
+          "fused": 0.4475433121893715,
+          "dense_rank": 8,
+          "bm25_rank": 7,
+          "fused_rank": 9,
+          "rerank": -2.3880112171173096
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000034",
+          "score": -4.759939670562744,
+          "fused": 0.5232000227541836,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "fused_rank": 4,
+          "rerank": -4.759939670562744
+        }
+      ],
+      "latency_ms": 1153.43
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 493,
+      "dropped_threshold": [
+        "c8fd2b3ea47eb07f:L0:000034"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 8,
+      "n_out": 4,
+      "tokens_out": 177,
+      "ms": 555.0,
+      "latency_ms": 555.01
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.9505696296691895,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.29
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 2.06
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000200",
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000122",
+    "cc2399aca11eb631:L0:000044",
+    "c8fd2b3ea47eb07f:L0:000034"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000200",
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000122",
+    "cc2399aca11eb631:L0:000044"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:03:30.366913+00:00",
+      "call_id": "f4fb25eb3b9e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2d2be08ec6f654d4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8134400033fd4a9e"
+    },
+    {
+      "ts": "2027-01-01T07:03:31.520065+00:00",
+      "call_id": "0dcd3c9b3394",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2d2be08ec6f654d4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8134400033fd4a9e"
+    },
+    {
+      "ts": "2027-01-01T07:03:32.073192+00:00",
+      "call_id": "5539f6c54510",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9d2f3ca3c7bb1c01",
+      "n_inputs": 15,
+      "n_computed": 15,
+      "prompt_tokens": 454,
+      "completion_tokens": 0,
+      "latency_ms": 548.55,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8134400033fd4a9e"
+    },
+    {
+      "ts": "2027-01-01T07:03:32.075189+00:00",
+      "call_id": "cce56a32e956",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f39088120b6831a7",
+      "prompt_tokens": 740,
+      "completion_tokens": 96,
+      "latency_ms": 0.88,
+      "server_ms": 10908.3,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8134400033fd4a9e"
+    },
+    {
+      "ts": "2027-01-01T07:03:32.076496+00:00",
+      "call_id": "f1cf0538f09a",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a889f848e8c87375",
+      "prompt_tokens": 835,
+      "completion_tokens": 101,
+      "latency_ms": 0.69,
+      "server_ms": 9757.64,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8134400033fd4a9e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1575,
+    "generator_prompt_tokens": 740,
+    "completion_tokens": 197,
+    "total_ms": 1712.6
+  },
+  "config_hash": "3467a1e044c1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

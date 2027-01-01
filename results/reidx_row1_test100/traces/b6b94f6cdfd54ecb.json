@@ -1,0 +1,152 @@
+{
+  "trace_id": "b6b94f6cdfd54ecb",
+  "created_at": "2027-01-01T09:08:46.300633+00:00",
+  "query": "How are the pirates foiled?\n\nOptions:\n(A) They board the Kismet without backups\n(B) They don’t know what Darling actually looks like\n(C) They don’t use their tractor beam to lock onto Kismet\n(D) They don’t know what Darling sounds like\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 65.2
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 65.27
+    },
+    {
+      "state": "DONE",
+      "t_ms": 26221.07
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 65.1
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1984,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 26155.75
+    }
+  },
+  "retrieved_ids": [
+    "369294acde117c7a:L0:000015",
+    "369294acde117c7a:L0:000012",
+    "369294acde117c7a:L0:000011",
+    "369294acde117c7a:L0:000010",
+    "369294acde117c7a:L0:000013"
+  ],
+  "filtered_ids": [
+    "369294acde117c7a:L0:000015",
+    "369294acde117c7a:L0:000012",
+    "369294acde117c7a:L0:000011",
+    "369294acde117c7a:L0:000010",
+    "369294acde117c7a:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:08:46.303638+00:00",
+      "call_id": "bd7e84f31c45",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bd95a40949bedbcd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b6b94f6cdfd54ecb"
+    },
+    {
+      "ts": "2027-01-01T09:09:12.520856+00:00",
+      "call_id": "154f313083e0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5713762893cd3040",
+      "prompt_tokens": 2587,
+      "completion_tokens": 114,
+      "latency_ms": 26154.59,
+      "server_ms": 26125.97,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b6b94f6cdfd54ecb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2587,
+    "generator_prompt_tokens": 2587,
+    "completion_tokens": 114,
+    "total_ms": 26223.31
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Grandma Perkins, disguised as Darling Toujours, tricks the pirates into believing she is the famous actress and leads them to the airlock, where she locks them out.",
+        "The pirates, not recognizing her, are unable to board the Kismet."
+      ]
+    }
+  }
+}

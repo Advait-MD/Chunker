@@ -1,0 +1,193 @@
+{
+  "trace_id": "8bc9af0f4133406a",
+  "created_at": "2027-01-01T09:37:26.438342+00:00",
+  "query": "What publisher was formed from the owner of the The Daily News?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.55
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.62
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8702.1
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.6,
+      "bm25_ms": 9.58,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ce290c1e5d5c6641:L0:000110",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000173",
+          "score": 0.7690205651555789,
+          "fused": 0.7690205651555789,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000194",
+          "score": 0.6794818342487295,
+          "fused": 0.6794818342487295,
+          "dense_rank": 22,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000098",
+          "score": 0.630551561839288,
+          "fused": 0.630551561839288,
+          "dense_rank": 7,
+          "bm25_rank": 6
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000027",
+          "score": 0.6222111208316271,
+          "fused": 0.6222111208316271,
+          "dense_rank": 3,
+          "bm25_rank": 9
+        }
+      ],
+      "latency_ms": 13.47
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 349,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8688.44
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000110",
+    "8679484d23bfd3a0:L0:000173",
+    "e182527d2b1ecac3:L0:000194",
+    "dbcbda865eee9c7b:L0:000098",
+    "5a1a5bbda9db013e:L0:000027"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000110",
+    "8679484d23bfd3a0:L0:000173",
+    "e182527d2b1ecac3:L0:000194",
+    "dbcbda865eee9c7b:L0:000098",
+    "5a1a5bbda9db013e:L0:000027"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:37:26.439341+00:00",
+      "call_id": "08807c02b71d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "75ea5a36f08aab30",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8bc9af0f4133406a"
+    },
+    {
+      "ts": "2027-01-01T09:37:35.139646+00:00",
+      "call_id": "16df7b42e2f0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f541e15e061956ef",
+      "prompt_tokens": 907,
+      "completion_tokens": 57,
+      "latency_ms": 8687.43,
+      "server_ms": 8654.22,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8bc9af0f4133406a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 907,
+    "generator_prompt_tokens": 907,
+    "completion_tokens": 57,
+    "total_ms": 8703.16
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "MediaNews Group was the publisher that owned The Daily News, which was formerly the Palo Alto Daily News."
+      ]
+    }
+  }
+}

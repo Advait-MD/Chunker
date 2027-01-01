@@ -1,0 +1,148 @@
+{
+  "trace_id": "a267f30b430b420f",
+  "created_at": "2026-12-28T05:58:05.014347+00:00",
+  "query": "Who did Kenneth say he brought down?\n\nOptions:\n(A) Clinton\n(B) Gingrich\n(C) the GOP\n(D) Monica\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 76.92
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 76.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20963.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 76.87
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1853,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20886.72
+    }
+  },
+  "retrieved_ids": [
+    "3b2bbfce51fc1364:L0:000007",
+    "3b2bbfce51fc1364:L0:000008",
+    "3b2bbfce51fc1364:L0:000000",
+    "3b2bbfce51fc1364:L0:000004",
+    "3b2bbfce51fc1364:L0:000005"
+  ],
+  "filtered_ids": [
+    "3b2bbfce51fc1364:L0:000007",
+    "3b2bbfce51fc1364:L0:000008",
+    "3b2bbfce51fc1364:L0:000000",
+    "3b2bbfce51fc1364:L0:000004",
+    "3b2bbfce51fc1364:L0:000005"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:58:05.061444+00:00",
+      "call_id": "6858901d19f5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d32e1711b0ee5cac",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 60,
+      "completion_tokens": 0,
+      "latency_ms": 45.47,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a267f30b430b420f"
+    },
+    {
+      "ts": "2026-12-28T05:58:25.975121+00:00",
+      "call_id": "1bbdda9c5a8e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "642409691f280f43",
+      "prompt_tokens": 2487,
+      "completion_tokens": 44,
+      "latency_ms": 20882.79,
+      "server_ms": 20853.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a267f30b430b420f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2487,
+    "generator_prompt_tokens": 2487,
+    "completion_tokens": 44,
+    "total_ms": 20965.82
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

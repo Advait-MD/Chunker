@@ -1,0 +1,147 @@
+{
+  "trace_id": "9c07cd5fe2c9412f",
+  "created_at": "2027-01-01T07:44:58.249457+00:00",
+  "query": "Where was the place of death of Thomas Sheridan (Soldier)'s father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 61.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 62.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7725.43
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 61.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 345,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7663.37
+    }
+  },
+  "retrieved_ids": [
+    "317e12ccd417c0d7:L0:000035",
+    "abe982d210232c3f:L0:000110",
+    "b04ce6dd2d95fb80:L0:000172",
+    "b04ce6dd2d95fb80:L0:000029",
+    "99628090500247e3:L0:000169"
+  ],
+  "filtered_ids": [
+    "317e12ccd417c0d7:L0:000035",
+    "abe982d210232c3f:L0:000110",
+    "b04ce6dd2d95fb80:L0:000172",
+    "b04ce6dd2d95fb80:L0:000029",
+    "99628090500247e3:L0:000169"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:44:58.250457+00:00",
+      "call_id": "687c1d9e51f9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "258dd95faddc8161",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9c07cd5fe2c9412f"
+    },
+    {
+      "ts": "2027-01-01T07:45:05.974160+00:00",
+      "call_id": "cfde3d362cbf",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c04b467c5d941ec0",
+      "prompt_tokens": 959,
+      "completion_tokens": 49,
+      "latency_ms": 7662.29,
+      "server_ms": 7639.36,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9c07cd5fe2c9412f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 959,
+    "generator_prompt_tokens": 959,
+    "completion_tokens": 49,
+    "total_ms": 7726.65
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

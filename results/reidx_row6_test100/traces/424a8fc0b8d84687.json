@@ -1,0 +1,352 @@
+{
+  "trace_id": "424a8fc0b8d84687",
+  "created_at": "2027-01-01T07:37:38.896905+00:00",
+  "query": "Which film has the director who died later, The Devil And Miss Jones or The Man In The Funny Suit?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.42
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 22.38
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 23.63
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 24.1
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 25.09
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 25.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 25.1
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.048,
+      "detail": {
+        "rules": [
+          "multihop_which_or"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.05
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.59,
+      "bm25_ms": 3.28,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000121",
+          "score": 8.690716743469238,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.690716743469238
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000152",
+          "score": 7.709774494171143,
+          "fused": 0.8908020776202703,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": 7.709774494171143
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000132",
+          "score": 6.970754623413086,
+          "fused": 0.7640321375774304,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": 6.970754623413086
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000195",
+          "score": 3.646714210510254,
+          "fused": 0.38833896965218206,
+          "dense_rank": 4,
+          "bm25_rank": 9,
+          "fused_rank": 8,
+          "rerank": 3.646714210510254
+        },
+        {
+          "id": "0eac870d43736f51:L0:000103",
+          "score": 2.679095506668091,
+          "fused": 0.7155470824929036,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 4,
+          "rerank": 2.679095506668091
+        }
+      ],
+      "latency_ms": 5.31
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 972,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 31,
+      "sentences_kept": 12,
+      "n_out": 5,
+      "tokens_out": 491,
+      "ms": 16.9,
+      "latency_ms": 16.88
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.690716743469238,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.23
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 1.47
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "317e12ccd417c0d7:L0:000195",
+    "0eac870d43736f51:L0:000103"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "317e12ccd417c0d7:L0:000195",
+    "0eac870d43736f51:L0:000103"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:38.897901+00:00",
+      "call_id": "9e8da5795031",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e5e25d40ce65e9f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "424a8fc0b8d84687"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.902904+00:00",
+      "call_id": "81898ae807a3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e5e25d40ce65e9f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "424a8fc0b8d84687"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.917424+00:00",
+      "call_id": "5c42654d1dde",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "502dd991daa729ab",
+      "n_inputs": 31,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "424a8fc0b8d84687"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.920422+00:00",
+      "call_id": "b3207df491b2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5b2e575a7302af2a",
+      "prompt_tokens": 1118,
+      "completion_tokens": 118,
+      "latency_ms": 0.79,
+      "server_ms": 15481.07,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "424a8fc0b8d84687"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.921423+00:00",
+      "call_id": "335485dc7aaf",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dd3364b730a88fbd",
+      "prompt_tokens": 1232,
+      "completion_tokens": 79,
+      "latency_ms": 0.44,
+      "server_ms": 9480.47,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "424a8fc0b8d84687"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 2350,
+    "generator_prompt_tokens": 1118,
+    "completion_tokens": 197,
+    "total_ms": 25.72
+  },
+  "config_hash": "c6d33bd57b40",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

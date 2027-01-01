@@ -1,0 +1,191 @@
+{
+  "trace_id": "2adc61c54d944ca6",
+  "created_at": "2026-12-28T06:35:51.780867+00:00",
+  "query": "What is the distance in miles from Nashville to the place where Hemlock Semiconductor produces electronic components?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 29.93
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.23
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12954.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 7.59,
+      "bm25_ms": 21.58,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ce290c1e5d5c6641:L0:000121",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000163",
+          "score": 0.5263380746600907,
+          "fused": 0.5263380746600907,
+          "dense_rank": 5,
+          "bm25_rank": 2
+        },
+        {
+          "id": "15abb5e49dced915:L0:000162",
+          "score": 0.42581638336182304,
+          "fused": 0.42581638336182304,
+          "dense_rank": 9,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000132",
+          "score": 0.2839762938426371,
+          "fused": 0.2839762938426371,
+          "dense_rank": 6,
+          "bm25_rank": 11
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000169",
+          "score": 0.2770423155396289,
+          "fused": 0.2770423155396289,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 29.8
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 564,
+      "latency_ms": 0.27
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12923.77
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "ad4ace752e719bab:L0:000163",
+    "15abb5e49dced915:L0:000162",
+    "5a1a5bbda9db013e:L0:000132",
+    "dbcbda865eee9c7b:L0:000169"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000121",
+    "ad4ace752e719bab:L0:000163",
+    "15abb5e49dced915:L0:000162",
+    "5a1a5bbda9db013e:L0:000132",
+    "dbcbda865eee9c7b:L0:000169"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:35:51.783863+00:00",
+      "call_id": "9399c879306b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2b41fa7ac1635b2e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2adc61c54d944ca6"
+    },
+    {
+      "ts": "2026-12-28T06:36:04.731343+00:00",
+      "call_id": "3f59f90a4597",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2f506a494c43803b",
+      "prompt_tokens": 1174,
+      "completion_tokens": 69,
+      "latency_ms": 12919.4,
+      "server_ms": 12857.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2adc61c54d944ca6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1174,
+    "generator_prompt_tokens": 1174,
+    "completion_tokens": 69,
+    "total_ms": 12958.25
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

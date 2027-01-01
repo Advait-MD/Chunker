@@ -1,0 +1,192 @@
+{
+  "trace_id": "8f6f7a1108524a6c",
+  "created_at": "2026-12-28T06:56:29.513119+00:00",
+  "query": "What React hook is used to manage local component state?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.38
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.44
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16.62
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.71,
+      "bm25_ms": 9.34,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cd94466555d7bec7:L0:000101",
+          "score": 0.974419614808518,
+          "fused": 0.974419614808518,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000313",
+          "score": 0.8388488264022438,
+          "fused": 0.8388488264022438,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000216",
+          "score": 0.8313661405137728,
+          "fused": 0.8313661405137728,
+          "dense_rank": 16,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000104",
+          "score": 0.7869299924889754,
+          "fused": 0.7869299924889754,
+          "dense_rank": 12,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cd94466555d7bec7:L0:000103",
+          "score": 0.7829101148140032,
+          "fused": 0.7829101148140032,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 13.31
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1721,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.14
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000313",
+    "cd94466555d7bec7:L0:000216",
+    "cd94466555d7bec7:L0:000104",
+    "cd94466555d7bec7:L0:000103"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000101",
+    "cd94466555d7bec7:L0:000313",
+    "cd94466555d7bec7:L0:000216",
+    "cd94466555d7bec7:L0:000104",
+    "cd94466555d7bec7:L0:000103"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:56:29.514119+00:00",
+      "call_id": "8c29178560b9",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a26c1d0f6db1923",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8f6f7a1108524a6c"
+    },
+    {
+      "ts": "2026-12-28T06:56:29.527966+00:00",
+      "call_id": "f2528cd89549",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c0e236a2e4b318d2",
+      "prompt_tokens": 2134,
+      "completion_tokens": 54,
+      "latency_ms": 1.97,
+      "server_ms": 19872.68,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8f6f7a1108524a6c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2134,
+    "generator_prompt_tokens": 2134,
+    "completion_tokens": 54,
+    "total_ms": 18.04
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

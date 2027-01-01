@@ -1,0 +1,147 @@
+{
+  "trace_id": "31762acda06f45f4",
+  "created_at": "2026-12-28T05:55:23.771187+00:00",
+  "query": "What is the Sarah performer's birth date?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 82.62
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 82.78
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8680.85
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 82.54
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 440,
+      "latency_ms": 0.13
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8598.04
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000155",
+    "cc1bdb3bf430bd0d:L0:000115",
+    "8b31d5859eb3d77a:L0:000079",
+    "5a1a5bbda9db013e:L0:000013",
+    "f109b032e24ab27a:L0:000146"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000155",
+    "cc1bdb3bf430bd0d:L0:000115",
+    "8b31d5859eb3d77a:L0:000079",
+    "5a1a5bbda9db013e:L0:000013",
+    "f109b032e24ab27a:L0:000146"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:55:23.773190+00:00",
+      "call_id": "279bacd9386f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "060d133ad9436d37",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "31762acda06f45f4"
+    },
+    {
+      "ts": "2026-12-28T05:55:32.451100+00:00",
+      "call_id": "23cc1ddb0b8a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8bd32d91cba52987",
+      "prompt_tokens": 1002,
+      "completion_tokens": 47,
+      "latency_ms": 8596.94,
+      "server_ms": 8566.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "31762acda06f45f4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1002,
+    "generator_prompt_tokens": 1002,
+    "completion_tokens": 47,
+    "total_ms": 8682.25
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The Sarah performer's birth date is not provided in the evidence."
+      ]
+    }
+  }
+}

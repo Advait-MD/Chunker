@@ -1,0 +1,207 @@
+{
+  "trace_id": "2776f8897ef1427e",
+  "created_at": "2027-01-01T11:09:20.073137+00:00",
+  "query": "What is the relationship between Caldwell and Johnson?\n\nOptions:\n(A) They're strangers\n(B) They're coworkers\n(C) They're new acquaintances\n(D) They're old friends\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.72
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.75
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10.95
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.31,
+      "bm25_ms": 7.53,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "rerank": {
+        "n": 17,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "386249fc4b7966ab:L0:000003",
+          "score": -1.1796720027923584,
+          "fused": 0.7942654017018121,
+          "dense_rank": 2,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": -1.1796720027923584
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000008",
+          "score": -1.1867748498916626,
+          "fused": 0.9847705841803156,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": -1.1867748498916626
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000009",
+          "score": -1.3824924230575562,
+          "fused": 0.7218821186910356,
+          "dense_rank": 5,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -1.3824924230575562
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000004",
+          "score": -1.4090567827224731,
+          "fused": 0.804160158690923,
+          "dense_rank": 6,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -1.4090567827224731
+        },
+        {
+          "id": "386249fc4b7966ab:L0:000012",
+          "score": -1.596103549003601,
+          "fused": 0.3620011848563202,
+          "dense_rank": 17,
+          "bm25_rank": 11,
+          "fused_rank": 13,
+          "rerank": -1.596103549003601
+        }
+      ],
+      "latency_ms": 9.69
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1944,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.18
+    }
+  },
+  "retrieved_ids": [
+    "386249fc4b7966ab:L0:000003",
+    "386249fc4b7966ab:L0:000008",
+    "386249fc4b7966ab:L0:000009",
+    "386249fc4b7966ab:L0:000004",
+    "386249fc4b7966ab:L0:000012"
+  ],
+  "filtered_ids": [
+    "386249fc4b7966ab:L0:000003",
+    "386249fc4b7966ab:L0:000008",
+    "386249fc4b7966ab:L0:000009",
+    "386249fc4b7966ab:L0:000004",
+    "386249fc4b7966ab:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:09:20.074144+00:00",
+      "call_id": "e114d0f439f2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c7873b2ae3c7f780",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2776f8897ef1427e"
+    },
+    {
+      "ts": "2027-01-01T11:09:20.084032+00:00",
+      "call_id": "47406f329048",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f92ccc620b4737ba",
+      "prompt_tokens": 2489,
+      "completion_tokens": 52,
+      "latency_ms": 0.59,
+      "server_ms": 21529.21,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2776f8897ef1427e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2489,
+    "generator_prompt_tokens": 2489,
+    "completion_tokens": 52,
+    "total_ms": 11.68
+  },
+  "config_hash": "88c7ad7644cb",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

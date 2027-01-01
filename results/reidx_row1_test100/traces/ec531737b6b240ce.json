@@ -1,0 +1,147 @@
+{
+  "trace_id": "ec531737b6b240ce",
+  "created_at": "2027-01-01T08:45:40.511206+00:00",
+  "query": "How many refugees emigrated to the participant of Battle of Kentish Knock?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 44.02
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 44.1
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10022.88
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 43.94
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 752,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9978.74
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "4b634e52029ddab4:L0:000152",
+    "178c7e3e6ef6ae87:L0:000087",
+    "cc1bdb3bf430bd0d:L0:000065",
+    "5a1a5bbda9db013e:L0:000178"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000175",
+    "4b634e52029ddab4:L0:000152",
+    "178c7e3e6ef6ae87:L0:000087",
+    "cc1bdb3bf430bd0d:L0:000065",
+    "5a1a5bbda9db013e:L0:000178"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:45:40.512207+00:00",
+      "call_id": "37e9cf6d1b71",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e1ab231730493c6a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ec531737b6b240ce"
+    },
+    {
+      "ts": "2027-01-01T08:45:50.533427+00:00",
+      "call_id": "322f8f3aa1bc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5f4a3ed07ec42eec",
+      "prompt_tokens": 1424,
+      "completion_tokens": 45,
+      "latency_ms": 9977.85,
+      "server_ms": 9961.62,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ec531737b6b240ce"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1424,
+    "generator_prompt_tokens": 1424,
+    "completion_tokens": 45,
+    "total_ms": 10023.87
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

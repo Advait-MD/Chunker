@@ -1,0 +1,147 @@
+{
+  "trace_id": "e5e981b3baad4a28",
+  "created_at": "2026-12-28T05:55:52.763781+00:00",
+  "query": "Who is the spouse of the actor who plays Vision in the new Avengers movie?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 144.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 144.44
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11763.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 144.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 759,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11619.24
+    }
+  },
+  "retrieved_ids": [
+    "ad4ace752e719bab:L0:000180",
+    "ce290c1e5d5c6641:L0:000144",
+    "178c7e3e6ef6ae87:L0:000118",
+    "f109b032e24ab27a:L0:000142",
+    "cc1bdb3bf430bd0d:L0:000045"
+  ],
+  "filtered_ids": [
+    "ad4ace752e719bab:L0:000180",
+    "ce290c1e5d5c6641:L0:000144",
+    "178c7e3e6ef6ae87:L0:000118",
+    "f109b032e24ab27a:L0:000142",
+    "cc1bdb3bf430bd0d:L0:000045"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:55:52.826860+00:00",
+      "call_id": "e28415095195",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ae46f23a1be6680b",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 61.9,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "e5e981b3baad4a28"
+    },
+    {
+      "ts": "2026-12-28T05:56:04.527154+00:00",
+      "call_id": "521115787918",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "369f338f432852a0",
+      "prompt_tokens": 1445,
+      "completion_tokens": 45,
+      "latency_ms": 11618.24,
+      "server_ms": 11567.76,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e5e981b3baad4a28"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1445,
+    "generator_prompt_tokens": 1445,
+    "completion_tokens": 45,
+    "total_ms": 11764.93
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

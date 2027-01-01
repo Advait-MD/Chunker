@@ -1,0 +1,151 @@
+{
+  "trace_id": "5f1683db956c4f70",
+  "created_at": "2027-01-01T08:21:08.745338+00:00",
+  "query": "Why does the person responding to the author feel that the Phantom Menace will do well regardless of critics.\n\nOptions:\n(A) The overblown advertisement for the movie\n(B) People buying multiple tickets to see the movie\n(C) The next movie in the series has already announced \n(D) The franchise being a \"cult classic\"\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 74.72
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 74.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 78.82
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 74.64
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1917,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 4.03
+    }
+  },
+  "retrieved_ids": [
+    "eec23eb0358757f1:L0:000006",
+    "eec23eb0358757f1:L0:000000",
+    "eec23eb0358757f1:L0:000001",
+    "eec23eb0358757f1:L0:000004",
+    "eec23eb0358757f1:L0:000003"
+  ],
+  "filtered_ids": [
+    "eec23eb0358757f1:L0:000006",
+    "eec23eb0358757f1:L0:000000",
+    "eec23eb0358757f1:L0:000001",
+    "eec23eb0358757f1:L0:000004",
+    "eec23eb0358757f1:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:21:08.746339+00:00",
+      "call_id": "c28ecce02c3f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4921a722f18c7dd6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5f1683db956c4f70"
+    },
+    {
+      "ts": "2027-01-01T08:21:08.822678+00:00",
+      "call_id": "ea4855bdc323",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f5c98e4698cb1fce",
+      "prompt_tokens": 2549,
+      "completion_tokens": 89,
+      "latency_ms": 3.05,
+      "server_ms": 25020.77,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5f1683db956c4f70"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2549,
+    "generator_prompt_tokens": 2549,
+    "completion_tokens": 89,
+    "total_ms": 80.13
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(B) People buying multiple tickets to see the movie.",
+        "The author states, 'I myself stood in line for five hours and already have tickets to see it three times, and I know I'll enjoy it.",
+        "Why?"
+      ]
+    }
+  }
+}

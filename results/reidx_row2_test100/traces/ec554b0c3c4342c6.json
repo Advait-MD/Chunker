@@ -1,0 +1,191 @@
+{
+  "trace_id": "ec554b0c3c4342c6",
+  "created_at": "2027-01-01T10:09:31.706636+00:00",
+  "query": "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.51
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8848.53
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.92,
+      "bm25_ms": 8.36,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6683bfc7dec06e2a:L0:000057",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000193",
+          "score": 0.5116507242167829,
+          "fused": 0.5116507242167829,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000177",
+          "score": 0.43708023985447464,
+          "fused": 0.43708023985447464,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000150",
+          "score": 0.31088369142839617,
+          "fused": 0.31088369142839617,
+          "dense_rank": 29,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000059",
+          "score": 0.31084258364277356,
+          "fused": 0.31084258364277356,
+          "dense_rank": 27,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 10.43
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 248,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8838.0
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000057",
+    "f109b032e24ab27a:L0:000193",
+    "ce57fdde2baaba9c:L0:000177",
+    "6683bfc7dec06e2a:L0:000150",
+    "f109b032e24ab27a:L0:000059"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000057",
+    "f109b032e24ab27a:L0:000193",
+    "ce57fdde2baaba9c:L0:000177",
+    "6683bfc7dec06e2a:L0:000150",
+    "f109b032e24ab27a:L0:000059"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:09:31.708041+00:00",
+      "call_id": "f97c04a62661",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d18142a894531df6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ec554b0c3c4342c6"
+    },
+    {
+      "ts": "2027-01-01T10:09:40.553855+00:00",
+      "call_id": "4230998ffdc1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a526c1e9d35ffba5",
+      "prompt_tokens": 868,
+      "completion_tokens": 71,
+      "latency_ms": 8837.08,
+      "server_ms": 8798.69,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ec554b0c3c4342c6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 868,
+    "generator_prompt_tokens": 868,
+    "completion_tokens": 71,
+    "total_ms": 8849.4
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

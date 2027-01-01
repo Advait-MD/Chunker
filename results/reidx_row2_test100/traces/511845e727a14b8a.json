@@ -1,0 +1,192 @@
+{
+  "trace_id": "511845e727a14b8a",
+  "created_at": "2027-01-01T09:56:36.544395+00:00",
+  "query": "Why does the Earth have no moon?\n\nOptions:\n(A) The moon disintegrated in the battle between stars\n(B) The moon was stolen by a dark star\n(C) The moon stayed with the sun\n(D) The moon was flung off into space on its own\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.29
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13.14
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.87,
+      "bm25_ms": 9.24,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 18
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "a3e91ed7338e9e41:L0:000011",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000010",
+          "score": 0.6210269996438642,
+          "fused": 0.6210269996438642,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000007",
+          "score": 0.5595066962789563,
+          "fused": 0.5595066962789563,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000014",
+          "score": 0.4520631548221613,
+          "fused": 0.4520631548221613,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000002",
+          "score": 0.4201622024499639,
+          "fused": 0.4201622024499639,
+          "dense_rank": 20,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 11.21
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1938,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.84
+    }
+  },
+  "retrieved_ids": [
+    "a3e91ed7338e9e41:L0:000011",
+    "a3e91ed7338e9e41:L0:000010",
+    "a3e91ed7338e9e41:L0:000007",
+    "a3e91ed7338e9e41:L0:000014",
+    "a3e91ed7338e9e41:L0:000002"
+  ],
+  "filtered_ids": [
+    "a3e91ed7338e9e41:L0:000011",
+    "a3e91ed7338e9e41:L0:000010",
+    "a3e91ed7338e9e41:L0:000007",
+    "a3e91ed7338e9e41:L0:000014",
+    "a3e91ed7338e9e41:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:56:36.545403+00:00",
+      "call_id": "7dd888a4d9b4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b994d9bb072f563e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "511845e727a14b8a"
+    },
+    {
+      "ts": "2027-01-01T09:56:36.556663+00:00",
+      "call_id": "e56514ddce96",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "011a22b143ef0990",
+      "prompt_tokens": 2509,
+      "completion_tokens": 58,
+      "latency_ms": 1.27,
+      "server_ms": 19133.74,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "511845e727a14b8a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2509,
+    "generator_prompt_tokens": 2509,
+    "completion_tokens": 58,
+    "total_ms": 13.7
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "trace_id": "0c942220f0d3499f",
+  "created_at": "2026-12-28T06:39:26.048008+00:00",
+  "query": "How many people are left alive on Earth?\n\nOptions:\n(A) a number of people in various places\n(B) Only the boy\n(C) Only the boy, his family, and some people in New Mexico\n(D) Only the boy, his mom, his dad, and his sister\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 16.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20051.42
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.79,
+      "bm25_ms": 14.14,
+      "n_candidates": {
+        "dense": 21,
+        "bm25": 21
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "a3e91ed7338e9e41:L0:000010",
+          "score": 0.7684503971675094,
+          "fused": 0.7684503971675094,
+          "dense_rank": 16,
+          "bm25_rank": 1
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000019",
+          "score": 0.5659239278510844,
+          "fused": 0.5659239278510844,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000011",
+          "score": 0.5044941350074852,
+          "fused": 0.5044941350074852,
+          "dense_rank": 13,
+          "bm25_rank": 2
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000012",
+          "score": 0.4800694087170664,
+          "fused": 0.4800694087170664,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "a3e91ed7338e9e41:L0:000017",
+          "score": 0.43581834627273996,
+          "fused": 0.43581834627273996,
+          "dense_rank": 5,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 16.05
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1909,
+      "latency_ms": 0.09
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20035.19
+    }
+  },
+  "retrieved_ids": [
+    "a3e91ed7338e9e41:L0:000010",
+    "a3e91ed7338e9e41:L0:000019",
+    "a3e91ed7338e9e41:L0:000011",
+    "a3e91ed7338e9e41:L0:000012",
+    "a3e91ed7338e9e41:L0:000017"
+  ],
+  "filtered_ids": [
+    "a3e91ed7338e9e41:L0:000010",
+    "a3e91ed7338e9e41:L0:000019",
+    "a3e91ed7338e9e41:L0:000011",
+    "a3e91ed7338e9e41:L0:000012",
+    "a3e91ed7338e9e41:L0:000017"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:39:26.049280+00:00",
+      "call_id": "f3c62d5e2389",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "809b3987404a33de",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0c942220f0d3499f"
+    },
+    {
+      "ts": "2026-12-28T06:39:46.099193+00:00",
+      "call_id": "109ed0587b87",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "596fa25464f1bf74",
+      "prompt_tokens": 2467,
+      "completion_tokens": 68,
+      "latency_ms": 20034.55,
+      "server_ms": 20012.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0c942220f0d3499f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2467,
+    "generator_prompt_tokens": 2467,
+    "completion_tokens": 68,
+    "total_ms": 20052.09
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        4
+      ],
+      "uncited_sentences": [
+        "(D) Only the boy, his mom, his dad, and his sister"
+      ]
+    }
+  }
+}

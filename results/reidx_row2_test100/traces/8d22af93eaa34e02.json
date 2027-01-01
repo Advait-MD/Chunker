@@ -1,0 +1,191 @@
+{
+  "trace_id": "8d22af93eaa34e02",
+  "created_at": "2026-12-28T06:32:04.927131+00:00",
+  "query": "Arie Supriyatna's birth country was one participant in a Commission of Truth and Friendship. Who is the president of the other country that participated?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 61.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 62.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11481.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 11.19,
+      "bm25_ms": 49.33,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000055",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000079",
+          "score": 0.631533315627929,
+          "fused": 0.631533315627929,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000014",
+          "score": 0.2984350596182349,
+          "fused": 0.2984350596182349,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000192",
+          "score": 0.2763322576833358,
+          "fused": 0.2763322576833358,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000194",
+          "score": 0.16061842419432878,
+          "fused": 0.16061842419432878,
+          "dense_rank": null,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 61.6
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 381,
+      "latency_ms": 0.37
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11418.76
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000055",
+    "6683bfc7dec06e2a:L0:000079",
+    "f109b032e24ab27a:L0:000014",
+    "6683bfc7dec06e2a:L0:000192",
+    "f3503d3d186f0f90:L0:000194"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000055",
+    "6683bfc7dec06e2a:L0:000079",
+    "f109b032e24ab27a:L0:000014",
+    "6683bfc7dec06e2a:L0:000192",
+    "f3503d3d186f0f90:L0:000194"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:32:04.929130+00:00",
+      "call_id": "f0c4f5da93c6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8319ecbb67e9b127",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8d22af93eaa34e02"
+    },
+    {
+      "ts": "2026-12-28T06:32:16.406193+00:00",
+      "call_id": "1b575d329803",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "622caca4a8016e02",
+      "prompt_tokens": 984,
+      "completion_tokens": 73,
+      "latency_ms": 11416.2,
+      "server_ms": 11363.07,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8d22af93eaa34e02"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 984,
+    "generator_prompt_tokens": 984,
+    "completion_tokens": 73,
+    "total_ms": 11484.65
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

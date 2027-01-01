@@ -1,0 +1,148 @@
+{
+  "trace_id": "255e5c19926a4c70",
+  "created_at": "2026-12-28T06:16:27.132304+00:00",
+  "query": "Who is Mary Of Bourbon's paternal grandfather?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 63.63
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 64.06
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9693.45
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 63.43
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 374,
+      "latency_ms": 0.32
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9628.99
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000076",
+    "317e12ccd417c0d7:L0:000187",
+    "460e441179bec402:L0:000099",
+    "abe982d210232c3f:L0:000046",
+    "4a757779abfb4ba1:L0:000183"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000076",
+    "317e12ccd417c0d7:L0:000187",
+    "460e441179bec402:L0:000099",
+    "abe982d210232c3f:L0:000046",
+    "4a757779abfb4ba1:L0:000183"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:16:27.133306+00:00",
+      "call_id": "11e98b60b680",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2dfa36243ff3c557",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "255e5c19926a4c70"
+    },
+    {
+      "ts": "2026-12-28T06:16:36.822119+00:00",
+      "call_id": "c94616f4fbe4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e8c47f461bb9d969",
+      "prompt_tokens": 982,
+      "completion_tokens": 59,
+      "latency_ms": 9625.2,
+      "server_ms": 9525.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "255e5c19926a4c70"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 982,
+    "generator_prompt_tokens": 982,
+    "completion_tokens": 59,
+    "total_ms": 9699.72
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
