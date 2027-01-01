@@ -1,0 +1,195 @@
+{
+  "trace_id": "3e2600fb47454ff3",
+  "created_at": "2027-01-01T09:32:24.487808+00:00",
+  "query": "Do both films King Uncle and Kanyaka (Film) have the directors from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.62
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.68
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12183.25
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.48,
+      "bm25_ms": 6.68,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000105",
+          "score": 0.9133085772131598,
+          "fused": 0.9133085772131598,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "0eac870d43736f51:L0:000161",
+          "score": 0.6140543360906601,
+          "fused": 0.6140543360906601,
+          "dense_rank": 1,
+          "bm25_rank": 12
+        },
+        {
+          "id": "99628090500247e3:L0:000085",
+          "score": 0.5700122751584635,
+          "fused": 0.5700122751584635,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000146",
+          "score": 0.535552843918699,
+          "fused": 0.535552843918699,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "43d5059060d4defa:L0:000006",
+          "score": 0.5068943156084332,
+          "fused": 0.5068943156084332,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 11.54
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 324,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12171.53
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000105",
+    "0eac870d43736f51:L0:000161",
+    "99628090500247e3:L0:000085",
+    "b04ce6dd2d95fb80:L0:000146",
+    "43d5059060d4defa:L0:000006"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000105",
+    "0eac870d43736f51:L0:000161",
+    "99628090500247e3:L0:000085",
+    "b04ce6dd2d95fb80:L0:000146",
+    "43d5059060d4defa:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:32:24.489810+00:00",
+      "call_id": "a55b0e2e86d6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b35a1a7fc75f01a7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3e2600fb47454ff3"
+    },
+    {
+      "ts": "2027-01-01T09:32:36.670156+00:00",
+      "call_id": "31d8cbb660a8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6862f3580f43e697",
+      "prompt_tokens": 945,
+      "completion_tokens": 99,
+      "latency_ms": 12170.52,
+      "server_ms": 12145.47,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3e2600fb47454ff3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 945,
+    "generator_prompt_tokens": 945,
+    "completion_tokens": 99,
+    "total_ms": 12184.75
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, the directors of King Uncle and Kanyaka (film) are from different countries.",
+        "Kanyaka (film) was directed by J."
+      ]
+    }
+  }
+}

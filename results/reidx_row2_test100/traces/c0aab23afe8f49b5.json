@@ -1,0 +1,195 @@
+{
+  "trace_id": "c0aab23afe8f49b5",
+  "created_at": "2027-01-01T10:24:35.465709+00:00",
+  "query": "What was the passage of time over the course of the story?\n\nOptions:\n(A) Days\n(B) Months\n(C) Hours\n(D) Weeks\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12.03
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.68,
+      "bm25_ms": 8.03,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 17
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ef846b5c8602cdfe:L0:000008",
+          "score": 0.7880690676335029,
+          "fused": 0.7880690676335029,
+          "dense_rank": 15,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000002",
+          "score": 0.7850837450938951,
+          "fused": 0.7850837450938951,
+          "dense_rank": 11,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000003",
+          "score": 0.7467401325982554,
+          "fused": 0.7467401325982554,
+          "dense_rank": 14,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000016",
+          "score": 0.6708992562825318,
+          "fused": 0.6708992562825318,
+          "dense_rank": 1,
+          "bm25_rank": 7
+        },
+        {
+          "id": "ef846b5c8602cdfe:L0:000018",
+          "score": 0.5804641856486055,
+          "fused": 0.5804641856486055,
+          "dense_rank": 10,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 9.81
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1961,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.13
+    }
+  },
+  "retrieved_ids": [
+    "ef846b5c8602cdfe:L0:000008",
+    "ef846b5c8602cdfe:L0:000002",
+    "ef846b5c8602cdfe:L0:000003",
+    "ef846b5c8602cdfe:L0:000016",
+    "ef846b5c8602cdfe:L0:000018"
+  ],
+  "filtered_ids": [
+    "ef846b5c8602cdfe:L0:000008",
+    "ef846b5c8602cdfe:L0:000002",
+    "ef846b5c8602cdfe:L0:000003",
+    "ef846b5c8602cdfe:L0:000016",
+    "ef846b5c8602cdfe:L0:000018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:24:35.467708+00:00",
+      "call_id": "104c90100345",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b20a8d608902e0e7",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c0aab23afe8f49b5"
+    },
+    {
+      "ts": "2027-01-01T10:24:35.477945+00:00",
+      "call_id": "43c450ac44c7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eb99df5e1d1f48de",
+      "prompt_tokens": 2489,
+      "completion_tokens": 44,
+      "latency_ms": 1.47,
+      "server_ms": 17882.4,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c0aab23afe8f49b5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2489,
+    "generator_prompt_tokens": 2489,
+    "completion_tokens": 44,
+    "total_ms": 12.59
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(C) Hours"
+      ]
+    }
+  }
+}

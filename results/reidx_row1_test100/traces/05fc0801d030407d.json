@@ -1,0 +1,150 @@
+{
+  "trace_id": "05fc0801d030407d",
+  "created_at": "2026-12-28T05:46:27.307426+00:00",
+  "query": "What dataset did they use?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 81.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 81.11
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17144.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 80.96
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 834,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17063.58
+    }
+  },
+  "retrieved_ids": [
+    "5163e3b7a565eec7:L0:000007",
+    "5163e3b7a565eec7:L0:000000",
+    "5163e3b7a565eec7:L0:000008",
+    "5163e3b7a565eec7:L0:000011",
+    "5163e3b7a565eec7:L0:000001"
+  ],
+  "filtered_ids": [
+    "5163e3b7a565eec7:L0:000007",
+    "5163e3b7a565eec7:L0:000000",
+    "5163e3b7a565eec7:L0:000008",
+    "5163e3b7a565eec7:L0:000011",
+    "5163e3b7a565eec7:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:46:27.310424+00:00",
+      "call_id": "fb69d5e8fe3c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cb2ad826e2e91a88",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "05fc0801d030407d"
+    },
+    {
+      "ts": "2026-12-28T05:46:44.451783+00:00",
+      "call_id": "3edef0574cd0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bb8b3bd18d171102",
+      "prompt_tokens": 1499,
+      "completion_tokens": 86,
+      "latency_ms": 17062.5,
+      "server_ms": 17002.39,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "05fc0801d030407d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1499,
+    "generator_prompt_tokens": 1499,
+    "completion_tokens": 86,
+    "total_ms": 17146.08
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "They used a modified labelled corpus as Peng and Dredze did for NER in Chinese social media, and also used unlabelled text from Sina Weibo service in China."
+      ]
+    }
+  }
+}

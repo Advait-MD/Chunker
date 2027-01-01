@@ -1,0 +1,148 @@
+{
+  "trace_id": "588333bf81144d35",
+  "created_at": "2027-01-01T07:59:05.525160+00:00",
+  "query": "Who is the maternal grandfather of Princess Alexandra Of Hanover (Born 1999)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 72.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 72.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10834.24
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 71.99
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 440,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10762.06
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000063",
+    "460e441179bec402:L0:000081",
+    "b04ce6dd2d95fb80:L0:000050",
+    "460e441179bec402:L0:000131",
+    "317e12ccd417c0d7:L0:000147"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000063",
+    "460e441179bec402:L0:000081",
+    "b04ce6dd2d95fb80:L0:000050",
+    "460e441179bec402:L0:000131",
+    "317e12ccd417c0d7:L0:000147"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:59:05.526762+00:00",
+      "call_id": "b7245aae60d1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b5a9ed26082fe52f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "588333bf81144d35"
+    },
+    {
+      "ts": "2027-01-01T07:59:16.358436+00:00",
+      "call_id": "4c3e6d2563c2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b93775f8f8c32840",
+      "prompt_tokens": 1134,
+      "completion_tokens": 62,
+      "latency_ms": 10761.12,
+      "server_ms": 10735.77,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "588333bf81144d35"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1134,
+    "generator_prompt_tokens": 1134,
+    "completion_tokens": 62,
+    "total_ms": 10835.46
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

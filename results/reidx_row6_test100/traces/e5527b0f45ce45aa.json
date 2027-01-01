@@ -1,0 +1,403 @@
+{
+  "trace_id": "e5527b0f45ce45aa",
+  "created_at": "2027-01-01T07:37:34.885309+00:00",
+  "query": "What are some foods that may have been served at the Hawaiin Cottage?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "L2",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.92
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.51
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 21.63
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 22.46
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 26.39
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 34.81
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "SINGLE_HOP",
+      "tier": "L2",
+      "router_ms": 1.874,
+      "detail": {
+        "l1": {
+          "intent": null,
+          "top": "MULTI_HOP",
+          "similarity": 0.6189,
+          "margin": 0.0062
+        },
+        "l2": "SINGLE_HOP"
+      },
+      "latency_ms": 1.88
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.94,
+      "bm25_ms": 3.19,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000178",
+          "score": -6.26698112487793,
+          "fused": 0.27069974972607136,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -6.26698112487793
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000184",
+          "score": -7.280167102813721,
+          "fused": 0.9283928540787786,
+          "dense_rank": 5,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -7.280167102813721
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000149",
+          "score": -7.617534637451172,
+          "fused": 0.7030258428373849,
+          "dense_rank": 8,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -7.617534637451172
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000045",
+          "score": -7.846578598022461,
+          "fused": 0.19961049434616243,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -7.846578598022461
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000114",
+          "score": -8.485779762268066,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 9,
+          "rerank": -8.485779762268066
+        }
+      ],
+      "latency_ms": 4.58
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 614,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 27,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 387,
+      "ms": 15.0,
+      "latency_ms": 15.07
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -6.26698112487793,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "foods served at Hawaiian Cottage menu",
+      "n_new": 3,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 596,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 24,
+        "sentences_kept": 14,
+        "n_out": 5,
+        "tokens_out": 350,
+        "ms": 8.4
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -6.26698112487793
+      },
+      "latency_ms": 13.16
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000178",
+    "c8fd2b3ea47eb07f:L0:000184",
+    "90976421f3f2bea2:L0:000149",
+    "bc1dba3471045f02:L0:000045",
+    "81fc433d55d23b4c:L0:000114"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000178",
+    "c8fd2b3ea47eb07f:L0:000184",
+    "90976421f3f2bea2:L0:000149",
+    "bc1dba3471045f02:L0:000045",
+    "b120b09075017d08:L0:000103"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:34.886777+00:00",
+      "call_id": "f93dd24516e6",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.886777+00:00",
+      "call_id": "2fd966562cb7",
+      "kind": "generate",
+      "caller": "router.l2",
+      "state": "ROUTED",
+      "model": "qwen2.5:3b",
+      "prompt_hash": "39518ddb97380399",
+      "prompt_tokens": 424,
+      "completion_tokens": 10,
+      "latency_ms": 0.32,
+      "server_ms": 671.26,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.887783+00:00",
+      "call_id": "3aefaf1f24b5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.892784+00:00",
+      "call_id": "a5ba5f608a37",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.905401+00:00",
+      "call_id": "1c574fe220ee",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e90bcd70d8d2ff71",
+      "n_inputs": 27,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.907523+00:00",
+      "call_id": "607f9e4c115f",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e6fa2b613ff5dd6a",
+      "prompt_tokens": 115,
+      "completion_tokens": 12,
+      "latency_ms": 0.47,
+      "server_ms": 8761.24,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.908525+00:00",
+      "call_id": "141fe6cbdf53",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c4defd34c51a3dcc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.912525+00:00",
+      "call_id": "1239cc323b41",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f62ab0aec474f050",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    },
+    {
+      "ts": "2027-01-01T07:37:34.919698+00:00",
+      "call_id": "e7bed5d1199f",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b7cc00eae0d5e808",
+      "n_inputs": 24,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5527b0f45ce45aa"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 7,
+    "prompt_tokens": 539,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 22,
+    "total_ms": 35.53
+  },
+  "config_hash": "ef86f475469f",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "SINGLE_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

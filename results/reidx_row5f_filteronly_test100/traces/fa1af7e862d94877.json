@@ -1,0 +1,258 @@
+{
+  "trace_id": "fa1af7e862d94877",
+  "created_at": "2027-01-01T11:13:44.423240+00:00",
+  "query": "Do the movies Seven Sinners (1936 Film) and Everyday (Film), originate from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.48
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 27.49
+    },
+    {
+      "state": "DONE",
+      "t_ms": 29.75
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.97,
+      "bm25_ms": 6.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000049",
+          "score": 7.367897033691406,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.367897033691406
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000009",
+          "score": 4.822041988372803,
+          "fused": 0.7790043392180163,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 4.822041988372803
+        },
+        {
+          "id": "460e441179bec402:L0:000191",
+          "score": -0.9029989838600159,
+          "fused": 0.8635017892052418,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.9029989838600159
+        },
+        {
+          "id": "99628090500247e3:L0:000196",
+          "score": -5.05708646774292,
+          "fused": 0.4652458000898069,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -5.05708646774292
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000146",
+          "score": -5.543726921081543,
+          "fused": 0.09454500339315677,
+          "dense_rank": null,
+          "bm25_rank": 19,
+          "fused_rank": 20,
+          "rerank": -5.543726921081543
+        }
+      ],
+      "latency_ms": 11.38
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 358,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000196",
+        "c73b757f0eb66f37:L0:000146"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 10,
+      "sentences_kept": 7,
+      "n_out": 3,
+      "tokens_out": 196,
+      "ms": 15.9,
+      "latency_ms": 15.93
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.367897033691406,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.22
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "317e12ccd417c0d7:L0:000009",
+    "460e441179bec402:L0:000191",
+    "99628090500247e3:L0:000196",
+    "c73b757f0eb66f37:L0:000146"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "317e12ccd417c0d7:L0:000009",
+    "460e441179bec402:L0:000191"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:44.425239+00:00",
+      "call_id": "45113a2b335b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a72751a4a36ae41",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fa1af7e862d94877"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.435610+00:00",
+      "call_id": "ce8c9473f553",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a72751a4a36ae41",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fa1af7e862d94877"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.448229+00:00",
+      "call_id": "93fc530b4342",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "dbb8bedf43f268b3",
+      "n_inputs": 10,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fa1af7e862d94877"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.452229+00:00",
+      "call_id": "41f51f4c556f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2a1149e297f2841b",
+      "prompt_tokens": 707,
+      "completion_tokens": 102,
+      "latency_ms": 1.09,
+      "server_ms": 14418.72,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fa1af7e862d94877"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 707,
+    "generator_prompt_tokens": 707,
+    "completion_tokens": 102,
+    "total_ms": 31.33
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Seven Sinners (1936 film) is a British thriller film, while Everyday (film) is a British drama film."
+      ]
+    }
+  }
+}

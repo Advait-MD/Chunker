@@ -1,0 +1,211 @@
+{
+  "trace_id": "a036bf3d969b4d1b",
+  "created_at": "2027-01-01T10:33:33.241003+00:00",
+  "query": "Do both directors of films The Curse Of Iku and Cops And Robbers (1973 Film) have the same nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.33
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.41
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15244.98
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.47,
+      "bm25_ms": 7.03,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000130",
+          "score": 7.904547214508057,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.904547214508057
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000023",
+          "score": 5.394186973571777,
+          "fused": 0.6951552039279807,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 5.394186973571777
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000167",
+          "score": -1.278625249862671,
+          "fused": 0.26537409274918666,
+          "dense_rank": 33,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -1.278625249862671
+        },
+        {
+          "id": "0eac870d43736f51:L0:000087",
+          "score": -2.1508688926696777,
+          "fused": 0.7992341073778757,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.1508688926696777
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -3.7099783420562744,
+          "fused": 0.22089631571925172,
+          "dense_rank": 15,
+          "bm25_rank": 9,
+          "fused_rank": 7,
+          "rerank": -3.7099783420562744
+        }
+      ],
+      "latency_ms": 12.21
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 345,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15232.53
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000130",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000167",
+    "0eac870d43736f51:L0:000087",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000130",
+    "6af2db6cb86d77e2:L0:000023",
+    "53c7288bdcd3837a:L0:000167",
+    "0eac870d43736f51:L0:000087",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:33:33.243007+00:00",
+      "call_id": "29fc88a5280d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2ad9b72353fc21b5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a036bf3d969b4d1b"
+    },
+    {
+      "ts": "2027-01-01T10:33:48.485455+00:00",
+      "call_id": "342a703f250a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1dc9feb3aac722f9",
+      "prompt_tokens": 1007,
+      "completion_tokens": 132,
+      "latency_ms": 15231.47,
+      "server_ms": 15194.97,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a036bf3d969b4d1b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1007,
+    "generator_prompt_tokens": 1007,
+    "completion_tokens": 132,
+    "total_ms": 15246.43
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "No, the directors of The Curse of Iku and Cops and Robbers (1973 film) do not have the same nationality.",
+        "The director of The Curse of Iku, Frank Borzage, is not specified as to nationality, while the director of Cops and Robbers (1973 film), Aram Avakian, is not specified as to nationality as well.",
+        "However, there is no information suggesting they share the same nationality."
+      ]
+    }
+  }
+}

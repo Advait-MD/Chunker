@@ -1,0 +1,150 @@
+{
+  "trace_id": "39f7d59f887f47b4",
+  "created_at": "2027-01-01T06:16:36.584952+00:00",
+  "query": "Could you tell me more about the old method?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 34.08
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14885.99
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 34.0
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 649,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14851.88
+    }
+  },
+  "retrieved_ids": [
+    "8e862e5615d7cc21:L0:000001",
+    "8e862e5615d7cc21:L0:000003",
+    "8e862e5615d7cc21:L0:000002",
+    "8e862e5615d7cc21:L0:000000",
+    "8e862e5615d7cc21:L0:000005"
+  ],
+  "filtered_ids": [
+    "8e862e5615d7cc21:L0:000001",
+    "8e862e5615d7cc21:L0:000003",
+    "8e862e5615d7cc21:L0:000002",
+    "8e862e5615d7cc21:L0:000000",
+    "8e862e5615d7cc21:L0:000005"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:16:36.585839+00:00",
+      "call_id": "4eff82f6f9b7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b030f4b2aa92132b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "39f7d59f887f47b4"
+    },
+    {
+      "ts": "2027-01-01T06:16:51.470303+00:00",
+      "call_id": "150b95a6d6fb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "12d467822e5406ed",
+      "prompt_tokens": 1195,
+      "completion_tokens": 111,
+      "latency_ms": 14851.22,
+      "server_ms": 14814.59,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "39f7d59f887f47b4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1195,
+    "generator_prompt_tokens": 1195,
+    "completion_tokens": 111,
+    "total_ms": 14886.65
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The old method for calculating bigram frequencies often uses the approximation $$freq(*, word) = freq(word, *) = freq(word)$$ (Eq."
+      ]
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "trace_id": "212b4f7ac7c04ecd",
+  "created_at": "2027-01-01T07:18:29.416284+00:00",
+  "query": "Where did Baha Al-Dawla's father die?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 541.67
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1209.36
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 1211.52
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.49,
+      "bm25_ms": 3.45,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 3,
+        "latency_ms": 530.15
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000134",
+          "score": 2.404090642929077,
+          "fused": 0.8989014138848921,
+          "dense_rank": 1,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": 2.404090642929077
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000117",
+          "score": -0.5002276301383972,
+          "fused": 0.9397965896934726,
+          "dense_rank": 2,
+          "bm25_rank": 5,
+          "fused_rank": 2,
+          "rerank": -0.5002276301383972
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000094",
+          "score": -0.6542503833770752,
+          "fused": 0.770507260347315,
+          "dense_rank": 11,
+          "bm25_rank": 4,
+          "fused_rank": 7,
+          "rerank": -0.6542503833770752
+        },
+        {
+          "id": "abe982d210232c3f:L0:000154",
+          "score": -1.4023675918579102,
+          "fused": 0.938466320931824,
+          "dense_rank": 5,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -1.4023675918579102
+        },
+        {
+          "id": "abe982d210232c3f:L0:000138",
+          "score": -1.7232410907745361,
+          "fused": 0.9455940665649256,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank": -1.7232410907745361
+        }
+      ],
+      "latency_ms": 541.56
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 503,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 503,
+      "ms": 667.6,
+      "latency_ms": 667.61
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.404090642929077,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.12
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000134",
+    "317e12ccd417c0d7:L0:000117",
+    "4a757779abfb4ba1:L0:000094",
+    "abe982d210232c3f:L0:000154",
+    "abe982d210232c3f:L0:000138"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000134",
+    "317e12ccd417c0d7:L0:000117",
+    "4a757779abfb4ba1:L0:000094",
+    "abe982d210232c3f:L0:000154",
+    "abe982d210232c3f:L0:000138"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:18:29.418288+00:00",
+      "call_id": "e25e7512a54e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bb70fea9b5d9249c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "212b4f7ac7c04ecd"
+    },
+    {
+      "ts": "2027-01-01T07:18:29.960436+00:00",
+      "call_id": "b957f0cd12a9",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bb70fea9b5d9249c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "212b4f7ac7c04ecd"
+    },
+    {
+      "ts": "2027-01-01T07:18:30.623319+00:00",
+      "call_id": "28a09aa42620",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "192ba43d51deb23b",
+      "n_inputs": 17,
+      "n_computed": 17,
+      "prompt_tokens": 766,
+      "completion_tokens": 0,
+      "latency_ms": 653.74,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "212b4f7ac7c04ecd"
+    },
+    {
+      "ts": "2027-01-01T07:18:30.627095+00:00",
+      "call_id": "3114aca4ce15",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fb01229dc0e62920",
+      "prompt_tokens": 1219,
+      "completion_tokens": 45,
+      "latency_ms": 1.23,
+      "server_ms": 9307.25,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "212b4f7ac7c04ecd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1219,
+    "generator_prompt_tokens": 1219,
+    "completion_tokens": 45,
+    "total_ms": 1212.99
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

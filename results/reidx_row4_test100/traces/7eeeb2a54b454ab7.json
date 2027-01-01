@@ -1,0 +1,210 @@
+{
+  "trace_id": "7eeeb2a54b454ab7",
+  "created_at": "2027-01-01T10:59:23.877709+00:00",
+  "query": "What were subtasks A and B?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 6.48
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.73,
+      "bm25_ms": 2.62,
+      "n_candidates": {
+        "dense": 13,
+        "bm25": 6
+      },
+      "n_fused": 13,
+      "rerank": {
+        "n": 13,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "5113513d66b8be17:L0:000000",
+          "score": 1.5350401401519775,
+          "fused": 0.8083034546494969,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.5350401401519775
+        },
+        {
+          "id": "5113513d66b8be17:L0:000004",
+          "score": 1.0891183614730835,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.0891183614730835
+        },
+        {
+          "id": "5113513d66b8be17:L0:000008",
+          "score": 1.0761717557907104,
+          "fused": 0.16969717562411948,
+          "dense_rank": 6,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 1.0761717557907104
+        },
+        {
+          "id": "5113513d66b8be17:L0:000010",
+          "score": 0.7300623655319214,
+          "fused": 0.10113609448437559,
+          "dense_rank": 7,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": 0.7300623655319214
+        },
+        {
+          "id": "5113513d66b8be17:L0:000012",
+          "score": 0.3205030560493469,
+          "fused": 0.22823050775642584,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 0.3205030560493469
+        }
+      ],
+      "latency_ms": 5.03
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 790,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.36
+    }
+  },
+  "retrieved_ids": [
+    "5113513d66b8be17:L0:000000",
+    "5113513d66b8be17:L0:000004",
+    "5113513d66b8be17:L0:000008",
+    "5113513d66b8be17:L0:000010",
+    "5113513d66b8be17:L0:000012"
+  ],
+  "filtered_ids": [
+    "5113513d66b8be17:L0:000000",
+    "5113513d66b8be17:L0:000004",
+    "5113513d66b8be17:L0:000008",
+    "5113513d66b8be17:L0:000010",
+    "5113513d66b8be17:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:59:23.878731+00:00",
+      "call_id": "1310cc5a67ae",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0aa7dcbe93347ba2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7eeeb2a54b454ab7"
+    },
+    {
+      "ts": "2027-01-01T10:59:23.882994+00:00",
+      "call_id": "5a223a28b31b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f5085c57baf76e47",
+      "prompt_tokens": 1372,
+      "completion_tokens": 104,
+      "latency_ms": 0.77,
+      "server_ms": 16214.49,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7eeeb2a54b454ab7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1372,
+    "generator_prompt_tokens": 1372,
+    "completion_tokens": 104,
+    "total_ms": 7.11
+  },
+  "config_hash": "a9d953bb2573",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3,
+        4
+      ],
+      "uncited_sentences": [
+        "Subtask A involved comparing each pair of tweets to determine if the first tweet was funnier than the second, outputting tweet_ids followed by a “1” or “0” accordingly.",
+        "Subtask B required ranking all tweets for a hashtag based on their funniness."
+      ]
+    }
+  }
+}

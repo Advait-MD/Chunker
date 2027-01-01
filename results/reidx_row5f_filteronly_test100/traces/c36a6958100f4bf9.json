@@ -1,0 +1,255 @@
+{
+  "trace_id": "c36a6958100f4bf9",
+  "created_at": "2027-01-01T11:13:33.712356+00:00",
+  "query": "At what age did Cieli di Toscana's singer become blind?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 28.69
+    },
+    {
+      "state": "DONE",
+      "t_ms": 29.89
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.9,
+      "bm25_ms": 10.96,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000120",
+          "score": 2.428462266921997,
+          "fused": 0.6477989662460297,
+          "dense_rank": 1,
+          "bm25_rank": 5,
+          "fused_rank": 3,
+          "rerank": 2.428462266921997
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000100",
+          "score": 1.0110695362091064,
+          "fused": 0.9054752938363025,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 1.0110695362091064
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000151",
+          "score": 0.07034604251384735,
+          "fused": 0.5181381429068672,
+          "dense_rank": 3,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": 0.07034604251384735
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000051",
+          "score": -2.102583408355713,
+          "fused": 0.5602107035732263,
+          "dense_rank": 10,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -2.102583408355713
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000166",
+          "score": -2.2398157119750977,
+          "fused": 0.6824486301502811,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -2.2398157119750977
+        }
+      ],
+      "latency_ms": 16.71
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 243,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 9,
+      "sentences_kept": 9,
+      "n_out": 5,
+      "tokens_out": 243,
+      "ms": 11.8,
+      "latency_ms": 11.8
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.428462266921997,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.16
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000120",
+    "cc2399aca11eb631:L0:000100",
+    "81fc433d55d23b4c:L0:000151",
+    "cb96563b0747a6ba:L0:000051",
+    "ba3cd068cf9ac2e4:L0:000166"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000120",
+    "cc2399aca11eb631:L0:000100",
+    "81fc433d55d23b4c:L0:000151",
+    "cb96563b0747a6ba:L0:000051",
+    "ba3cd068cf9ac2e4:L0:000166"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:33.714350+00:00",
+      "call_id": "b15dd05d896f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5be4f743560f6066",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c36a6958100f4bf9"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.730355+00:00",
+      "call_id": "6b0fff07f77d",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5be4f743560f6066",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c36a6958100f4bf9"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.739811+00:00",
+      "call_id": "cdeb96223cf0",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d2a61447f41eeb8c",
+      "n_inputs": 7,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c36a6958100f4bf9"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.741810+00:00",
+      "call_id": "c49cfb9b082a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "be0862b738f193ac",
+      "prompt_tokens": 850,
+      "completion_tokens": 65,
+      "latency_ms": 0.41,
+      "server_ms": 9455.26,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c36a6958100f4bf9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 850,
+    "generator_prompt_tokens": 850,
+    "completion_tokens": 65,
+    "total_ms": 31.23
+  },
+  "config_hash": "3516c940d699",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "Andrea Bocelli, the singer of Cieli di Toscana, became completely blind at the age of 12, following a football accident."
+      ]
+    }
+  }
+}

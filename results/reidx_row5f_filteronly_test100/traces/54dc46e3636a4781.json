@@ -1,0 +1,253 @@
+{
+  "trace_id": "54dc46e3636a4781",
+  "created_at": "2027-01-01T11:13:11.860373+00:00",
+  "query": "Who is the mother of the founder of Mormonism?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.96
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.97
+    },
+    {
+      "state": "DONE",
+      "t_ms": 41.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.12,
+      "bm25_ms": 8.16,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6bddce8aaad42fea:L0:000089",
+          "score": 2.6645047664642334,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.6645047664642334
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000110",
+          "score": 1.618585228919983,
+          "fused": 0.5839305174621874,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 1.618585228919983
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000074",
+          "score": -2.112534761428833,
+          "fused": 0.1506612132945468,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 8,
+          "rerank": -2.112534761428833
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000168",
+          "score": -2.200256824493408,
+          "fused": 0.12274772662953502,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -2.200256824493408
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000139",
+          "score": -3.1538808345794678,
+          "fused": 0.6992360542379871,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.1538808345794678
+        }
+      ],
+      "latency_ms": 12.86
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 543,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 15,
+      "n_out": 5,
+      "tokens_out": 425,
+      "ms": 25.9,
+      "latency_ms": 25.92
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.6645047664642334,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.9
+    }
+  },
+  "retrieved_ids": [
+    "6bddce8aaad42fea:L0:000089",
+    "66f5caec1369ebaf:L0:000110",
+    "178c7e3e6ef6ae87:L0:000074",
+    "ce290c1e5d5c6641:L0:000168",
+    "8b31d5859eb3d77a:L0:000139"
+  ],
+  "filtered_ids": [
+    "6bddce8aaad42fea:L0:000089",
+    "66f5caec1369ebaf:L0:000110",
+    "178c7e3e6ef6ae87:L0:000074",
+    "ce290c1e5d5c6641:L0:000168",
+    "8b31d5859eb3d77a:L0:000139"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:11.861374+00:00",
+      "call_id": "dbcd65c446e3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "973ce4ca6e7b665b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "54dc46e3636a4781"
+    },
+    {
+      "ts": "2027-01-01T11:13:11.874803+00:00",
+      "call_id": "60b7158fd98e",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "973ce4ca6e7b665b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "54dc46e3636a4781"
+    },
+    {
+      "ts": "2027-01-01T11:13:11.896202+00:00",
+      "call_id": "84758d3066d0",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "52b6754df1d0c6d2",
+      "n_inputs": 20,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "54dc46e3636a4781"
+    },
+    {
+      "ts": "2027-01-01T11:13:11.901204+00:00",
+      "call_id": "6020cb8f54f9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0d26fe64260acb31",
+      "prompt_tokens": 1025,
+      "completion_tokens": 51,
+      "latency_ms": 1.55,
+      "server_ms": 7881.04,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "54dc46e3636a4781"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1025,
+    "generator_prompt_tokens": 1025,
+    "completion_tokens": 51,
+    "total_ms": 43.74
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

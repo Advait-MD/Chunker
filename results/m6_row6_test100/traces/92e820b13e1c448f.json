@@ -1,0 +1,353 @@
+{
+  "trace_id": "92e820b13e1c448f",
+  "created_at": "2026-12-28T05:14:18.833610+00:00",
+  "query": "Which aired first, Life After People or Werner Herzog Eats His Shoe?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.08
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.24
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 13.96
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 14.16
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14.95
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 14.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15.01
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.045,
+      "detail": {
+        "rules": [
+          "multihop_which_or"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.05
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.23,
+      "bm25_ms": 4.89,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000053",
+          "score": 7.991467475891113,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.991467475891113
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000126",
+          "score": 7.2202982902526855,
+          "fused": 0.43330834587927086,
+          "dense_rank": 2,
+          "bm25_rank": 9,
+          "fused_rank": 3,
+          "rerank": 7.2202982902526855
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000037",
+          "score": -4.3809967041015625,
+          "fused": 0.4349055416331442,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -4.3809967041015625
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000188",
+          "score": -5.096587181091309,
+          "fused": 0.11541500833063717,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -5.096587181091309
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000114",
+          "score": -5.698174953460693,
+          "fused": 0.24475845229277773,
+          "dense_rank": 19,
+          "bm25_rank": 10,
+          "fused_rank": 9,
+          "rerank": -5.698174953460693
+        }
+      ],
+      "latency_ms": 6.71
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 638,
+      "dropped_threshold": [
+        "ba3cd068cf9ac2e4:L0:000037",
+        "bc1dba3471045f02:L0:000188",
+        "cb96563b0747a6ba:L0:000114"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 7,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 129,
+      "ms": 6.4,
+      "latency_ms": 6.4
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.991467475891113,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.7
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 1.05
+    }
+  },
+  "retrieved_ids": [
+    "c8fd2b3ea47eb07f:L0:000053",
+    "5d0f6cf59ee42566:L0:000126",
+    "ba3cd068cf9ac2e4:L0:000037",
+    "bc1dba3471045f02:L0:000188",
+    "cb96563b0747a6ba:L0:000114"
+  ],
+  "filtered_ids": [
+    "c8fd2b3ea47eb07f:L0:000053",
+    "5d0f6cf59ee42566:L0:000126"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:18.833610+00:00",
+      "call_id": "f3e7c3066177",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7ef303594bee09f2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "92e820b13e1c448f"
+    },
+    {
+      "ts": "2026-12-28T05:14:18.841202+00:00",
+      "call_id": "7a35a24122fa",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7ef303594bee09f2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "92e820b13e1c448f"
+    },
+    {
+      "ts": "2026-12-28T05:14:18.845687+00:00",
+      "call_id": "f78aaba4f5c7",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "44dfd85e93f05500",
+      "n_inputs": 7,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "92e820b13e1c448f"
+    },
+    {
+      "ts": "2026-12-28T05:14:18.847687+00:00",
+      "call_id": "e5057f49354a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "90d9ef7427640546",
+      "prompt_tokens": 567,
+      "completion_tokens": 84,
+      "latency_ms": 0.34,
+      "server_ms": 8657.58,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "92e820b13e1c448f"
+    },
+    {
+      "ts": "2026-12-28T05:14:18.847687+00:00",
+      "call_id": "17f531d04788",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "af4522286ff1bd59",
+      "prompt_tokens": 647,
+      "completion_tokens": 81,
+      "latency_ms": 0.28,
+      "server_ms": 7409.16,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "92e820b13e1c448f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1214,
+    "generator_prompt_tokens": 567,
+    "completion_tokens": 165,
+    "total_ms": 15.55
+  },
+  "config_hash": "25268d2c9270",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "trace_id": "7631ab18db654deb",
+  "created_at": "2027-01-01T09:26:18.884990+00:00",
+  "query": "Which has more species, Lysiloma or Hydrocotyle umbellata?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.43
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10980.3
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.55,
+      "bm25_ms": 5.48,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000126",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000122",
+          "score": 0.557759015985823,
+          "fused": 0.557759015985823,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000200",
+          "score": 0.5344653541499592,
+          "fused": 0.5344653541499592,
+          "dense_rank": 2,
+          "bm25_rank": 10
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000034",
+          "score": 0.5232000227541836,
+          "fused": 0.5232000227541836,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000052",
+          "score": 0.49295132997903435,
+          "fused": 0.49295132997903435,
+          "dense_rank": 9,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 9.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 315,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10970.82
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000122",
+    "ec3410ef955c5c93:L0:000200",
+    "c8fd2b3ea47eb07f:L0:000034",
+    "5d0f6cf59ee42566:L0:000052"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000122",
+    "ec3410ef955c5c93:L0:000200",
+    "c8fd2b3ea47eb07f:L0:000034",
+    "5d0f6cf59ee42566:L0:000052"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:26:18.886986+00:00",
+      "call_id": "9d44f56e3fe5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2d2be08ec6f654d4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7631ab18db654deb"
+    },
+    {
+      "ts": "2027-01-01T09:26:29.865106+00:00",
+      "call_id": "143743678ed5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0affbae40e89d109",
+      "prompt_tokens": 938,
+      "completion_tokens": 80,
+      "latency_ms": 10969.92,
+      "server_ms": 10950.08,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7631ab18db654deb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 938,
+    "generator_prompt_tokens": 938,
+    "completion_tokens": 80,
+    "total_ms": 10981.63
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        2,
+        3
+      ],
+      "uncited_sentences": [
+        "Based on the information provided, Lysiloma has more species as it is a genus of flowering plants, while Hydrocotyle umbellata is a specific species within the Hydrocotyle genus."
+      ]
+    }
+  }
+}

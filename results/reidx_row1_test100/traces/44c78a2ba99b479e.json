@@ -1,0 +1,147 @@
+{
+  "trace_id": "44c78a2ba99b479e",
+  "created_at": "2027-01-01T08:40:25.895131+00:00",
+  "query": "Who is the spouse of the director of film Fire-Eater (Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.81
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10998.3
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 35.76
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 489,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10962.44
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000124",
+    "4a757779abfb4ba1:L0:000161",
+    "c73b757f0eb66f37:L0:000046",
+    "abe982d210232c3f:L0:000157",
+    "317e12ccd417c0d7:L0:000042"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000124",
+    "4a757779abfb4ba1:L0:000161",
+    "c73b757f0eb66f37:L0:000046",
+    "abe982d210232c3f:L0:000157",
+    "317e12ccd417c0d7:L0:000042"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:40:25.896491+00:00",
+      "call_id": "20d1742b77ef",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7aec8533edde2a1a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "44c78a2ba99b479e"
+    },
+    {
+      "ts": "2027-01-01T08:40:36.893265+00:00",
+      "call_id": "417e4bbe0099",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0f7aa993e31a5b63",
+      "prompt_tokens": 1167,
+      "completion_tokens": 75,
+      "latency_ms": 10961.87,
+      "server_ms": 10931.5,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "44c78a2ba99b479e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1167,
+    "generator_prompt_tokens": 1167,
+    "completion_tokens": 75,
+    "total_ms": 10999.0
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "trace_id": "f55dcae50025431d",
+  "created_at": "2027-01-01T09:38:58.189008+00:00",
+  "query": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 28.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 28.85
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10679.39
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.17,
+      "bm25_ms": 24.23,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "178c7e3e6ef6ae87:L0:000104",
+          "score": 0.9346602896614422,
+          "fused": 0.9346602896614422,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000080",
+          "score": 0.9296213879612851,
+          "fused": 0.9296213879612851,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000004",
+          "score": 0.8675843130968333,
+          "fused": 0.8675843130968333,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000183",
+          "score": 0.6482143559244162,
+          "fused": 0.6482143559244162,
+          "dense_rank": 7,
+          "bm25_rank": 4
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000062",
+          "score": 0.6284557196338185,
+          "fused": 0.6284557196338185,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 28.71
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 575,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10650.5
+    }
+  },
+  "retrieved_ids": [
+    "178c7e3e6ef6ae87:L0:000104",
+    "8b31d5859eb3d77a:L0:000080",
+    "73dfa6a9bfcab050:L0:000004",
+    "8679484d23bfd3a0:L0:000183",
+    "66f5caec1369ebaf:L0:000062"
+  ],
+  "filtered_ids": [
+    "178c7e3e6ef6ae87:L0:000104",
+    "8b31d5859eb3d77a:L0:000080",
+    "73dfa6a9bfcab050:L0:000004",
+    "8679484d23bfd3a0:L0:000183",
+    "66f5caec1369ebaf:L0:000062"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:38:58.191003+00:00",
+      "call_id": "683b68305027",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "efcc79bd7f37aea6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f55dcae50025431d"
+    },
+    {
+      "ts": "2027-01-01T09:39:08.867946+00:00",
+      "call_id": "1d5b2ae53be6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0298ec97e800cbc2",
+      "prompt_tokens": 1172,
+      "completion_tokens": 68,
+      "latency_ms": 10649.57,
+      "server_ms": 10618.55,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f55dcae50025431d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1172,
+    "generator_prompt_tokens": 1172,
+    "completion_tokens": 68,
+    "total_ms": 10680.56
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

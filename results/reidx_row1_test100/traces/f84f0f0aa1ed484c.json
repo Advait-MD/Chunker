@@ -1,0 +1,152 @@
+{
+  "trace_id": "f84f0f0aa1ed484c",
+  "created_at": "2026-12-28T06:15:57.263567+00:00",
+  "query": "Which film has the director who was born later, Attack Of Life: The Bang Tango Movie or King Kong (2005 Film)?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.13
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 80.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 80.43
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 18864.02
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 80.08
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 735,
+      "latency_ms": 0.13
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18782.64
+    }
+  },
+  "retrieved_ids": [
+    "317e12ccd417c0d7:L0:000144",
+    "4a757779abfb4ba1:L0:000030",
+    "53c7288bdcd3837a:L0:000081",
+    "0eac870d43736f51:L0:000057",
+    "abe982d210232c3f:L0:000012"
+  ],
+  "filtered_ids": [
+    "317e12ccd417c0d7:L0:000144",
+    "4a757779abfb4ba1:L0:000030",
+    "53c7288bdcd3837a:L0:000081",
+    "0eac870d43736f51:L0:000057",
+    "abe982d210232c3f:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:15:57.266780+00:00",
+      "call_id": "e93a067422e4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3c5997b92a2b93a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f84f0f0aa1ed484c"
+    },
+    {
+      "ts": "2026-12-28T06:16:16.123909+00:00",
+      "call_id": "7be82df2957a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5b06873fe165beca",
+      "prompt_tokens": 1406,
+      "completion_tokens": 120,
+      "latency_ms": 18778.53,
+      "server_ms": 18680.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f84f0f0aa1ed484c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1406,
+    "generator_prompt_tokens": 1406,
+    "completion_tokens": 120,
+    "total_ms": 18871.73
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The director of Attack of Life: The Bang Tango Movie, Drew Fortier, was not mentioned to have a birth date.",
+        "Therefore, we cannot determine which director was born later based on the given information."
+      ]
+    }
+  }
+}

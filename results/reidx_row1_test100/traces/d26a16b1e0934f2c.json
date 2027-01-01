@@ -1,0 +1,147 @@
+{
+  "trace_id": "d26a16b1e0934f2c",
+  "created_at": "2026-12-28T06:17:32.298028+00:00",
+  "query": "Where did the director of film Carbon (Film) study?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.31
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 86.15
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 86.35
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11468.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 85.68
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 629,
+      "latency_ms": 0.17
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11382.27
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000198",
+    "6af2db6cb86d77e2:L0:000086",
+    "abe982d210232c3f:L0:000187",
+    "99628090500247e3:L0:000190",
+    "99628090500247e3:L0:000081"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000198",
+    "6af2db6cb86d77e2:L0:000086",
+    "abe982d210232c3f:L0:000187",
+    "99628090500247e3:L0:000190",
+    "99628090500247e3:L0:000081"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:17:32.301036+00:00",
+      "call_id": "97eafb9b0509",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b97e8560b4ba8563",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d26a16b1e0934f2c"
+    },
+    {
+      "ts": "2026-12-28T06:17:43.764626+00:00",
+      "call_id": "88852f7e874a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "05802d02061d1dca",
+      "prompt_tokens": 1263,
+      "completion_tokens": 61,
+      "latency_ms": 11379.8,
+      "server_ms": 11326.56,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d26a16b1e0934f2c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1263,
+    "generator_prompt_tokens": 1263,
+    "completion_tokens": 61,
+    "total_ms": 11471.8
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the film Carbon (Film), Venu, is not mentioned to have studied at any specific institution in the provided passages."
+      ]
+    }
+  }
+}

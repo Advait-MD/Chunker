@@ -1,0 +1,153 @@
+{
+  "trace_id": "76461dfa953e45ea",
+  "created_at": "2026-12-28T06:08:02.404495+00:00",
+  "query": "Were Halldór Laxness and Timothy Leary from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 42.72
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 42.78
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12778.35
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 42.62
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 377,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12735.53
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000160",
+    "81fc433d55d23b4c:L0:000037",
+    "634431bb1e27714f:L0:000055",
+    "c8fd2b3ea47eb07f:L0:000000",
+    "5d0f6cf59ee42566:L0:000065"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000160",
+    "81fc433d55d23b4c:L0:000037",
+    "634431bb1e27714f:L0:000055",
+    "c8fd2b3ea47eb07f:L0:000000",
+    "5d0f6cf59ee42566:L0:000065"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:08:02.406023+00:00",
+      "call_id": "333409b87421",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "605ebb7808be0b69",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "76461dfa953e45ea"
+    },
+    {
+      "ts": "2026-12-28T06:08:15.182017+00:00",
+      "call_id": "a8ffca229658",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0ec44f37daff809b",
+      "prompt_tokens": 1031,
+      "completion_tokens": 87,
+      "latency_ms": 12734.63,
+      "server_ms": 12708.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "76461dfa953e45ea"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1031,
+    "generator_prompt_tokens": 1031,
+    "completion_tokens": 87,
+    "total_ms": 12781.4
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        4,
+        5,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, Halldór Laxness and Timothy Leary were not from the same country."
+      ]
+    }
+  }
+}

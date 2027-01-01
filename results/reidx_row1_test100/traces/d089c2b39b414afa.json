@@ -1,0 +1,147 @@
+{
+  "trace_id": "d089c2b39b414afa",
+  "created_at": "2027-01-01T06:16:23.643980+00:00",
+  "query": "How much time takes the training of DistilBERT?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 71.66
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 71.71
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12893.37
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 71.57
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1095,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12821.63
+    }
+  },
+  "retrieved_ids": [
+    "22ec7938ee2e7fff:L0:000000",
+    "22ec7938ee2e7fff:L0:000009",
+    "22ec7938ee2e7fff:L0:000006",
+    "22ec7938ee2e7fff:L0:000010",
+    "22ec7938ee2e7fff:L0:000008"
+  ],
+  "filtered_ids": [
+    "22ec7938ee2e7fff:L0:000000",
+    "22ec7938ee2e7fff:L0:000009",
+    "22ec7938ee2e7fff:L0:000006",
+    "22ec7938ee2e7fff:L0:000010",
+    "22ec7938ee2e7fff:L0:000008"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:16:23.647488+00:00",
+      "call_id": "cd7cae374784",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "99bf3de94f2d1b6f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d089c2b39b414afa"
+    },
+    {
+      "ts": "2027-01-01T06:16:36.537087+00:00",
+      "call_id": "9cf2db4cb7e2",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "20d33640e66551b1",
+      "prompt_tokens": 1760,
+      "completion_tokens": 49,
+      "latency_ms": 12820.87,
+      "server_ms": 12794.93,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d089c2b39b414afa"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1760,
+    "generator_prompt_tokens": 1760,
+    "completion_tokens": 49,
+    "total_ms": 12893.97
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The training time for DistilBERT is not provided in the given passages."
+      ]
+    }
+  }
+}

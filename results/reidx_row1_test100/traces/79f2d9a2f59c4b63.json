@@ -1,0 +1,148 @@
+{
+  "trace_id": "79f2d9a2f59c4b63",
+  "created_at": "2027-01-01T07:44:42.337814+00:00",
+  "query": "Who is younger, Zhang Lifang or Lalengzama Vangchhia?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 32.59
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.62
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15819.81
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 32.54
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 661,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15787.13
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000105",
+    "317e12ccd417c0d7:L0:000146",
+    "4a757779abfb4ba1:L0:000032",
+    "0eac870d43736f51:L0:000049",
+    "317e12ccd417c0d7:L0:000142"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000105",
+    "317e12ccd417c0d7:L0:000146",
+    "4a757779abfb4ba1:L0:000032",
+    "0eac870d43736f51:L0:000049",
+    "317e12ccd417c0d7:L0:000142"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:44:42.337814+00:00",
+      "call_id": "55aa214506db",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b28cfd84e1d36dd4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "79f2d9a2f59c4b63"
+    },
+    {
+      "ts": "2027-01-01T07:44:58.155649+00:00",
+      "call_id": "133a5f5a62b5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8bcfc7302f74cd81",
+      "prompt_tokens": 1371,
+      "completion_tokens": 113,
+      "latency_ms": 15785.84,
+      "server_ms": 15761.85,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "79f2d9a2f59c4b63"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1371,
+    "generator_prompt_tokens": 1371,
+    "completion_tokens": 113,
+    "total_ms": 15821.39
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

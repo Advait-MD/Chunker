@@ -1,0 +1,198 @@
+{
+  "trace_id": "d83ab7d26fdd4334",
+  "created_at": "2027-01-01T09:52:37.858099+00:00",
+  "query": "What is the language spoken on Saturn?\n\nOptions:\n(A) Martian\n(B) English\n(C) Binary\n(D) Saturnese\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.4
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.43
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20507.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.18,
+      "bm25_ms": 5.1,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 15
+      },
+      "n_fused": 18,
+      "hits": [
+        {
+          "id": "d0e00aef59ec5db1:L0:000016",
+          "score": 0.9752418898820544,
+          "fused": 0.9752418898820544,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000001",
+          "score": 0.9500520280304814,
+          "fused": 0.9500520280304814,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000012",
+          "score": 0.8009024220526542,
+          "fused": 0.8009024220526542,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000000",
+          "score": 0.794967940444244,
+          "fused": 0.794967940444244,
+          "dense_rank": 10,
+          "bm25_rank": 3
+        },
+        {
+          "id": "d0e00aef59ec5db1:L0:000004",
+          "score": 0.7421756881521333,
+          "fused": 0.7421756881521333,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 7.37
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1938,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20499.76
+    }
+  },
+  "retrieved_ids": [
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000001",
+    "d0e00aef59ec5db1:L0:000012",
+    "d0e00aef59ec5db1:L0:000000",
+    "d0e00aef59ec5db1:L0:000004"
+  ],
+  "filtered_ids": [
+    "d0e00aef59ec5db1:L0:000016",
+    "d0e00aef59ec5db1:L0:000001",
+    "d0e00aef59ec5db1:L0:000012",
+    "d0e00aef59ec5db1:L0:000000",
+    "d0e00aef59ec5db1:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:52:37.860465+00:00",
+      "call_id": "a5abfa56da77",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f5c18b9a9b860a28",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d83ab7d26fdd4334"
+    },
+    {
+      "ts": "2027-01-01T09:52:58.365450+00:00",
+      "call_id": "956250469855",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0e15a24e5f253cce",
+      "prompt_tokens": 2559,
+      "completion_tokens": 77,
+      "latency_ms": 20499.19,
+      "server_ms": 20460.84,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d83ab7d26fdd4334"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2559,
+    "generator_prompt_tokens": 2559,
+    "completion_tokens": 77,
+    "total_ms": 20507.86
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(B) English is spoken on Saturn.",
+        "This can be inferred from the fact that the radio broadcast is in English, and the characters speak English as well."
+      ]
+    }
+  }
+}

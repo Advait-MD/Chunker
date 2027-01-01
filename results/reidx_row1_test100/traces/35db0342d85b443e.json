@@ -1,0 +1,147 @@
+{
+  "trace_id": "35db0342d85b443e",
+  "created_at": "2027-01-01T08:48:51.594136+00:00",
+  "query": "What administrative territorial entity is the owner of Ciudad Deportiva located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 104.42
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 104.49
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10627.8
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 104.33
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 665,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10523.24
+    }
+  },
+  "retrieved_ids": [
+    "6bddce8aaad42fea:L0:000157",
+    "f109b032e24ab27a:L0:000187",
+    "15abb5e49dced915:L0:000076",
+    "f3503d3d186f0f90:L0:000181",
+    "6bddce8aaad42fea:L0:000185"
+  ],
+  "filtered_ids": [
+    "6bddce8aaad42fea:L0:000157",
+    "f109b032e24ab27a:L0:000187",
+    "15abb5e49dced915:L0:000076",
+    "f3503d3d186f0f90:L0:000181",
+    "6bddce8aaad42fea:L0:000185"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:48:51.596593+00:00",
+      "call_id": "90f84c6704cc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "237cf81513d3a380",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "35db0342d85b443e"
+    },
+    {
+      "ts": "2027-01-01T08:49:02.219163+00:00",
+      "call_id": "0ddba07c367d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "280343b4509ad266",
+      "prompt_tokens": 1315,
+      "completion_tokens": 43,
+      "latency_ms": 10520.76,
+      "server_ms": 10454.2,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "35db0342d85b443e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1315,
+    "generator_prompt_tokens": 1315,
+    "completion_tokens": 43,
+    "total_ms": 10630.11
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

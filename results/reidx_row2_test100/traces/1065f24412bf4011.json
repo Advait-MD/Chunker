@@ -1,0 +1,192 @@
+{
+  "trace_id": "1065f24412bf4011",
+  "created_at": "2026-12-28T06:53:56.046906+00:00",
+  "query": "Who authored 'The Book of Five Rings'?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.01
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14238.77
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.71,
+      "bm25_ms": 4.91,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "54e450272e768455:L0:000000",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "54e450272e768455:L0:000004",
+          "score": 0.7545420980300422,
+          "fused": 0.7545420980300422,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "54e450272e768455:L0:000021",
+          "score": 0.7090962182141698,
+          "fused": 0.7090962182141698,
+          "dense_rank": 7,
+          "bm25_rank": 2
+        },
+        {
+          "id": "54e450272e768455:L0:000008",
+          "score": 0.6569280406936325,
+          "fused": 0.6569280406936325,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "54e450272e768455:L0:000022",
+          "score": 0.5604087018399635,
+          "fused": 0.5604087018399635,
+          "dense_rank": 8,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 8.88
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1057,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14229.71
+    }
+  },
+  "retrieved_ids": [
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000004",
+    "54e450272e768455:L0:000021",
+    "54e450272e768455:L0:000008",
+    "54e450272e768455:L0:000022"
+  ],
+  "filtered_ids": [
+    "54e450272e768455:L0:000000",
+    "54e450272e768455:L0:000004",
+    "54e450272e768455:L0:000021",
+    "54e450272e768455:L0:000008",
+    "54e450272e768455:L0:000022"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:53:56.048911+00:00",
+      "call_id": "2907ef081e12",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fd9beda8097c6389",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1065f24412bf4011"
+    },
+    {
+      "ts": "2026-12-28T06:54:10.284793+00:00",
+      "call_id": "7b14e54e6d05",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4afe939543fb44d3",
+      "prompt_tokens": 1619,
+      "completion_tokens": 60,
+      "latency_ms": 14228.39,
+      "server_ms": 14193.33,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1065f24412bf4011"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1619,
+    "generator_prompt_tokens": 1619,
+    "completion_tokens": 60,
+    "total_ms": 14240.16
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

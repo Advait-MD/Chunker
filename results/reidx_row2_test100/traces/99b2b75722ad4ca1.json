@@ -1,0 +1,194 @@
+{
+  "trace_id": "99b2b75722ad4ca1",
+  "created_at": "2027-01-01T10:11:40.715870+00:00",
+  "query": "Who married the person telling the story in how i met your mother?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11527.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.3,
+      "bm25_ms": 9.86,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "178c7e3e6ef6ae87:L0:000062",
+          "score": 0.900120897583544,
+          "fused": 0.900120897583544,
+          "dense_rank": 13,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000046",
+          "score": 0.7621436507206908,
+          "fused": 0.7621436507206908,
+          "dense_rank": 10,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000185",
+          "score": 0.6145747769210669,
+          "fused": 0.6145747769210669,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "a168352d83e925b5:L0:000157",
+          "score": 0.6029833589595323,
+          "fused": 0.6029833589595323,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000057",
+          "score": 0.5997601666968444,
+          "fused": 0.5997601666968444,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 13.5
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 523,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11513.92
+    }
+  },
+  "retrieved_ids": [
+    "178c7e3e6ef6ae87:L0:000062",
+    "8679484d23bfd3a0:L0:000046",
+    "5a1a5bbda9db013e:L0:000185",
+    "a168352d83e925b5:L0:000157",
+    "f3503d3d186f0f90:L0:000057"
+  ],
+  "filtered_ids": [
+    "178c7e3e6ef6ae87:L0:000062",
+    "8679484d23bfd3a0:L0:000046",
+    "5a1a5bbda9db013e:L0:000185",
+    "a168352d83e925b5:L0:000157",
+    "f3503d3d186f0f90:L0:000057"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:11:40.717870+00:00",
+      "call_id": "4623ff6c52e0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4e56339cc3a17043",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "99b2b75722ad4ca1"
+    },
+    {
+      "ts": "2027-01-01T10:11:52.242921+00:00",
+      "call_id": "012120de4be7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7d2ff7521b7c61c5",
+      "prompt_tokens": 1047,
+      "completion_tokens": 76,
+      "latency_ms": 11512.9,
+      "server_ms": 11486.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "99b2b75722ad4ca1"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1047,
+    "generator_prompt_tokens": 1047,
+    "completion_tokens": 76,
+    "total_ms": 11528.88
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

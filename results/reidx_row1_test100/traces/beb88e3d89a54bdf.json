@@ -1,0 +1,148 @@
+{
+  "trace_id": "beb88e3d89a54bdf",
+  "created_at": "2026-12-28T06:11:36.848213+00:00",
+  "query": "What American indie rock group first had Jesse Sandoval as the drummer and now has Jon Sortland on drums?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 59.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 59.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10824.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 59.08
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 488,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10764.66
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000078",
+    "ec3410ef955c5c93:L0:000043",
+    "cb96563b0747a6ba:L0:000026",
+    "bc1dba3471045f02:L0:000020",
+    "20496f59538deb41:L0:000032"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000078",
+    "ec3410ef955c5c93:L0:000043",
+    "cb96563b0747a6ba:L0:000026",
+    "bc1dba3471045f02:L0:000020",
+    "20496f59538deb41:L0:000032"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:11:36.849740+00:00",
+      "call_id": "551a398d4c49",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "da4a5a81efad1b59",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "beb88e3d89a54bdf"
+    },
+    {
+      "ts": "2026-12-28T06:11:47.671321+00:00",
+      "call_id": "3b47566130b0",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9385bbb5a900c022",
+      "prompt_tokens": 1087,
+      "completion_tokens": 66,
+      "latency_ms": 10763.31,
+      "server_ms": 10699.95,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "beb88e3d89a54bdf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1087,
+    "generator_prompt_tokens": 1087,
+    "completion_tokens": 66,
+    "total_ms": 10826.71
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

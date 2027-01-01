@@ -1,0 +1,194 @@
+{
+  "trace_id": "fe35cf04681f4249",
+  "created_at": "2027-01-01T10:06:54.779228+00:00",
+  "query": "Which school was founded first, Colegio Israelita De México or Waldorf University?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.53
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.6
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12625.25
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.2,
+      "bm25_ms": 5.94,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000001",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000153",
+          "score": 0.6340179374898405,
+          "fused": 0.6340179374898405,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000115",
+          "score": 0.3821124856021969,
+          "fused": 0.3821124856021969,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "abe982d210232c3f:L0:000133",
+          "score": 0.3152819217940757,
+          "fused": 0.3152819217940757,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "99628090500247e3:L0:000092",
+          "score": 0.2801707016359303,
+          "fused": 0.2801707016359303,
+          "dense_rank": 4,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 10.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 422,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12614.61
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153",
+    "b04ce6dd2d95fb80:L0:000115",
+    "abe982d210232c3f:L0:000133",
+    "99628090500247e3:L0:000092"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000001",
+    "53c7288bdcd3837a:L0:000153",
+    "b04ce6dd2d95fb80:L0:000115",
+    "abe982d210232c3f:L0:000133",
+    "99628090500247e3:L0:000092"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:06:54.781234+00:00",
+      "call_id": "b8c48480bfdc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5d5fcf35ce749e51",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fe35cf04681f4249"
+    },
+    {
+      "ts": "2027-01-01T10:07:07.402450+00:00",
+      "call_id": "3ea53e675a14",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0941face050792e0",
+      "prompt_tokens": 1091,
+      "completion_tokens": 81,
+      "latency_ms": 12613.22,
+      "server_ms": 12588.32,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fe35cf04681f4249"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1091,
+    "generator_prompt_tokens": 1091,
+    "completion_tokens": 81,
+    "total_ms": 12626.63
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Waldorf University was founded first."
+      ]
+    }
+  }
+}

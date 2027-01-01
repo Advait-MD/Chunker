@@ -1,0 +1,148 @@
+{
+  "trace_id": "04016f9983da4b84",
+  "created_at": "2027-01-01T08:38:12.058799+00:00",
+  "query": "What mine was operated by Royal Oak Mines at at earlier date, Kemess Mine or Colomac Mine?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 39.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 39.61
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13403.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 39.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 694,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13364.31
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000016",
+    "8e50522b7cb636d8:L0:000026",
+    "bc1dba3471045f02:L0:000043",
+    "81fc433d55d23b4c:L0:000129",
+    "bc1dba3471045f02:L0:000019"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000016",
+    "8e50522b7cb636d8:L0:000026",
+    "bc1dba3471045f02:L0:000043",
+    "81fc433d55d23b4c:L0:000129",
+    "bc1dba3471045f02:L0:000019"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:38:12.059805+00:00",
+      "call_id": "b2057dc006ee",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "da74fc3c720ffcd4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "04016f9983da4b84"
+    },
+    {
+      "ts": "2027-01-01T08:38:25.461940+00:00",
+      "call_id": "a4f76f2458e3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f9f34a29ff6d3ba0",
+      "prompt_tokens": 1340,
+      "completion_tokens": 92,
+      "latency_ms": 13363.47,
+      "server_ms": 13339.78,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "04016f9983da4b84"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1340,
+    "generator_prompt_tokens": 1340,
+    "completion_tokens": 92,
+    "total_ms": 13404.99
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "trace_id": "eb314712efda4bf5",
+  "created_at": "2027-01-01T09:58:22.301813+00:00",
+  "query": "Which aired first, Life After People or Werner Herzog Eats His Shoe?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.98
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11163.42
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.54,
+      "bm25_ms": 11.02,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000053",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000131",
+          "score": 0.5441087916034246,
+          "fused": 0.5441087916034246,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000037",
+          "score": 0.5096101282038565,
+          "fused": 0.5096101282038565,
+          "dense_rank": 7,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000126",
+          "score": 0.46573094618398025,
+          "fused": 0.46573094618398025,
+          "dense_rank": 2,
+          "bm25_rank": 9
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000164",
+          "score": 0.37851387020817984,
+          "fused": 0.37851387020817984,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 15.85
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 404,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11147.4
+    }
+  },
+  "retrieved_ids": [
+    "c8fd2b3ea47eb07f:L0:000053",
+    "81fc433d55d23b4c:L0:000131",
+    "ba3cd068cf9ac2e4:L0:000037",
+    "5d0f6cf59ee42566:L0:000126",
+    "bc1dba3471045f02:L0:000164"
+  ],
+  "filtered_ids": [
+    "c8fd2b3ea47eb07f:L0:000053",
+    "81fc433d55d23b4c:L0:000131",
+    "ba3cd068cf9ac2e4:L0:000037",
+    "5d0f6cf59ee42566:L0:000126",
+    "bc1dba3471045f02:L0:000164"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:58:22.304248+00:00",
+      "call_id": "e796fbf8044e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7ef303594bee09f2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "eb314712efda4bf5"
+    },
+    {
+      "ts": "2027-01-01T09:58:33.465048+00:00",
+      "call_id": "d7093a1d3f5f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d853a4a8b8516ebf",
+      "prompt_tokens": 1010,
+      "completion_tokens": 82,
+      "latency_ms": 11146.45,
+      "server_ms": 11122.56,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "eb314712efda4bf5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1010,
+    "generator_prompt_tokens": 1010,
+    "completion_tokens": 82,
+    "total_ms": 11164.59
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

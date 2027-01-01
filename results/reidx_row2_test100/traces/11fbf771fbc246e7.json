@@ -1,0 +1,192 @@
+{
+  "trace_id": "11fbf771fbc246e7",
+  "created_at": "2027-01-01T09:29:59.484352+00:00",
+  "query": "Which film has the director who was born later, Budak Nafsu or The Bilingual Lover?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.32
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.36
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10987.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.0,
+      "bm25_ms": 4.15,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000005",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "abe982d210232c3f:L0:000181",
+          "score": 0.7463462010698868,
+          "fused": 0.7463462010698868,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000179",
+          "score": 0.1219075596118452,
+          "fused": 0.1219075596118452,
+          "dense_rank": 3,
+          "bm25_rank": null
+        },
+        {
+          "id": "0eac870d43736f51:L0:000043",
+          "score": 0.11691839689687786,
+          "fused": 0.11691839689687786,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000086",
+          "score": 0.11361567935963002,
+          "fused": 0.11361567935963002,
+          "dense_rank": 18,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 6.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 591,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10980.96
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000005",
+    "abe982d210232c3f:L0:000181",
+    "4a757779abfb4ba1:L0:000179",
+    "0eac870d43736f51:L0:000043",
+    "6af2db6cb86d77e2:L0:000086"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000005",
+    "abe982d210232c3f:L0:000181",
+    "4a757779abfb4ba1:L0:000179",
+    "0eac870d43736f51:L0:000043",
+    "6af2db6cb86d77e2:L0:000086"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:29:59.485348+00:00",
+      "call_id": "288ddc028fe1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7fa51ba105e6641a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "11fbf771fbc246e7"
+    },
+    {
+      "ts": "2027-01-01T09:30:10.471723+00:00",
+      "call_id": "5c29150fa02a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b31949e50a849716",
+      "prompt_tokens": 1227,
+      "completion_tokens": 78,
+      "latency_ms": 10980.38,
+      "server_ms": 10965.75,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "11fbf771fbc246e7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1227,
+    "generator_prompt_tokens": 1227,
+    "completion_tokens": 78,
+    "total_ms": 10987.92
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

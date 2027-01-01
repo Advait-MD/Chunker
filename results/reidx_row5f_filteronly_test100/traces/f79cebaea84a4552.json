@@ -1,0 +1,224 @@
+{
+  "trace_id": "f79cebaea84a4552",
+  "created_at": "2027-01-01T11:13:46.193874+00:00",
+  "query": "Who is younger, Empress Xiaoshurui or Goran Veselinovski?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16.86
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.96,
+      "bm25_ms": 6.27,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000119",
+          "score": 8.79759407043457,
+          "fused": 0.8919528209976537,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 8.79759407043457
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000167",
+          "score": 6.864262580871582,
+          "fused": 0.8937452670425283,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 6.864262580871582
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000139",
+          "score": -7.299199104309082,
+          "fused": 0.17260092730430077,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -7.299199104309082
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000165",
+          "score": -8.764519691467285,
+          "fused": 0.2713726393473421,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "fused_rank": 5,
+          "rerank": -8.764519691467285
+        },
+        {
+          "id": "460e441179bec402:L0:000045",
+          "score": -8.77820110321045,
+          "fused": 0.10321007488620587,
+          "dense_rank": 10,
+          "bm25_rank": 35,
+          "fused_rank": 20,
+          "rerank": -8.77820110321045
+        }
+      ],
+      "latency_ms": 12.98
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 886,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000139",
+        "317e12ccd417c0d7:L0:000165",
+        "460e441179bec402:L0:000045"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 2,
+      "sentences_kept": null,
+      "n_out": 2,
+      "tokens_out": 54,
+      "ms": 0.3,
+      "latency_ms": 0.39
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.79759407043457,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.24
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000119",
+    "317e12ccd417c0d7:L0:000167",
+    "4a757779abfb4ba1:L0:000139",
+    "317e12ccd417c0d7:L0:000165",
+    "460e441179bec402:L0:000045"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000119",
+    "317e12ccd417c0d7:L0:000167"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:46.195192+00:00",
+      "call_id": "866b72e66b2b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ac97e2ee49a2d40a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f79cebaea84a4552"
+    },
+    {
+      "ts": "2027-01-01T11:13:46.208721+00:00",
+      "call_id": "f2ac2f9d8a64",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "74ac2173efaf643d",
+      "prompt_tokens": 519,
+      "completion_tokens": 100,
+      "latency_ms": 1.7,
+      "server_ms": 21004.14,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f79cebaea84a4552"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 519,
+    "generator_prompt_tokens": 519,
+    "completion_tokens": 100,
+    "total_ms": 18.8
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "Goran Veselinovski is younger than Empress Xiaoshurui.",
+        "Goran Veselinovski was born on September 2, 1975, while Empress Xiaoshurui died on March 5, 1797, which is before his birth."
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "trace_id": "5fe02a497e4d4900",
+  "created_at": "2027-01-01T10:01:03.048178+00:00",
+  "query": "In what year was the coach who led the 2007 South Carolina Gamecocks football team in his third season as USC head coach born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 19.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.04
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8556.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.07,
+      "bm25_ms": 15.52,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000010",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "20496f59538deb41:L0:000079",
+          "score": 0.8572129796558428,
+          "fused": 0.8572129796558428,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000039",
+          "score": 0.7119964315234792,
+          "fused": 0.7119964315234792,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "634431bb1e27714f:L0:000057",
+          "score": 0.6781617030457572,
+          "fused": 0.6781617030457572,
+          "dense_rank": 9,
+          "bm25_rank": 4
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000115",
+          "score": 0.6670490252095012,
+          "fused": 0.6670490252095012,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 19.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 407,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8536.13
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000010",
+    "20496f59538deb41:L0:000079",
+    "8e50522b7cb636d8:L0:000039",
+    "634431bb1e27714f:L0:000057",
+    "cc2399aca11eb631:L0:000115"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000010",
+    "20496f59538deb41:L0:000079",
+    "8e50522b7cb636d8:L0:000039",
+    "634431bb1e27714f:L0:000057",
+    "cc2399aca11eb631:L0:000115"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:01:03.050181+00:00",
+      "call_id": "445941377e98",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ae8596a97dcd6ed0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "5fe02a497e4d4900"
+    },
+    {
+      "ts": "2027-01-01T10:01:11.603211+00:00",
+      "call_id": "4324cd148d21",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0dbbc5c40f846f6c",
+      "prompt_tokens": 1081,
+      "completion_tokens": 45,
+      "latency_ms": 8534.49,
+      "server_ms": 8502.91,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "5fe02a497e4d4900"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1081,
+    "generator_prompt_tokens": 1081,
+    "completion_tokens": 45,
+    "total_ms": 8558.38
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

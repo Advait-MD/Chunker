@@ -1,0 +1,341 @@
+{
+  "trace_id": "a6f45cebfddc4a66",
+  "created_at": "2027-01-01T07:14:50.971496+00:00",
+  "query": "Which museum was founded first, Casoria Contemporary Art Museum or Leverian Collection?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 635.24
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 1325.62
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1326.48
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2545.12
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 2556.94
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 48.57,
+      "bm25_ms": 2.92,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 2,
+        "latency_ms": 581.59
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000091",
+          "score": -8.083316802978516,
+          "fused": 0.15430158122430876,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 14,
+          "rerank": -8.083316802978516
+        },
+        {
+          "id": "99628090500247e3:L0:000066",
+          "score": -8.338868141174316,
+          "fused": 0.8207485492524573,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -8.338868141174316
+        },
+        {
+          "id": "99628090500247e3:L0:000169",
+          "score": -8.35045337677002,
+          "fused": 0.0733248882791179,
+          "dense_rank": 13,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -8.35045337677002
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000181",
+          "score": -8.472667694091797,
+          "fused": 0.8096004493069286,
+          "dense_rank": 9,
+          "bm25_rank": 1,
+          "fused_rank": 3,
+          "rerank": -8.472667694091797
+        },
+        {
+          "id": "0eac870d43736f51:L0:000099",
+          "score": -8.693499565124512,
+          "fused": 0.6152021915713,
+          "dense_rank": 3,
+          "bm25_rank": 8,
+          "fused_rank": 6,
+          "rerank": -8.693499565124512
+        }
+      ],
+      "latency_ms": 635.16
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 532,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 23,
+      "sentences_kept": 13,
+      "n_out": 5,
+      "tokens_out": 343,
+      "ms": 690.3,
+      "latency_ms": 690.32
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -8.083316802978516,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "founding date Casoria Contemporary Art Museum Leverian Collection",
+      "n_new": 3,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 532,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 23,
+        "sentences_kept": 13,
+        "n_out": 5,
+        "tokens_out": 343,
+        "ms": 11.7
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -8.083316802978516
+      },
+      "latency_ms": 1231.29
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000091",
+    "99628090500247e3:L0:000066",
+    "99628090500247e3:L0:000169",
+    "b04ce6dd2d95fb80:L0:000181",
+    "0eac870d43736f51:L0:000099"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000091",
+    "99628090500247e3:L0:000066",
+    "99628090500247e3:L0:000169",
+    "b04ce6dd2d95fb80:L0:000181",
+    "0eac870d43736f51:L0:000099"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:14:51.018803+00:00",
+      "call_id": "ff9bf3bdb8c7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d1b270dd5d0ffc50",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 47.25,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:51.608261+00:00",
+      "call_id": "4fa1605fd618",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d1b270dd5d0ffc50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:52.295788+00:00",
+      "call_id": "d3c4d44c63e6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3dbdd12612ae577",
+      "n_inputs": 23,
+      "n_computed": 18,
+      "prompt_tokens": 533,
+      "completion_tokens": 0,
+      "latency_ms": 674.41,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:52.297973+00:00",
+      "call_id": "faf5878de54b",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "48ec8488ea051dde",
+      "prompt_tokens": 116,
+      "completion_tokens": 17,
+      "latency_ms": 0.56,
+      "server_ms": 9204.22,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:52.341989+00:00",
+      "call_id": "b1a4c59841bb",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "833b8eec0c45853d",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 16,
+      "completion_tokens": 0,
+      "latency_ms": 43.67,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:53.517676+00:00",
+      "call_id": "7283ec14f413",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d1b270dd5d0ffc50",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    },
+    {
+      "ts": "2027-01-01T07:14:53.525672+00:00",
+      "call_id": "89dd4247a4b5",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a3dbdd12612ae577",
+      "n_inputs": 23,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6f45cebfddc4a66"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 116,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 17,
+    "total_ms": 2558.3
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

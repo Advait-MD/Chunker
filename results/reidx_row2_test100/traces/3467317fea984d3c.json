@@ -1,0 +1,196 @@
+{
+  "trace_id": "3467317fea984d3c",
+  "created_at": "2027-01-01T10:25:14.315536+00:00",
+  "query": "How many different people tried to talk Chapman into staying on the moon?\n\nOptions:\n(A) 5\n(B) 2\n(C) 3\n(D) 4\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21607.01
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.08,
+      "bm25_ms": 14.22,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "fd3d1c6c92d6764a:L0:000018",
+          "score": 0.8684463171784095,
+          "fused": 0.8684463171784095,
+          "dense_rank": 9,
+          "bm25_rank": 1
+        },
+        {
+          "id": "fd3d1c6c92d6764a:L0:000001",
+          "score": 0.7783666601077694,
+          "fused": 0.7783666601077694,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "fd3d1c6c92d6764a:L0:000003",
+          "score": 0.7751592780787206,
+          "fused": 0.7751592780787206,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "fd3d1c6c92d6764a:L0:000016",
+          "score": 0.7067295431223803,
+          "fused": 0.7067295431223803,
+          "dense_rank": 12,
+          "bm25_rank": 3
+        },
+        {
+          "id": "fd3d1c6c92d6764a:L0:000002",
+          "score": 0.6330165267872236,
+          "fused": 0.6330165267872236,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 17.51
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1823,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21589.34
+    }
+  },
+  "retrieved_ids": [
+    "fd3d1c6c92d6764a:L0:000018",
+    "fd3d1c6c92d6764a:L0:000001",
+    "fd3d1c6c92d6764a:L0:000003",
+    "fd3d1c6c92d6764a:L0:000016",
+    "fd3d1c6c92d6764a:L0:000002"
+  ],
+  "filtered_ids": [
+    "fd3d1c6c92d6764a:L0:000018",
+    "fd3d1c6c92d6764a:L0:000001",
+    "fd3d1c6c92d6764a:L0:000003",
+    "fd3d1c6c92d6764a:L0:000016",
+    "fd3d1c6c92d6764a:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:25:14.317534+00:00",
+      "call_id": "aa4dac2a4146",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f771d534904693af",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3467317fea984d3c"
+    },
+    {
+      "ts": "2027-01-01T10:25:35.922140+00:00",
+      "call_id": "2f3e0b550241",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "97094d6c39f436a6",
+      "prompt_tokens": 2324,
+      "completion_tokens": 96,
+      "latency_ms": 21588.6,
+      "server_ms": 21573.04,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3467317fea984d3c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2324,
+    "generator_prompt_tokens": 2324,
+    "completion_tokens": 96,
+    "total_ms": 21607.65
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        4,
+        5
+      ],
+      "uncited_sentences": [
+        "(B) Two different people tried to talk Chapman into staying on the moon.",
+        "The first was Eberlein, the captain of the relief ship, who approached Chapman privately.",
+        "The second was Donley, who whispered to Chapman about the situation and suggested he tell them what they could do about it."
+      ]
+    }
+  }
+}

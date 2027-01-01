@@ -1,0 +1,253 @@
+{
+  "trace_id": "6c48d9e95c794af9",
+  "created_at": "2027-01-01T11:12:54.737545+00:00",
+  "query": "did they test with other pretrained models besides bert?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.61
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 98.55
+    },
+    {
+      "state": "DONE",
+      "t_ms": 101.72
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.38,
+      "bm25_ms": 19.26,
+      "n_candidates": {
+        "dense": 16,
+        "bm25": 16
+      },
+      "n_fused": 16,
+      "rerank": {
+        "n": 16,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "31e8fbdf228da53d:L0:000010",
+          "score": 1.6152167320251465,
+          "fused": 0.7958319431486728,
+          "dense_rank": 12,
+          "bm25_rank": 1,
+          "fused_rank": 2,
+          "rerank": 1.6152167320251465
+        },
+        {
+          "id": "31e8fbdf228da53d:L0:000001",
+          "score": 1.08267343044281,
+          "fused": 0.6178027203301979,
+          "dense_rank": 3,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": 1.08267343044281
+        },
+        {
+          "id": "31e8fbdf228da53d:L0:000005",
+          "score": 0.6151635050773621,
+          "fused": 0.6974541004807863,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": 0.6151635050773621
+        },
+        {
+          "id": "31e8fbdf228da53d:L0:000007",
+          "score": 0.5148211121559143,
+          "fused": 0.8167609400953255,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 1,
+          "rerank": 0.5148211121559143
+        },
+        {
+          "id": "31e8fbdf228da53d:L0:000000",
+          "score": 0.42682111263275146,
+          "fused": 0.6041892725763567,
+          "dense_rank": 2,
+          "bm25_rank": 11,
+          "fused_rank": 8,
+          "rerank": 0.42682111263275146
+        }
+      ],
+      "latency_ms": 23.53
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1475,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 56,
+      "sentences_kept": 54,
+      "n_out": 5,
+      "tokens_out": 1429,
+      "ms": 74.8,
+      "latency_ms": 74.84
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.6152167320251465,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 3.13
+    }
+  },
+  "retrieved_ids": [
+    "31e8fbdf228da53d:L0:000010",
+    "31e8fbdf228da53d:L0:000001",
+    "31e8fbdf228da53d:L0:000005",
+    "31e8fbdf228da53d:L0:000007",
+    "31e8fbdf228da53d:L0:000000"
+  ],
+  "filtered_ids": [
+    "31e8fbdf228da53d:L0:000010",
+    "31e8fbdf228da53d:L0:000001",
+    "31e8fbdf228da53d:L0:000005",
+    "31e8fbdf228da53d:L0:000007",
+    "31e8fbdf228da53d:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:12:54.739935+00:00",
+      "call_id": "50a5571fe707",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3f28845d1fafa167",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c48d9e95c794af9"
+    },
+    {
+      "ts": "2027-01-01T11:12:54.763932+00:00",
+      "call_id": "b7898597b827",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3f28845d1fafa167",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c48d9e95c794af9"
+    },
+    {
+      "ts": "2027-01-01T11:12:54.831204+00:00",
+      "call_id": "8d359047866c",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b8fea4f36dda7c82",
+      "n_inputs": 56,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c48d9e95c794af9"
+    },
+    {
+      "ts": "2027-01-01T11:12:54.839202+00:00",
+      "call_id": "5505e11e707c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "523611df36f86e81",
+      "prompt_tokens": 2074,
+      "completion_tokens": 61,
+      "latency_ms": 2.06,
+      "server_ms": 15353.31,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c48d9e95c794af9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 2074,
+    "generator_prompt_tokens": 2074,
+    "completion_tokens": 61,
+    "total_ms": 102.89
+  },
+  "config_hash": "231e2b044cd8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

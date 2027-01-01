@@ -1,0 +1,147 @@
+{
+  "trace_id": "85267d408559415c",
+  "created_at": "2027-01-01T07:54:34.140608+00:00",
+  "query": "Which has more species, Lysiloma or Hydrocotyle umbellata?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 36.27
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 36.31
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10385.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 36.19
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 479,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10348.93
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000200",
+    "cb96563b0747a6ba:L0:000053",
+    "81fc433d55d23b4c:L0:000159",
+    "c8fd2b3ea47eb07f:L0:000034"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000126",
+    "ec3410ef955c5c93:L0:000200",
+    "cb96563b0747a6ba:L0:000053",
+    "81fc433d55d23b4c:L0:000159",
+    "c8fd2b3ea47eb07f:L0:000034"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:54:34.141608+00:00",
+      "call_id": "6d148c5b2e09",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2d2be08ec6f654d4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "85267d408559415c"
+    },
+    {
+      "ts": "2027-01-01T07:54:44.524593+00:00",
+      "call_id": "6674d42a0271",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8ac9fd79ecc575c1",
+      "prompt_tokens": 1109,
+      "completion_tokens": 71,
+      "latency_ms": 10348.18,
+      "server_ms": 10326.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "85267d408559415c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1109,
+    "generator_prompt_tokens": 1109,
+    "completion_tokens": 71,
+    "total_ms": 10386.37
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The evidence does not provide specific information on the number of species in Lysiloma or Hydrocotyle umbellata, so this question cannot be answered based on the given passages."
+      ]
+    }
+  }
+}

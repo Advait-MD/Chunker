@@ -1,0 +1,209 @@
+{
+  "trace_id": "f122e152b76449b4",
+  "created_at": "2027-01-01T10:59:57.123449+00:00",
+  "query": "The 249th episode of \"The Simpsons\" was aired on what date?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.18
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.22
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 6.96,
+      "bm25_ms": 2.91,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000153",
+          "score": 0.8923531770706177,
+          "fused": 0.8972828354636505,
+          "dense_rank": 5,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.8923531770706177
+        },
+        {
+          "id": "20496f59538deb41:L0:000157",
+          "score": -2.1593029499053955,
+          "fused": 0.5882519863973132,
+          "dense_rank": 4,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -2.1593029499053955
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000100",
+          "score": -2.844024896621704,
+          "fused": 0.808982536224496,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -2.844024896621704
+        },
+        {
+          "id": "634431bb1e27714f:L0:000193",
+          "score": -3.3344690799713135,
+          "fused": 0.3606637708486124,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 12,
+          "rerank": -3.3344690799713135
+        },
+        {
+          "id": "9794e842cc9565f0:L0:000000",
+          "score": -3.820634126663208,
+          "fused": 0.9485914396489893,
+          "dense_rank": 6,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.820634126663208
+        }
+      ],
+      "latency_ms": 11.13
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 686,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.1
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000153",
+    "20496f59538deb41:L0:000157",
+    "cb96563b0747a6ba:L0:000100",
+    "634431bb1e27714f:L0:000193",
+    "9794e842cc9565f0:L0:000000"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000153",
+    "20496f59538deb41:L0:000157",
+    "cb96563b0747a6ba:L0:000100",
+    "634431bb1e27714f:L0:000193",
+    "9794e842cc9565f0:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:59:57.129588+00:00",
+      "call_id": "4d1b8310a623",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "45ff1bb8e0d528ac",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f122e152b76449b4"
+    },
+    {
+      "ts": "2027-01-01T10:59:57.135499+00:00",
+      "call_id": "f69b3d8309fe",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9599283670f99f78",
+      "prompt_tokens": 1333,
+      "completion_tokens": 105,
+      "latency_ms": 0.65,
+      "server_ms": 15959.04,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f122e152b76449b4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1333,
+    "generator_prompt_tokens": 1333,
+    "completion_tokens": 105,
+    "total_ms": 13.0
+  },
+  "config_hash": "0b48ba7418cf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The 249th episode of 'The Simpsons', 'Treehouse of Horror XI', was aired as part of the 12th season, which began on Wednesday, November 1, 2000, but the exact date of the 249th episode is not specified in the provided passages."
+      ]
+    }
+  }
+}

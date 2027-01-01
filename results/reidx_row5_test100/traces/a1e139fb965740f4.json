@@ -1,0 +1,279 @@
+{
+  "trace_id": "a1e139fb965740f4",
+  "created_at": "2027-01-01T06:48:31.027001+00:00",
+  "query": "When did the place where Mater et Magistra's author died become its own country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.22
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 2580.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3093.82
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 12659.63
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13067.94
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 15.16,
+      "bm25_ms": 38.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 2518.16
+      },
+      "hits": [
+        {
+          "id": "8679484d23bfd3a0:L0:000160",
+          "score": 3.491802930831909,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 3.491802930831909
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000088",
+          "score": -3.7848942279815674,
+          "fused": 0.08548902822595449,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -3.7848942279815674
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000172",
+          "score": -6.015182971954346,
+          "fused": 0.14665290520501448,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 9,
+          "rerank": -6.015182971954346
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000077",
+          "score": -6.573867321014404,
+          "fused": 0.07205903830228165,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -6.573867321014404
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000070",
+          "score": -6.6818366050720215,
+          "fused": 0.09717344745011809,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -6.6818366050720215
+        }
+      ],
+      "latency_ms": 2579.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 625,
+      "dropped_threshold": [
+        "4b634e52029ddab4:L0:000172",
+        "cc1bdb3bf430bd0d:L0:000077",
+        "6683bfc7dec06e2a:L0:000070"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 7,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 115,
+      "ms": 513.0,
+      "latency_ms": 513.29
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.491802930831909,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9565.75
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 408.33
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "4b634e52029ddab4:L0:000088",
+    "4b634e52029ddab4:L0:000172",
+    "cc1bdb3bf430bd0d:L0:000077",
+    "6683bfc7dec06e2a:L0:000070"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "4b634e52029ddab4:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:48:31.030294+00:00",
+      "call_id": "18d28801400c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a922db9fb036d3fb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a1e139fb965740f4"
+    },
+    {
+      "ts": "2027-01-01T06:48:33.612523+00:00",
+      "call_id": "3f70685d6637",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a922db9fb036d3fb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a1e139fb965740f4"
+    },
+    {
+      "ts": "2027-01-01T06:48:34.118562+00:00",
+      "call_id": "7fddd5d4b4bd",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4183acac10d2dd3c",
+      "n_inputs": 7,
+      "n_computed": 5,
+      "prompt_tokens": 125,
+      "completion_tokens": 0,
+      "latency_ms": 493.92,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "a1e139fb965740f4"
+    },
+    {
+      "ts": "2027-01-01T06:48:43.686610+00:00",
+      "call_id": "1ef61f221d1c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b73b4ac3ea351748",
+      "prompt_tokens": 556,
+      "completion_tokens": 81,
+      "latency_ms": 9564.28,
+      "server_ms": 9541.24,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a1e139fb965740f4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 556,
+    "generator_prompt_tokens": 556,
+    "completion_tokens": 81,
+    "total_ms": 13071.36
+  },
+  "config_hash": "47f39f2388d1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

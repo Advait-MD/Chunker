@@ -1,0 +1,191 @@
+{
+  "trace_id": "1bbfccc9d28f4142",
+  "created_at": "2026-12-28T06:35:32.483027+00:00",
+  "query": "What is the seat of the county sharing a border with the county whose seat is the city WAPL is licensed to broadcast to?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 43.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 43.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9490.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 8.18,
+      "bm25_ms": 34.49,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "dd498e0082847164:L0:000127",
+          "score": 0.9208584299183071,
+          "fused": 0.9208584299183071,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000027",
+          "score": 0.9031765510814214,
+          "fused": 0.9031765510814214,
+          "dense_rank": 7,
+          "bm25_rank": 1
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000070",
+          "score": 0.8228449856283377,
+          "fused": 0.8228449856283377,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000141",
+          "score": 0.7345813928970573,
+          "fused": 0.7345813928970573,
+          "dense_rank": 9,
+          "bm25_rank": 5
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000063",
+          "score": 0.7128318445634902,
+          "fused": 0.7128318445634902,
+          "dense_rank": 3,
+          "bm25_rank": 12
+        }
+      ],
+      "latency_ms": 43.4
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 345,
+      "latency_ms": 0.24
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9446.44
+    }
+  },
+  "retrieved_ids": [
+    "dd498e0082847164:L0:000127",
+    "dbcbda865eee9c7b:L0:000027",
+    "66f5caec1369ebaf:L0:000070",
+    "ad11b6e85f908fb3:L0:000141",
+    "66f5caec1369ebaf:L0:000063"
+  ],
+  "filtered_ids": [
+    "dd498e0082847164:L0:000127",
+    "dbcbda865eee9c7b:L0:000027",
+    "66f5caec1369ebaf:L0:000070",
+    "ad11b6e85f908fb3:L0:000141",
+    "66f5caec1369ebaf:L0:000063"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:35:32.486030+00:00",
+      "call_id": "df6affdb530e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "64b88e4c90ee6404",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1bbfccc9d28f4142"
+    },
+    {
+      "ts": "2026-12-28T06:35:41.970818+00:00",
+      "call_id": "c82101dcbc93",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2621ff7c32bc3197",
+      "prompt_tokens": 960,
+      "completion_tokens": 54,
+      "latency_ms": 9443.48,
+      "server_ms": 9405.26,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1bbfccc9d28f4142"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 960,
+    "generator_prompt_tokens": 960,
+    "completion_tokens": 54,
+    "total_ms": 9494.33
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

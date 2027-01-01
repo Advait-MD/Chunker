@@ -1,0 +1,151 @@
+{
+  "trace_id": "d5eec1da99ed4be6",
+  "created_at": "2027-01-01T09:03:52.417667+00:00",
+  "query": "What is the author’s thesis?\n\nOptions:\n(A) That even Keynesian economists are misinterpreting some of the intentions of Keynes’ original theories\n(B) There are so many unknowns in Keynes’ theories that it has come time to develop a new set of economic theories separate from his\n(C) Keynesian economists are more united than divided\n(D) It’s not possible to know what Keynes’ true intentions were\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19707.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1859,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19668.45
+    }
+  },
+  "retrieved_ids": [
+    "eac9fcca337a5e93:L0:000000",
+    "eac9fcca337a5e93:L0:000001",
+    "eac9fcca337a5e93:L0:000004",
+    "eac9fcca337a5e93:L0:000002",
+    "eac9fcca337a5e93:L0:000003"
+  ],
+  "filtered_ids": [
+    "eac9fcca337a5e93:L0:000000",
+    "eac9fcca337a5e93:L0:000001",
+    "eac9fcca337a5e93:L0:000004",
+    "eac9fcca337a5e93:L0:000002",
+    "eac9fcca337a5e93:L0:000003"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:03:52.418668+00:00",
+      "call_id": "1d10810a5931",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "00aa670dff97e930",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "d5eec1da99ed4be6"
+    },
+    {
+      "ts": "2027-01-01T09:04:12.124199+00:00",
+      "call_id": "c38999b41fbc",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8be54acdd23aa54a",
+      "prompt_tokens": 2479,
+      "completion_tokens": 78,
+      "latency_ms": 19667.71,
+      "server_ms": 19649.19,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "d5eec1da99ed4be6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2479,
+    "generator_prompt_tokens": 2479,
+    "completion_tokens": 78,
+    "total_ms": 19707.74
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

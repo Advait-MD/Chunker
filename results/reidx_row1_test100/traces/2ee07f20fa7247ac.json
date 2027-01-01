@@ -1,0 +1,150 @@
+{
+  "trace_id": "2ee07f20fa7247ac",
+  "created_at": "2027-01-01T09:05:34.176275+00:00",
+  "query": "What is Ernie likely to do next time he sees Vivian?\n\nOptions:\n(A) Joke with her\n(B) Avoid her\n(C) Ask her to lunch\n(D) Make fun of her\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 65.67
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 65.72
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23174.19
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 65.59
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1844,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23108.42
+    }
+  },
+  "retrieved_ids": [
+    "de9de8d3c22b17cd:L0:000017",
+    "de9de8d3c22b17cd:L0:000018",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000012"
+  ],
+  "filtered_ids": [
+    "de9de8d3c22b17cd:L0:000017",
+    "de9de8d3c22b17cd:L0:000018",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:05:34.179518+00:00",
+      "call_id": "efe0bac59792",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "37588d02071ef8d9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2ee07f20fa7247ac"
+    },
+    {
+      "ts": "2027-01-01T09:05:57.349316+00:00",
+      "call_id": "728b0bd15835",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2760bccce1e89421",
+      "prompt_tokens": 2393,
+      "completion_tokens": 91,
+      "latency_ms": 23107.36,
+      "server_ms": 23075.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2ee07f20fa7247ac"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2393,
+    "generator_prompt_tokens": 2393,
+    "completion_tokens": 91,
+    "total_ms": 23175.71
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "(C)"
+      ]
+    }
+  }
+}

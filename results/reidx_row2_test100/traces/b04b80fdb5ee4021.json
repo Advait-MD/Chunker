@@ -1,0 +1,191 @@
+{
+  "trace_id": "b04b80fdb5ee4021",
+  "created_at": "2027-01-01T09:11:36.694718+00:00",
+  "query": "What genre is the novel from which the fast-food restaurant specializing in seafood derives its name?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10302.21
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.35,
+      "bm25_ms": 4.46,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "81fc433d55d23b4c:L0:000021",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000141",
+          "score": 0.8401409438513917,
+          "fused": 0.8401409438513917,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000125",
+          "score": 0.588742789392317,
+          "fused": 0.588742789392317,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000045",
+          "score": 0.53502409924208,
+          "fused": 0.53502409924208,
+          "dense_rank": 4,
+          "bm25_rank": 7
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000021",
+          "score": 0.5324968139930475,
+          "fused": 0.5324968139930475,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 6.93
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 474,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10295.16
+    }
+  },
+  "retrieved_ids": [
+    "81fc433d55d23b4c:L0:000021",
+    "81fc433d55d23b4c:L0:000141",
+    "cc2399aca11eb631:L0:000125",
+    "bc1dba3471045f02:L0:000045",
+    "8e50522b7cb636d8:L0:000021"
+  ],
+  "filtered_ids": [
+    "81fc433d55d23b4c:L0:000021",
+    "81fc433d55d23b4c:L0:000141",
+    "cc2399aca11eb631:L0:000125",
+    "bc1dba3471045f02:L0:000045",
+    "8e50522b7cb636d8:L0:000021"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:11:36.696714+00:00",
+      "call_id": "4fb6a5c6deb2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "25fd0af4f1d6eb5a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b04b80fdb5ee4021"
+    },
+    {
+      "ts": "2027-01-01T09:11:46.996635+00:00",
+      "call_id": "90bb331d8a5b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f8a0505f1ac95171",
+      "prompt_tokens": 1039,
+      "completion_tokens": 70,
+      "latency_ms": 10294.36,
+      "server_ms": 10265.63,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b04b80fdb5ee4021"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1039,
+    "generator_prompt_tokens": 1039,
+    "completion_tokens": 70,
+    "total_ms": 10303.34
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

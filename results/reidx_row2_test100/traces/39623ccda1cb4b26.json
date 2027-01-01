@@ -1,0 +1,194 @@
+{
+  "trace_id": "39623ccda1cb4b26",
+  "created_at": "2026-12-28T06:27:11.287496+00:00",
+  "query": "Does the query-bag matching model use a neural network?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 12.63
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 12.67
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16875.23
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.2,
+      "bm25_ms": 10.27,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "hits": [
+        {
+          "id": "e224741dbc7dbcc7:L0:000001",
+          "score": 0.9432364025671134,
+          "fused": 0.9432364025671134,
+          "dense_rank": 7,
+          "bm25_rank": 1
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000012",
+          "score": 0.8854596352138953,
+          "fused": 0.8854596352138953,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000003",
+          "score": 0.8642180907438173,
+          "fused": 0.8642180907438173,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000015",
+          "score": 0.8568449358827179,
+          "fused": 0.8568449358827179,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "id": "e224741dbc7dbcc7:L0:000000",
+          "score": 0.8448431388326043,
+          "fused": 0.8448431388326043,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 12.58
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1155,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16862.47
+    }
+  },
+  "retrieved_ids": [
+    "e224741dbc7dbcc7:L0:000001",
+    "e224741dbc7dbcc7:L0:000012",
+    "e224741dbc7dbcc7:L0:000003",
+    "e224741dbc7dbcc7:L0:000015",
+    "e224741dbc7dbcc7:L0:000000"
+  ],
+  "filtered_ids": [
+    "e224741dbc7dbcc7:L0:000001",
+    "e224741dbc7dbcc7:L0:000012",
+    "e224741dbc7dbcc7:L0:000003",
+    "e224741dbc7dbcc7:L0:000015",
+    "e224741dbc7dbcc7:L0:000000"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:27:11.288495+00:00",
+      "call_id": "dab464552efe",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0016eb0cebc51b9b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "39623ccda1cb4b26"
+    },
+    {
+      "ts": "2026-12-28T06:27:28.161468+00:00",
+      "call_id": "965cfae73aab",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "346480a7394761b0",
+      "prompt_tokens": 1683,
+      "completion_tokens": 88,
+      "latency_ms": 16861.12,
+      "server_ms": 16769.33,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "39623ccda1cb4b26"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1683,
+    "generator_prompt_tokens": 1683,
+    "completion_tokens": 88,
+    "total_ms": 16877.27
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Yes, the query-bag matching model uses a neural network."
+      ]
+    }
+  }
+}

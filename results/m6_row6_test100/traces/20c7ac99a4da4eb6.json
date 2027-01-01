@@ -1,0 +1,294 @@
+{
+  "trace_id": "20c7ac99a4da4eb6",
+  "created_at": "2026-12-28T05:14:00.781199+00:00",
+  "query": "Who was the child of the Italian navigator who sailed for England, and explored the eastern coast of the continent where the birthplace of Eduardo Cuervo is found?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.32
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.41
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 28.32
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 29.18
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.279,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6383,
+          "margin": 0.079
+        }
+      },
+      "latency_ms": 1.29
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.57,
+      "bm25_ms": 11.9,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c61175e20d09af4f:L0:000024",
+          "score": 1.5831550359725952,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 4,
+          "rerank": 1.5831550359725952
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000186",
+          "score": 0.09334815293550491,
+          "fused": 0.6258414450080769,
+          "dense_rank": 7,
+          "bm25_rank": 7,
+          "fused_rank": 6,
+          "rerank": 0.09334815293550491
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000092",
+          "score": -0.6804498434066772,
+          "fused": 0.5510601413485435,
+          "dense_rank": 3,
+          "bm25_rank": 11,
+          "fused_rank": 7,
+          "rerank": -0.6804498434066772
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000090",
+          "score": -3.2626333236694336,
+          "fused": 0.35680146291387954,
+          "dense_rank": 36,
+          "bm25_rank": 8,
+          "fused_rank": 14,
+          "rerank": -3.2626333236694336
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000190",
+          "score": -3.4370810985565186,
+          "fused": 0.4544662869527132,
+          "dense_rank": 40,
+          "bm25_rank": 6,
+          "fused_rank": 10,
+          "rerank": -3.4370810985565186
+        }
+      ],
+      "latency_ms": 14.07
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 494,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 20,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 430,
+      "ms": 12.9,
+      "latency_ms": 12.87
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.5831550359725952,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.85
+    }
+  },
+  "retrieved_ids": [
+    "c61175e20d09af4f:L0:000024",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000092",
+    "cc1bdb3bf430bd0d:L0:000090",
+    "73dfa6a9bfcab050:L0:000190"
+  ],
+  "filtered_ids": [
+    "c61175e20d09af4f:L0:000024",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000092",
+    "cc1bdb3bf430bd0d:L0:000090",
+    "73dfa6a9bfcab050:L0:000190"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:00.782195+00:00",
+      "call_id": "f673a459c01f",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e0835883d2beccf8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "20c7ac99a4da4eb6"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.783189+00:00",
+      "call_id": "1b33f477ca2b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e0835883d2beccf8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "20c7ac99a4da4eb6"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.797441+00:00",
+      "call_id": "1209086f2398",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e0835883d2beccf8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "20c7ac99a4da4eb6"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.808965+00:00",
+      "call_id": "05cacf369184",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "16096e365dd28369",
+      "n_inputs": 20,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "20c7ac99a4da4eb6"
+    },
+    {
+      "ts": "2026-12-28T05:14:00.809979+00:00",
+      "call_id": "38d9b0243469",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7e73b5c739c5e5e7",
+      "prompt_tokens": 1036,
+      "completion_tokens": 45,
+      "latency_ms": 0.43,
+      "server_ms": 8376.32,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "20c7ac99a4da4eb6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1036,
+    "generator_prompt_tokens": 1036,
+    "completion_tokens": 45,
+    "total_ms": 29.72
+  },
+  "config_hash": "61a470f360ad",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

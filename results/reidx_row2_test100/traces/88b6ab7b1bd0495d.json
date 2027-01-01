@@ -1,0 +1,192 @@
+{
+  "trace_id": "88b6ab7b1bd0495d",
+  "created_at": "2027-01-01T09:28:16.561557+00:00",
+  "query": "What 1876 battle featured the Other Magpie?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.26
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.29
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8459.57
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.02,
+      "bm25_ms": 3.07,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "838c0e0106e6f015:L0:000190",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000133",
+          "score": 0.7009939649021772,
+          "fused": 0.7009939649021772,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000110",
+          "score": 0.5413346820583242,
+          "fused": 0.5413346820583242,
+          "dense_rank": 3,
+          "bm25_rank": 4
+        },
+        {
+          "id": "634431bb1e27714f:L0:000080",
+          "score": 0.4708601471267564,
+          "fused": 0.4708601471267564,
+          "dense_rank": 5,
+          "bm25_rank": 8
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000108",
+          "score": 0.44567766621654653,
+          "fused": 0.44567766621654653,
+          "dense_rank": 8,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 5.22
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 560,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8454.26
+    }
+  },
+  "retrieved_ids": [
+    "838c0e0106e6f015:L0:000190",
+    "c8fd2b3ea47eb07f:L0:000133",
+    "ec3410ef955c5c93:L0:000110",
+    "634431bb1e27714f:L0:000080",
+    "cc2399aca11eb631:L0:000108"
+  ],
+  "filtered_ids": [
+    "838c0e0106e6f015:L0:000190",
+    "c8fd2b3ea47eb07f:L0:000133",
+    "ec3410ef955c5c93:L0:000110",
+    "634431bb1e27714f:L0:000080",
+    "cc2399aca11eb631:L0:000108"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:28:16.562556+00:00",
+      "call_id": "c61a996d836a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c2b663ec57670c83",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "88b6ab7b1bd0495d"
+    },
+    {
+      "ts": "2027-01-01T09:28:25.019607+00:00",
+      "call_id": "9c0f81867c2e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6f4e605487997c57",
+      "prompt_tokens": 1180,
+      "completion_tokens": 50,
+      "latency_ms": 8453.76,
+      "server_ms": 8434.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "88b6ab7b1bd0495d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1180,
+    "generator_prompt_tokens": 1180,
+    "completion_tokens": 50,
+    "total_ms": 8460.11
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

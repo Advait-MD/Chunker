@@ -1,0 +1,195 @@
+{
+  "trace_id": "443229129e674c43",
+  "created_at": "2027-01-01T09:41:19.371926+00:00",
+  "query": "The original language of the film titled and about the city of Tito's final resting place is the co-official language of a country. Where are the headquarters for that country's national radio and TV broadcaster?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 30.26
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.32
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13843.23
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.19,
+      "bm25_ms": 26.66,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000152",
+          "score": 0.8000321782918407,
+          "fused": 0.8000321782918407,
+          "dense_rank": 12,
+          "bm25_rank": 3
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000120",
+          "score": 0.7765327927214355,
+          "fused": 0.7765327927214355,
+          "dense_rank": 9,
+          "bm25_rank": 6
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000092",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000128",
+          "score": 0.667869967938789,
+          "fused": 0.667869967938789,
+          "dense_rank": 10,
+          "bm25_rank": 8
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000123",
+          "score": 0.6587350231173393,
+          "fused": 0.6587350231173393,
+          "dense_rank": null,
+          "bm25_rank": 2
+        }
+      ],
+      "latency_ms": 30.19
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 694,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13812.86
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000152",
+    "66f5caec1369ebaf:L0:000120",
+    "cc1bdb3bf430bd0d:L0:000092",
+    "73dfa6a9bfcab050:L0:000128",
+    "e182527d2b1ecac3:L0:000123"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000152",
+    "66f5caec1369ebaf:L0:000120",
+    "cc1bdb3bf430bd0d:L0:000092",
+    "73dfa6a9bfcab050:L0:000128",
+    "e182527d2b1ecac3:L0:000123"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:41:19.373258+00:00",
+      "call_id": "36e7059f4085",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "82e7a5c69de78e73",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "443229129e674c43"
+    },
+    {
+      "ts": "2027-01-01T09:41:33.214271+00:00",
+      "call_id": "653030eba3ac",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "911f174236e8b1c4",
+      "prompt_tokens": 1437,
+      "completion_tokens": 90,
+      "latency_ms": 13812.01,
+      "server_ms": 13783.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "443229129e674c43"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1437,
+    "generator_prompt_tokens": 1437,
+    "completion_tokens": 90,
+    "total_ms": 13844.72
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        4
+      ],
+      "uncited_sentences": [
+        "The original language of the film titled and about the city of Tito's final resting place is Spanish, which is the co-official language of Andorra.",
+        "The headquarters for Andorra's national radio and TV broadcaster are not mentioned in the provided evidence."
+      ]
+    }
+  }
+}

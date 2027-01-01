@@ -1,0 +1,151 @@
+{
+  "trace_id": "1c7e9949216c40c4",
+  "created_at": "2026-12-28T06:04:04.675422+00:00",
+  "query": "Which best describes Zen's powers?\n\nOptions:\n(A) He can only mentally or visibly show up when incense is burned\n(B) He can only visibly travel and is never present only mentally\n(C) He can mentally travel any time but can only visibly show up when incense is burned\n(D) He can mentally and visibly show up anywhere he wants any time\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.14
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 158.7
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 158.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 24697.09
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 158.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1923,
+      "latency_ms": 0.12
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 24537.77
+    }
+  },
+  "retrieved_ids": [
+    "650372bcd2b0a7be:L0:000018",
+    "650372bcd2b0a7be:L0:000014",
+    "650372bcd2b0a7be:L0:000017",
+    "650372bcd2b0a7be:L0:000002",
+    "650372bcd2b0a7be:L0:000007"
+  ],
+  "filtered_ids": [
+    "650372bcd2b0a7be:L0:000018",
+    "650372bcd2b0a7be:L0:000014",
+    "650372bcd2b0a7be:L0:000017",
+    "650372bcd2b0a7be:L0:000002",
+    "650372bcd2b0a7be:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:04:04.779414+00:00",
+      "call_id": "232f5ff9bbde",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "86ab36d430e282f1",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 103,
+      "completion_tokens": 0,
+      "latency_ms": 102.81,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "1c7e9949216c40c4"
+    },
+    {
+      "ts": "2026-12-28T06:04:29.364026+00:00",
+      "call_id": "caac73417249",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6af360f1591415ae",
+      "prompt_tokens": 2575,
+      "completion_tokens": 72,
+      "latency_ms": 24528.15,
+      "server_ms": 24415.54,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1c7e9949216c40c4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2575,
+    "generator_prompt_tokens": 2575,
+    "completion_tokens": 72,
+    "total_ms": 24703.88
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

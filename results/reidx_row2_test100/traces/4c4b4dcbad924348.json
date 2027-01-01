@@ -1,0 +1,193 @@
+{
+  "trace_id": "4c4b4dcbad924348",
+  "created_at": "2026-12-28T06:28:11.173327+00:00",
+  "query": "What kind of data is used to train the model?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.43
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 135.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 135.55
+    },
+    {
+      "state": "DONE",
+      "t_ms": 143.32
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 9.65,
+      "bm25_ms": 123.52,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 10
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "18621578c2ef7f99:L0:000009",
+          "score": 0.8234945021066693,
+          "fused": 0.8234945021066693,
+          "dense_rank": 8,
+          "bm25_rank": 1
+        },
+        {
+          "id": "18621578c2ef7f99:L0:000008",
+          "score": 0.7612683494504778,
+          "fused": 0.7612683494504778,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "18621578c2ef7f99:L0:000017",
+          "score": 0.6519201640056088,
+          "fused": 0.6519201640056088,
+          "dense_rank": 9,
+          "bm25_rank": 2
+        },
+        {
+          "id": "18621578c2ef7f99:L0:000002",
+          "score": 0.6130080202807955,
+          "fused": 0.6130080202807955,
+          "dense_rank": 13,
+          "bm25_rank": 3
+        },
+        {
+          "id": "18621578c2ef7f99:L0:000015",
+          "score": 0.584580330753946,
+          "fused": 0.584580330753946,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 134.57
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1320,
+      "latency_ms": 0.28
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7.69
+    }
+  },
+  "retrieved_ids": [
+    "18621578c2ef7f99:L0:000009",
+    "18621578c2ef7f99:L0:000008",
+    "18621578c2ef7f99:L0:000017",
+    "18621578c2ef7f99:L0:000002",
+    "18621578c2ef7f99:L0:000015"
+  ],
+  "filtered_ids": [
+    "18621578c2ef7f99:L0:000009",
+    "18621578c2ef7f99:L0:000008",
+    "18621578c2ef7f99:L0:000017",
+    "18621578c2ef7f99:L0:000002",
+    "18621578c2ef7f99:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:28:11.178818+00:00",
+      "call_id": "0d648fcf8f78",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "dec75378eba317be",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4c4b4dcbad924348"
+    },
+    {
+      "ts": "2026-12-28T06:28:11.315909+00:00",
+      "call_id": "843594f61280",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8bc386d423e2b844",
+      "prompt_tokens": 2095,
+      "completion_tokens": 79,
+      "latency_ms": 5.78,
+      "server_ms": 21365.54,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4c4b4dcbad924348"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2095,
+    "generator_prompt_tokens": 2095,
+    "completion_tokens": 79,
+    "total_ms": 149.06
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The model was trained using long short-term memory units with all model dimensions set to 512."
+      ]
+    }
+  }
+}

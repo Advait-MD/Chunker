@@ -1,0 +1,148 @@
+{
+  "trace_id": "b40c91e073da412d",
+  "created_at": "2027-01-01T09:02:14.122209+00:00",
+  "query": "What is not a lesson the author gleaned from the book?\n\nOptions:\n(A) Look on all sides of a discussion\n(B) Extremists are usually the most courageous people\n(C) Innovating is better than criticizing\n(D) Don't misrepresent things or people will stop listening to you\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 102.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 102.39
+    },
+    {
+      "state": "DONE",
+      "t_ms": 27427.66
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 102.14
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1904,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 27325.23
+    }
+  },
+  "retrieved_ids": [
+    "5afd77c132ed9eb1:L0:000001",
+    "5afd77c132ed9eb1:L0:000000",
+    "5afd77c132ed9eb1:L0:000003",
+    "5afd77c132ed9eb1:L0:000002",
+    "5afd77c132ed9eb1:L0:000004"
+  ],
+  "filtered_ids": [
+    "5afd77c132ed9eb1:L0:000001",
+    "5afd77c132ed9eb1:L0:000000",
+    "5afd77c132ed9eb1:L0:000003",
+    "5afd77c132ed9eb1:L0:000002",
+    "5afd77c132ed9eb1:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:02:14.126640+00:00",
+      "call_id": "09e6c64c496c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e01c929cabd65c21",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b40c91e073da412d"
+    },
+    {
+      "ts": "2027-01-01T09:02:41.548394+00:00",
+      "call_id": "a736e767e474",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "33697610b49a29d8",
+      "prompt_tokens": 2599,
+      "completion_tokens": 65,
+      "latency_ms": 27324.02,
+      "server_ms": 27289.54,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b40c91e073da412d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2599,
+    "generator_prompt_tokens": 2599,
+    "completion_tokens": 65,
+    "total_ms": 27428.89
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

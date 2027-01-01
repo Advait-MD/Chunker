@@ -1,0 +1,192 @@
+{
+  "trace_id": "a436e780029a48d6",
+  "created_at": "2027-01-01T09:18:04.544802+00:00",
+  "query": "How do they use BERT to encode the whole text?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 16.0
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.22,
+      "bm25_ms": 11.22,
+      "n_candidates": {
+        "dense": 13,
+        "bm25": 8
+      },
+      "n_fused": 13,
+      "hits": [
+        {
+          "id": "19ddb4a0169c2bee:L0:000004",
+          "score": 0.9606565447608892,
+          "fused": 0.9606565447608892,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000003",
+          "score": 0.6554459879407601,
+          "fused": 0.6554459879407601,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000011",
+          "score": 0.6050572045479568,
+          "fused": 0.6050572045479568,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000008",
+          "score": 0.4407451352275479,
+          "fused": 0.4407451352275479,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        },
+        {
+          "id": "19ddb4a0169c2bee:L0:000001",
+          "score": 0.4386072885857522,
+          "fused": 0.4386072885857522,
+          "dense_rank": 7,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 15.65
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1304,
+      "latency_ms": 0.22
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.23
+    }
+  },
+  "retrieved_ids": [
+    "19ddb4a0169c2bee:L0:000004",
+    "19ddb4a0169c2bee:L0:000003",
+    "19ddb4a0169c2bee:L0:000011",
+    "19ddb4a0169c2bee:L0:000008",
+    "19ddb4a0169c2bee:L0:000001"
+  ],
+  "filtered_ids": [
+    "19ddb4a0169c2bee:L0:000004",
+    "19ddb4a0169c2bee:L0:000003",
+    "19ddb4a0169c2bee:L0:000011",
+    "19ddb4a0169c2bee:L0:000008",
+    "19ddb4a0169c2bee:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:18:04.547342+00:00",
+      "call_id": "19ac9de856c2",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "580610a8a98bc139",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a436e780029a48d6"
+    },
+    {
+      "ts": "2027-01-01T09:18:04.561727+00:00",
+      "call_id": "bda4984a79b5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "00d5438c62dd814e",
+      "prompt_tokens": 1931,
+      "completion_tokens": 86,
+      "latency_ms": 0.84,
+      "server_ms": 17755.33,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a436e780029a48d6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1931,
+    "generator_prompt_tokens": 1931,
+    "completion_tokens": 86,
+    "total_ms": 20.05
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "trace_id": "1f8cddb318c949b9",
+  "created_at": "2027-01-01T11:13:49.314321+00:00",
+  "query": "Which film has the director died later, Romeo, Juliet And Darkness or I Can Explain?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 41.24
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 77.67
+    },
+    {
+      "state": "DONE",
+      "t_ms": 84.6
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 24.64,
+      "bm25_ms": 13.03,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000127",
+          "score": 8.667458534240723,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.667458534240723
+        },
+        {
+          "id": "0eac870d43736f51:L0:000115",
+          "score": 8.559121131896973,
+          "fused": 0.4355072517399773,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 8.559121131896973
+        },
+        {
+          "id": "abe982d210232c3f:L0:000014",
+          "score": 2.0091946125030518,
+          "fused": 0.46598789804434054,
+          "dense_rank": 13,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 2.0091946125030518
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000152",
+          "score": -0.5082637667655945,
+          "fused": 0.5031367575230871,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.5082637667655945
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -4.3086113929748535,
+          "fused": 0.09610893548779702,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -4.3086113929748535
+        }
+      ],
+      "latency_ms": 41.07
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 663,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000152"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 13,
+      "sentences_kept": 9,
+      "n_out": 4,
+      "tokens_out": 222,
+      "ms": 36.2,
+      "latency_ms": 36.26
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.667458534240723,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 6.81
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000127",
+    "0eac870d43736f51:L0:000115",
+    "abe982d210232c3f:L0:000014",
+    "53c7288bdcd3837a:L0:000152",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000127",
+    "0eac870d43736f51:L0:000115",
+    "abe982d210232c3f:L0:000014",
+    "53c7288bdcd3837a:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:49.335040+00:00",
+      "call_id": "53901e782495",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "460ea3100b2ee651",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1f8cddb318c949b9"
+    },
+    {
+      "ts": "2027-01-01T11:13:49.357775+00:00",
+      "call_id": "52ea854b5068",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "460ea3100b2ee651",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1f8cddb318c949b9"
+    },
+    {
+      "ts": "2027-01-01T11:13:49.384739+00:00",
+      "call_id": "259f41a418dd",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "930dc2e862c27d2e",
+      "n_inputs": 12,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1f8cddb318c949b9"
+    },
+    {
+      "ts": "2027-01-01T11:13:49.395744+00:00",
+      "call_id": "613030c9e613",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "84a11c1dc89d7bda",
+      "prompt_tokens": 769,
+      "completion_tokens": 110,
+      "latency_ms": 3.44,
+      "server_ms": 13069.73,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1f8cddb318c949b9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 769,
+    "generator_prompt_tokens": 769,
+    "completion_tokens": 110,
+    "total_ms": 89.27
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Romeo, Juliet and Darkness was directed by Jiří Weiss, who lived until 9 April 2004, while I Can Explain was directed by George D."
+      ]
+    }
+  }
+}

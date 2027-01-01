@@ -1,0 +1,256 @@
+{
+  "trace_id": "4ab69ba1167b45f5",
+  "created_at": "2027-01-01T07:08:46.527470+00:00",
+  "query": "Where was the place of death of the director of film Sensational Janine?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.1
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 3132.16
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 3828.67
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12631.22
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.98,
+      "bm25_ms": 4.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 9,
+        "latency_ms": 3119.31
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000039",
+          "score": 4.469948768615723,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 4.469948768615723
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000132",
+          "score": -1.718266248703003,
+          "fused": 0.1668201601746461,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 3,
+          "rerank": -1.718266248703003
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000105",
+          "score": -2.475120782852173,
+          "fused": 0.09127079076366022,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -2.475120782852173
+        },
+        {
+          "id": "460e441179bec402:L0:000080",
+          "score": -3.3846242427825928,
+          "fused": 0.09898647190421934,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -3.3846242427825928
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -4.0702104568481445,
+          "fused": 0.06938029414710939,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 18,
+          "rerank": -4.0702104568481445
+        }
+      ],
+      "latency_ms": 3131.96
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 594,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000176"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 15,
+      "sentences_kept": 10,
+      "n_out": 4,
+      "tokens_out": 213,
+      "ms": 696.4,
+      "latency_ms": 696.43
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 4.469948768615723,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8802.51
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000039",
+    "53c7288bdcd3837a:L0:000132",
+    "b04ce6dd2d95fb80:L0:000105",
+    "460e441179bec402:L0:000080",
+    "4a757779abfb4ba1:L0:000176"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000039",
+    "53c7288bdcd3837a:L0:000132",
+    "b04ce6dd2d95fb80:L0:000105",
+    "460e441179bec402:L0:000080"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:08:46.529471+00:00",
+      "call_id": "873398333fee",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fd844792b73ad44b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4ab69ba1167b45f5"
+    },
+    {
+      "ts": "2027-01-01T07:08:49.662234+00:00",
+      "call_id": "9eb72e7ab330",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fd844792b73ad44b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4ab69ba1167b45f5"
+    },
+    {
+      "ts": "2027-01-01T07:08:50.353989+00:00",
+      "call_id": "20a7c953a923",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8e28da89b85a7b52",
+      "n_inputs": 15,
+      "n_computed": 9,
+      "prompt_tokens": 333,
+      "completion_tokens": 0,
+      "latency_ms": 678.7,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "4ab69ba1167b45f5"
+    },
+    {
+      "ts": "2027-01-01T07:08:59.157354+00:00",
+      "call_id": "36332dceeae9",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1570011c88333627",
+      "prompt_tokens": 775,
+      "completion_tokens": 57,
+      "latency_ms": 8801.57,
+      "server_ms": 8775.01,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4ab69ba1167b45f5"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 775,
+    "generator_prompt_tokens": 775,
+    "completion_tokens": 57,
+    "total_ms": 12632.85
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The place of death of the director of film Sensational Janine is not mentioned in the provided passages."
+      ]
+    }
+  }
+}

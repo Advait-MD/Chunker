@@ -1,0 +1,256 @@
+{
+  "trace_id": "35c31fc1f26f4e6c",
+  "created_at": "2027-01-01T11:13:44.950751+00:00",
+  "query": "Where did the director of film Search And Destroy (1995 Film) study?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.46
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.65
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 32.33
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.49,
+      "bm25_ms": 8.66,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000024",
+          "score": 8.006208419799805,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.006208419799805
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -4.589101791381836,
+          "fused": 0.08774127393183821,
+          "dense_rank": 6,
+          "bm25_rank": 24,
+          "fused_rank": 19,
+          "rerank": -4.589101791381836
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000081",
+          "score": -5.2532782554626465,
+          "fused": 0.0852203884659441,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -5.2532782554626465
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000139",
+          "score": -5.351572036743164,
+          "fused": 0.1848781290498132,
+          "dense_rank": 48,
+          "bm25_rank": 6,
+          "fused_rank": 6,
+          "rerank": -5.351572036743164
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000020",
+          "score": -6.15850830078125,
+          "fused": 0.0964756311729657,
+          "dense_rank": null,
+          "bm25_rank": 14,
+          "fused_rank": 17,
+          "rerank": -6.15850830078125
+        }
+      ],
+      "latency_ms": 15.37
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 910,
+      "dropped_threshold": [
+        "53c7288bdcd3837a:L0:000081",
+        "c73b757f0eb66f37:L0:000139",
+        "b04ce6dd2d95fb80:L0:000020"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 148,
+      "ms": 15.1,
+      "latency_ms": 15.12
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.006208419799805,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.64
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000024",
+    "abe982d210232c3f:L0:000151",
+    "53c7288bdcd3837a:L0:000081",
+    "c73b757f0eb66f37:L0:000139",
+    "b04ce6dd2d95fb80:L0:000020"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000024",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:44.952751+00:00",
+      "call_id": "ffe767d0b4c5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "909629fd0ad988bc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "35c31fc1f26f4e6c"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.967183+00:00",
+      "call_id": "770d9ce6c4df",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "909629fd0ad988bc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "35c31fc1f26f4e6c"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.978736+00:00",
+      "call_id": "f938eb79df4b",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "09aa0fc204660344",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "35c31fc1f26f4e6c"
+    },
+    {
+      "ts": "2027-01-01T11:13:44.981787+00:00",
+      "call_id": "81b8b74721bb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "cfe064b4ebcf4370",
+      "prompt_tokens": 613,
+      "completion_tokens": 72,
+      "latency_ms": 0.72,
+      "server_ms": 8083.0,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "35c31fc1f26f4e6c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 613,
+    "generator_prompt_tokens": 613,
+    "completion_tokens": 72,
+    "total_ms": 33.76
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "There is no information in the provided passages about where David Salle studied."
+      ]
+    }
+  }
+}

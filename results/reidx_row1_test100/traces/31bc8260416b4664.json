@@ -1,0 +1,147 @@
+{
+  "trace_id": "31bc8260416b4664",
+  "created_at": "2027-01-01T08:36:13.936150+00:00",
+  "query": "The Prodigal Daughter, though a book about an American, is by a novelist of what nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8289.14
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 75.51
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 280,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8213.46
+    }
+  },
+  "retrieved_ids": [
+    "5d0f6cf59ee42566:L0:000003",
+    "90976421f3f2bea2:L0:000193",
+    "634431bb1e27714f:L0:000108",
+    "cc2399aca11eb631:L0:000171",
+    "ba3cd068cf9ac2e4:L0:000009"
+  ],
+  "filtered_ids": [
+    "5d0f6cf59ee42566:L0:000003",
+    "90976421f3f2bea2:L0:000193",
+    "634431bb1e27714f:L0:000108",
+    "cc2399aca11eb631:L0:000171",
+    "ba3cd068cf9ac2e4:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:36:13.938346+00:00",
+      "call_id": "0c522c2fca12",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "39f4e18bd1cc349c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "31bc8260416b4664"
+    },
+    {
+      "ts": "2027-01-01T08:36:22.224064+00:00",
+      "call_id": "e637f690688c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c3ca3fde9daa82fe",
+      "prompt_tokens": 856,
+      "completion_tokens": 56,
+      "latency_ms": 8212.31,
+      "server_ms": 8182.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "31bc8260416b4664"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 856,
+    "generator_prompt_tokens": 856,
+    "completion_tokens": 56,
+    "total_ms": 8290.37
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "trace_id": "c417a1c89f3c4438",
+  "created_at": "2027-01-01T06:16:51.509815+00:00",
+  "query": "What other scenarios can the bias mitigation methods be applied to?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 33.32
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 33.35
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12755.2
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 33.27
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 876,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12721.83
+    }
+  },
+  "retrieved_ids": [
+    "758652bb4c931b62:L0:000012",
+    "758652bb4c931b62:L0:000011",
+    "758652bb4c931b62:L0:000002",
+    "758652bb4c931b62:L0:000010",
+    "758652bb4c931b62:L0:000014"
+  ],
+  "filtered_ids": [
+    "758652bb4c931b62:L0:000012",
+    "758652bb4c931b62:L0:000011",
+    "758652bb4c931b62:L0:000002",
+    "758652bb4c931b62:L0:000010",
+    "758652bb4c931b62:L0:000014"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:16:51.510895+00:00",
+      "call_id": "70ecc97555a7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "45945e28bdb3b730",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c417a1c89f3c4438"
+    },
+    {
+      "ts": "2027-01-01T06:17:04.264874+00:00",
+      "call_id": "153e6fe4071e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "53d4b8e8cabbf76c",
+      "prompt_tokens": 1440,
+      "completion_tokens": 71,
+      "latency_ms": 12721.31,
+      "server_ms": 12708.5,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c417a1c89f3c4438"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1440,
+    "generator_prompt_tokens": 1440,
+    "completion_tokens": 71,
+    "total_ms": 12755.88
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

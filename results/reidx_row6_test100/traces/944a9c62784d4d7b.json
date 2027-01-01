@@ -1,0 +1,294 @@
+{
+  "trace_id": "944a9c62784d4d7b",
+  "created_at": "2027-01-01T07:37:18.168617+00:00",
+  "query": "Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Three is from?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.12
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.3
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 19.29
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 20.16
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.089,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6932,
+          "margin": 0.1103
+        }
+      },
+      "latency_ms": 1.09
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.93,
+      "bm25_ms": 7.75,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "4b634e52029ddab4:L0:000051",
+          "score": 5.7738356590271,
+          "fused": 0.2795697957777024,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 9,
+          "rerank": 5.7738356590271
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000052",
+          "score": -0.5222984552383423,
+          "fused": 0.35389339049348084,
+          "dense_rank": 1,
+          "bm25_rank": 29,
+          "fused_rank": 5,
+          "rerank": -0.5222984552383423
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000146",
+          "score": -1.3635798692703247,
+          "fused": 0.306657918173185,
+          "dense_rank": 44,
+          "bm25_rank": 5,
+          "fused_rank": 8,
+          "rerank": -1.3635798692703247
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000147",
+          "score": -1.388075351715088,
+          "fused": 0.16534964031930077,
+          "dense_rank": 10,
+          "bm25_rank": 34,
+          "fused_rank": 19,
+          "rerank": -1.388075351715088
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000167",
+          "score": -2.218695640563965,
+          "fused": 0.4117159642441359,
+          "dense_rank": 4,
+          "bm25_rank": 7,
+          "fused_rank": 3,
+          "rerank": -2.218695640563965
+        }
+      ],
+      "latency_ms": 9.16
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 678,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 25,
+      "sentences_kept": 11,
+      "n_out": 5,
+      "tokens_out": 309,
+      "ms": 8.9,
+      "latency_ms": 8.95
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.7738356590271,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.85
+    }
+  },
+  "retrieved_ids": [
+    "4b634e52029ddab4:L0:000051",
+    "ad4ace752e719bab:L0:000052",
+    "ce290c1e5d5c6641:L0:000146",
+    "ce290c1e5d5c6641:L0:000147",
+    "e182527d2b1ecac3:L0:000167"
+  ],
+  "filtered_ids": [
+    "4b634e52029ddab4:L0:000051",
+    "ad4ace752e719bab:L0:000052",
+    "ce290c1e5d5c6641:L0:000146",
+    "ce290c1e5d5c6641:L0:000147",
+    "e182527d2b1ecac3:L0:000167"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:18.169612+00:00",
+      "call_id": "0d04b56e9bce",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b05c2f7e60cab5b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "944a9c62784d4d7b"
+    },
+    {
+      "ts": "2027-01-01T07:37:18.170616+00:00",
+      "call_id": "826ff2bdad4a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b05c2f7e60cab5b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "944a9c62784d4d7b"
+    },
+    {
+      "ts": "2027-01-01T07:37:18.179820+00:00",
+      "call_id": "edaed2a9f33f",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b05c2f7e60cab5b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "944a9c62784d4d7b"
+    },
+    {
+      "ts": "2027-01-01T07:37:18.186808+00:00",
+      "call_id": "1708b20604b9",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6f0b8d9cea41deab",
+      "n_inputs": 24,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "944a9c62784d4d7b"
+    },
+    {
+      "ts": "2027-01-01T07:37:18.188811+00:00",
+      "call_id": "614447c0f712",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f606039d7dcdc0bd",
+      "prompt_tokens": 873,
+      "completion_tokens": 43,
+      "latency_ms": 0.43,
+      "server_ms": 6499.19,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "944a9c62784d4d7b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 873,
+    "generator_prompt_tokens": 873,
+    "completion_tokens": 43,
+    "total_ms": 20.85
+  },
+  "config_hash": "bfcd76bd5ecf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

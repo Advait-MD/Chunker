@@ -1,0 +1,147 @@
+{
+  "trace_id": "21d2d53d880042d0",
+  "created_at": "2027-01-01T08:46:13.731722+00:00",
+  "query": "The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 165.98
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 166.07
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 7229.37
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 165.77
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 263,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7063.26
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000117",
+    "dbcbda865eee9c7b:L0:000131",
+    "a168352d83e925b5:L0:000069",
+    "4fcce431f5d22d1d:L0:000058",
+    "ce57fdde2baaba9c:L0:000161"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000117",
+    "dbcbda865eee9c7b:L0:000131",
+    "a168352d83e925b5:L0:000069",
+    "4fcce431f5d22d1d:L0:000058",
+    "ce57fdde2baaba9c:L0:000161"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:46:13.734955+00:00",
+      "call_id": "56c182e93aaf",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "263c730d772892af",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "21d2d53d880042d0"
+    },
+    {
+      "ts": "2027-01-01T08:46:20.960123+00:00",
+      "call_id": "718635c76184",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2d8bbf9f956c075d",
+      "prompt_tokens": 823,
+      "completion_tokens": 45,
+      "latency_ms": 7061.81,
+      "server_ms": 7034.54,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "21d2d53d880042d0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 823,
+    "generator_prompt_tokens": 823,
+    "completion_tokens": 45,
+    "total_ms": 7230.76
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

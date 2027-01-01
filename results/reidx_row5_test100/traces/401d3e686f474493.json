@@ -1,0 +1,321 @@
+{
+  "trace_id": "401d3e686f474493",
+  "created_at": "2027-01-01T07:09:02.869160+00:00",
+  "query": "Do the movies Seven Sinners (1936 Film) and Everyday (Film), originate from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1137.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 1541.88
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1543.86
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 1545.3
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 1547.99
+    },
+    {
+      "state": "DONE",
+      "t_ms": 1548.0
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.04,
+      "bm25_ms": 6.51,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1124.99
+      },
+      "hits": [
+        {
+          "id": "53c7288bdcd3837a:L0:000049",
+          "score": 7.367897033691406,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 7.367897033691406
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000009",
+          "score": 4.822041988372803,
+          "fused": 0.7790043392180163,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 4.822041988372803
+        },
+        {
+          "id": "460e441179bec402:L0:000191",
+          "score": -0.9029989838600159,
+          "fused": 0.8635017892052418,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.9029989838600159
+        },
+        {
+          "id": "99628090500247e3:L0:000196",
+          "score": -5.05708646774292,
+          "fused": 0.4652458000898069,
+          "dense_rank": 5,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -5.05708646774292
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000146",
+          "score": -5.543726921081543,
+          "fused": 0.09454500339315677,
+          "dense_rank": null,
+          "bm25_rank": 19,
+          "fused_rank": 20,
+          "rerank": -5.543726921081543
+        }
+      ],
+      "latency_ms": 1137.61
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 358,
+      "dropped_threshold": [
+        "99628090500247e3:L0:000196",
+        "c73b757f0eb66f37:L0:000146"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 10,
+      "sentences_kept": 7,
+      "n_out": 3,
+      "tokens_out": 196,
+      "ms": 404.0,
+      "latency_ms": 404.09
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 7.367897033691406,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.94
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 2
+      },
+      "latency_ms": 4.14
+    }
+  },
+  "retrieved_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "317e12ccd417c0d7:L0:000009",
+    "460e441179bec402:L0:000191",
+    "99628090500247e3:L0:000196",
+    "c73b757f0eb66f37:L0:000146"
+  ],
+  "filtered_ids": [
+    "53c7288bdcd3837a:L0:000049",
+    "317e12ccd417c0d7:L0:000009",
+    "460e441179bec402:L0:000191"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:09:02.870161+00:00",
+      "call_id": "d03b98edb820",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a72751a4a36ae41",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "401d3e686f474493"
+    },
+    {
+      "ts": "2027-01-01T07:09:04.007946+00:00",
+      "call_id": "853287d37891",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6a72751a4a36ae41",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "401d3e686f474493"
+    },
+    {
+      "ts": "2027-01-01T07:09:04.408891+00:00",
+      "call_id": "d0f49fea2bc9",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "dbb8bedf43f268b3",
+      "n_inputs": 10,
+      "n_computed": 10,
+      "prompt_tokens": 324,
+      "completion_tokens": 0,
+      "latency_ms": 394.69,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "401d3e686f474493"
+    },
+    {
+      "ts": "2027-01-01T07:09:04.412114+00:00",
+      "call_id": "39e845d0022a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2a1149e297f2841b",
+      "prompt_tokens": 707,
+      "completion_tokens": 102,
+      "latency_ms": 1.15,
+      "server_ms": 14418.72,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "401d3e686f474493"
+    },
+    {
+      "ts": "2027-01-01T07:09:04.415110+00:00",
+      "call_id": "349131610152",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "68123f45bdb417d8",
+      "prompt_tokens": 776,
+      "completion_tokens": 64,
+      "latency_ms": 0.71,
+      "server_ms": 7945.27,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "401d3e686f474493"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1483,
+    "generator_prompt_tokens": 707,
+    "completion_tokens": 166,
+    "total_ms": 1549.7
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

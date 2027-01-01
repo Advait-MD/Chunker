@@ -1,0 +1,195 @@
+{
+  "trace_id": "2d6366154e6e4414",
+  "created_at": "2027-01-01T10:02:24.479587+00:00",
+  "query": "Are both Caracu River and South Fork Rogue River located in the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.64
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.7
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11977.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 29.16,
+      "bm25_ms": 6.14,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000087",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "43d5059060d4defa:L0:000002",
+          "score": 0.7241687723796643,
+          "fused": 0.7241687723796643,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000182",
+          "score": 0.6973313056786817,
+          "fused": 0.6973313056786817,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "99628090500247e3:L0:000111",
+          "score": 0.3901516956553921,
+          "fused": 0.3901516956553921,
+          "dense_rank": 6,
+          "bm25_rank": 5
+        },
+        {
+          "id": "abe982d210232c3f:L0:000067",
+          "score": 0.3653341157312666,
+          "fused": 0.3653341157312666,
+          "dense_rank": 9,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 35.57
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 504,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11942.2
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000087",
+    "43d5059060d4defa:L0:000002",
+    "317e12ccd417c0d7:L0:000182",
+    "99628090500247e3:L0:000111",
+    "abe982d210232c3f:L0:000067"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000087",
+    "43d5059060d4defa:L0:000002",
+    "317e12ccd417c0d7:L0:000182",
+    "99628090500247e3:L0:000111",
+    "abe982d210232c3f:L0:000067"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:02:24.507590+00:00",
+      "call_id": "e84b430c94c6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "36a2b1cbffb5835b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2d6366154e6e4414"
+    },
+    {
+      "ts": "2027-01-01T10:02:36.456075+00:00",
+      "call_id": "9955297deb9b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "31a27a2a38400e01",
+      "prompt_tokens": 1067,
+      "completion_tokens": 86,
+      "latency_ms": 11941.09,
+      "server_ms": 11907.45,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2d6366154e6e4414"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1067,
+    "generator_prompt_tokens": 1067,
+    "completion_tokens": 86,
+    "total_ms": 11979.54
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1,
+        5,
+        4,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

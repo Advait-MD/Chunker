@@ -1,0 +1,149 @@
+{
+  "trace_id": "246eab285be44639",
+  "created_at": "2027-01-01T07:57:36.845136+00:00",
+  "query": "To where did the war criminal who is the fictional defendant in the film After the Truth flee in real life ?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.19
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 34.22
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10314.42
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 34.14
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 642,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10280.14
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000091",
+    "bc1dba3471045f02:L0:000057",
+    "81fc433d55d23b4c:L0:000113",
+    "634431bb1e27714f:L0:000039",
+    "b120b09075017d08:L0:000097"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000091",
+    "bc1dba3471045f02:L0:000057",
+    "81fc433d55d23b4c:L0:000113",
+    "634431bb1e27714f:L0:000039",
+    "b120b09075017d08:L0:000097"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:57:36.847134+00:00",
+      "call_id": "23681a7ba208",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "72660fb10f47cb9d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "246eab285be44639"
+    },
+    {
+      "ts": "2027-01-01T07:57:47.159191+00:00",
+      "call_id": "d44bc2f68502",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f41a2843380b0af4",
+      "prompt_tokens": 1303,
+      "completion_tokens": 50,
+      "latency_ms": 10278.85,
+      "server_ms": 10251.46,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "246eab285be44639"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1303,
+    "generator_prompt_tokens": 1303,
+    "completion_tokens": 50,
+    "total_ms": 10316.17
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "Theodor Szehinskyj emigrated to the United States after the war."
+      ]
+    }
+  }
+}

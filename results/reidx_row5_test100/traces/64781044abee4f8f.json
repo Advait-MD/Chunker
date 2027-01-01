@@ -1,0 +1,341 @@
+{
+  "trace_id": "64781044abee4f8f",
+  "created_at": "2027-01-01T07:03:23.683655+00:00",
+  "query": "What type of art does The Consul and Arlecchino have in common?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1961.95
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 2500.86
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 2501.64
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5611.98
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 5619.51
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 47.05,
+      "bm25_ms": 3.04,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 7,
+        "latency_ms": 1909.58
+      },
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000120",
+          "score": -5.690239429473877,
+          "fused": 0.27927162843739756,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -5.690239429473877
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000124",
+          "score": -5.690598011016846,
+          "fused": 0.6759182234368812,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.690598011016846
+        },
+        {
+          "id": "634431bb1e27714f:L0:000062",
+          "score": -7.088235378265381,
+          "fused": 0.2609860369281793,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -7.088235378265381
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000146",
+          "score": -7.405755996704102,
+          "fused": 0.9675543827077175,
+          "dense_rank": 5,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -7.405755996704102
+        },
+        {
+          "id": "20496f59538deb41:L0:000128",
+          "score": -7.5674729347229,
+          "fused": 0.20944662823080248,
+          "dense_rank": 9,
+          "bm25_rank": null,
+          "fused_rank": 20,
+          "rerank": -7.5674729347229
+        }
+      ],
+      "latency_ms": 1961.89
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 491,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 16,
+      "sentences_kept": 11,
+      "n_out": 5,
+      "tokens_out": 351,
+      "ms": 538.8,
+      "latency_ms": 538.86
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.690239429473877,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "art type common The Consul Arlecchino",
+      "n_new": 2,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 491,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 16,
+        "sentences_kept": 11,
+        "n_out": 5,
+        "tokens_out": 351,
+        "ms": 7.4
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.690239429473877
+      },
+      "latency_ms": 3118.62
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000120",
+    "ba3cd068cf9ac2e4:L0:000124",
+    "634431bb1e27714f:L0:000062",
+    "ec3410ef955c5c93:L0:000146",
+    "20496f59538deb41:L0:000128"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000120",
+    "ba3cd068cf9ac2e4:L0:000124",
+    "634431bb1e27714f:L0:000062",
+    "ec3410ef955c5c93:L0:000146",
+    "20496f59538deb41:L0:000128"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:03:23.730215+00:00",
+      "call_id": "937690cd3815",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "afed3d54556248e9",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 45.94,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:25.647083+00:00",
+      "call_id": "15093ebeca5a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "afed3d54556248e9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:26.183604+00:00",
+      "call_id": "ab00a17469af",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "137236f75c58fa9f",
+      "n_inputs": 16,
+      "n_computed": 14,
+      "prompt_tokens": 597,
+      "completion_tokens": 0,
+      "latency_ms": 528.62,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:26.184690+00:00",
+      "call_id": "fd0cfe159c8e",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1ab440244453fa5b",
+      "prompt_tokens": 117,
+      "completion_tokens": 16,
+      "latency_ms": 0.44,
+      "server_ms": 8164.49,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:26.230285+00:00",
+      "call_id": "b47bb040955e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "280f7d0c49e8e6e8",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 15,
+      "completion_tokens": 0,
+      "latency_ms": 44.49,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:29.296722+00:00",
+      "call_id": "a55fdb4cf1f3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "afed3d54556248e9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    },
+    {
+      "ts": "2027-01-01T07:03:29.301924+00:00",
+      "call_id": "4415bb3da5f6",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "137236f75c58fa9f",
+      "n_inputs": 16,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64781044abee4f8f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 117,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "total_ms": 5620.4
+  },
+  "config_hash": "3467a1e044c1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

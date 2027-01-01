@@ -1,0 +1,152 @@
+{
+  "trace_id": "ca8680d7fb5b477e",
+  "created_at": "2027-01-01T08:42:22.039665+00:00",
+  "query": "Which film has the director who died later, The Devil And Miss Jones or The Man In The Funny Suit?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 50.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 50.31
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 15459.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 50.22
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 841,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15408.71
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "317e12ccd417c0d7:L0:000195",
+    "abe982d210232c3f:L0:000101"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000121",
+    "c73b757f0eb66f37:L0:000152",
+    "4a757779abfb4ba1:L0:000132",
+    "317e12ccd417c0d7:L0:000195",
+    "abe982d210232c3f:L0:000101"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:42:22.041666+00:00",
+      "call_id": "c753752325c6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3e5e25d40ce65e9f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ca8680d7fb5b477e"
+    },
+    {
+      "ts": "2027-01-01T08:42:37.499035+00:00",
+      "call_id": "14b6568a88b1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7d10fb3befda6033",
+      "prompt_tokens": 1523,
+      "completion_tokens": 98,
+      "latency_ms": 15408.11,
+      "server_ms": 15383.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ca8680d7fb5b477e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1523,
+    "generator_prompt_tokens": 1523,
+    "completion_tokens": 98,
+    "total_ms": 15459.69
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The Devil and Miss Jones was directed by Sam Wood, who is not mentioned to have died in the provided passages.",
+        "The Man in the Funny Suit was directed by Ralph Nelson, who is also not mentioned to have died in the provided passages.",
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

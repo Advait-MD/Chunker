@@ -1,0 +1,209 @@
+{
+  "trace_id": "c84642d61103499f",
+  "created_at": "2027-01-01T10:52:27.259167+00:00",
+  "query": "Which film has the director died later, Romeo, Juliet And Darkness or I Can Explain?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.15
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.2
+    },
+    {
+      "state": "DONE",
+      "t_ms": 8.13
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.24,
+      "bm25_ms": 3.1,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000127",
+          "score": 8.667458534240723,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.667458534240723
+        },
+        {
+          "id": "0eac870d43736f51:L0:000115",
+          "score": 8.559121131896973,
+          "fused": 0.4355072517399773,
+          "dense_rank": 2,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 8.559121131896973
+        },
+        {
+          "id": "abe982d210232c3f:L0:000014",
+          "score": 2.0091946125030518,
+          "fused": 0.46598789804434054,
+          "dense_rank": 13,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": 2.0091946125030518
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000152",
+          "score": -0.5082637667655945,
+          "fused": 0.5031367575230871,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -0.5082637667655945
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -4.3086113929748535,
+          "fused": 0.09610893548779702,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 13,
+          "rerank": -4.3086113929748535
+        }
+      ],
+      "latency_ms": 6.1
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 663,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.91
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000127",
+    "0eac870d43736f51:L0:000115",
+    "abe982d210232c3f:L0:000014",
+    "53c7288bdcd3837a:L0:000152",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000127",
+    "0eac870d43736f51:L0:000115",
+    "abe982d210232c3f:L0:000014",
+    "53c7288bdcd3837a:L0:000152",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:52:27.260166+00:00",
+      "call_id": "89ed5a9b79d5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "460ea3100b2ee651",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c84642d61103499f"
+    },
+    {
+      "ts": "2027-01-01T10:52:27.266355+00:00",
+      "call_id": "fcaa9b337505",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "201e012caf16bf2a",
+      "prompt_tokens": 1327,
+      "completion_tokens": 116,
+      "latency_ms": 0.25,
+      "server_ms": 18230.43,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c84642d61103499f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1327,
+    "generator_prompt_tokens": 1327,
+    "completion_tokens": 116,
+    "total_ms": 8.93
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, Jiří Weiss, the director of Romeo, Juliet and Darkness, died later."
+      ]
+    }
+  }
+}

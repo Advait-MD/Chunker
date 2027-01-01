@@ -1,0 +1,256 @@
+{
+  "trace_id": "b72e8fb09486473f",
+  "created_at": "2027-01-01T11:13:46.283461+00:00",
+  "query": "Where was the director of film Mark (Film) born?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 14.14
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 30.23
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 32.51
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.99,
+      "bm25_ms": 7.91,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000147",
+          "score": 1.1976830959320068,
+          "fused": 0.4674793969245429,
+          "dense_rank": 1,
+          "bm25_rank": 11,
+          "fused_rank": 5,
+          "rerank": 1.1976830959320068
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000113",
+          "score": -3.5316977500915527,
+          "fused": 0.8948905716110679,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -3.5316977500915527
+        },
+        {
+          "id": "460e441179bec402:L0:000094",
+          "score": -6.412264347076416,
+          "fused": 0.48339848135889685,
+          "dense_rank": 14,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -6.412264347076416
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000152",
+          "score": -6.665810585021973,
+          "fused": 0.13490772517368926,
+          "dense_rank": 12,
+          "bm25_rank": 26,
+          "fused_rank": 15,
+          "rerank": -6.665810585021973
+        },
+        {
+          "id": "abe982d210232c3f:L0:000018",
+          "score": -6.754302501678467,
+          "fused": 0.13541882538898864,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 14,
+          "rerank": -6.754302501678467
+        }
+      ],
+      "latency_ms": 14.04
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 354,
+      "dropped_threshold": [
+        "460e441179bec402:L0:000094",
+        "317e12ccd417c0d7:L0:000152",
+        "abe982d210232c3f:L0:000018"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 8,
+      "sentences_kept": 5,
+      "n_out": 2,
+      "tokens_out": 187,
+      "ms": 15.9,
+      "latency_ms": 15.99
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.1976830959320068,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.23
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000147",
+    "6af2db6cb86d77e2:L0:000113",
+    "460e441179bec402:L0:000094",
+    "317e12ccd417c0d7:L0:000152",
+    "abe982d210232c3f:L0:000018"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000147",
+    "6af2db6cb86d77e2:L0:000113"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:46.284458+00:00",
+      "call_id": "36ff4bd1f55e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "eac7f6d379da7a95",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b72e8fb09486473f"
+    },
+    {
+      "ts": "2027-01-01T11:13:46.298459+00:00",
+      "call_id": "99683ad62c06",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "eac7f6d379da7a95",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b72e8fb09486473f"
+    },
+    {
+      "ts": "2027-01-01T11:13:46.310860+00:00",
+      "call_id": "59b0e5ea68d7",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2f2a4ea0a6cf2fbd",
+      "n_inputs": 8,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b72e8fb09486473f"
+    },
+    {
+      "ts": "2027-01-01T11:13:46.314863+00:00",
+      "call_id": "cdedee3b0250",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a24dcd7108ccd070",
+      "prompt_tokens": 633,
+      "completion_tokens": 62,
+      "latency_ms": 0.9,
+      "server_ms": 7271.18,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b72e8fb09486473f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 633,
+    "generator_prompt_tokens": 633,
+    "completion_tokens": 62,
+    "total_ms": 34.25
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The director of film Mark (Film), Mike Hoolboom, was not born in a specific location mentioned in the provided passages."
+      ]
+    }
+  }
+}

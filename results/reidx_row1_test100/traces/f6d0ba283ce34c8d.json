@@ -1,0 +1,149 @@
+{
+  "trace_id": "f6d0ba283ce34c8d",
+  "created_at": "2026-12-28T06:13:22.724313+00:00",
+  "query": "Where did the director of film Journal Of A Crime die?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.11
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 215.84
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 216.05
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11749.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 215.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 679,
+      "latency_ms": 0.19
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11533.44
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000185",
+    "99628090500247e3:L0:000073",
+    "460e441179bec402:L0:000087",
+    "460e441179bec402:L0:000080",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000185",
+    "99628090500247e3:L0:000073",
+    "460e441179bec402:L0:000087",
+    "460e441179bec402:L0:000080",
+    "b04ce6dd2d95fb80:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:13:22.864570+00:00",
+      "call_id": "db7055740e8d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "11dcb3ba3e667805",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 18,
+      "completion_tokens": 0,
+      "latency_ms": 139.22,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "f6d0ba283ce34c8d"
+    },
+    {
+      "ts": "2026-12-28T06:13:34.468366+00:00",
+      "call_id": "fbdb6a217b2e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5c39a3358f5c1b9b",
+      "prompt_tokens": 1352,
+      "completion_tokens": 59,
+      "latency_ms": 11527.42,
+      "server_ms": 11481.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f6d0ba283ce34c8d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1352,
+    "generator_prompt_tokens": 1352,
+    "completion_tokens": 59,
+    "total_ms": 11751.55
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        4
+      ],
+      "uncited_sentences": [
+        "The director of film Journal Of A Crime, Phil Rosen, died in Hollywood, California of a heart attack."
+      ]
+    }
+  }
+}

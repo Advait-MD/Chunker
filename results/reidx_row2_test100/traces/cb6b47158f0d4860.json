@@ -1,0 +1,195 @@
+{
+  "trace_id": "cb6b47158f0d4860",
+  "created_at": "2026-12-28T06:39:46.101194+00:00",
+  "query": "Why was Ronnie hoping that something bad would happen to his father?\n\nOptions:\n(A) So that his father would not hit Ronnie's mother anymore\n(B) So that his father would not find out that Ronnie was secretly reading\n(C) So that him and his mother could return to reading books with one another\n(D) So that Mr. Davis could move into Ronnie's house\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 18.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 18.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21570.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.63,
+      "bm25_ms": 16.69,
+      "n_candidates": {
+        "dense": 12,
+        "bm25": 12
+      },
+      "n_fused": 12,
+      "hits": [
+        {
+          "id": "2e3993d4866f16ac:L0:000002",
+          "score": 0.9938277716221985,
+          "fused": 0.9938277716221985,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "2e3993d4866f16ac:L0:000003",
+          "score": 0.5943019604976726,
+          "fused": 0.5943019604976726,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "2e3993d4866f16ac:L0:000006",
+          "score": 0.4676878214620936,
+          "fused": 0.4676878214620936,
+          "dense_rank": 3,
+          "bm25_rank": 6
+        },
+        {
+          "id": "2e3993d4866f16ac:L0:000001",
+          "score": 0.46232267279625505,
+          "fused": 0.46232267279625505,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        },
+        {
+          "id": "2e3993d4866f16ac:L0:000011",
+          "score": 0.3710122721288075,
+          "fused": 0.3710122721288075,
+          "dense_rank": 8,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 18.45
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1905,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21551.49
+    }
+  },
+  "retrieved_ids": [
+    "2e3993d4866f16ac:L0:000002",
+    "2e3993d4866f16ac:L0:000003",
+    "2e3993d4866f16ac:L0:000006",
+    "2e3993d4866f16ac:L0:000001",
+    "2e3993d4866f16ac:L0:000011"
+  ],
+  "filtered_ids": [
+    "2e3993d4866f16ac:L0:000002",
+    "2e3993d4866f16ac:L0:000003",
+    "2e3993d4866f16ac:L0:000006",
+    "2e3993d4866f16ac:L0:000001",
+    "2e3993d4866f16ac:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:39:46.102194+00:00",
+      "call_id": "28ffd2e9d590",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8e6f7d2da39223cc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cb6b47158f0d4860"
+    },
+    {
+      "ts": "2026-12-28T06:40:07.670223+00:00",
+      "call_id": "fa5b8590ab92",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d9e859e68c7c69ca",
+      "prompt_tokens": 2431,
+      "completion_tokens": 85,
+      "latency_ms": 21550.82,
+      "server_ms": 21535.28,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cb6b47158f0d4860"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2431,
+    "generator_prompt_tokens": 2431,
+    "completion_tokens": 85,
+    "total_ms": 21570.7
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

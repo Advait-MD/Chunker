@@ -1,0 +1,209 @@
+{
+  "trace_id": "74ad19bf741f4daf",
+  "created_at": "2027-01-01T11:05:32.563786+00:00",
+  "query": "Which film was released more recently, Secret Of St. Job Forest or Kenny Begins?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.94
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.06
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11221.55
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.93,
+      "bm25_ms": 6.35,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000107",
+          "score": 8.823918342590332,
+          "fused": 0.6323024927789482,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.823918342590332
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000080",
+          "score": 8.491401672363281,
+          "fused": 0.9199912316458767,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.491401672363281
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000091",
+          "score": -7.1971845626831055,
+          "fused": 0.1572948024706222,
+          "dense_rank": 5,
+          "bm25_rank": 9,
+          "fused_rank": 5,
+          "rerank": -7.1971845626831055
+        },
+        {
+          "id": "460e441179bec402:L0:000041",
+          "score": -7.63266658782959,
+          "fused": 0.19502084944142642,
+          "dense_rank": 9,
+          "bm25_rank": 4,
+          "fused_rank": 3,
+          "rerank": -7.63266658782959
+        },
+        {
+          "id": "0eac870d43736f51:L0:000139",
+          "score": -8.139562606811523,
+          "fused": 0.1213648440143851,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 8,
+          "rerank": -8.139562606811523
+        }
+      ],
+      "latency_ms": 10.88
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 519,
+      "latency_ms": 0.1
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11210.43
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000107",
+    "c73b757f0eb66f37:L0:000080",
+    "c73b757f0eb66f37:L0:000091",
+    "460e441179bec402:L0:000041",
+    "0eac870d43736f51:L0:000139"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000107",
+    "c73b757f0eb66f37:L0:000080",
+    "c73b757f0eb66f37:L0:000091",
+    "460e441179bec402:L0:000041",
+    "0eac870d43736f51:L0:000139"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:05:32.565786+00:00",
+      "call_id": "e7b466ed5921",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d1a82cf5218cdf34",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "74ad19bf741f4daf"
+    },
+    {
+      "ts": "2027-01-01T11:05:43.784328+00:00",
+      "call_id": "9c5b682b2f4b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b058cf8d6fc42aa6",
+      "prompt_tokens": 1115,
+      "completion_tokens": 78,
+      "latency_ms": 11209.16,
+      "server_ms": 11185.66,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "74ad19bf741f4daf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1115,
+    "generator_prompt_tokens": 1115,
+    "completion_tokens": 78,
+    "total_ms": 11223.1
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Kenny Begins, released in 2009, is more recent than Secret of St."
+      ]
+    }
+  }
+}

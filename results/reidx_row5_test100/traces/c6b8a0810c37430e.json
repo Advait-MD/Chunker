@@ -1,0 +1,256 @@
+{
+  "trace_id": "c6b8a0810c37430e",
+  "created_at": "2027-01-01T07:20:08.289571+00:00",
+  "query": "Which award the performer of song Constantemente Mía got?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 3602.69
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 4019.08
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 12378.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.72,
+      "bm25_ms": 2.3,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 9,
+        "latency_ms": 3596.6
+      },
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000040",
+          "score": 5.931370258331299,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.931370258331299
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000026",
+          "score": -2.856407403945923,
+          "fused": 0.20888025054443302,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -2.856407403945923
+        },
+        {
+          "id": "99628090500247e3:L0:000060",
+          "score": -3.4589040279388428,
+          "fused": 0.08460763815560292,
+          "dense_rank": 7,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -3.4589040279388428
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000022",
+          "score": -4.414895534515381,
+          "fused": 0.08010820727277285,
+          "dense_rank": null,
+          "bm25_rank": 10,
+          "fused_rank": 19,
+          "rerank": -4.414895534515381
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000027",
+          "score": -4.54433536529541,
+          "fused": 0.08772898610855522,
+          "dense_rank": 6,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.54433536529541
+        }
+      ],
+      "latency_ms": 3602.62
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1223,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000022",
+        "4a757779abfb4ba1:L0:000027"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 26,
+      "sentences_kept": 12,
+      "n_out": 3,
+      "tokens_out": 349,
+      "ms": 416.3,
+      "latency_ms": 416.33
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.931370258331299,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8359.34
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000040",
+    "4a757779abfb4ba1:L0:000026",
+    "99628090500247e3:L0:000060",
+    "b04ce6dd2d95fb80:L0:000022",
+    "4a757779abfb4ba1:L0:000027"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000040",
+    "4a757779abfb4ba1:L0:000026",
+    "99628090500247e3:L0:000060"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:20:08.290569+00:00",
+      "call_id": "a6ee4019cc48",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9e7d00e92c602810",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c6b8a0810c37430e"
+    },
+    {
+      "ts": "2027-01-01T07:20:11.893753+00:00",
+      "call_id": "4d3ad405aadc",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9e7d00e92c602810",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c6b8a0810c37430e"
+    },
+    {
+      "ts": "2027-01-01T07:20:12.306598+00:00",
+      "call_id": "6cd844927743",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bc92c377e77bd2fd",
+      "n_inputs": 25,
+      "n_computed": 10,
+      "prompt_tokens": 333,
+      "completion_tokens": 0,
+      "latency_ms": 394.44,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "c6b8a0810c37430e"
+    },
+    {
+      "ts": "2027-01-01T07:20:20.667719+00:00",
+      "call_id": "0ad805e5076b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "9bab4e56b8ebd0a9",
+      "prompt_tokens": 873,
+      "completion_tokens": 63,
+      "latency_ms": 8358.84,
+      "server_ms": 8348.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c6b8a0810c37430e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 873,
+    "generator_prompt_tokens": 873,
+    "completion_tokens": 63,
+    "total_ms": 12379.29
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "The performer of the song 'Constantemente Mía', Il Volo, did not receive a specific award mentioned in the provided evidence."
+      ]
+    }
+  }
+}

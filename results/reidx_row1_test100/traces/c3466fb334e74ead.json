@@ -1,0 +1,151 @@
+{
+  "trace_id": "c3466fb334e74ead",
+  "created_at": "2027-01-01T07:59:28.181210+00:00",
+  "query": "Which film has the director who was born later, Aloha, Bobby And Rose or The Elusive Avengers?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 77.95
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 78.01
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 15622.04
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 77.86
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 686,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15544.0
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000056",
+    "0eac870d43736f51:L0:000180",
+    "99628090500247e3:L0:000120",
+    "53c7288bdcd3837a:L0:000022",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000056",
+    "0eac870d43736f51:L0:000180",
+    "99628090500247e3:L0:000120",
+    "53c7288bdcd3837a:L0:000022",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:59:28.183207+00:00",
+      "call_id": "ae491918b5f3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "209c7cb55f3f7ae9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "c3466fb334e74ead"
+    },
+    {
+      "ts": "2027-01-01T07:59:43.802733+00:00",
+      "call_id": "0cdcc1079573",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f3d5ceed15a7a937",
+      "prompt_tokens": 1379,
+      "completion_tokens": 96,
+      "latency_ms": 15542.78,
+      "server_ms": 15511.21,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "c3466fb334e74ead"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1379,
+    "generator_prompt_tokens": 1379,
+    "completion_tokens": 96,
+    "total_ms": 15623.3
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The Elusive Avengers was directed by Edmond Keosayan, while Aloha, Bobby and Rose was written and directed by Floyd Mutrux.",
+        "The passage does not provide birth dates for either director, so it is impossible to determine which was born later based on the given information."
+      ]
+    }
+  }
+}

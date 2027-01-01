@@ -1,0 +1,147 @@
+{
+  "trace_id": "83ed5622543d414d",
+  "created_at": "2027-01-01T08:10:12.249557+00:00",
+  "query": "When was the region immediately north of the region where Urim's country is located and the Persian Gulf created?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 38.39
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 38.42
+    },
+    {
+      "state": "DONE",
+      "t_ms": 15789.82
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 38.33
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 889,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 15751.36
+    }
+  },
+  "retrieved_ids": [
+    "a168352d83e925b5:L0:000149",
+    "66f5caec1369ebaf:L0:000114",
+    "4fcce431f5d22d1d:L0:000072",
+    "ce57fdde2baaba9c:L0:000017",
+    "15abb5e49dced915:L0:000077"
+  ],
+  "filtered_ids": [
+    "a168352d83e925b5:L0:000149",
+    "66f5caec1369ebaf:L0:000114",
+    "4fcce431f5d22d1d:L0:000072",
+    "ce57fdde2baaba9c:L0:000017",
+    "15abb5e49dced915:L0:000077"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:10:12.250557+00:00",
+      "call_id": "6d0827ac4355",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aeb1698dc985b87b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "83ed5622543d414d"
+    },
+    {
+      "ts": "2027-01-01T08:10:28.038630+00:00",
+      "call_id": "da32170301a6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "61d9b255c1fe59a7",
+      "prompt_tokens": 1640,
+      "completion_tokens": 101,
+      "latency_ms": 15750.77,
+      "server_ms": 15732.11,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "83ed5622543d414d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1640,
+    "generator_prompt_tokens": 1640,
+    "completion_tokens": 101,
+    "total_ms": 15790.53
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

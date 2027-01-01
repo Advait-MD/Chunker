@@ -1,0 +1,193 @@
+{
+  "trace_id": "bfe824afa90e4784",
+  "created_at": "2026-12-28T06:54:52.572232+00:00",
+  "query": "Who is the son of Odysseus and Penelope who searches for his father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.9
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.94
+    },
+    {
+      "state": "DONE",
+      "t_ms": 21427.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.84,
+      "bm25_ms": 3.89,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000011",
+          "score": 0.859305473505322,
+          "fused": 0.859305473505322,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f9add743188fc69e:L0:000631",
+          "score": 0.7724969013940729,
+          "fused": 0.7724969013940729,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f9add743188fc69e:L0:000120",
+          "score": 0.7620279600856961,
+          "fused": 0.7620279600856961,
+          "dense_rank": 1,
+          "bm25_rank": 8
+        },
+        {
+          "id": "f9add743188fc69e:L0:000079",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f9add743188fc69e:L0:000632",
+          "score": 0.5697995860216264,
+          "fused": 0.5697995860216264,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 5.86
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1926,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 21421.74
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000011",
+    "f9add743188fc69e:L0:000631",
+    "f9add743188fc69e:L0:000120",
+    "f9add743188fc69e:L0:000079",
+    "f9add743188fc69e:L0:000632"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000011",
+    "f9add743188fc69e:L0:000631",
+    "f9add743188fc69e:L0:000120",
+    "f9add743188fc69e:L0:000079",
+    "f9add743188fc69e:L0:000632"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:54:52.573230+00:00",
+      "call_id": "a262e394f180",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d77747ad340d1c38",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bfe824afa90e4784"
+    },
+    {
+      "ts": "2026-12-28T06:55:13.999618+00:00",
+      "call_id": "66bee4c2e760",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c9e8c0205e14eeb5",
+      "prompt_tokens": 2815,
+      "completion_tokens": 60,
+      "latency_ms": 21421.11,
+      "server_ms": 21405.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bfe824afa90e4784"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2815,
+    "generator_prompt_tokens": 2815,
+    "completion_tokens": 60,
+    "total_ms": 21428.36
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1
+      ],
+      "uncited_sentences": [
+        "Telemachus, Odysseus' almost-adult son, sets out to find news of his absent father."
+      ]
+    }
+  }
+}

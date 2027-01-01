@@ -1,0 +1,195 @@
+{
+  "trace_id": "f1ff1cbedd694676",
+  "created_at": "2026-12-28T06:29:42.418073+00:00",
+  "query": "What datasets they used for evaluation?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.06
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 47.17
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 47.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 49.36
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 15.82,
+      "bm25_ms": 30.78,
+      "n_candidates": {
+        "dense": 31,
+        "bm25": 9
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "74bd71a556fa81c1:L0:000025",
+          "score": 0.9307072447266653,
+          "fused": 0.9307072447266653,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "74bd71a556fa81c1:L0:000024",
+          "score": 0.8606457178646081,
+          "fused": 0.8606457178646081,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "74bd71a556fa81c1:L0:000008",
+          "score": 0.6809894012001938,
+          "fused": 0.6809894012001938,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "id": "74bd71a556fa81c1:L0:000007",
+          "score": 0.43012194240894946,
+          "fused": 0.43012194240894946,
+          "dense_rank": 14,
+          "bm25_rank": 4
+        },
+        {
+          "id": "74bd71a556fa81c1:L0:000026",
+          "score": 0.39684786022876994,
+          "fused": 0.39684786022876994,
+          "dense_rank": 9,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 47.05
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 921,
+      "latency_ms": 0.13
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.82
+    }
+  },
+  "retrieved_ids": [
+    "74bd71a556fa81c1:L0:000025",
+    "74bd71a556fa81c1:L0:000024",
+    "74bd71a556fa81c1:L0:000008",
+    "74bd71a556fa81c1:L0:000007",
+    "74bd71a556fa81c1:L0:000026"
+  ],
+  "filtered_ids": [
+    "74bd71a556fa81c1:L0:000025",
+    "74bd71a556fa81c1:L0:000024",
+    "74bd71a556fa81c1:L0:000008",
+    "74bd71a556fa81c1:L0:000007",
+    "74bd71a556fa81c1:L0:000026"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:29:42.422828+00:00",
+      "call_id": "c4307cbfe00d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1f9af2d07d21ed78",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.24,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f1ff1cbedd694676"
+    },
+    {
+      "ts": "2026-12-28T06:29:42.466938+00:00",
+      "call_id": "d7680cb0f1b8",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "042611d21a2af35f",
+      "prompt_tokens": 1692,
+      "completion_tokens": 132,
+      "latency_ms": 1.08,
+      "server_ms": 22057.07,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f1ff1cbedd694676"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 1692,
+    "generator_prompt_tokens": 1692,
+    "completion_tokens": 132,
+    "total_ms": 50.0
+  },
+  "config_hash": "af5ea172069c",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        4
+      ],
+      "uncited_sentences": [
+        "For En-De, the dataset consists of around 4.5 million sentence pairs.",
+        "For En-Vi, the dataset consists of around 133K sentence pairs from translated TED talks.",
+        "For De-En, the training set contains 160K sentence pairs and the validation set contains 7K sentences."
+      ]
+    }
+  }
+}

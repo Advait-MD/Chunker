@@ -1,0 +1,253 @@
+{
+  "trace_id": "cf9635a029204594",
+  "created_at": "2027-01-01T11:13:33.382575+00:00",
+  "query": "In what year was the most famous statute at Po Lin Monastery built?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.55
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 47.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 50.7
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.09,
+      "bm25_ms": 11.17,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "5d0f6cf59ee42566:L0:000087",
+          "score": 3.1174283027648926,
+          "fused": 0.9770280467112485,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 3.1174283027648926
+        },
+        {
+          "id": "20496f59538deb41:L0:000008",
+          "score": 2.558901309967041,
+          "fused": 0.587763728326521,
+          "dense_rank": 8,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": 2.558901309967041
+        },
+        {
+          "id": "cc2399aca11eb631:L0:000120",
+          "score": 0.9997887015342712,
+          "fused": 0.9725326317448095,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 0.9997887015342712
+        },
+        {
+          "id": "b120b09075017d08:L0:000172",
+          "score": -2.632176637649536,
+          "fused": 0.5892995086387981,
+          "dense_rank": 3,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": -2.632176637649536
+        },
+        {
+          "id": "20496f59538deb41:L0:000006",
+          "score": -2.9942495822906494,
+          "fused": 0.43528206473248604,
+          "dense_rank": 9,
+          "bm25_rank": 9,
+          "fused_rank": 7,
+          "rerank": -2.9942495822906494
+        }
+      ],
+      "latency_ms": 16.46
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 485,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 19,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 400,
+      "ms": 31.1,
+      "latency_ms": 31.13
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 3.1174283027648926,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.9
+    }
+  },
+  "retrieved_ids": [
+    "5d0f6cf59ee42566:L0:000087",
+    "20496f59538deb41:L0:000008",
+    "cc2399aca11eb631:L0:000120",
+    "b120b09075017d08:L0:000172",
+    "20496f59538deb41:L0:000006"
+  ],
+  "filtered_ids": [
+    "5d0f6cf59ee42566:L0:000087",
+    "20496f59538deb41:L0:000008",
+    "cc2399aca11eb631:L0:000120",
+    "b120b09075017d08:L0:000172",
+    "20496f59538deb41:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:33.384576+00:00",
+      "call_id": "73142e97a6e8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fdb17e1f30852071",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9635a029204594"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.400576+00:00",
+      "call_id": "0d2abb6953a2",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fdb17e1f30852071",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9635a029204594"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.427510+00:00",
+      "call_id": "13056eb6fbbe",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "fa90e2ae86544004",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cf9635a029204594"
+    },
+    {
+      "ts": "2027-01-01T11:13:33.432025+00:00",
+      "call_id": "aabef9b887e7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "04e3399e0e9c01ad",
+      "prompt_tokens": 977,
+      "completion_tokens": 61,
+      "latency_ms": 1.44,
+      "server_ms": 9117.21,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cf9635a029204594"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 977,
+    "generator_prompt_tokens": 977,
+    "completion_tokens": 61,
+    "total_ms": 52.34
+  },
+  "config_hash": "3516c940d699",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

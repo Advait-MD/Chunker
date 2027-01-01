@@ -1,0 +1,152 @@
+{
+  "trace_id": "fc22753276fb455c",
+  "created_at": "2026-12-28T06:26:35.206373+00:00",
+  "query": "How does controlled component state in React pass data downward through props and receive updates upward through callback handlers?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.18
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.0
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23328.16
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 74.71
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1210,
+      "latency_ms": 0.12
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23252.14
+    }
+  },
+  "retrieved_ids": [
+    "cd94466555d7bec7:L0:000078",
+    "cd94466555d7bec7:L0:000069",
+    "cd94466555d7bec7:L0:000063",
+    "cd94466555d7bec7:L0:000081",
+    "cd94466555d7bec7:L0:000082"
+  ],
+  "filtered_ids": [
+    "cd94466555d7bec7:L0:000078",
+    "cd94466555d7bec7:L0:000069",
+    "cd94466555d7bec7:L0:000063",
+    "cd94466555d7bec7:L0:000081",
+    "cd94466555d7bec7:L0:000082"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:26:35.208673+00:00",
+      "call_id": "478e12104cd1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c6509120b5dfd457",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fc22753276fb455c"
+    },
+    {
+      "ts": "2026-12-28T06:26:58.530074+00:00",
+      "call_id": "f1977cbe1418",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "f07bbd08e7e57abd",
+      "prompt_tokens": 1682,
+      "completion_tokens": 133,
+      "latency_ms": 23246.63,
+      "server_ms": 23106.87,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fc22753276fb455c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1682,
+    "generator_prompt_tokens": 1682,
+    "completion_tokens": 133,
+    "total_ms": 23337.56
+  },
+  "config_hash": "595a0f0db4a8",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Controlled component state in React passes data downward through props by setting the input value attribute to a state variable.",
+        "It receives updates upward through callback handlers, which are provided as props and invoked by the child component to notify the parent about changes."
+      ]
+    }
+  }
+}

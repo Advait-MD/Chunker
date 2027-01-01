@@ -1,0 +1,150 @@
+{
+  "trace_id": "cb38a6db661e4f75",
+  "created_at": "2027-01-01T08:41:18.563907+00:00",
+  "query": "Which film has the director born earlier, High Society Blues or Counterblast?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 33.48
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 33.51
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13749.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 33.43
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 919,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13715.92
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000127",
+    "0eac870d43736f51:L0:000100",
+    "b04ce6dd2d95fb80:L0:000182",
+    "317e12ccd417c0d7:L0:000042",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000127",
+    "0eac870d43736f51:L0:000100",
+    "b04ce6dd2d95fb80:L0:000182",
+    "317e12ccd417c0d7:L0:000042",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:41:18.564477+00:00",
+      "call_id": "c50721499ea8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "59da7bdb4b58760f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cb38a6db661e4f75"
+    },
+    {
+      "ts": "2027-01-01T08:41:32.312200+00:00",
+      "call_id": "26cb3389a7a7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "54c49bd16e750471",
+      "prompt_tokens": 1639,
+      "completion_tokens": 76,
+      "latency_ms": 13715.07,
+      "server_ms": 13693.17,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cb38a6db661e4f75"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1639,
+    "generator_prompt_tokens": 1639,
+    "completion_tokens": 76,
+    "total_ms": 13750.54
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Therefore, High Society Blues has the director born earlier."
+      ]
+    }
+  }
+}

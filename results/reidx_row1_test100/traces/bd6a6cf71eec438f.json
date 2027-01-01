@@ -1,0 +1,148 @@
+{
+  "trace_id": "bd6a6cf71eec438f",
+  "created_at": "2027-01-01T08:23:59.170104+00:00",
+  "query": "What is Serenus?\n\nOptions:\n(A) A galaxy\n(B) A planet\n(C) A spaceship\n(D) An alien race\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 64.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 64.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18314.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 64.48
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1966,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18249.71
+    }
+  },
+  "retrieved_ids": [
+    "000ccf97cce5a847:L0:000002",
+    "000ccf97cce5a847:L0:000014",
+    "000ccf97cce5a847:L0:000004",
+    "000ccf97cce5a847:L0:000013",
+    "000ccf97cce5a847:L0:000010"
+  ],
+  "filtered_ids": [
+    "000ccf97cce5a847:L0:000002",
+    "000ccf97cce5a847:L0:000014",
+    "000ccf97cce5a847:L0:000004",
+    "000ccf97cce5a847:L0:000013",
+    "000ccf97cce5a847:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:23:59.172099+00:00",
+      "call_id": "5b5dfecd0f9c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0714eccb1faf8cd6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "bd6a6cf71eec438f"
+    },
+    {
+      "ts": "2027-01-01T08:24:17.483723+00:00",
+      "call_id": "542fd2196103",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4f8b94889bcea8a6",
+      "prompt_tokens": 2519,
+      "completion_tokens": 48,
+      "latency_ms": 18248.93,
+      "server_ms": 18227.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "bd6a6cf71eec438f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2519,
+    "generator_prompt_tokens": 2519,
+    "completion_tokens": 48,
+    "total_ms": 18315.01
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

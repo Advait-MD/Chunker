@@ -1,0 +1,148 @@
+{
+  "trace_id": "243c03f4e2cc454f",
+  "created_at": "2027-01-01T06:15:05.879482+00:00",
+  "query": "Do they create the basic dialog agent and basic user simulator separately?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 73.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 73.88
+    },
+    {
+      "state": "DONE",
+      "t_ms": 16361.12
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 73.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1274,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 16287.21
+    }
+  },
+  "retrieved_ids": [
+    "59655a048fbe2495:L0:000002",
+    "59655a048fbe2495:L0:000005",
+    "59655a048fbe2495:L0:000009",
+    "59655a048fbe2495:L0:000006",
+    "59655a048fbe2495:L0:000018"
+  ],
+  "filtered_ids": [
+    "59655a048fbe2495:L0:000002",
+    "59655a048fbe2495:L0:000005",
+    "59655a048fbe2495:L0:000009",
+    "59655a048fbe2495:L0:000006",
+    "59655a048fbe2495:L0:000018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:15:05.880982+00:00",
+      "call_id": "14d667f0d420",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "66d95745cc812155",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "243c03f4e2cc454f"
+    },
+    {
+      "ts": "2027-01-01T06:15:22.239732+00:00",
+      "call_id": "296690de5827",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "047ab205882ea9cb",
+      "prompt_tokens": 1878,
+      "completion_tokens": 69,
+      "latency_ms": 16286.42,
+      "server_ms": 16267.79,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "243c03f4e2cc454f"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1878,
+    "generator_prompt_tokens": 1878,
+    "completion_tokens": 69,
+    "total_ms": 16361.87
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

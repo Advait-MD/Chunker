@@ -1,0 +1,147 @@
+{
+  "trace_id": "08a20788b8dc4e99",
+  "created_at": "2027-01-01T07:55:28.675160+00:00",
+  "query": "Where is the casino that Summer Nights takes place in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 76.97
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 77.02
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9487.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 76.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 349,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9410.2
+    }
+  },
+  "retrieved_ids": [
+    "90976421f3f2bea2:L0:000020",
+    "c8fd2b3ea47eb07f:L0:000018",
+    "cb96563b0747a6ba:L0:000167",
+    "bc1dba3471045f02:L0:000117",
+    "634431bb1e27714f:L0:000088"
+  ],
+  "filtered_ids": [
+    "90976421f3f2bea2:L0:000020",
+    "c8fd2b3ea47eb07f:L0:000018",
+    "cb96563b0747a6ba:L0:000167",
+    "bc1dba3471045f02:L0:000117",
+    "634431bb1e27714f:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:55:28.677878+00:00",
+      "call_id": "cee84bf8bc2f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2cf0d547c8fd27a2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "08a20788b8dc4e99"
+    },
+    {
+      "ts": "2027-01-01T07:55:38.161562+00:00",
+      "call_id": "d40d452701e1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "11dbb6721e6981ec",
+      "prompt_tokens": 923,
+      "completion_tokens": 60,
+      "latency_ms": 9409.29,
+      "server_ms": 9385.4,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "08a20788b8dc4e99"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 923,
+    "generator_prompt_tokens": 923,
+    "completion_tokens": 60,
+    "total_ms": 9488.4
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

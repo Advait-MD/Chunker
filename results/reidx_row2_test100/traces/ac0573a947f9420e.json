@@ -1,0 +1,192 @@
+{
+  "trace_id": "ac0573a947f9420e",
+  "created_at": "2026-12-28T06:43:34.968694+00:00",
+  "query": "Why won't people believe that Parks' is an extraterrestrial?\n\nOptions:\n(A) He has too good of a disguise\n(B) He refuses to provide any proof besides his work\n(C) He has a head injury \n(D) He looks and sounds like a human\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.93
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.99
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18904.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.56,
+      "bm25_ms": 10.22,
+      "n_candidates": {
+        "dense": 10,
+        "bm25": 10
+      },
+      "n_fused": 10,
+      "hits": [
+        {
+          "id": "5ba241a125380610:L0:000005",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "5ba241a125380610:L0:000007",
+          "score": 0.8755229330406284,
+          "fused": 0.8755229330406284,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5ba241a125380610:L0:000006",
+          "score": 0.7920003364283342,
+          "fused": 0.7920003364283342,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5ba241a125380610:L0:000008",
+          "score": 0.7222725992679889,
+          "fused": 0.7222725992679889,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "5ba241a125380610:L0:000001",
+          "score": 0.7058714286836628,
+          "fused": 0.7058714286836628,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 11.89
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1975,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18892.03
+    }
+  },
+  "retrieved_ids": [
+    "5ba241a125380610:L0:000005",
+    "5ba241a125380610:L0:000007",
+    "5ba241a125380610:L0:000006",
+    "5ba241a125380610:L0:000008",
+    "5ba241a125380610:L0:000001"
+  ],
+  "filtered_ids": [
+    "5ba241a125380610:L0:000005",
+    "5ba241a125380610:L0:000007",
+    "5ba241a125380610:L0:000006",
+    "5ba241a125380610:L0:000008",
+    "5ba241a125380610:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:43:34.970258+00:00",
+      "call_id": "83a11e72385b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "76fba85c804eaf54",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ac0573a947f9420e"
+    },
+    {
+      "ts": "2026-12-28T06:43:53.872436+00:00",
+      "call_id": "c215e61f3bfb",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e9bd5b836ca84d8e",
+      "prompt_tokens": 2435,
+      "completion_tokens": 59,
+      "latency_ms": 18891.0,
+      "server_ms": 18865.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ac0573a947f9420e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2435,
+    "generator_prompt_tokens": 2435,
+    "completion_tokens": 59,
+    "total_ms": 18905.48
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "trace_id": "a76cb55bd337498d",
+  "created_at": "2027-01-01T09:01:13.641864+00:00",
+  "query": "What is Ludmilla?\n\nOptions:\n(A) A chicken\n(B) A city\n(C) An American submarine \n(D) A Polish ship\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 63.89
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 63.95
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19156.47
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 63.8
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1829,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 19092.45
+    }
+  },
+  "retrieved_ids": [
+    "e2aaf883e15e64c8:L0:000002",
+    "e2aaf883e15e64c8:L0:000016",
+    "e2aaf883e15e64c8:L0:000000",
+    "e2aaf883e15e64c8:L0:000005",
+    "e2aaf883e15e64c8:L0:000001"
+  ],
+  "filtered_ids": [
+    "e2aaf883e15e64c8:L0:000002",
+    "e2aaf883e15e64c8:L0:000016",
+    "e2aaf883e15e64c8:L0:000000",
+    "e2aaf883e15e64c8:L0:000005",
+    "e2aaf883e15e64c8:L0:000001"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:01:13.644559+00:00",
+      "call_id": "8d097e13d468",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7260bd549abdf25a",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a76cb55bd337498d"
+    },
+    {
+      "ts": "2027-01-01T09:01:32.795425+00:00",
+      "call_id": "3721fe3924a7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "38bdb177f9446e77",
+      "prompt_tokens": 2325,
+      "completion_tokens": 53,
+      "latency_ms": 19089.69,
+      "server_ms": 19034.8,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a76cb55bd337498d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2325,
+    "generator_prompt_tokens": 2325,
+    "completion_tokens": 53,
+    "total_ms": 19159.95
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

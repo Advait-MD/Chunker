@@ -1,0 +1,279 @@
+{
+  "trace_id": "2fa5b29301934e76",
+  "created_at": "2027-01-01T07:16:47.332850+00:00",
+  "query": "Which film has the director who was born first, The Gigolos or More About The Children Of Noisy Village?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5956.1
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6823.33
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 18103.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 19163.05
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.85,
+      "bm25_ms": 6.14,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 12,
+        "latency_ms": 5945.09
+      },
+      "hits": [
+        {
+          "id": "4a757779abfb4ba1:L0:000131",
+          "score": 9.165314674377441,
+          "fused": 0.8310393032420449,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 9.165314674377441
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000141",
+          "score": 8.20938491821289,
+          "fused": 0.7583306990039045,
+          "dense_rank": 6,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.20938491821289
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000203",
+          "score": 5.665347576141357,
+          "fused": 0.401014992850504,
+          "dense_rank": 1,
+          "bm25_rank": 6,
+          "fused_rank": 3,
+          "rerank": 5.665347576141357
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000178",
+          "score": 0.8261335492134094,
+          "fused": 0.2191428440295364,
+          "dense_rank": 4,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": 0.8261335492134094
+        },
+        {
+          "id": "99628090500247e3:L0:000054",
+          "score": -1.8261150121688843,
+          "fused": 0.23255429755919987,
+          "dense_rank": null,
+          "bm25_rank": 3,
+          "fused_rank": 4,
+          "rerank": -1.8261150121688843
+        }
+      ],
+      "latency_ms": 5956.02
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 671,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 25,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 487,
+      "ms": 867.1,
+      "latency_ms": 867.18
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 9.165314674377441,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11279.82
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 1059.87
+    }
+  },
+  "retrieved_ids": [
+    "4a757779abfb4ba1:L0:000131",
+    "317e12ccd417c0d7:L0:000141",
+    "6af2db6cb86d77e2:L0:000203",
+    "317e12ccd417c0d7:L0:000178",
+    "99628090500247e3:L0:000054"
+  ],
+  "filtered_ids": [
+    "4a757779abfb4ba1:L0:000131",
+    "317e12ccd417c0d7:L0:000141",
+    "6af2db6cb86d77e2:L0:000203",
+    "317e12ccd417c0d7:L0:000178",
+    "99628090500247e3:L0:000054"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:16:47.334851+00:00",
+      "call_id": "d4c149112e5e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b0aa55bfcb2916d3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2fa5b29301934e76"
+    },
+    {
+      "ts": "2027-01-01T07:16:53.292016+00:00",
+      "call_id": "52858eba78ac",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b0aa55bfcb2916d3",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2fa5b29301934e76"
+    },
+    {
+      "ts": "2027-01-01T07:16:54.155470+00:00",
+      "call_id": "9ca7a01b2902",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0f289f3fbe81b6e4",
+      "n_inputs": 25,
+      "n_computed": 25,
+      "prompt_tokens": 894,
+      "completion_tokens": 0,
+      "latency_ms": 852.84,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "2fa5b29301934e76"
+    },
+    {
+      "ts": "2027-01-01T07:17:05.436270+00:00",
+      "call_id": "ece3dd5e2e23",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "add8b086c167e9c4",
+      "prompt_tokens": 1129,
+      "completion_tokens": 80,
+      "latency_ms": 11279.28,
+      "server_ms": 11247.03,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2fa5b29301934e76"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 3,
+    "prompt_tokens": 1129,
+    "generator_prompt_tokens": 1129,
+    "completion_tokens": 80,
+    "total_ms": 19164.96
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "trace_id": "57868c9784a8497e",
+  "created_at": "2026-12-28T06:31:52.785833+00:00",
+  "query": "Who was the child of the 28th U.S. president?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.21
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 21.63
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12114.37
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 7.71,
+      "bm25_ms": 12.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ad11b6e85f908fb3:L0:000129",
+          "score": 0.8064128804470614,
+          "fused": 0.8064128804470614,
+          "dense_rank": 8,
+          "bm25_rank": 2
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000075",
+          "score": 0.7557433639521517,
+          "fused": 0.7557433639521517,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000190",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000153",
+          "score": 0.6490232873062753,
+          "fused": 0.6490232873062753,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000004",
+          "score": 0.6036149568493334,
+          "fused": 0.6036149568493334,
+          "dense_rank": 1,
+          "bm25_rank": 9
+        }
+      ],
+      "latency_ms": 21.13
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 593,
+      "latency_ms": 0.37
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12092.15
+    }
+  },
+  "retrieved_ids": [
+    "ad11b6e85f908fb3:L0:000129",
+    "6683bfc7dec06e2a:L0:000075",
+    "f109b032e24ab27a:L0:000190",
+    "ce57fdde2baaba9c:L0:000153",
+    "6683bfc7dec06e2a:L0:000004"
+  ],
+  "filtered_ids": [
+    "ad11b6e85f908fb3:L0:000129",
+    "6683bfc7dec06e2a:L0:000075",
+    "f109b032e24ab27a:L0:000190",
+    "ce57fdde2baaba9c:L0:000153",
+    "6683bfc7dec06e2a:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:31:52.788256+00:00",
+      "call_id": "eedcc61dd0c4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "db46b662f9ac9f86",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "57868c9784a8497e"
+    },
+    {
+      "ts": "2026-12-28T06:32:04.896596+00:00",
+      "call_id": "fd0f7a555a02",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b0cbfad912a2d6d0",
+      "prompt_tokens": 1286,
+      "completion_tokens": 63,
+      "latency_ms": 12088.76,
+      "server_ms": 12023.24,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "57868c9784a8497e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1286,
+    "generator_prompt_tokens": 1286,
+    "completion_tokens": 63,
+    "total_ms": 12120.47
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

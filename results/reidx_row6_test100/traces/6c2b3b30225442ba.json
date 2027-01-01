@@ -1,0 +1,353 @@
+{
+  "trace_id": "6c2b3b30225442ba",
+  "created_at": "2027-01-01T07:37:38.762700+00:00",
+  "query": "Which film came out earlier, La Marca De Satanás or Sofia'S Last Ambulance?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.48
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 10.21
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 10.41
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11.3
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 11.3
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.31
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.041,
+      "detail": {
+        "rules": [
+          "multihop_which_or"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.04
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.34,
+      "bm25_ms": 3.37,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000051",
+          "score": 8.476902961730957,
+          "fused": 0.9429140711409705,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.476902961730957
+        },
+        {
+          "id": "abe982d210232c3f:L0:000171",
+          "score": 8.339455604553223,
+          "fused": 0.9863815300059788,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.339455604553223
+        },
+        {
+          "id": "abe982d210232c3f:L0:000124",
+          "score": -5.235669136047363,
+          "fused": 0.20623966160145357,
+          "dense_rank": 7,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -5.235669136047363
+        },
+        {
+          "id": "abe982d210232c3f:L0:000136",
+          "score": -6.806619644165039,
+          "fused": 0.25953904857585763,
+          "dense_rank": 13,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": -6.806619644165039
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000027",
+          "score": -8.25247573852539,
+          "fused": 0.13830768548720687,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -8.25247573852539
+        }
+      ],
+      "latency_ms": 5.38
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 342,
+      "dropped_threshold": [
+        "abe982d210232c3f:L0:000124",
+        "abe982d210232c3f:L0:000136",
+        "b04ce6dd2d95fb80:L0:000027"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 5,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 105,
+      "ms": 4.0,
+      "latency_ms": 3.98
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.476902961730957,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.72
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 1.09
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171",
+    "abe982d210232c3f:L0:000124",
+    "abe982d210232c3f:L0:000136",
+    "b04ce6dd2d95fb80:L0:000027"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:38.762700+00:00",
+      "call_id": "9bab03b96ea7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c2b3b30225442ba"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.767897+00:00",
+      "call_id": "d73cecbbc858",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c2b3b30225442ba"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.771244+00:00",
+      "call_id": "fae5a0a931c9",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5ccc6c88bb398585",
+      "n_inputs": 5,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6c2b3b30225442ba"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.772246+00:00",
+      "call_id": "c8fc0cddc158",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6e40a0c607f6b816",
+      "prompt_tokens": 550,
+      "completion_tokens": 61,
+      "latency_ms": 0.39,
+      "server_ms": 6669.87,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c2b3b30225442ba"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.773245+00:00",
+      "call_id": "743610ec70eb",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4aa857003e813cd5",
+      "prompt_tokens": 612,
+      "completion_tokens": 61,
+      "latency_ms": 0.39,
+      "server_ms": 6169.89,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6c2b3b30225442ba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1162,
+    "generator_prompt_tokens": 550,
+    "completion_tokens": 122,
+    "total_ms": 12.04
+  },
+  "config_hash": "c6d33bd57b40",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

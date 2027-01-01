@@ -1,0 +1,150 @@
+{
+  "trace_id": "6589a3906ffe483b",
+  "created_at": "2026-12-28T05:45:51.213466+00:00",
+  "query": "How is the gold standard defined?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 35.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 35.28
+    },
+    {
+      "state": "DONE",
+      "t_ms": 22141.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 35.2
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1588,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 22106.06
+    }
+  },
+  "retrieved_ids": [
+    "c38194ec483fbe5f:L0:000001",
+    "c38194ec483fbe5f:L0:000012",
+    "c38194ec483fbe5f:L0:000017",
+    "c38194ec483fbe5f:L0:000016",
+    "c38194ec483fbe5f:L0:000002"
+  ],
+  "filtered_ids": [
+    "c38194ec483fbe5f:L0:000001",
+    "c38194ec483fbe5f:L0:000012",
+    "c38194ec483fbe5f:L0:000017",
+    "c38194ec483fbe5f:L0:000016",
+    "c38194ec483fbe5f:L0:000002"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:45:51.214466+00:00",
+      "call_id": "15df0e42db42",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "268c7caa194ef173",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6589a3906ffe483b"
+    },
+    {
+      "ts": "2026-12-28T05:46:13.352421+00:00",
+      "call_id": "b5e7009a30fe",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "88e12b9d6c8ed1b0",
+      "prompt_tokens": 2199,
+      "completion_tokens": 98,
+      "latency_ms": 22104.23,
+      "server_ms": 22078.53,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6589a3906ffe483b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2199,
+    "generator_prompt_tokens": 2199,
+    "completion_tokens": 98,
+    "total_ms": 22142.68
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        4
+      ],
+      "uncited_sentences": [
+        "The gold standard in this context is defined by the correct matching account mixed in with 9 other randomly selected accounts for each of the 100 accounts.",
+        "Each judge was asked to pick the correct matching account from the list of 10 candidate accounts."
+      ]
+    }
+  }
+}

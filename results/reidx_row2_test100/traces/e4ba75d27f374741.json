@@ -1,0 +1,192 @@
+{
+  "trace_id": "e4ba75d27f374741",
+  "created_at": "2027-01-01T09:25:39.191438+00:00",
+  "query": "Luke Rockhold defeated the MMA fighter who was the first to earn a win against which champion in the UFC?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.53
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13798.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.61,
+      "bm25_ms": 5.69,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000167",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000142",
+          "score": 0.7275892278344622,
+          "fused": 0.7275892278344622,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000123",
+          "score": 0.640345877616873,
+          "fused": 0.640345877616873,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000146",
+          "score": 0.6253281763809508,
+          "fused": 0.6253281763809508,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000026",
+          "score": 0.5965955234177616,
+          "fused": 0.5965955234177616,
+          "dense_rank": 11,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 8.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 754,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13789.92
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000167",
+    "cb96563b0747a6ba:L0:000142",
+    "5d0f6cf59ee42566:L0:000123",
+    "838c0e0106e6f015:L0:000146",
+    "bc1dba3471045f02:L0:000026"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000167",
+    "cb96563b0747a6ba:L0:000142",
+    "5d0f6cf59ee42566:L0:000123",
+    "838c0e0106e6f015:L0:000146",
+    "bc1dba3471045f02:L0:000026"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:25:39.192438+00:00",
+      "call_id": "f5348a668d44",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "074f1382e9792248",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e4ba75d27f374741"
+    },
+    {
+      "ts": "2027-01-01T09:25:52.989170+00:00",
+      "call_id": "eeee27422b95",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "52267e9c4147cde8",
+      "prompt_tokens": 1428,
+      "completion_tokens": 75,
+      "latency_ms": 13789.07,
+      "server_ms": 13760.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e4ba75d27f374741"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1428,
+    "generator_prompt_tokens": 1428,
+    "completion_tokens": 75,
+    "total_ms": 13799.76
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

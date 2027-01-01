@@ -1,0 +1,192 @@
+{
+  "trace_id": "3c064d3155b149ba",
+  "created_at": "2027-01-01T09:10:17.169674+00:00",
+  "query": "Who wrote the lyrics for Linda Eder's Broadway debut?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.85
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 13.93
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12491.09
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.28,
+      "bm25_ms": 9.12,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000131",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000170",
+          "score": 0.7910337248846495,
+          "fused": 0.7910337248846495,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "634431bb1e27714f:L0:000071",
+          "score": 0.6758789370259947,
+          "fused": 0.6758789370259947,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000085",
+          "score": 0.3915788173424791,
+          "fused": 0.3915788173424791,
+          "dense_rank": 20,
+          "bm25_rank": 4
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000070",
+          "score": 0.3492323344063962,
+          "fused": 0.3492323344063962,
+          "dense_rank": 4,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 13.73
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 469,
+      "latency_ms": 0.06
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12477.14
+    }
+  },
+  "retrieved_ids": [
+    "ba3cd068cf9ac2e4:L0:000131",
+    "8e50522b7cb636d8:L0:000170",
+    "634431bb1e27714f:L0:000071",
+    "5d0f6cf59ee42566:L0:000085",
+    "90976421f3f2bea2:L0:000070"
+  ],
+  "filtered_ids": [
+    "ba3cd068cf9ac2e4:L0:000131",
+    "8e50522b7cb636d8:L0:000170",
+    "634431bb1e27714f:L0:000071",
+    "5d0f6cf59ee42566:L0:000085",
+    "90976421f3f2bea2:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:10:17.170674+00:00",
+      "call_id": "9357cbbc3e4f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "73d94a25d6755c9f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3c064d3155b149ba"
+    },
+    {
+      "ts": "2027-01-01T09:10:29.659853+00:00",
+      "call_id": "2656c46175f5",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "01b373d57497a0cb",
+      "prompt_tokens": 1055,
+      "completion_tokens": 91,
+      "latency_ms": 12476.44,
+      "server_ms": 12451.75,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3c064d3155b149ba"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1055,
+    "generator_prompt_tokens": 1055,
+    "completion_tokens": 91,
+    "total_ms": 12491.65
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

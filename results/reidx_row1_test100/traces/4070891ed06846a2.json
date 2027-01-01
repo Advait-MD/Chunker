@@ -1,0 +1,150 @@
+{
+  "trace_id": "4070891ed06846a2",
+  "created_at": "2027-01-01T08:47:04.488878+00:00",
+  "query": "What shares a border with the administrative territorial entity Radwanice, Polkowice County is located in?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 94.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 94.82
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10536.53
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 94.66
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 385,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10441.64
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000057",
+    "ce57fdde2baaba9c:L0:000177",
+    "ce290c1e5d5c6641:L0:000140",
+    "f109b032e24ab27a:L0:000193",
+    "c61175e20d09af4f:L0:000042"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000057",
+    "ce57fdde2baaba9c:L0:000177",
+    "ce290c1e5d5c6641:L0:000140",
+    "f109b032e24ab27a:L0:000193",
+    "c61175e20d09af4f:L0:000042"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:47:04.489878+00:00",
+      "call_id": "82ed2f315f3a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d18142a894531df6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4070891ed06846a2"
+    },
+    {
+      "ts": "2027-01-01T08:47:15.023029+00:00",
+      "call_id": "fbb4b849bb31",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0e94ecc404a50ec6",
+      "prompt_tokens": 1015,
+      "completion_tokens": 76,
+      "latency_ms": 10439.32,
+      "server_ms": 10406.89,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4070891ed06846a2"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1015,
+    "generator_prompt_tokens": 1015,
+    "completion_tokens": 76,
+    "total_ms": 10540.07
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        4
+      ],
+      "uncited_sentences": [
+        "Radwanice, Polkowice County is located in Lower Silesian Voivodeship, which shares borders with other administrative territorial entities in Poland."
+      ]
+    }
+  }
+}

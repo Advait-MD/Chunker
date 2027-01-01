@@ -1,0 +1,192 @@
+{
+  "trace_id": "9f0983bd01a4454b",
+  "created_at": "2027-01-01T09:25:11.763006+00:00",
+  "query": "Which member of The New Russian School was both a doctor and a chemist besides being a composer?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.55
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.58
+    },
+    {
+      "state": "DONE",
+      "t_ms": 9368.88
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.84,
+      "bm25_ms": 4.57,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "8e50522b7cb636d8:L0:000168",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000052",
+          "score": 0.42987035262096673,
+          "fused": 0.42987035262096673,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        },
+        {
+          "id": "634431bb1e27714f:L0:000117",
+          "score": 0.41800647488515363,
+          "fused": 0.41800647488515363,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "id": "81fc433d55d23b4c:L0:000044",
+          "score": 0.3057505804624227,
+          "fused": 0.3057505804624227,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "634431bb1e27714f:L0:000173",
+          "score": 0.28749120256412886,
+          "fused": 0.28749120256412886,
+          "dense_rank": 8,
+          "bm25_rank": 10
+        }
+      ],
+      "latency_ms": 6.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 452,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9362.26
+    }
+  },
+  "retrieved_ids": [
+    "8e50522b7cb636d8:L0:000168",
+    "634431bb1e27714f:L0:000052",
+    "634431bb1e27714f:L0:000117",
+    "81fc433d55d23b4c:L0:000044",
+    "634431bb1e27714f:L0:000173"
+  ],
+  "filtered_ids": [
+    "8e50522b7cb636d8:L0:000168",
+    "634431bb1e27714f:L0:000052",
+    "634431bb1e27714f:L0:000117",
+    "81fc433d55d23b4c:L0:000044",
+    "634431bb1e27714f:L0:000173"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:25:11.764007+00:00",
+      "call_id": "920b695a7c80",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bd4da78097b4c99b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "9f0983bd01a4454b"
+    },
+    {
+      "ts": "2027-01-01T09:25:21.131902+00:00",
+      "call_id": "3a787adb2cc6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bf755c0a9bae8b1d",
+      "prompt_tokens": 1081,
+      "completion_tokens": 65,
+      "latency_ms": 9361.42,
+      "server_ms": 9309.98,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "9f0983bd01a4454b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1081,
+    "generator_prompt_tokens": 1081,
+    "completion_tokens": 65,
+    "total_ms": 9370.09
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

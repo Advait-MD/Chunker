@@ -1,0 +1,148 @@
+{
+  "trace_id": "368ad5339a1b4f4b",
+  "created_at": "2027-01-01T09:05:15.722369+00:00",
+  "query": "What is the Oans' unusual advantage?\n\nOptions:\n(A) They have the human's fire weapons. \n(B) They emit flames. \n(C) The strength of their arms. \n(D) Their eyes cut the night. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 32.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 32.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18384.61
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 32.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1975,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18352.48
+    }
+  },
+  "retrieved_ids": [
+    "e139a82b9482174d:L0:000005",
+    "e139a82b9482174d:L0:000004",
+    "e139a82b9482174d:L0:000002",
+    "e139a82b9482174d:L0:000013",
+    "e139a82b9482174d:L0:000007"
+  ],
+  "filtered_ids": [
+    "e139a82b9482174d:L0:000005",
+    "e139a82b9482174d:L0:000004",
+    "e139a82b9482174d:L0:000002",
+    "e139a82b9482174d:L0:000013",
+    "e139a82b9482174d:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:05:15.723867+00:00",
+      "call_id": "f4bbdf36f7b1",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8d9e5fbdaa77c0cf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "368ad5339a1b4f4b"
+    },
+    {
+      "ts": "2027-01-01T09:05:34.107039+00:00",
+      "call_id": "6f7d4647aefd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "945b1762d22a32f8",
+      "prompt_tokens": 2529,
+      "completion_tokens": 58,
+      "latency_ms": 18351.65,
+      "server_ms": 18321.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "368ad5339a1b4f4b"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2529,
+    "generator_prompt_tokens": 2529,
+    "completion_tokens": 58,
+    "total_ms": 18385.91
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

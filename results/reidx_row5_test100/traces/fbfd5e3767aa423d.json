@@ -1,0 +1,331 @@
+{
+  "trace_id": "fbfd5e3767aa423d",
+  "created_at": "2027-01-01T07:18:55.088177+00:00",
+  "query": "Which film came out earlier, La Marca De Satanás or Sofia'S Last Ambulance?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1936.65
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2176.81
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 2178.05
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 2178.97
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 2180.13
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 2180.14
+    },
+    {
+      "state": "DONE",
+      "t_ms": 2180.14
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.0,
+      "bm25_ms": 5.65,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1924.57
+      },
+      "hits": [
+        {
+          "id": "0eac870d43736f51:L0:000051",
+          "score": 8.476902961730957,
+          "fused": 0.9429140711409705,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.476902961730957
+        },
+        {
+          "id": "abe982d210232c3f:L0:000171",
+          "score": 8.339455604553223,
+          "fused": 0.9863815300059788,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.339455604553223
+        },
+        {
+          "id": "abe982d210232c3f:L0:000124",
+          "score": -5.235669136047363,
+          "fused": 0.20623966160145357,
+          "dense_rank": 7,
+          "bm25_rank": 9,
+          "fused_rank": 6,
+          "rerank": -5.235669136047363
+        },
+        {
+          "id": "abe982d210232c3f:L0:000136",
+          "score": -6.806619644165039,
+          "fused": 0.25953904857585763,
+          "dense_rank": 13,
+          "bm25_rank": 6,
+          "fused_rank": 5,
+          "rerank": -6.806619644165039
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000027",
+          "score": -8.25247573852539,
+          "fused": 0.13830768548720687,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 11,
+          "rerank": -8.25247573852539
+        }
+      ],
+      "latency_ms": 1936.53
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 342,
+      "dropped_threshold": [
+        "abe982d210232c3f:L0:000124",
+        "abe982d210232c3f:L0:000136",
+        "b04ce6dd2d95fb80:L0:000027"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 5,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 105,
+      "ms": 240.1,
+      "latency_ms": 240.1
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.476902961730957,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.22
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "latency_ms": 2.09
+    }
+  },
+  "retrieved_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171",
+    "abe982d210232c3f:L0:000124",
+    "abe982d210232c3f:L0:000136",
+    "b04ce6dd2d95fb80:L0:000027"
+  ],
+  "filtered_ids": [
+    "0eac870d43736f51:L0:000051",
+    "abe982d210232c3f:L0:000171"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:18:55.089177+00:00",
+      "call_id": "e2af4ad024dd",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbfd5e3767aa423d"
+    },
+    {
+      "ts": "2027-01-01T07:18:57.025271+00:00",
+      "call_id": "ff02f9a4fd23",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "987c409255479196",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fbfd5e3767aa423d"
+    },
+    {
+      "ts": "2027-01-01T07:18:57.264123+00:00",
+      "call_id": "207978a792e5",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5ccc6c88bb398585",
+      "n_inputs": 5,
+      "n_computed": 5,
+      "prompt_tokens": 165,
+      "completion_tokens": 0,
+      "latency_ms": 235.11,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fbfd5e3767aa423d"
+    },
+    {
+      "ts": "2027-01-01T07:18:57.266131+00:00",
+      "call_id": "a8516c46a2a7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6e40a0c607f6b816",
+      "prompt_tokens": 550,
+      "completion_tokens": 61,
+      "latency_ms": 0.78,
+      "server_ms": 6669.87,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbfd5e3767aa423d"
+    },
+    {
+      "ts": "2027-01-01T07:18:57.267375+00:00",
+      "call_id": "04c3ce026c15",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4aa857003e813cd5",
+      "prompt_tokens": 612,
+      "completion_tokens": 61,
+      "latency_ms": 0.57,
+      "server_ms": 6169.89,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fbfd5e3767aa423d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1162,
+    "generator_prompt_tokens": 550,
+    "completion_tokens": 122,
+    "total_ms": 2180.95
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

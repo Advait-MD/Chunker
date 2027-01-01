@@ -1,0 +1,192 @@
+{
+  "trace_id": "51f826b4157948e8",
+  "created_at": "2027-01-01T09:19:57.300456+00:00",
+  "query": "Where did Ernie live?\n\nOptions:\n(A) In a small town\n(B) In the country\n(C) In a medium-sized town\n(D) In a big city\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.74
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17838.07
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.57,
+      "bm25_ms": 8.04,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "hits": [
+        {
+          "id": "de9de8d3c22b17cd:L0:000014",
+          "score": 0.9673396435293302,
+          "fused": 0.9673396435293302,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000008",
+          "score": 0.7577367390306609,
+          "fused": 0.7577367390306609,
+          "dense_rank": 9,
+          "bm25_rank": 2
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000016",
+          "score": 0.6946433180397658,
+          "fused": 0.6946433180397658,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000013",
+          "score": 0.6129412406692221,
+          "fused": 0.6129412406692221,
+          "dense_rank": 13,
+          "bm25_rank": 3
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000009",
+          "score": 0.5749105342725724,
+          "fused": 0.5749105342725724,
+          "dense_rank": 5,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 9.71
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1899,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17828.27
+    }
+  },
+  "retrieved_ids": [
+    "de9de8d3c22b17cd:L0:000014",
+    "de9de8d3c22b17cd:L0:000008",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000013",
+    "de9de8d3c22b17cd:L0:000009"
+  ],
+  "filtered_ids": [
+    "de9de8d3c22b17cd:L0:000014",
+    "de9de8d3c22b17cd:L0:000008",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000013",
+    "de9de8d3c22b17cd:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:19:57.301459+00:00",
+      "call_id": "4d098bb4a08c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9c3dcb901a59930f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "51f826b4157948e8"
+    },
+    {
+      "ts": "2027-01-01T09:20:15.137581+00:00",
+      "call_id": "5e6a484a1de7",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c0aca80e526d080f",
+      "prompt_tokens": 2448,
+      "completion_tokens": 54,
+      "latency_ms": 17827.73,
+      "server_ms": 17805.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "51f826b4157948e8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2448,
+    "generator_prompt_tokens": 2448,
+    "completion_tokens": 54,
+    "total_ms": 17838.82
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

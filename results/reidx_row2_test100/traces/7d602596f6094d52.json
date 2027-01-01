@@ -1,0 +1,191 @@
+{
+  "trace_id": "7d602596f6094d52",
+  "created_at": "2026-12-28T06:52:48.829769+00:00",
+  "query": "What is the place of birth of Geoffrey Plantagenet, Count Of Anjou's wife?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.25
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.37
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9099.06
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.93,
+      "bm25_ms": 3.13,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000112",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000137",
+          "score": 0.7171028142114144,
+          "fused": 0.7171028142114144,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000108",
+          "score": 0.6824940084859803,
+          "fused": 0.6824940084859803,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "0eac870d43736f51:L0:000179",
+          "score": 0.6650525520099557,
+          "fused": 0.6650525520099557,
+          "dense_rank": 12,
+          "bm25_rank": 2
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000121",
+          "score": 0.503987570501855,
+          "fused": 0.503987570501855,
+          "dense_rank": 2,
+          "bm25_rank": 7
+        }
+      ],
+      "latency_ms": 5.21
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 551,
+      "latency_ms": 0.11
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9093.67
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000112",
+    "53c7288bdcd3837a:L0:000137",
+    "53c7288bdcd3837a:L0:000108",
+    "0eac870d43736f51:L0:000179",
+    "53c7288bdcd3837a:L0:000121"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000112",
+    "53c7288bdcd3837a:L0:000137",
+    "53c7288bdcd3837a:L0:000108",
+    "0eac870d43736f51:L0:000179",
+    "53c7288bdcd3837a:L0:000121"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:52:48.830770+00:00",
+      "call_id": "6e9f6f329138",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cbc48a600b72bd40",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "7d602596f6094d52"
+    },
+    {
+      "ts": "2026-12-28T06:52:57.928307+00:00",
+      "call_id": "de333ff5644a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a1ff08481105b378",
+      "prompt_tokens": 1281,
+      "completion_tokens": 45,
+      "latency_ms": 9093.1,
+      "server_ms": 9080.29,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "7d602596f6094d52"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1281,
+    "generator_prompt_tokens": 1281,
+    "completion_tokens": 45,
+    "total_ms": 9100.28
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

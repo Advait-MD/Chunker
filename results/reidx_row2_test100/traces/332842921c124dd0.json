@@ -1,0 +1,192 @@
+{
+  "trace_id": "332842921c124dd0",
+  "created_at": "2027-01-01T09:25:01.697194+00:00",
+  "query": "Which French aristocrat and military officer who fought in the American Revolutionary War visited this historic home located at Enfield, Halifax County, North Carolina, known as The Cellar?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.78
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10049.34
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.1,
+      "bm25_ms": 17.34,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "8e50522b7cb636d8:L0:000144",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000074",
+          "score": 0.6310969563121649,
+          "fused": 0.6310969563121649,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000001",
+          "score": 0.5632363074267411,
+          "fused": 0.5632363074267411,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "id": "838c0e0106e6f015:L0:000156",
+          "score": 0.532905878739431,
+          "fused": 0.532905878739431,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000176",
+          "score": 0.5111656083180517,
+          "fused": 0.5111656083180517,
+          "dense_rank": 3,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 20.71
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 494,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10028.47
+    }
+  },
+  "retrieved_ids": [
+    "8e50522b7cb636d8:L0:000144",
+    "838c0e0106e6f015:L0:000074",
+    "838c0e0106e6f015:L0:000001",
+    "838c0e0106e6f015:L0:000156",
+    "8e50522b7cb636d8:L0:000176"
+  ],
+  "filtered_ids": [
+    "8e50522b7cb636d8:L0:000144",
+    "838c0e0106e6f015:L0:000074",
+    "838c0e0106e6f015:L0:000001",
+    "838c0e0106e6f015:L0:000156",
+    "8e50522b7cb636d8:L0:000176"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:25:01.699196+00:00",
+      "call_id": "9ebf0ac19724",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d10b7af23cdcfcf1",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "332842921c124dd0"
+    },
+    {
+      "ts": "2027-01-01T09:25:11.746394+00:00",
+      "call_id": "ad7357b91032",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "965579883f9a93f8",
+      "prompt_tokens": 1120,
+      "completion_tokens": 68,
+      "latency_ms": 10027.79,
+      "server_ms": 10008.15,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "332842921c124dd0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1120,
+    "generator_prompt_tokens": 1120,
+    "completion_tokens": 68,
+    "total_ms": 10049.88
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

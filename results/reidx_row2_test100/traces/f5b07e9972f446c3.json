@@ -1,0 +1,191 @@
+{
+  "trace_id": "f5b07e9972f446c3",
+  "created_at": "2027-01-01T09:59:59.607102+00:00",
+  "query": "The Prodigal Daughter, though a book about an American, is by a novelist of what nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.73
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6.76
+    },
+    {
+      "state": "DONE",
+      "t_ms": 7564.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.25,
+      "bm25_ms": 4.28,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000171",
+          "score": 0.867540007876271,
+          "fused": 0.867540007876271,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000108",
+          "score": 0.859395127991022,
+          "fused": 0.859395127991022,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000003",
+          "score": 0.8218081286809549,
+          "fused": 0.8218081286809549,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ba3cd068cf9ac2e4:L0:000093",
+          "score": 0.6164935873292979,
+          "fused": 0.6164935873292979,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "90976421f3f2bea2:L0:000039",
+          "score": 0.5423989867635876,
+          "fused": 0.5423989867635876,
+          "dense_rank": 14,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 6.67
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 273,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7557.3
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000171",
+    "634431bb1e27714f:L0:000108",
+    "5d0f6cf59ee42566:L0:000003",
+    "ba3cd068cf9ac2e4:L0:000093",
+    "90976421f3f2bea2:L0:000039"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000171",
+    "634431bb1e27714f:L0:000108",
+    "5d0f6cf59ee42566:L0:000003",
+    "ba3cd068cf9ac2e4:L0:000093",
+    "90976421f3f2bea2:L0:000039"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:59:59.608102+00:00",
+      "call_id": "4abced3cc3c6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "39f4e18bd1cc349c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f5b07e9972f446c3"
+    },
+    {
+      "ts": "2027-01-01T10:00:07.170612+00:00",
+      "call_id": "e70e01261e25",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3e91de2af77834c5",
+      "prompt_tokens": 848,
+      "completion_tokens": 58,
+      "latency_ms": 7556.64,
+      "server_ms": 7504.44,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f5b07e9972f446c3"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 848,
+    "generator_prompt_tokens": 848,
+    "completion_tokens": 58,
+    "total_ms": 7564.79
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

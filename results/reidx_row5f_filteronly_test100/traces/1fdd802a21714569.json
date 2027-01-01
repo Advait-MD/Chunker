@@ -1,0 +1,256 @@
+{
+  "trace_id": "1fdd802a21714569",
+  "created_at": "2027-01-01T11:13:08.275426+00:00",
+  "query": "What is the population in 2010 of they city popular with tourists?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 13.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 31.01
+    },
+    {
+      "state": "DONE",
+      "t_ms": 33.78
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.51,
+      "bm25_ms": 9.26,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6683bfc7dec06e2a:L0:000154",
+          "score": -0.4892359972000122,
+          "fused": 0.2299691543977021,
+          "dense_rank": 17,
+          "bm25_rank": 19,
+          "fused_rank": 13,
+          "rerank": -0.4892359972000122
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000063",
+          "score": -0.6447340250015259,
+          "fused": 0.24164661113106117,
+          "dense_rank": 32,
+          "bm25_rank": 9,
+          "fused_rank": 11,
+          "rerank": -0.6447340250015259
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000198",
+          "score": -0.9249838590621948,
+          "fused": 0.28147390962719127,
+          "dense_rank": 15,
+          "bm25_rank": 15,
+          "fused_rank": 9,
+          "rerank": -0.9249838590621948
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000197",
+          "score": -1.399129033088684,
+          "fused": 0.18684583313676065,
+          "dense_rank": 48,
+          "bm25_rank": 12,
+          "fused_rank": 20,
+          "rerank": -1.399129033088684
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000174",
+          "score": -1.5385693311691284,
+          "fused": 0.34101168994503694,
+          "dense_rank": 34,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -1.5385693311691284
+        }
+      ],
+      "latency_ms": 13.68
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 476,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 17,
+      "n_out": 5,
+      "tokens_out": 452,
+      "ms": 17.1,
+      "latency_ms": 17.15
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -0.4892359972000122,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 2.72
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000154",
+    "66f5caec1369ebaf:L0:000063",
+    "8b31d5859eb3d77a:L0:000198",
+    "73dfa6a9bfcab050:L0:000197",
+    "ce57fdde2baaba9c:L0:000174"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000154",
+    "66f5caec1369ebaf:L0:000063",
+    "8b31d5859eb3d77a:L0:000198",
+    "73dfa6a9bfcab050:L0:000197",
+    "ce57fdde2baaba9c:L0:000174"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:08.276426+00:00",
+      "call_id": "9d20ad31e70a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3d3a2c9b6a9f08d5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1fdd802a21714569"
+    },
+    {
+      "ts": "2027-01-01T11:13:08.289821+00:00",
+      "call_id": "67d1ee478dc7",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3d3a2c9b6a9f08d5",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1fdd802a21714569"
+    },
+    {
+      "ts": "2027-01-01T11:13:08.302817+00:00",
+      "call_id": "081fa94c6813",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "10640dc47e199fdf",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1fdd802a21714569"
+    },
+    {
+      "ts": "2027-01-01T11:13:08.307818+00:00",
+      "call_id": "7825b71ad836",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1af40f4e5e3c30ab",
+      "prompt_tokens": 1071,
+      "completion_tokens": 67,
+      "latency_ms": 1.18,
+      "server_ms": 9785.9,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1fdd802a21714569"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 1071,
+    "generator_prompt_tokens": 1071,
+    "completion_tokens": 67,
+    "total_ms": 35.39
+  },
+  "config_hash": "71f99366f6ac",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        3,
+        4
+      ],
+      "uncited_sentences": [
+        "Nanjing had a population of 8.005 million in 2010, making it a popular tourist destination."
+      ]
+    }
+  }
+}

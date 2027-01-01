@@ -1,0 +1,299 @@
+{
+  "trace_id": "a143281e8e2f4d6d",
+  "created_at": "2026-12-28T05:14:22.400768+00:00",
+  "query": "Who is the spouse of the composer of film Kalle Stropp, Grodan Boll Och Deras Vänner?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.2
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 6.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 18.15
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 19.39
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.147,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6904,
+          "margin": 0.0862
+        }
+      },
+      "latency_ms": 1.16
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.31,
+      "bm25_ms": 3.26,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000120",
+          "score": 1.6774306297302246,
+          "fused": 0.3420277809001626,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 1.6774306297302246
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000104",
+          "score": 0.1783197522163391,
+          "fused": 0.8150139209794781,
+          "dense_rank": 16,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 0.1783197522163391
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000161",
+          "score": -3.1861798763275146,
+          "fused": 0.1709778956019309,
+          "dense_rank": 8,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -3.1861798763275146
+        },
+        {
+          "id": "99628090500247e3:L0:000060",
+          "score": -3.714740037918091,
+          "fused": 0.22997119759714396,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 6,
+          "rerank": -3.714740037918091
+        },
+        {
+          "id": "0eac870d43736f51:L0:000047",
+          "score": -6.241886615753174,
+          "fused": 0.12077527468149825,
+          "dense_rank": 15,
+          "bm25_rank": null,
+          "fused_rank": 17,
+          "rerank": -6.241886615753174
+        }
+      ],
+      "latency_ms": 5.06
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 710,
+      "dropped_threshold": [
+        "0eac870d43736f51:L0:000047"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 18,
+      "sentences_kept": 11,
+      "n_out": 4,
+      "tokens_out": 282,
+      "ms": 11.8,
+      "latency_ms": 11.82
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.6774306297302246,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.22
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000120",
+    "53c7288bdcd3837a:L0:000104",
+    "4a757779abfb4ba1:L0:000161",
+    "99628090500247e3:L0:000060",
+    "0eac870d43736f51:L0:000047"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000120",
+    "53c7288bdcd3837a:L0:000104",
+    "4a757779abfb4ba1:L0:000161",
+    "99628090500247e3:L0:000060"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:22.401768+00:00",
+      "call_id": "1718e2f2a770",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ca52de9742f04d68",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a143281e8e2f4d6d"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.402768+00:00",
+      "call_id": "2ed576f161d5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ca52de9742f04d68",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a143281e8e2f4d6d"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.407898+00:00",
+      "call_id": "5f1915fba56b",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "ca52de9742f04d68",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a143281e8e2f4d6d"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.413898+00:00",
+      "call_id": "884c93882dc4",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "39a57b2173771ec0",
+      "n_inputs": 18,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a143281e8e2f4d6d"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.420089+00:00",
+      "call_id": "2a70459845df",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "49094a31a492945c",
+      "prompt_tokens": 875,
+      "completion_tokens": 97,
+      "latency_ms": 0.5,
+      "server_ms": 13596.63,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a143281e8e2f4d6d"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 875,
+    "generator_prompt_tokens": 875,
+    "completion_tokens": 97,
+    "total_ms": 19.96
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "The spouse of the composer of the film Kalle Stropp, Grodan Boll och deras vänner is not mentioned in the provided passages.",
+        "The passages focus on the author of the stories and the director of the film, but do not provide information about the composer or their spouse."
+      ]
+    }
+  }
+}

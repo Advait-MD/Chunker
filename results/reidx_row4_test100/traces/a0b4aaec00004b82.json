@@ -1,0 +1,210 @@
+{
+  "trace_id": "a0b4aaec00004b82",
+  "created_at": "2027-01-01T11:09:20.231980+00:00",
+  "query": "What is Ernie likely to do next time he sees Vivian?\n\nOptions:\n(A) Joke with her\n(B) Avoid her\n(C) Ask her to lunch\n(D) Make fun of her\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.45
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.48
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10.44
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.3,
+      "bm25_ms": 7.37,
+      "n_candidates": {
+        "dense": 19,
+        "bm25": 19
+      },
+      "n_fused": 19,
+      "rerank": {
+        "n": 19,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "de9de8d3c22b17cd:L0:000018",
+          "score": 0.45686182379722595,
+          "fused": 0.9430600361650454,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 0.45686182379722595
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000017",
+          "score": 0.3879954516887665,
+          "fused": 0.8178419987885936,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "fused_rank": 4,
+          "rerank": 0.3879954516887665
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000016",
+          "score": -0.960181713104248,
+          "fused": 0.9108394823907974,
+          "dense_rank": 3,
+          "bm25_rank": 3,
+          "fused_rank": 2,
+          "rerank": -0.960181713104248
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000007",
+          "score": -1.282289981842041,
+          "fused": 0.7692459227240784,
+          "dense_rank": 4,
+          "bm25_rank": 11,
+          "fused_rank": 6,
+          "rerank": -1.282289981842041
+        },
+        {
+          "id": "de9de8d3c22b17cd:L0:000011",
+          "score": -2.347600221633911,
+          "fused": 0.6968075724104842,
+          "dense_rank": 7,
+          "bm25_rank": 10,
+          "fused_rank": 7,
+          "rerank": -2.347600221633911
+        }
+      ],
+      "latency_ms": 9.42
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1838,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.95
+    }
+  },
+  "retrieved_ids": [
+    "de9de8d3c22b17cd:L0:000018",
+    "de9de8d3c22b17cd:L0:000017",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000011"
+  ],
+  "filtered_ids": [
+    "de9de8d3c22b17cd:L0:000018",
+    "de9de8d3c22b17cd:L0:000017",
+    "de9de8d3c22b17cd:L0:000016",
+    "de9de8d3c22b17cd:L0:000007",
+    "de9de8d3c22b17cd:L0:000011"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:09:20.233470+00:00",
+      "call_id": "3f6abfda71a8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "37588d02071ef8d9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a0b4aaec00004b82"
+    },
+    {
+      "ts": "2027-01-01T11:09:20.242651+00:00",
+      "call_id": "d516ffadf8ae",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "eef29ffab530c983",
+      "prompt_tokens": 2415,
+      "completion_tokens": 128,
+      "latency_ms": 0.49,
+      "server_ms": 24731.72,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a0b4aaec00004b82"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2415,
+    "generator_prompt_tokens": 2415,
+    "completion_tokens": 128,
+    "total_ms": 11.09
+  },
+  "config_hash": "88c7ad7644cb",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Ernie, generally looking steadily out the window at the brown buildings and black stanchions whipping past, enjoyed a kind of anonymity and privacy more refreshing to his spirit than he realized.",
+        "But now all that had been suddenly changed.",
+        "People had started to talk to him; total strangers struck up conversations almost every morning and afternoon."
+      ]
+    }
+  }
+}

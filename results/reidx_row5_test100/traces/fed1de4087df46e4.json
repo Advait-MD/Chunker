@@ -1,0 +1,320 @@
+{
+  "trace_id": "fed1de4087df46e4",
+  "created_at": "2027-01-01T07:24:16.981785+00:00",
+  "query": "Who is the son of Odysseus and Penelope who searches for his father?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 3231.13
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 6471.62
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 23706.48
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 25359.26
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 34464.34
+    },
+    {
+      "state": "DONE",
+      "t_ms": 34464.35
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 5.52,
+      "bm25_ms": 9.43,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 5,
+        "latency_ms": 3211.12
+      },
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000652",
+          "score": 6.051856994628906,
+          "fused": 0.3190798204435919,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 14,
+          "rerank": 6.051856994628906
+        },
+        {
+          "id": "f9add743188fc69e:L0:000011",
+          "score": 3.807013988494873,
+          "fused": 0.859305473505322,
+          "dense_rank": 4,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank": 3.807013988494873
+        },
+        {
+          "id": "f9add743188fc69e:L0:000120",
+          "score": 0.9751786589622498,
+          "fused": 0.7620279600856961,
+          "dense_rank": 1,
+          "bm25_rank": 8,
+          "fused_rank": 3,
+          "rerank": 0.9751786589622498
+        },
+        {
+          "id": "f9add743188fc69e:L0:000640",
+          "score": 0.9471533894538879,
+          "fused": 0.5668550910969437,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": 0.9471533894538879
+        },
+        {
+          "id": "f9add743188fc69e:L0:000635",
+          "score": 0.31403401494026184,
+          "fused": 0.5435020976156895,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": 0.31403401494026184
+        }
+      ],
+      "latency_ms": 3231.0
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1790,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 94,
+      "sentences_kept": 56,
+      "n_out": 5,
+      "tokens_out": 1239,
+      "ms": 3240.4,
+      "latency_ms": 3240.43
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.051856994628906,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17234.84
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 1
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 10757.88
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000652",
+    "f9add743188fc69e:L0:000011",
+    "f9add743188fc69e:L0:000120",
+    "f9add743188fc69e:L0:000640",
+    "f9add743188fc69e:L0:000635"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000652",
+    "f9add743188fc69e:L0:000011",
+    "f9add743188fc69e:L0:000120",
+    "f9add743188fc69e:L0:000640",
+    "f9add743188fc69e:L0:000635"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:24:16.984262+00:00",
+      "call_id": "921003653fa8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d77747ad340d1c38",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fed1de4087df46e4"
+    },
+    {
+      "ts": "2027-01-01T07:24:20.216831+00:00",
+      "call_id": "ac704e066db8",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d77747ad340d1c38",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "fed1de4087df46e4"
+    },
+    {
+      "ts": "2027-01-01T07:24:23.450274+00:00",
+      "call_id": "3f9c4b6b5fcf",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4d06ed51bb2077a5",
+      "n_inputs": 94,
+      "n_computed": 93,
+      "prompt_tokens": 2646,
+      "completion_tokens": 0,
+      "latency_ms": 3195.85,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "fed1de4087df46e4"
+    },
+    {
+      "ts": "2027-01-01T07:24:40.687605+00:00",
+      "call_id": "d6cd96bbe28f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ff66c694bb2f033a",
+      "prompt_tokens": 1963,
+      "completion_tokens": 92,
+      "latency_ms": 17234.29,
+      "server_ms": 17215.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fed1de4087df46e4"
+    },
+    {
+      "ts": "2027-01-01T07:24:49.884152+00:00",
+      "call_id": "20ef6c670c52",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "43bd2fc379097c3c",
+      "prompt_tokens": 2031,
+      "completion_tokens": 75,
+      "latency_ms": 7543.06,
+      "server_ms": 7517.62,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "fed1de4087df46e4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 3994,
+    "generator_prompt_tokens": 1963,
+    "completion_tokens": 167,
+    "total_ms": 34466.02
+  },
+  "config_hash": "c5474bbc4d92",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

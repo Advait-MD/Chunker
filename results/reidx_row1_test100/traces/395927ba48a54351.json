@@ -1,0 +1,147 @@
+{
+  "trace_id": "395927ba48a54351",
+  "created_at": "2027-01-01T08:13:50.818342+00:00",
+  "query": "what emotion cause dataset was used?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 57.71
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 57.77
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12210.59
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 57.63
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1098,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12152.8
+    }
+  },
+  "retrieved_ids": [
+    "891e16f570d1e379:L0:000004",
+    "891e16f570d1e379:L0:000012",
+    "891e16f570d1e379:L0:000000",
+    "891e16f570d1e379:L0:000019",
+    "891e16f570d1e379:L0:000006"
+  ],
+  "filtered_ids": [
+    "891e16f570d1e379:L0:000004",
+    "891e16f570d1e379:L0:000012",
+    "891e16f570d1e379:L0:000000",
+    "891e16f570d1e379:L0:000019",
+    "891e16f570d1e379:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:13:50.820342+00:00",
+      "call_id": "0e7c6db69d24",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4ab1604b5e8a772b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "395927ba48a54351"
+    },
+    {
+      "ts": "2027-01-01T08:14:03.028384+00:00",
+      "call_id": "cad4d8245809",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d57314e1a7de3509",
+      "prompt_tokens": 1705,
+      "completion_tokens": 51,
+      "latency_ms": 12152.13,
+      "server_ms": 12088.37,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "395927ba48a54351"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1705,
+    "generator_prompt_tokens": 1705,
+    "completion_tokens": 51,
+    "total_ms": 12211.3
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

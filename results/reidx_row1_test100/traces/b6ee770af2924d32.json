@@ -1,0 +1,151 @@
+{
+  "trace_id": "b6ee770af2924d32",
+  "created_at": "2027-01-01T08:20:28.830817+00:00",
+  "query": "What is strange about how the titanium company operates?\n\nOptions:\n(A) The workers are richer than management. \n(B) The company is owned and operated by the government. \n(C) The company is owned by the union leader. \n(D) The company is owned by the workers and management has little control. \n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 29.93
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 29.96
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20679.69
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 29.88
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1962,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20649.7
+    }
+  },
+  "retrieved_ids": [
+    "04343b75bb276c99:L0:000003",
+    "04343b75bb276c99:L0:000011",
+    "04343b75bb276c99:L0:000013",
+    "04343b75bb276c99:L0:000018",
+    "04343b75bb276c99:L0:000009"
+  ],
+  "filtered_ids": [
+    "04343b75bb276c99:L0:000003",
+    "04343b75bb276c99:L0:000011",
+    "04343b75bb276c99:L0:000013",
+    "04343b75bb276c99:L0:000018",
+    "04343b75bb276c99:L0:000009"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:20:28.831809+00:00",
+      "call_id": "702f2c0f89c4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "3682908b28f5d984",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b6ee770af2924d32"
+    },
+    {
+      "ts": "2027-01-01T08:20:49.510264+00:00",
+      "call_id": "52e60de41db4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "43e3884aac370e9b",
+      "prompt_tokens": 2632,
+      "completion_tokens": 72,
+      "latency_ms": 20649.06,
+      "server_ms": 20629.87,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b6ee770af2924d32"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2632,
+    "generator_prompt_tokens": 2632,
+    "completion_tokens": 72,
+    "total_ms": 20680.51
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

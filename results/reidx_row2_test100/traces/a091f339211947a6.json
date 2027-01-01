@@ -1,0 +1,194 @@
+{
+  "trace_id": "a091f339211947a6",
+  "created_at": "2027-01-01T10:03:53.800083+00:00",
+  "query": "Do both films The Dust Of Naples and Col Cuore In Gola have the directors that share the same nationality?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.01
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.29
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 5.32
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11220.91
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.82,
+      "bm25_ms": 3.31,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000188",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "99628090500247e3:L0:000135",
+          "score": 0.6375775225522711,
+          "fused": 0.6375775225522711,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "43d5059060d4defa:L0:000006",
+          "score": 0.18054630551126172,
+          "fused": 0.18054630551126172,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "99628090500247e3:L0:000085",
+          "score": 0.14706296974074393,
+          "fused": 0.14706296974074393,
+          "dense_rank": null,
+          "bm25_rank": 4
+        },
+        {
+          "id": "460e441179bec402:L0:000013",
+          "score": 0.14286428459912848,
+          "fused": 0.14286428459912848,
+          "dense_rank": 13,
+          "bm25_rank": 11
+        }
+      ],
+      "latency_ms": 5.26
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 242,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11215.54
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000188",
+    "99628090500247e3:L0:000135",
+    "43d5059060d4defa:L0:000006",
+    "99628090500247e3:L0:000085",
+    "460e441179bec402:L0:000013"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000188",
+    "99628090500247e3:L0:000135",
+    "43d5059060d4defa:L0:000006",
+    "99628090500247e3:L0:000085",
+    "460e441179bec402:L0:000013"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:03:53.801365+00:00",
+      "call_id": "7dbd04a4348a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "844ae879bfdaca70",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a091f339211947a6"
+    },
+    {
+      "ts": "2027-01-01T10:04:05.020119+00:00",
+      "call_id": "a6c74e13791d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "77834790d4aac87f",
+      "prompt_tokens": 831,
+      "completion_tokens": 92,
+      "latency_ms": 11214.5,
+      "server_ms": 11184.81,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a091f339211947a6"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 831,
+    "generator_prompt_tokens": 831,
+    "completion_tokens": 92,
+    "total_ms": 11222.33
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The Dust of Naples was directed by Antonio Capuano, while Col cuore in gola was directed by Tinto Brass."
+      ]
+    }
+  }
+}

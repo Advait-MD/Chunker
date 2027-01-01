@@ -1,0 +1,194 @@
+{
+  "trace_id": "e6a7cce0b6a74c0c",
+  "created_at": "2026-12-28T06:46:44.422773+00:00",
+  "query": "Which late 1980s and 1990s English super model was featured in the song nasty girl by The Notorious B.I.G.?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.54
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.58
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14009.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.78,
+      "bm25_ms": 6.58,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc2399aca11eb631:L0:000013",
+          "score": 0.9968247620381236,
+          "fused": 0.9968247620381236,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000180",
+          "score": 0.7655595851688014,
+          "fused": 0.7655595851688014,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "20496f59538deb41:L0:000112",
+          "score": 0.664492880190555,
+          "fused": 0.664492880190555,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "id": "20496f59538deb41:L0:000159",
+          "score": 0.5804996979503134,
+          "fused": 0.5804996979503134,
+          "dense_rank": 3,
+          "bm25_rank": 6
+        },
+        {
+          "id": "cb96563b0747a6ba:L0:000178",
+          "score": 0.48939031768147756,
+          "fused": 0.48939031768147756,
+          "dense_rank": 40,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 8.5
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 989,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14001.34
+    }
+  },
+  "retrieved_ids": [
+    "cc2399aca11eb631:L0:000013",
+    "bc1dba3471045f02:L0:000180",
+    "20496f59538deb41:L0:000112",
+    "20496f59538deb41:L0:000159",
+    "cb96563b0747a6ba:L0:000178"
+  ],
+  "filtered_ids": [
+    "cc2399aca11eb631:L0:000013",
+    "bc1dba3471045f02:L0:000180",
+    "20496f59538deb41:L0:000112",
+    "20496f59538deb41:L0:000159",
+    "cb96563b0747a6ba:L0:000178"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:46:44.422773+00:00",
+      "call_id": "0aa182d82fe3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "da3c973f2c9d0140",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e6a7cce0b6a74c0c"
+    },
+    {
+      "ts": "2026-12-28T06:46:58.431799+00:00",
+      "call_id": "0c8f3733ecf3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ada8e314b4536312",
+      "prompt_tokens": 1669,
+      "completion_tokens": 66,
+      "latency_ms": 14000.51,
+      "server_ms": 13976.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e6a7cce0b6a74c0c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1669,
+    "generator_prompt_tokens": 1669,
+    "completion_tokens": 66,
+    "total_ms": 14011.23
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "."
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "trace_id": "41d89b3444f54c51",
+  "created_at": "2027-01-01T09:23:22.539004+00:00",
+  "query": "According to Walter Isaacson, what was Steve Jobs' favorite song by the music artist Taylor Swift?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.79
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.82
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 9490.78
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.08,
+      "bm25_ms": 6.51,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "17581cb533e90c48:L0:001015",
+          "score": 0.7659919095651251,
+          "fused": 0.7659919095651251,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "17581cb533e90c48:L0:001025",
+          "score": 0.7277734270418349,
+          "fused": 0.7277734270418349,
+          "dense_rank": 36,
+          "bm25_rank": 1
+        },
+        {
+          "id": "17581cb533e90c48:L0:001222",
+          "score": 0.4923256318081936,
+          "fused": 0.4923256318081936,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "17581cb533e90c48:L0:001289",
+          "score": 0.44721912169433253,
+          "fused": 0.44721912169433253,
+          "dense_rank": 14,
+          "bm25_rank": 6
+        },
+        {
+          "id": "17581cb533e90c48:L0:001018",
+          "score": 0.4060332544667028,
+          "fused": 0.4060332544667028,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 8.74
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 788,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 9481.94
+    }
+  },
+  "retrieved_ids": [
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:001025",
+    "17581cb533e90c48:L0:001222",
+    "17581cb533e90c48:L0:001289",
+    "17581cb533e90c48:L0:001018"
+  ],
+  "filtered_ids": [
+    "17581cb533e90c48:L0:001015",
+    "17581cb533e90c48:L0:001025",
+    "17581cb533e90c48:L0:001222",
+    "17581cb533e90c48:L0:001289",
+    "17581cb533e90c48:L0:001018"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:23:22.539649+00:00",
+      "call_id": "4b4ed6a81ac0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aec9682081cef7c8",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "41d89b3444f54c51"
+    },
+    {
+      "ts": "2027-01-01T09:23:32.029185+00:00",
+      "call_id": "3be5386611a6",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "2ab92724dfce22aa",
+      "prompt_tokens": 1287,
+      "completion_tokens": 45,
+      "latency_ms": 9481.41,
+      "server_ms": 9463.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "41d89b3444f54c51"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1287,
+    "generator_prompt_tokens": 1287,
+    "completion_tokens": 45,
+    "total_ms": 9491.31
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

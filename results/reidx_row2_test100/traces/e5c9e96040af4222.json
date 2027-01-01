@@ -1,0 +1,192 @@
+{
+  "trace_id": "e5c9e96040af4222",
+  "created_at": "2027-01-01T09:33:17.348509+00:00",
+  "query": "Which film has the director died later, The Big Cube or Rangila Ratan?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.31
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.37
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18324.31
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.57,
+      "bm25_ms": 6.41,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "99628090500247e3:L0:000181",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000137",
+          "score": 0.570208115504984,
+          "fused": 0.570208115504984,
+          "dense_rank": 2,
+          "bm25_rank": 9
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000145",
+          "score": 0.5617737985330626,
+          "fused": 0.5617737985330626,
+          "dense_rank": 1,
+          "bm25_rank": 13
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000086",
+          "score": 0.5513118643948797,
+          "fused": 0.5513118643948797,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000045",
+          "score": 0.5140709096949083,
+          "fused": 0.5140709096949083,
+          "dense_rank": null,
+          "bm25_rank": 3
+        }
+      ],
+      "latency_ms": 10.24
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 755,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18313.91
+    }
+  },
+  "retrieved_ids": [
+    "99628090500247e3:L0:000181",
+    "6af2db6cb86d77e2:L0:000137",
+    "6af2db6cb86d77e2:L0:000145",
+    "6af2db6cb86d77e2:L0:000086",
+    "4a757779abfb4ba1:L0:000045"
+  ],
+  "filtered_ids": [
+    "99628090500247e3:L0:000181",
+    "6af2db6cb86d77e2:L0:000137",
+    "6af2db6cb86d77e2:L0:000145",
+    "6af2db6cb86d77e2:L0:000086",
+    "4a757779abfb4ba1:L0:000045"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:33:17.350517+00:00",
+      "call_id": "054e69253347",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "70725156ed099630",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e5c9e96040af4222"
+    },
+    {
+      "ts": "2027-01-01T09:33:35.671899+00:00",
+      "call_id": "5a9fa6552a27",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d44f9ce133d29b0b",
+      "prompt_tokens": 1505,
+      "completion_tokens": 134,
+      "latency_ms": 18313.06,
+      "server_ms": 18298.41,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e5c9e96040af4222"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1505,
+    "generator_prompt_tokens": 1505,
+    "completion_tokens": 134,
+    "total_ms": 18324.94
+  },
+  "config_hash": "eaca36cee5cd",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

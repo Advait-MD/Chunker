@@ -1,0 +1,191 @@
+{
+  "trace_id": "b3d90f1e6b2a4736",
+  "created_at": "2026-12-28T06:36:34.565319+00:00",
+  "query": "Which of the following are most true about how the Tepoktans regard Kinton?\n\nOptions:\n(A) They are afraid of him.\n(B) They treat him like one of their own.\n(C) They treat him with respect.\n(D) They treat him like an alien.\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.25
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 79.76
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 79.84
+    },
+    {
+      "state": "DONE",
+      "t_ms": 23102.94
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 63.51,
+      "bm25_ms": 15.16,
+      "n_candidates": {
+        "dense": 17,
+        "bm25": 17
+      },
+      "n_fused": 17,
+      "hits": [
+        {
+          "id": "a0408fac68f0a812:L0:000000",
+          "score": 0.9565606599786363,
+          "fused": 0.9565606599786363,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "a0408fac68f0a812:L0:000009",
+          "score": 0.6702903588128053,
+          "fused": 0.6702903588128053,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "a0408fac68f0a812:L0:000010",
+          "score": 0.6151888577703697,
+          "fused": 0.6151888577703697,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        },
+        {
+          "id": "a0408fac68f0a812:L0:000004",
+          "score": 0.5725196128294627,
+          "fused": 0.5725196128294627,
+          "dense_rank": 13,
+          "bm25_rank": 2
+        },
+        {
+          "id": "a0408fac68f0a812:L0:000007",
+          "score": 0.5188038808010361,
+          "fused": 0.5188038808010361,
+          "dense_rank": 10,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 78.91
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1972,
+      "latency_ms": 0.07
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 23022.16
+    }
+  },
+  "retrieved_ids": [
+    "a0408fac68f0a812:L0:000000",
+    "a0408fac68f0a812:L0:000009",
+    "a0408fac68f0a812:L0:000010",
+    "a0408fac68f0a812:L0:000004",
+    "a0408fac68f0a812:L0:000007"
+  ],
+  "filtered_ids": [
+    "a0408fac68f0a812:L0:000000",
+    "a0408fac68f0a812:L0:000009",
+    "a0408fac68f0a812:L0:000010",
+    "a0408fac68f0a812:L0:000004",
+    "a0408fac68f0a812:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:36:34.569578+00:00",
+      "call_id": "ea8b769ec78d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "37e1e43a0ef79fd9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b3d90f1e6b2a4736"
+    },
+    {
+      "ts": "2026-12-28T06:36:57.663531+00:00",
+      "call_id": "ae6df06c4e51",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "b476700e0580626d",
+      "prompt_tokens": 2672,
+      "completion_tokens": 49,
+      "latency_ms": 23016.9,
+      "server_ms": 22910.61,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b3d90f1e6b2a4736"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2672,
+    "generator_prompt_tokens": 2672,
+    "completion_tokens": 49,
+    "total_ms": 23108.06
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

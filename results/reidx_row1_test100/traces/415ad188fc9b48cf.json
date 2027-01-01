@@ -1,0 +1,155 @@
+{
+  "trace_id": "415ad188fc9b48cf",
+  "created_at": "2027-01-01T08:55:47.026737+00:00",
+  "query": "What bootstrapping methodology was used to find new patterns?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.08
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 190.94
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 191.07
+    },
+    {
+      "state": "DONE",
+      "t_ms": 33983.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 190.75
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1469,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 33792.81
+    }
+  },
+  "retrieved_ids": [
+    "0ed96c704389ec72:L0:000008",
+    "0ed96c704389ec72:L0:000009",
+    "0ed96c704389ec72:L0:000016",
+    "0ed96c704389ec72:L0:000010",
+    "0ed96c704389ec72:L0:000007"
+  ],
+  "filtered_ids": [
+    "0ed96c704389ec72:L0:000008",
+    "0ed96c704389ec72:L0:000009",
+    "0ed96c704389ec72:L0:000016",
+    "0ed96c704389ec72:L0:000010",
+    "0ed96c704389ec72:L0:000007"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:55:47.032738+00:00",
+      "call_id": "34def38ccd8f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "72791bf42b3fef6f",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "415ad188fc9b48cf"
+    },
+    {
+      "ts": "2027-01-01T08:56:21.009950+00:00",
+      "call_id": "2082c858e42d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "dfef34e29d30459b",
+      "prompt_tokens": 2197,
+      "completion_tokens": 216,
+      "latency_ms": 33791.16,
+      "server_ms": 33731.06,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "415ad188fc9b48cf"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2197,
+    "generator_prompt_tokens": 2197,
+    "completion_tokens": 216,
+    "total_ms": 33984.7
+  },
+  "config_hash": "f89aa5c0f1dc",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        5
+      ],
+      "uncited_sentences": [
+        "The bootstrapping methodology used to find new patterns involved initially giving the labeled training data to AutoSlog-TS, which generates patterns and associated statistics.",
+        "The next step identifies high-precision patterns that can be used to label some of the unannotated texts as factual or feeling.",
+        "Specifically, two thresholds were defined: a minimum frequency value (INLINEFORM0) and a minimum probability value (INLINEFORM1).",
+        "These high-precision patterns are then used in the bootstrapping framework to identify more factual and feeling texts from the unannotated posts.",
+        "As shown in Figure FIGREF10, the Bootstrapped Data Balancer then randomly selects a balanced subset of the newly classified posts to maintain the same proportion of factual vs. feeling documents throughout the bootstrapping process.",
+        "These new documents are added to the set of labeled documents, and the bootstrapping process repeats."
+      ]
+    }
+  }
+}

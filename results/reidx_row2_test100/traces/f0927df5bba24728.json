@@ -1,0 +1,191 @@
+{
+  "trace_id": "f0927df5bba24728",
+  "created_at": "2027-01-01T10:08:29.736800+00:00",
+  "query": "When did the place where Mater et Magistra's author died become its own country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 23.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 23.44
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8354.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.7,
+      "bm25_ms": 18.29,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "8679484d23bfd3a0:L0:000160",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000041",
+          "score": 0.3520702116314604,
+          "fused": 0.3520702116314604,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "66f5caec1369ebaf:L0:000182",
+          "score": 0.2703035969659833,
+          "fused": 0.2703035969659833,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        },
+        {
+          "id": "6bddce8aaad42fea:L0:000014",
+          "score": 0.20761008633523664,
+          "fused": 0.20761008633523664,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000112",
+          "score": 0.1957013217660306,
+          "fused": 0.1957013217660306,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 23.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 371,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8331.47
+    }
+  },
+  "retrieved_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "8b31d5859eb3d77a:L0:000041",
+    "66f5caec1369ebaf:L0:000182",
+    "6bddce8aaad42fea:L0:000014",
+    "dbcbda865eee9c7b:L0:000112"
+  ],
+  "filtered_ids": [
+    "8679484d23bfd3a0:L0:000160",
+    "8b31d5859eb3d77a:L0:000041",
+    "66f5caec1369ebaf:L0:000182",
+    "6bddce8aaad42fea:L0:000014",
+    "dbcbda865eee9c7b:L0:000112"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:08:29.738804+00:00",
+      "call_id": "576581edc69d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "a922db9fb036d3fb",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "f0927df5bba24728"
+    },
+    {
+      "ts": "2027-01-01T10:08:38.090454+00:00",
+      "call_id": "361ef936bdcd",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "42d466dae8a2eb6b",
+      "prompt_tokens": 982,
+      "completion_tokens": 45,
+      "latency_ms": 8330.24,
+      "server_ms": 8290.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "f0927df5bba24728"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 982,
+    "generator_prompt_tokens": 982,
+    "completion_tokens": 45,
+    "total_ms": 8356.61
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

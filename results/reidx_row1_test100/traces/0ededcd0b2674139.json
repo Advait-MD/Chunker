@@ -1,0 +1,149 @@
+{
+  "trace_id": "0ededcd0b2674139",
+  "created_at": "2027-01-01T07:48:53.622660+00:00",
+  "query": "What was ironic about the colonel saying that all good illusions are simple?\n\nOptions:\n(A) It wasn't ironic\n(B) He did not see the thread until it was pointed out to him\n(C) The illusion would be spotted by one of his friends\n(D) The illusion was more complicated than he realized\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 63.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 63.63
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20176.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 63.49
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1886,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20112.62
+    }
+  },
+  "retrieved_ids": [
+    "5838648dd66cf775:L0:000003",
+    "5838648dd66cf775:L0:000004",
+    "5838648dd66cf775:L0:000005",
+    "5838648dd66cf775:L0:000000",
+    "5838648dd66cf775:L0:000006"
+  ],
+  "filtered_ids": [
+    "5838648dd66cf775:L0:000003",
+    "5838648dd66cf775:L0:000004",
+    "5838648dd66cf775:L0:000005",
+    "5838648dd66cf775:L0:000000",
+    "5838648dd66cf775:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:48:53.623675+00:00",
+      "call_id": "c7005f2f035c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "7f234dfff3f0a2a6",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0ededcd0b2674139"
+    },
+    {
+      "ts": "2027-01-01T07:49:13.797562+00:00",
+      "call_id": "c5950d1b8c8e",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6691b7b3bf94a030",
+      "prompt_tokens": 2429,
+      "completion_tokens": 58,
+      "latency_ms": 20111.42,
+      "server_ms": 20076.89,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0ededcd0b2674139"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2429,
+    "generator_prompt_tokens": 2429,
+    "completion_tokens": 58,
+    "total_ms": 20177.82
+  },
+  "config_hash": "45ef0a5ffb32",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

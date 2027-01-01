@@ -1,0 +1,148 @@
+{
+  "trace_id": "61882c18946f43f9",
+  "created_at": "2027-01-01T08:03:24.365254+00:00",
+  "query": "Which film has the director who is older, A Medal For Benny or King Of Chinatown?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 85.38
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 85.43
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13910.39
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 85.3
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 876,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13824.92
+    }
+  },
+  "retrieved_ids": [
+    "abe982d210232c3f:L0:000012",
+    "317e12ccd417c0d7:L0:000014",
+    "c73b757f0eb66f37:L0:000097",
+    "4a757779abfb4ba1:L0:000176",
+    "c73b757f0eb66f37:L0:000014"
+  ],
+  "filtered_ids": [
+    "abe982d210232c3f:L0:000012",
+    "317e12ccd417c0d7:L0:000014",
+    "c73b757f0eb66f37:L0:000097",
+    "4a757779abfb4ba1:L0:000176",
+    "c73b757f0eb66f37:L0:000014"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:03:24.368491+00:00",
+      "call_id": "91dd51efb32a",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "29247519eb2f51dd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "61882c18946f43f9"
+    },
+    {
+      "ts": "2027-01-01T08:03:38.275324+00:00",
+      "call_id": "425618961116",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "13803a385ce799d5",
+      "prompt_tokens": 1583,
+      "completion_tokens": 77,
+      "latency_ms": 13824.22,
+      "server_ms": 13802.35,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "61882c18946f43f9"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1583,
+    "generator_prompt_tokens": 1583,
+    "completion_tokens": 77,
+    "total_ms": 13911.44
+  },
+  "config_hash": "133488c2fcf6",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

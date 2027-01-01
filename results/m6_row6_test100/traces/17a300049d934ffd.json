@@ -1,0 +1,382 @@
+{
+  "trace_id": "17a300049d934ffd",
+  "created_at": "2026-12-28T05:13:53.964200+00:00",
+  "query": "How long is their dataset?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.03
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.84
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.73
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 19.58
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 20.28
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 26.49
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 31.71
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "SINGLE_HOP",
+      "tier": "L1",
+      "router_ms": 1.78,
+      "detail": {
+        "l1": {
+          "intent": "SINGLE_HOP",
+          "top": "SINGLE_HOP",
+          "similarity": 0.6941,
+          "margin": 0.0582
+        }
+      },
+      "latency_ms": 1.79
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.7,
+      "bm25_ms": 2.8,
+      "n_candidates": {
+        "dense": 14,
+        "bm25": 1
+      },
+      "n_fused": 14,
+      "rerank": {
+        "n": 14,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "024a24099bec9e49:L0:000004",
+          "score": -5.366034507751465,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -5.366034507751465
+        },
+        {
+          "id": "024a24099bec9e49:L0:000003",
+          "score": -8.172759056091309,
+          "fused": 0.20319859544163565,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 3,
+          "rerank": -8.172759056091309
+        },
+        {
+          "id": "024a24099bec9e49:L0:000005",
+          "score": -8.285898208618164,
+          "fused": 0.26664714099403547,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 2,
+          "rerank": -8.285898208618164
+        },
+        {
+          "id": "024a24099bec9e49:L0:000013",
+          "score": -8.977729797363281,
+          "fused": 0.07268803202586581,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 11,
+          "rerank": -8.977729797363281
+        },
+        {
+          "id": "024a24099bec9e49:L0:000006",
+          "score": -9.644061088562012,
+          "fused": 0.1869378087841338,
+          "dense_rank": 4,
+          "bm25_rank": null,
+          "fused_rank": 4,
+          "rerank": -9.644061088562012
+        }
+      ],
+      "latency_ms": 3.87
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 546,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 21,
+      "sentences_kept": 19,
+      "n_out": 5,
+      "tokens_out": 498,
+      "ms": 13.8,
+      "latency_ms": 13.8
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -5.366034507751465,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "length size of their dataset",
+      "n_new": 2,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 546,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 21,
+        "sentences_kept": 19,
+        "n_out": 5,
+        "tokens_out": 498,
+        "ms": 5.2
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -5.366034507751465
+      },
+      "latency_ms": 12.12
+    }
+  },
+  "retrieved_ids": [
+    "024a24099bec9e49:L0:000004",
+    "024a24099bec9e49:L0:000003",
+    "024a24099bec9e49:L0:000005",
+    "024a24099bec9e49:L0:000013",
+    "024a24099bec9e49:L0:000006"
+  ],
+  "filtered_ids": [
+    "024a24099bec9e49:L0:000004",
+    "024a24099bec9e49:L0:000003",
+    "024a24099bec9e49:L0:000005",
+    "024a24099bec9e49:L0:000013",
+    "024a24099bec9e49:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:13:53.966200+00:00",
+      "call_id": "31bbe76435aa",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f7ea7011dcbc17cd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.966200+00:00",
+      "call_id": "b5b0acdc7c86",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f7ea7011dcbc17cd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.971199+00:00",
+      "call_id": "f948a2e2b778",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f7ea7011dcbc17cd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.982492+00:00",
+      "call_id": "167f7f392c04",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2fe17edf60497095",
+      "n_inputs": 20,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.984492+00:00",
+      "call_id": "26583743a788",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "101ebb708c08259b",
+      "prompt_tokens": 106,
+      "completion_tokens": 11,
+      "latency_ms": 0.17,
+      "server_ms": 8136.41,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.985682+00:00",
+      "call_id": "72361ee2b01f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "01e31289351e0979",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.991681+00:00",
+      "call_id": "ab31658d874a",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f7ea7011dcbc17cd",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    },
+    {
+      "ts": "2026-12-28T05:13:53.994681+00:00",
+      "call_id": "526d80980379",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "2fe17edf60497095",
+      "n_inputs": 20,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17a300049d934ffd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 7,
+    "prompt_tokens": 106,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 11,
+    "total_ms": 32.3
+  },
+  "config_hash": "ce390b4bfb83",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "SINGLE_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

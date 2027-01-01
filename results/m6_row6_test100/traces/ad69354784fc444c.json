@@ -1,0 +1,295 @@
+{
+  "trace_id": "ad69354784fc444c",
+  "created_at": "2026-12-28T05:14:22.789772+00:00",
+  "query": "Who is the paternal grandmother of Princess Feodora Of Hohenlohe-Langenburg?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.83
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 4.26
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.19
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10.78
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 0.789,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.6863,
+          "margin": 0.0755
+        }
+      },
+      "latency_ms": 0.8
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.86,
+      "bm25_ms": 2.1,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "b04ce6dd2d95fb80:L0:000016",
+          "score": 5.040032386779785,
+          "fused": 0.8106119440786749,
+          "dense_rank": 18,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 5.040032386779785
+        },
+        {
+          "id": "460e441179bec402:L0:000027",
+          "score": -1.105712890625,
+          "fused": 0.40919548631064995,
+          "dense_rank": null,
+          "bm25_rank": 4,
+          "fused_rank": 5,
+          "rerank": -1.105712890625
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000041",
+          "score": -1.2609939575195312,
+          "fused": 0.5310557265096445,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.2609939575195312
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000190",
+          "score": -3.471466064453125,
+          "fused": 0.4383094070905069,
+          "dense_rank": 1,
+          "bm25_rank": 12,
+          "fused_rank": 4,
+          "rerank": -3.471466064453125
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000187",
+          "score": -4.0934038162231445,
+          "fused": 0.24405098433222341,
+          "dense_rank": 7,
+          "bm25_rank": 18,
+          "fused_rank": 16,
+          "rerank": -4.0934038162231445
+        }
+      ],
+      "latency_ms": 3.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 440,
+      "dropped_threshold": [
+        "317e12ccd417c0d7:L0:000187"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 11,
+      "sentences_kept": 11,
+      "n_out": 4,
+      "tokens_out": 389,
+      "ms": 4.7,
+      "latency_ms": 4.75
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 5.040032386779785,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 1.55
+    }
+  },
+  "retrieved_ids": [
+    "b04ce6dd2d95fb80:L0:000016",
+    "460e441179bec402:L0:000027",
+    "6af2db6cb86d77e2:L0:000041",
+    "6af2db6cb86d77e2:L0:000190",
+    "317e12ccd417c0d7:L0:000187"
+  ],
+  "filtered_ids": [
+    "b04ce6dd2d95fb80:L0:000016",
+    "460e441179bec402:L0:000027",
+    "6af2db6cb86d77e2:L0:000041",
+    "6af2db6cb86d77e2:L0:000190"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:22.789772+00:00",
+      "call_id": "86006c43bc12",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "97d0d181cb963b4e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad69354784fc444c"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.790774+00:00",
+      "call_id": "68361924953e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "97d0d181cb963b4e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad69354784fc444c"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.794774+00:00",
+      "call_id": "7811d741c152",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "97d0d181cb963b4e",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad69354784fc444c"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.797891+00:00",
+      "call_id": "2c79750e3262",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "90134dd9fdb0db7e",
+      "n_inputs": 11,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "ad69354784fc444c"
+    },
+    {
+      "ts": "2026-12-28T05:14:22.799372+00:00",
+      "call_id": "359d8add3683",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "0aaf80197f895a04",
+      "prompt_tokens": 1079,
+      "completion_tokens": 45,
+      "latency_ms": 0.56,
+      "server_ms": 8694.65,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "ad69354784fc444c"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1079,
+    "generator_prompt_tokens": 1079,
+    "completion_tokens": 45,
+    "total_ms": 11.84
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

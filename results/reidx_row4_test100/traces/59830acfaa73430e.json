@@ -1,0 +1,207 @@
+{
+  "trace_id": "59830acfaa73430e",
+  "created_at": "2027-01-01T10:39:31.338181+00:00",
+  "query": "Why was the painting so clear?\n\nOptions:\n(A) Broom had never seen a painting\n(B) Broom's fuzziness made it look clearer than it was\n(C) It was special future paint\n(D) It was a photograph\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.07
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.1
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10.1
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.45,
+      "bm25_ms": 7.06,
+      "n_candidates": {
+        "dense": 14,
+        "bm25": 14
+      },
+      "n_fused": 14,
+      "rerank": {
+        "n": 14,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "fce4ea1168a4a062:L0:000005",
+          "score": -1.45842707157135,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -1.45842707157135
+        },
+        {
+          "id": "fce4ea1168a4a062:L0:000004",
+          "score": -1.655972957611084,
+          "fused": 0.7526556124323575,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -1.655972957611084
+        },
+        {
+          "id": "fce4ea1168a4a062:L0:000000",
+          "score": -2.9282236099243164,
+          "fused": 0.5317705524342622,
+          "dense_rank": 5,
+          "bm25_rank": 5,
+          "fused_rank": 5,
+          "rerank": -2.9282236099243164
+        },
+        {
+          "id": "fce4ea1168a4a062:L0:000009",
+          "score": -2.975243330001831,
+          "fused": 0.41508531343621385,
+          "dense_rank": 13,
+          "bm25_rank": 4,
+          "fused_rank": 8,
+          "rerank": -2.975243330001831
+        },
+        {
+          "id": "fce4ea1168a4a062:L0:000010",
+          "score": -3.4740357398986816,
+          "fused": 0.5507729939641588,
+          "dense_rank": 3,
+          "bm25_rank": 6,
+          "fused_rank": 4,
+          "rerank": -3.4740357398986816
+        }
+      ],
+      "latency_ms": 9.03
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1938,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.98
+    }
+  },
+  "retrieved_ids": [
+    "fce4ea1168a4a062:L0:000005",
+    "fce4ea1168a4a062:L0:000004",
+    "fce4ea1168a4a062:L0:000000",
+    "fce4ea1168a4a062:L0:000009",
+    "fce4ea1168a4a062:L0:000010"
+  ],
+  "filtered_ids": [
+    "fce4ea1168a4a062:L0:000005",
+    "fce4ea1168a4a062:L0:000004",
+    "fce4ea1168a4a062:L0:000000",
+    "fce4ea1168a4a062:L0:000009",
+    "fce4ea1168a4a062:L0:000010"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:39:31.339209+00:00",
+      "call_id": "814b194f7670",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5441259e2e88aa76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "59830acfaa73430e"
+    },
+    {
+      "ts": "2027-01-01T10:39:31.348562+00:00",
+      "call_id": "ca1fe3c83b49",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "a5f50e9be76a0a79",
+      "prompt_tokens": 2532,
+      "completion_tokens": 57,
+      "latency_ms": 0.52,
+      "server_ms": 18875.09,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "59830acfaa73430e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 1,
+    "prompt_tokens": 2532,
+    "generator_prompt_tokens": 2532,
+    "completion_tokens": 57,
+    "total_ms": 11.0
+  },
+  "config_hash": "88c7ad7644cb",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

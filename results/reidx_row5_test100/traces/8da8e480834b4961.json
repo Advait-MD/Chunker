@@ -1,0 +1,320 @@
+{
+  "trace_id": "8da8e480834b4961",
+  "created_at": "2027-01-01T06:42:44.343155+00:00",
+  "query": "Who is the mother of Katharine Smith Salisbury's brother?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1342.89
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 2669.97
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 8898.57
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 9197.22
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 14398.5
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14398.52
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.1,
+      "bm25_ms": 10.77,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 6,
+        "latency_ms": 1326.88
+      },
+      "hits": [
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000082",
+          "score": 2.237309694290161,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 2.237309694290161
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000084",
+          "score": -2.3524510860443115,
+          "fused": 0.11821933135579592,
+          "dense_rank": null,
+          "bm25_rank": 13,
+          "fused_rank": 14,
+          "rerank": -2.3524510860443115
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000125",
+          "score": -2.9164912700653076,
+          "fused": 0.13440381554072525,
+          "dense_rank": null,
+          "bm25_rank": 10,
+          "fused_rank": 12,
+          "rerank": -2.9164912700653076
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000064",
+          "score": -3.37660551071167,
+          "fused": 0.23326178849720838,
+          "dense_rank": 41,
+          "bm25_rank": 4,
+          "fused_rank": 4,
+          "rerank": -3.37660551071167
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000085",
+          "score": -5.041350841522217,
+          "fused": 0.09393517062072841,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 19,
+          "rerank": -5.041350841522217
+        }
+      ],
+      "latency_ms": 1342.8
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 413,
+      "dropped_threshold": [
+        "8679484d23bfd3a0:L0:000085"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 8,
+      "sentences_kept": 8,
+      "n_out": 4,
+      "tokens_out": 263,
+      "ms": 1327.0,
+      "latency_ms": 1327.03
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 2.237309694290161,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 6228.56
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": false,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 5499.96
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000082",
+    "f109b032e24ab27a:L0:000084",
+    "6683bfc7dec06e2a:L0:000125",
+    "cc1bdb3bf430bd0d:L0:000064",
+    "8679484d23bfd3a0:L0:000085"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000082",
+    "f109b032e24ab27a:L0:000084",
+    "6683bfc7dec06e2a:L0:000125",
+    "cc1bdb3bf430bd0d:L0:000064"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T06:42:44.344150+00:00",
+      "call_id": "403125dfa900",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "375f513e6868f338",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8da8e480834b4961"
+    },
+    {
+      "ts": "2027-01-01T06:42:45.686486+00:00",
+      "call_id": "30fa7e057c48",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "375f513e6868f338",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "8da8e480834b4961"
+    },
+    {
+      "ts": "2027-01-01T06:42:47.011570+00:00",
+      "call_id": "a3eb839f526d",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "8c5fc342e51fa641",
+      "n_inputs": 7,
+      "n_computed": 7,
+      "prompt_tokens": 326,
+      "completion_tokens": 0,
+      "latency_ms": 1320.79,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "8da8e480834b4961"
+    },
+    {
+      "ts": "2027-01-01T06:42:53.240497+00:00",
+      "call_id": "03780b205707",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "223e2f8b03d466dd",
+      "prompt_tokens": 805,
+      "completion_tokens": 41,
+      "latency_ms": 6227.75,
+      "server_ms": 6206.67,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8da8e480834b4961"
+    },
+    {
+      "ts": "2027-01-01T06:42:58.460304+00:00",
+      "call_id": "8b86b540a2b7",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "ef2c0f3412de46b2",
+      "prompt_tokens": 853,
+      "completion_tokens": 51,
+      "latency_ms": 4919.27,
+      "server_ms": 4895.66,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "8da8e480834b4961"
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "llm_calls_uncached": 2,
+    "embed_calls": 3,
+    "prompt_tokens": 1658,
+    "generator_prompt_tokens": 805,
+    "completion_tokens": 92,
+    "total_ms": 14401.08
+  },
+  "config_hash": "47f39f2388d1",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "trace_id": "0dbe940e10d14926",
+  "created_at": "2027-01-01T07:37:17.442046+00:00",
+  "query": "Who wrote Turn Me On by the Thinking About You performer?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "L2",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 2.13
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 7.56
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.43
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11.05
+    },
+    {
+      "state": "REGENERATE",
+      "t_ms": 11.22
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11.91
+    },
+    {
+      "state": "FLAG",
+      "t_ms": 11.91
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.92
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "SINGLE_HOP",
+      "tier": "L2",
+      "router_ms": 2.082,
+      "detail": {
+        "l1": {
+          "intent": null,
+          "top": "CHITCHAT",
+          "similarity": 0.6007,
+          "margin": 0.0149
+        },
+        "l2": "SINGLE_HOP"
+      },
+      "latency_ms": 2.09
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 0.91,
+      "bm25_ms": 4.04,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "dd498e0082847164:L0:000039",
+          "score": 1.120988368988037,
+          "fused": 0.5161924583357678,
+          "dense_rank": 1,
+          "bm25_rank": 11,
+          "fused_rank": 3,
+          "rerank": 1.120988368988037
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000183",
+          "score": -1.9726104736328125,
+          "fused": 0.9325244595366977,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -1.9726104736328125
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000081",
+          "score": -4.6564178466796875,
+          "fused": 0.4102211793135649,
+          "dense_rank": null,
+          "bm25_rank": 5,
+          "fused_rank": 6,
+          "rerank": -4.6564178466796875
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000059",
+          "score": -4.746190071105957,
+          "fused": 0.3375367089093266,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -4.746190071105957
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000128",
+          "score": -4.793642520904541,
+          "fused": 0.20687882442927746,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.793642520904541
+        }
+      ],
+      "latency_ms": 5.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 673,
+      "dropped_threshold": [
+        "f109b032e24ab27a:L0:000081",
+        "73dfa6a9bfcab050:L0:000059",
+        "8679484d23bfd3a0:L0:000128"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 4,
+      "n_out": 2,
+      "tokens_out": 185,
+      "ms": 2.8,
+      "latency_ms": 2.84
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 1.120988368988037,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.61
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "regenerated": true,
+      "removed": 0,
+      "all_unsupported": true,
+      "regeneration_kept": true,
+      "final": {
+        "n_sentences": 2,
+        "n_supported": 0
+      },
+      "latency_ms": 0.86
+    }
+  },
+  "retrieved_ids": [
+    "dd498e0082847164:L0:000039",
+    "f59bbbdacaf7ffe4:L0:000183",
+    "f109b032e24ab27a:L0:000081",
+    "73dfa6a9bfcab050:L0:000059",
+    "8679484d23bfd3a0:L0:000128"
+  ],
+  "filtered_ids": [
+    "dd498e0082847164:L0:000039",
+    "f59bbbdacaf7ffe4:L0:000183"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:17.443044+00:00",
+      "call_id": "87a7571109c9",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aa0826aae563d5a9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.443044+00:00",
+      "call_id": "37298d82dd63",
+      "kind": "generate",
+      "caller": "router.l2",
+      "state": "ROUTED",
+      "model": "qwen2.5:3b",
+      "prompt_hash": "265639da3de5d85b",
+      "prompt_tokens": 421,
+      "completion_tokens": 10,
+      "latency_ms": 0.32,
+      "server_ms": 662.09,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.444046+00:00",
+      "call_id": "c10508b4072c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aa0826aae563d5a9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.449219+00:00",
+      "call_id": "c95f6d600df5",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "aa0826aae563d5a9",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.451684+00:00",
+      "call_id": "01a5885a0079",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4c604b2db394439b",
+      "n_inputs": 4,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.452690+00:00",
+      "call_id": "7499164dc288",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e7081a8cfbe515b6",
+      "prompt_tokens": 635,
+      "completion_tokens": 55,
+      "latency_ms": 0.29,
+      "server_ms": 6393.37,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0dbe940e10d14926"
+    },
+    {
+      "ts": "2027-01-01T07:37:17.453688+00:00",
+      "call_id": "2700ea139cd8",
+      "kind": "generate",
+      "caller": "generate.regenerate",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fbefe407187278a8",
+      "prompt_tokens": 694,
+      "completion_tokens": 55,
+      "latency_ms": 0.25,
+      "server_ms": 5215.39,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "0dbe940e10d14926"
+    }
+  ],
+  "totals": {
+    "llm_calls": 3,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 1750,
+    "generator_prompt_tokens": 635,
+    "completion_tokens": 120,
+    "total_ms": 12.55
+  },
+  "config_hash": "bfcd76bd5ecf",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "SINGLE_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "REGENERATE",
+        "action": "regenerate with feedback"
+      },
+      {
+        "from": "REGENERATE",
+        "event": "regenerated",
+        "to": "VERIFYING",
+        "action": "check again"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "unsupported",
+        "to": "FLAG",
+        "action": "flag or remove unsupported sentences"
+      },
+      {
+        "from": "FLAG",
+        "event": "flagged",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Turn Me On was written by John D."
+      ]
+    }
+  }
+}

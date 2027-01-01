@@ -1,0 +1,191 @@
+{
+  "trace_id": "4ac2a3a2088c45d8",
+  "created_at": "2027-01-01T10:08:16.570299+00:00",
+  "query": "Who is the president of the newly declared independent country that is part of the Commission of Truth and Friendship with the country where Sambas is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.48
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.51
+    },
+    {
+      "state": "DONE",
+      "t_ms": 13149.52
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.93,
+      "bm25_ms": 9.35,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "4fcce431f5d22d1d:L0:000055",
+          "score": 0.9692743782227473,
+          "fused": 0.9692743782227473,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000012",
+          "score": 0.3285300723172617,
+          "fused": 0.3285300723172617,
+          "dense_rank": 5,
+          "bm25_rank": 11
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000015",
+          "score": 0.3,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null
+        },
+        {
+          "id": "f109b032e24ab27a:L0:000014",
+          "score": 0.29078531005568015,
+          "fused": 0.29078531005568015,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ce57fdde2baaba9c:L0:000179",
+          "score": 0.2829504583880287,
+          "fused": 0.2829504583880287,
+          "dense_rank": 20,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 11.43
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 582,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13137.97
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000055",
+    "4b634e52029ddab4:L0:000012",
+    "f59bbbdacaf7ffe4:L0:000015",
+    "f109b032e24ab27a:L0:000014",
+    "ce57fdde2baaba9c:L0:000179"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000055",
+    "4b634e52029ddab4:L0:000012",
+    "f59bbbdacaf7ffe4:L0:000015",
+    "f109b032e24ab27a:L0:000014",
+    "ce57fdde2baaba9c:L0:000179"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:08:16.571299+00:00",
+      "call_id": "a47467ab4aa4",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "6dd48e7a93f25300",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4ac2a3a2088c45d8"
+    },
+    {
+      "ts": "2027-01-01T10:08:29.718884+00:00",
+      "call_id": "868080e8f839",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "7bc43dac59eff931",
+      "prompt_tokens": 1224,
+      "completion_tokens": 80,
+      "latency_ms": 13136.89,
+      "server_ms": 13110.82,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4ac2a3a2088c45d8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1224,
+    "generator_prompt_tokens": 1224,
+    "completion_tokens": 80,
+    "total_ms": 13150.66
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

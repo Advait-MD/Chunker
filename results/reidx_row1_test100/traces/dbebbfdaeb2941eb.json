@@ -1,0 +1,148 @@
+{
+  "trace_id": "dbebbfdaeb2941eb",
+  "created_at": "2027-01-01T08:10:51.214010+00:00",
+  "query": "In the movie A League of their Own, who played the husband of the person who also played Thelma in the movie Thelma and Louise?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 83.58
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 83.64
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11874.49
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 83.5
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 508,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11790.79
+    }
+  },
+  "retrieved_ids": [
+    "6683bfc7dec06e2a:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000015",
+    "15abb5e49dced915:L0:000165",
+    "ad11b6e85f908fb3:L0:000068",
+    "f109b032e24ab27a:L0:000152"
+  ],
+  "filtered_ids": [
+    "6683bfc7dec06e2a:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000015",
+    "15abb5e49dced915:L0:000165",
+    "ad11b6e85f908fb3:L0:000068",
+    "f109b032e24ab27a:L0:000152"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:10:51.215009+00:00",
+      "call_id": "c31b2fafe68c",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "784e46b77c61cfdc",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dbebbfdaeb2941eb"
+    },
+    {
+      "ts": "2027-01-01T08:11:03.086603+00:00",
+      "call_id": "1009a566bb7d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c43496ffd8555f37",
+      "prompt_tokens": 1098,
+      "completion_tokens": 77,
+      "latency_ms": 11789.06,
+      "server_ms": 11757.91,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dbebbfdaeb2941eb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1098,
+    "generator_prompt_tokens": 1098,
+    "completion_tokens": 77,
+    "total_ms": 11876.57
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

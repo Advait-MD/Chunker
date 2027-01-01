@@ -1,0 +1,191 @@
+{
+  "trace_id": "3a6b4828880943bb",
+  "created_at": "2027-01-01T10:10:57.901443+00:00",
+  "query": "What shares a border with the city where the person who went to the state where the planes were originally going on 9/11 during the gold rush works?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.45
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.48
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 7702.91
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.57,
+      "bm25_ms": 12.68,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "73dfa6a9bfcab050:L0:000045",
+          "score": 0.7327517888467734,
+          "fused": 0.7327517888467734,
+          "dense_rank": 32,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000080",
+          "score": 0.6966315898387646,
+          "fused": 0.6966315898387646,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "dd498e0082847164:L0:000085",
+          "score": 0.5940552800194866,
+          "fused": 0.5940552800194866,
+          "dense_rank": 43,
+          "bm25_rank": 3
+        },
+        {
+          "id": "73dfa6a9bfcab050:L0:000135",
+          "score": 0.5329992170835858,
+          "fused": 0.5329992170835858,
+          "dense_rank": 12,
+          "bm25_rank": 6
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000197",
+          "score": 0.5308787749462152,
+          "fused": 0.5308787749462152,
+          "dense_rank": null,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 15.41
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 452,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 7687.4
+    }
+  },
+  "retrieved_ids": [
+    "73dfa6a9bfcab050:L0:000045",
+    "f3503d3d186f0f90:L0:000080",
+    "dd498e0082847164:L0:000085",
+    "73dfa6a9bfcab050:L0:000135",
+    "dbcbda865eee9c7b:L0:000197"
+  ],
+  "filtered_ids": [
+    "73dfa6a9bfcab050:L0:000045",
+    "f3503d3d186f0f90:L0:000080",
+    "dd498e0082847164:L0:000085",
+    "73dfa6a9bfcab050:L0:000135",
+    "dbcbda865eee9c7b:L0:000197"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:10:57.902444+00:00",
+      "call_id": "82e020a4399d",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "cf83cc49d15bf5bf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "3a6b4828880943bb"
+    },
+    {
+      "ts": "2027-01-01T10:11:05.603859+00:00",
+      "call_id": "735ecb2bc561",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6de6ba06cfb5d388",
+      "prompt_tokens": 1071,
+      "completion_tokens": 45,
+      "latency_ms": 7686.79,
+      "server_ms": 7669.0,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "3a6b4828880943bb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1071,
+    "generator_prompt_tokens": 1071,
+    "completion_tokens": 45,
+    "total_ms": 7703.51
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

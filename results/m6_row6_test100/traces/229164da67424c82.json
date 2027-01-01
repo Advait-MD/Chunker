@@ -1,0 +1,303 @@
+{
+  "trace_id": "229164da67424c82",
+  "created_at": "2026-12-28T05:14:23.310569+00:00",
+  "query": "Are both Caracu River and South Fork Rogue River located in the same country?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.51
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.68
+    },
+    {
+      "state": "VERIFYING",
+      "t_ms": 11.57
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11.9
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.038,
+      "detail": {
+        "rules": [
+          "multihop_both_same"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.04
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.03,
+      "bm25_ms": 3.85,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "43d5059060d4defa:L0:000002",
+          "score": -1.1235573291778564,
+          "fused": 0.686239451200096,
+          "dense_rank": 9,
+          "bm25_rank": 3,
+          "fused_rank": 3,
+          "rerank": -1.1235573291778564
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000087",
+          "score": -2.895900011062622,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": -2.895900011062622
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000182",
+          "score": -5.975959300994873,
+          "fused": 0.7556944631704621,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -5.975959300994873
+        },
+        {
+          "id": "6af2db6cb86d77e2:L0:000039",
+          "score": -7.985994338989258,
+          "fused": 0.13937544696066745,
+          "dense_rank": 12,
+          "bm25_rank": null,
+          "fused_rank": 15,
+          "rerank": -7.985994338989258
+        },
+        {
+          "id": "53c7288bdcd3837a:L0:000188",
+          "score": -8.406535148620605,
+          "fused": 0.14010112289065932,
+          "dense_rank": 11,
+          "bm25_rank": null,
+          "fused_rank": 14,
+          "rerank": -8.406535148620605
+        }
+      ],
+      "latency_ms": 5.42
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 693,
+      "dropped_threshold": [
+        "6af2db6cb86d77e2:L0:000039",
+        "53c7288bdcd3837a:L0:000188"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 17,
+      "sentences_kept": 12,
+      "n_out": 3,
+      "tokens_out": 355,
+      "ms": 5.0,
+      "latency_ms": 5.06
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": -1.1235573291778564,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.86
+    },
+    "verify": {
+      "action": "regenerate",
+      "first": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "regenerated": false,
+      "removed": 0,
+      "all_unsupported": false,
+      "final": {
+        "n_sentences": 1,
+        "n_supported": 1
+      },
+      "latency_ms": 0.32
+    }
+  },
+  "retrieved_ids": [
+    "43d5059060d4defa:L0:000002",
+    "4a757779abfb4ba1:L0:000087",
+    "317e12ccd417c0d7:L0:000182",
+    "6af2db6cb86d77e2:L0:000039",
+    "53c7288bdcd3837a:L0:000188"
+  ],
+  "filtered_ids": [
+    "43d5059060d4defa:L0:000002",
+    "4a757779abfb4ba1:L0:000087",
+    "317e12ccd417c0d7:L0:000182"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:23.310569+00:00",
+      "call_id": "f919ad8a22ec",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "36a2b1cbffb5835b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "229164da67424c82"
+    },
+    {
+      "ts": "2026-12-28T05:14:23.316572+00:00",
+      "call_id": "3cde26780192",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "36a2b1cbffb5835b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "229164da67424c82"
+    },
+    {
+      "ts": "2026-12-28T05:14:23.319571+00:00",
+      "call_id": "5782f9286d00",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "78bf0aeeba4a67f1",
+      "n_inputs": 17,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "229164da67424c82"
+    },
+    {
+      "ts": "2026-12-28T05:14:23.321571+00:00",
+      "call_id": "80fd06aa9fad",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e01536832d0063c9",
+      "prompt_tokens": 837,
+      "completion_tokens": 81,
+      "latency_ms": 0.29,
+      "server_ms": 9769.91,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "229164da67424c82"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 837,
+    "generator_prompt_tokens": 837,
+    "completion_tokens": 81,
+    "total_ms": 12.7
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "VERIFYING",
+        "action": "check every sentence against its citations"
+      },
+      {
+        "from": "VERIFYING",
+        "event": "supported",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

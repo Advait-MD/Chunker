@@ -1,0 +1,341 @@
+{
+  "trace_id": "498c64163a88422a",
+  "created_at": "2027-01-01T07:21:17.237567+00:00",
+  "query": "Which film was released first, Taxi! or What'S Your Hurry??",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 1824.84
+    },
+    {
+      "state": "REWRITE",
+      "t_ms": 2425.57
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 2426.61
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 3108.51
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 3115.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 45.95,
+      "bm25_ms": 2.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 8,
+        "latency_ms": 1773.84
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000074",
+          "score": -6.2962236404418945,
+          "fused": 0.353878583186782,
+          "dense_rank": 1,
+          "bm25_rank": 23,
+          "fused_rank": 2,
+          "rerank": -6.2962236404418945
+        },
+        {
+          "id": "0eac870d43736f51:L0:000161",
+          "score": -6.571530342102051,
+          "fused": 0.13294109783746022,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -6.571530342102051
+        },
+        {
+          "id": "0eac870d43736f51:L0:000200",
+          "score": -7.081280708312988,
+          "fused": 0.29550066808584385,
+          "dense_rank": 2,
+          "bm25_rank": 50,
+          "fused_rank": 3,
+          "rerank": -7.081280708312988
+        },
+        {
+          "id": "460e441179bec402:L0:000023",
+          "score": -7.479682445526123,
+          "fused": 0.13045143633862252,
+          "dense_rank": 32,
+          "bm25_rank": 13,
+          "fused_rank": 13,
+          "rerank": -7.479682445526123
+        },
+        {
+          "id": "99628090500247e3:L0:000070",
+          "score": -7.51723051071167,
+          "fused": 0.10493614403970895,
+          "dense_rank": null,
+          "bm25_rank": 10,
+          "fused_rank": 19,
+          "rerank": -7.51723051071167
+        }
+      ],
+      "latency_ms": 1824.78
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 469,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 23,
+      "sentences_kept": 14,
+      "n_out": 5,
+      "tokens_out": 277,
+      "ms": 600.6,
+      "latency_ms": 600.67
+    },
+    "sufficiency": {
+      "verdict": "insufficient",
+      "by": "rerank",
+      "best": -6.2962236404418945,
+      "latency_ms": 0.01
+    },
+    "rewrite_retry": {
+      "query": "release date Taxi! What'S Your Hurry?",
+      "n_new": 5,
+      "filter": {
+        "n_in": 5,
+        "tokens_in": 469,
+        "dropped_threshold": [],
+        "dropped_dedup": [],
+        "sentences_in": 23,
+        "sentences_kept": 14,
+        "n_out": 5,
+        "tokens_out": 277,
+        "ms": 7.1
+      },
+      "sufficiency": {
+        "verdict": "insufficient",
+        "by": "rerank",
+        "best": -6.2962236404418945
+      },
+      "latency_ms": 690.04
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000161",
+    "0eac870d43736f51:L0:000200",
+    "460e441179bec402:L0:000023",
+    "99628090500247e3:L0:000070"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000161",
+    "0eac870d43736f51:L0:000200",
+    "460e441179bec402:L0:000023",
+    "99628090500247e3:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:21:17.282156+00:00",
+      "call_id": "7063723b2148",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6346a3641198349",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 22,
+      "completion_tokens": 0,
+      "latency_ms": 44.66,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:19.063816+00:00",
+      "call_id": "7afc2046be23",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6346a3641198349",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:19.661108+00:00",
+      "call_id": "966f7dba3fba",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4c201adf46b54a7c",
+      "n_inputs": 23,
+      "n_computed": 17,
+      "prompt_tokens": 448,
+      "completion_tokens": 0,
+      "latency_ms": 585.61,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:19.663109+00:00",
+      "call_id": "0a8065397f33",
+      "kind": "generate",
+      "caller": "filter.rewrite",
+      "state": "FILTERING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "579ce98e56a2a51f",
+      "prompt_tokens": 115,
+      "completion_tokens": 16,
+      "latency_ms": 0.59,
+      "server_ms": 9729.09,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:19.706332+00:00",
+      "call_id": "a43283fc48d6",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "564b0b3f549a9636",
+      "n_inputs": 1,
+      "n_computed": 1,
+      "prompt_tokens": 16,
+      "completion_tokens": 0,
+      "latency_ms": 41.91,
+      "cache_hit": false,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:20.346466+00:00",
+      "call_id": "6286ee4a7582",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6346a3641198349",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    },
+    {
+      "ts": "2027-01-01T07:21:20.351730+00:00",
+      "call_id": "4583fee74f23",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4c201adf46b54a7c",
+      "n_inputs": 23,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "498c64163a88422a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 6,
+    "prompt_tokens": 115,
+    "generator_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "total_ms": 3117.01
+  },
+  "config_hash": "ef6a0cd08042",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "REWRITE",
+        "action": "rewrite the query"
+      },
+      {
+        "from": "REWRITE",
+        "event": "rewritten",
+        "to": "RETRIEVING",
+        "action": "retrieve with the rewritten query"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "insufficient",
+        "to": "ABSTAIN",
+        "action": "decline: not enough evidence"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

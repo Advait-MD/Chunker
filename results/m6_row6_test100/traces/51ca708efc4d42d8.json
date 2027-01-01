@@ -1,0 +1,295 @@
+{
+  "trace_id": "51ca708efc4d42d8",
+  "created_at": "2026-12-28T05:14:21.828979+00:00",
+  "query": "What is the place of birth of the director of film Growing Up Smith?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L1",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.03
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 1.25
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.3
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 16.61
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 17.57
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L1",
+      "router_ms": 1.192,
+      "detail": {
+        "l1": {
+          "intent": "MULTI_HOP",
+          "top": "MULTI_HOP",
+          "similarity": 0.7008,
+          "margin": 0.1242
+        }
+      },
+      "latency_ms": 1.2
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.27,
+      "bm25_ms": 6.15,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "c73b757f0eb66f37:L0:000090",
+          "score": 6.833897113800049,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 6.833897113800049
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000034",
+          "score": -3.622349977493286,
+          "fused": 0.2846089775939762,
+          "dense_rank": 2,
+          "bm25_rank": null,
+          "fused_rank": 9,
+          "rerank": -3.622349977493286
+        },
+        {
+          "id": "317e12ccd417c0d7:L0:000179",
+          "score": -3.639535665512085,
+          "fused": 0.3280155878657998,
+          "dense_rank": null,
+          "bm25_rank": 7,
+          "fused_rank": 7,
+          "rerank": -3.639535665512085
+        },
+        {
+          "id": "460e441179bec402:L0:000130",
+          "score": -3.9676661491394043,
+          "fused": 0.20518728256063737,
+          "dense_rank": 3,
+          "bm25_rank": null,
+          "fused_rank": 10,
+          "rerank": -3.9676661491394043
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000013",
+          "score": -4.270267963409424,
+          "fused": 0.3,
+          "dense_rank": 1,
+          "bm25_rank": null,
+          "fused_rank": 8,
+          "rerank": -4.270267963409424
+        }
+      ],
+      "latency_ms": 8.03
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 694,
+      "dropped_threshold": [
+        "b04ce6dd2d95fb80:L0:000013"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 28,
+      "sentences_kept": 14,
+      "n_out": 4,
+      "tokens_out": 298,
+      "ms": 7.2,
+      "latency_ms": 7.26
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 6.833897113800049,
+      "latency_ms": 0.01
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.93
+    }
+  },
+  "retrieved_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "317e12ccd417c0d7:L0:000034",
+    "317e12ccd417c0d7:L0:000179",
+    "460e441179bec402:L0:000130",
+    "b04ce6dd2d95fb80:L0:000013"
+  ],
+  "filtered_ids": [
+    "c73b757f0eb66f37:L0:000090",
+    "317e12ccd417c0d7:L0:000034",
+    "317e12ccd417c0d7:L0:000179",
+    "460e441179bec402:L0:000130"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T05:14:21.828979+00:00",
+      "call_id": "cc738082ab0c",
+      "kind": "embed",
+      "caller": "router.l1",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "51ca708efc4d42d8"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.829979+00:00",
+      "call_id": "461ce1ba5c38",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "51ca708efc4d42d8"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.838985+00:00",
+      "call_id": "bff7b1ff1a47",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0e8372dda6ac9136",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "51ca708efc4d42d8"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.843980+00:00",
+      "call_id": "9c0999f30c72",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f2a43873d668f7f2",
+      "n_inputs": 28,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "51ca708efc4d42d8"
+    },
+    {
+      "ts": "2026-12-28T05:14:21.845982+00:00",
+      "call_id": "2a3934a79c87",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "736cc899b2022df5",
+      "prompt_tokens": 886,
+      "completion_tokens": 69,
+      "latency_ms": 0.31,
+      "server_ms": 11137.42,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "51ca708efc4d42d8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 4,
+    "prompt_tokens": 886,
+    "generator_prompt_tokens": 886,
+    "completion_tokens": 69,
+    "total_ms": 18.33
+  },
+  "config_hash": "f863772315c7",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The director of the film 'Growing Up Smith' is Frank Lotito, and the evidence provided does not specify his place of birth or any information about his place of birth."
+      ]
+    }
+  }
+}

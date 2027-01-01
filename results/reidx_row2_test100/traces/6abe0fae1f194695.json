@@ -1,0 +1,191 @@
+{
+  "trace_id": "6abe0fae1f194695",
+  "created_at": "2027-01-01T10:07:57.660130+00:00",
+  "query": "Who is the child of the Italian navigator who sailed for England and explored the eastern coast of the continent Francisco Bojado's birthplace is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 11.75
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 11.79
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10473.04
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.09,
+      "bm25_ms": 9.47,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "c61175e20d09af4f:L0:000045",
+          "score": 0.9156974621174778,
+          "fused": 0.9156974621174778,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000005",
+          "score": 0.8005746207600867,
+          "fused": 0.8005746207600867,
+          "dense_rank": 16,
+          "bm25_rank": 1
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000186",
+          "score": 0.7544224062438973,
+          "fused": 0.7544224062438973,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "id": "8b31d5859eb3d77a:L0:000130",
+          "score": 0.7345128691768548,
+          "fused": 0.7345128691768548,
+          "dense_rank": 13,
+          "bm25_rank": 4
+        },
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000006",
+          "score": 0.6872490278958008,
+          "fused": 0.6872490278958008,
+          "dense_rank": null,
+          "bm25_rank": 2
+        }
+      ],
+      "latency_ms": 11.7
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 512,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10461.23
+    }
+  },
+  "retrieved_ids": [
+    "c61175e20d09af4f:L0:000045",
+    "8679484d23bfd3a0:L0:000005",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000130",
+    "f59bbbdacaf7ffe4:L0:000006"
+  ],
+  "filtered_ids": [
+    "c61175e20d09af4f:L0:000045",
+    "8679484d23bfd3a0:L0:000005",
+    "dbcbda865eee9c7b:L0:000186",
+    "8b31d5859eb3d77a:L0:000130",
+    "f59bbbdacaf7ffe4:L0:000006"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:07:57.661129+00:00",
+      "call_id": "edb3bd2602cf",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "b8b5c232de24af3b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6abe0fae1f194695"
+    },
+    {
+      "ts": "2027-01-01T10:08:08.132610+00:00",
+      "call_id": "977b3d0dd829",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6177ae241c88d03a",
+      "prompt_tokens": 1123,
+      "completion_tokens": 75,
+      "latency_ms": 10460.71,
+      "server_ms": 10445.68,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6abe0fae1f194695"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1123,
+    "generator_prompt_tokens": 1123,
+    "completion_tokens": 75,
+    "total_ms": 10473.74
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "trace_id": "057d3e3d15694b22",
+  "created_at": "2027-01-01T08:35:28.177740+00:00",
+  "query": "The Dogwoman telemovies were created by an actress born in what year?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 37.61
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 37.65
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10321.83
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 37.56
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 562,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10284.15
+    }
+  },
+  "retrieved_ids": [
+    "634431bb1e27714f:L0:000136",
+    "5d0f6cf59ee42566:L0:000075",
+    "81fc433d55d23b4c:L0:000098",
+    "bc1dba3471045f02:L0:000065",
+    "90976421f3f2bea2:L0:000004"
+  ],
+  "filtered_ids": [
+    "634431bb1e27714f:L0:000136",
+    "5d0f6cf59ee42566:L0:000075",
+    "81fc433d55d23b4c:L0:000098",
+    "bc1dba3471045f02:L0:000065",
+    "90976421f3f2bea2:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:35:28.178735+00:00",
+      "call_id": "45009f80a894",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "1f11b3042a0297ab",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "057d3e3d15694b22"
+    },
+    {
+      "ts": "2027-01-01T08:35:38.498496+00:00",
+      "call_id": "52a22979b50b",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "99e6931a8cd0a44f",
+      "prompt_tokens": 1214,
+      "completion_tokens": 64,
+      "latency_ms": 10283.31,
+      "server_ms": 10236.71,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "057d3e3d15694b22"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1214,
+    "generator_prompt_tokens": 1214,
+    "completion_tokens": 64,
+    "total_ms": 10322.76
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

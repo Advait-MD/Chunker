@@ -1,0 +1,147 @@
+{
+  "trace_id": "dcc5c4453337474a",
+  "created_at": "2027-01-01T07:56:56.429214+00:00",
+  "query": "Who covered the song I Love You by Chris Write?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.04
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 75.09
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 75.15
+    },
+    {
+      "state": "DONE",
+      "t_ms": 12078.31
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 75.0
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 606,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 12003.13
+    }
+  },
+  "retrieved_ids": [
+    "20496f59538deb41:L0:000084",
+    "838c0e0106e6f015:L0:000176",
+    "bc1dba3471045f02:L0:000002",
+    "cb96563b0747a6ba:L0:000186",
+    "81fc433d55d23b4c:L0:000186"
+  ],
+  "filtered_ids": [
+    "20496f59538deb41:L0:000084",
+    "838c0e0106e6f015:L0:000176",
+    "bc1dba3471045f02:L0:000002",
+    "cb96563b0747a6ba:L0:000186",
+    "81fc433d55d23b4c:L0:000186"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:56:56.432216+00:00",
+      "call_id": "1f9b157191da",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "63c030a592102bbf",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "dcc5c4453337474a"
+    },
+    {
+      "ts": "2027-01-01T07:57:08.507789+00:00",
+      "call_id": "42c284e13411",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "79dbfdd3804aab0b",
+      "prompt_tokens": 1223,
+      "completion_tokens": 81,
+      "latency_ms": 12002.47,
+      "server_ms": 11981.79,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "dcc5c4453337474a"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1223,
+    "generator_prompt_tokens": 1223,
+    "completion_tokens": 81,
+    "total_ms": 12078.96
+  },
+  "config_hash": "9c3780fe3c53",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

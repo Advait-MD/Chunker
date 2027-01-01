@@ -1,0 +1,192 @@
+{
+  "trace_id": "cba7ea184c8541e7",
+  "created_at": "2027-01-01T09:55:53.591953+00:00",
+  "query": "Of the following options, which best describe Captain Homer Fogarty?\n\nOptions:\n(A) Dumb and kind\n(B) Handsome and brave\n(C) Brave and desperate\n(D) Rash and impatient\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.19
+    },
+    {
+      "state": "DONE",
+      "t_ms": 20252.26
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.3,
+      "bm25_ms": 16.54,
+      "n_candidates": {
+        "dense": 18,
+        "bm25": 18
+      },
+      "n_fused": 18,
+      "hits": [
+        {
+          "id": "369294acde117c7a:L0:000003",
+          "score": 0.7575219341321056,
+          "fused": 0.7575219341321056,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "369294acde117c7a:L0:000000",
+          "score": 0.7427032855581531,
+          "fused": 0.7427032855581531,
+          "dense_rank": 13,
+          "bm25_rank": 1
+        },
+        {
+          "id": "369294acde117c7a:L0:000001",
+          "score": 0.7400370114237489,
+          "fused": 0.7400370114237489,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "id": "369294acde117c7a:L0:000010",
+          "score": 0.6425767517469491,
+          "fused": 0.6425767517469491,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "369294acde117c7a:L0:000004",
+          "score": 0.6229466850620933,
+          "fused": 0.6229466850620933,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 20.04
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1943,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 20232.02
+    }
+  },
+  "retrieved_ids": [
+    "369294acde117c7a:L0:000003",
+    "369294acde117c7a:L0:000000",
+    "369294acde117c7a:L0:000001",
+    "369294acde117c7a:L0:000010",
+    "369294acde117c7a:L0:000004"
+  ],
+  "filtered_ids": [
+    "369294acde117c7a:L0:000003",
+    "369294acde117c7a:L0:000000",
+    "369294acde117c7a:L0:000001",
+    "369294acde117c7a:L0:000010",
+    "369294acde117c7a:L0:000004"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:55:53.593350+00:00",
+      "call_id": "3ab53da50c2e",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "d00060fbd068fe67",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "cba7ea184c8541e7"
+    },
+    {
+      "ts": "2027-01-01T09:56:13.843193+00:00",
+      "call_id": "6b07fed9be89",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "fe8ab29ea6e24218",
+      "prompt_tokens": 2543,
+      "completion_tokens": 51,
+      "latency_ms": 20230.84,
+      "server_ms": 20191.44,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "cba7ea184c8541e7"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2543,
+    "generator_prompt_tokens": 2543,
+    "completion_tokens": 51,
+    "total_ms": 20253.65
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        4
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

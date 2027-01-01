@@ -1,0 +1,191 @@
+{
+  "trace_id": "6dab896f42c04511",
+  "created_at": "2027-01-01T10:11:52.298181+00:00",
+  "query": "When was the last time Duane Courtney's team beat the winner of the 1894-95 FA Cup?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 21.11
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 21.18
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 17670.08
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.86,
+      "bm25_ms": 16.89,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000096",
+          "score": 0.9088224456301712,
+          "fused": 0.9088224456301712,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4b634e52029ddab4:L0:000033",
+          "score": 0.7712479759554718,
+          "fused": 0.7712479759554718,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000196",
+          "score": 0.7276525628047469,
+          "fused": 0.7276525628047469,
+          "dense_rank": 10,
+          "bm25_rank": 3
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000073",
+          "score": 0.7029204369314003,
+          "fused": 0.7029204369314003,
+          "dense_rank": 2,
+          "bm25_rank": 8
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000071",
+          "score": 0.7020311188659097,
+          "fused": 0.7020311188659097,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 21.04
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 712,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17648.88
+    }
+  },
+  "retrieved_ids": [
+    "cc1bdb3bf430bd0d:L0:000096",
+    "4b634e52029ddab4:L0:000033",
+    "ad4ace752e719bab:L0:000196",
+    "dbcbda865eee9c7b:L0:000073",
+    "dbcbda865eee9c7b:L0:000071"
+  ],
+  "filtered_ids": [
+    "cc1bdb3bf430bd0d:L0:000096",
+    "4b634e52029ddab4:L0:000033",
+    "ad4ace752e719bab:L0:000196",
+    "dbcbda865eee9c7b:L0:000073",
+    "dbcbda865eee9c7b:L0:000071"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:11:52.300182+00:00",
+      "call_id": "03d9bc41299f",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "e634d9b3008ace76",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6dab896f42c04511"
+    },
+    {
+      "ts": "2027-01-01T10:12:09.967291+00:00",
+      "call_id": "e19b0c05249f",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "e3afc4ff7c3e9bbd",
+      "prompt_tokens": 1340,
+      "completion_tokens": 45,
+      "latency_ms": 17647.92,
+      "server_ms": 17628.46,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6dab896f42c04511"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1340,
+    "generator_prompt_tokens": 1340,
+    "completion_tokens": 45,
+    "total_ms": 17670.66
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "trace_id": "4c8966f61024449e",
+  "created_at": "2026-12-28T06:42:25.270183+00:00",
+  "query": "For humans, what is the most dangerous part of the trip to the moon?\n\nOptions:\n(A) Freefall\n(B) Take off\n(C) Landing\n(D) Orbit\n\nStart your answer with the letter of the correct option, e.g. \"(B) ...\".",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 20.37
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 20.53
+    },
+    {
+      "state": "DONE",
+      "t_ms": 18731.28
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.65,
+      "bm25_ms": 16.39,
+      "n_candidates": {
+        "dense": 20,
+        "bm25": 19
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "7cbe4969b27ec5fc:L0:000015",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "7cbe4969b27ec5fc:L0:000014",
+          "score": 0.895947340862373,
+          "fused": 0.895947340862373,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "id": "7cbe4969b27ec5fc:L0:000002",
+          "score": 0.8173430630758808,
+          "fused": 0.8173430630758808,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        },
+        {
+          "id": "7cbe4969b27ec5fc:L0:000003",
+          "score": 0.7080521600449208,
+          "fused": 0.7080521600449208,
+          "dense_rank": 2,
+          "bm25_rank": 7
+        },
+        {
+          "id": "7cbe4969b27ec5fc:L0:000019",
+          "score": 0.6785622438161374,
+          "fused": 0.6785622438161374,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 20.28
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1669,
+      "latency_ms": 0.13
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 18710.7
+    }
+  },
+  "retrieved_ids": [
+    "7cbe4969b27ec5fc:L0:000015",
+    "7cbe4969b27ec5fc:L0:000014",
+    "7cbe4969b27ec5fc:L0:000002",
+    "7cbe4969b27ec5fc:L0:000003",
+    "7cbe4969b27ec5fc:L0:000019"
+  ],
+  "filtered_ids": [
+    "7cbe4969b27ec5fc:L0:000015",
+    "7cbe4969b27ec5fc:L0:000014",
+    "7cbe4969b27ec5fc:L0:000002",
+    "7cbe4969b27ec5fc:L0:000003",
+    "7cbe4969b27ec5fc:L0:000019"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:42:25.271190+00:00",
+      "call_id": "d110961d8fa7",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "0436637db7d57ab0",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "4c8966f61024449e"
+    },
+    {
+      "ts": "2026-12-28T06:42:44.000510+00:00",
+      "call_id": "52f9c845d6f1",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "136ad37b8f3edd8f",
+      "prompt_tokens": 2172,
+      "completion_tokens": 59,
+      "latency_ms": 18709.66,
+      "server_ms": 18677.98,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "4c8966f61024449e"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 2172,
+    "generator_prompt_tokens": 2172,
+    "completion_tokens": 59,
+    "total_ms": 18732.74
+  },
+  "config_hash": "84ebe80223f3",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

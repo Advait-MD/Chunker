@@ -1,0 +1,194 @@
+{
+  "trace_id": "a6f8c71b8b454c73",
+  "created_at": "2027-01-01T09:59:49.360901+00:00",
+  "query": "Which town near the county border with North Yorkshire was this Lancashire mill (closed in 1979 and demolished) located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.33
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.36
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10241.15
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.3,
+      "bm25_ms": 5.86,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ec3410ef955c5c93:L0:000150",
+          "score": 0.9414745527913593,
+          "fused": 0.9414745527913593,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000134",
+          "score": 0.9084488361221924,
+          "fused": 0.9084488361221924,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "634431bb1e27714f:L0:000132",
+          "score": 0.5576617352202161,
+          "fused": 0.5576617352202161,
+          "dense_rank": 39,
+          "bm25_rank": 3
+        },
+        {
+          "id": "8e50522b7cb636d8:L0:000019",
+          "score": 0.5551137417171835,
+          "fused": 0.5551137417171835,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        },
+        {
+          "id": "20496f59538deb41:L0:000155",
+          "score": 0.519028470956401,
+          "fused": 0.519028470956401,
+          "dense_rank": 3,
+          "bm25_rank": 8
+        }
+      ],
+      "latency_ms": 8.29
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 420,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10232.76
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000150",
+    "bc1dba3471045f02:L0:000134",
+    "634431bb1e27714f:L0:000132",
+    "8e50522b7cb636d8:L0:000019",
+    "20496f59538deb41:L0:000155"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000150",
+    "bc1dba3471045f02:L0:000134",
+    "634431bb1e27714f:L0:000132",
+    "8e50522b7cb636d8:L0:000019",
+    "20496f59538deb41:L0:000155"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:59:49.361901+00:00",
+      "call_id": "6c7ec269db0b",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "edece6cffca1289d",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "a6f8c71b8b454c73"
+    },
+    {
+      "ts": "2027-01-01T09:59:59.600899+00:00",
+      "call_id": "820f6638df39",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6d8aa665c1fa9ace",
+      "prompt_tokens": 1058,
+      "completion_tokens": 75,
+      "latency_ms": 10232.23,
+      "server_ms": 10213.4,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "a6f8c71b8b454c73"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1058,
+    "generator_prompt_tokens": 1058,
+    "completion_tokens": 75,
+    "total_ms": 10241.72
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [
+        1,
+        2
+      ],
+      "uncited_sentences": [
+        "Barnoldswick, Lancashire, England, is the location of the Bancroft Shed, a weaving shed that was closed in 1979 and demolished."
+      ]
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "trace_id": "64a0cf745f4444c0",
+  "created_at": "2027-01-01T09:42:13.902213+00:00",
+  "query": "What league does the team that uses Dick's Sporting Goods Park play for?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 19.28
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 19.36
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 14570.96
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.64,
+      "bm25_ms": 15.25,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ce290c1e5d5c6641:L0:000022",
+          "score": 0.907634750948329,
+          "fused": 0.907634750948329,
+          "dense_rank": 10,
+          "bm25_rank": 1
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000191",
+          "score": 0.7372394220504281,
+          "fused": 0.7372394220504281,
+          "dense_rank": 1,
+          "bm25_rank": 6
+        },
+        {
+          "id": "f3503d3d186f0f90:L0:000107",
+          "score": 0.7092157276376266,
+          "fused": 0.7092157276376266,
+          "dense_rank": 7,
+          "bm25_rank": 3
+        },
+        {
+          "id": "6683bfc7dec06e2a:L0:000071",
+          "score": 0.6894979008978964,
+          "fused": 0.6894979008978964,
+          "dense_rank": 25,
+          "bm25_rank": 2
+        },
+        {
+          "id": "15abb5e49dced915:L0:000012",
+          "score": 0.6116986132774563,
+          "fused": 0.6116986132774563,
+          "dense_rank": 17,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 19.21
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 820,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14551.57
+    }
+  },
+  "retrieved_ids": [
+    "ce290c1e5d5c6641:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000191",
+    "f3503d3d186f0f90:L0:000107",
+    "6683bfc7dec06e2a:L0:000071",
+    "15abb5e49dced915:L0:000012"
+  ],
+  "filtered_ids": [
+    "ce290c1e5d5c6641:L0:000022",
+    "cc1bdb3bf430bd0d:L0:000191",
+    "f3503d3d186f0f90:L0:000107",
+    "6683bfc7dec06e2a:L0:000071",
+    "15abb5e49dced915:L0:000012"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:42:13.903213+00:00",
+      "call_id": "583fa09984de",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "888024bbeea8d8b4",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "64a0cf745f4444c0"
+    },
+    {
+      "ts": "2027-01-01T09:42:28.471707+00:00",
+      "call_id": "f74680a22f3c",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "3a8919c509791289",
+      "prompt_tokens": 1406,
+      "completion_tokens": 96,
+      "latency_ms": 14550.65,
+      "server_ms": 14526.34,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "64a0cf745f4444c0"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1406,
+    "generator_prompt_tokens": 1406,
+    "completion_tokens": 96,
+    "total_ms": 14572.05
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The team that uses Dick's Sporting Goods Park plays for the Colorado League, but the passage does not explicitly state which team it is."
+      ]
+    }
+  }
+}

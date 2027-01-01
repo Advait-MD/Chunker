@@ -1,0 +1,206 @@
+{
+  "trace_id": "de4a7ea2750041ed",
+  "created_at": "2027-01-01T11:04:44.303819+00:00",
+  "query": "Which film was released first, Taxi! or What'S Your Hurry??",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 8.83
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 8.93
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8241.74
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.36,
+      "bm25_ms": 4.71,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000074",
+          "score": -6.2962236404418945,
+          "fused": 0.353878583186782,
+          "dense_rank": 1,
+          "bm25_rank": 23,
+          "fused_rank": 2,
+          "rerank": -6.2962236404418945
+        },
+        {
+          "id": "0eac870d43736f51:L0:000161",
+          "score": -6.571530342102051,
+          "fused": 0.13294109783746022,
+          "dense_rank": 5,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -6.571530342102051
+        },
+        {
+          "id": "0eac870d43736f51:L0:000200",
+          "score": -7.081280708312988,
+          "fused": 0.29550066808584385,
+          "dense_rank": 2,
+          "bm25_rank": 50,
+          "fused_rank": 3,
+          "rerank": -7.081280708312988
+        },
+        {
+          "id": "460e441179bec402:L0:000023",
+          "score": -7.479682445526123,
+          "fused": 0.13045143633862252,
+          "dense_rank": 32,
+          "bm25_rank": 13,
+          "fused_rank": 13,
+          "rerank": -7.479682445526123
+        },
+        {
+          "id": "99628090500247e3:L0:000070",
+          "score": -7.51723051071167,
+          "fused": 0.10493614403970895,
+          "dense_rank": null,
+          "bm25_rank": 10,
+          "fused_rank": 19,
+          "rerank": -7.51723051071167
+        }
+      ],
+      "latency_ms": 8.77
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 469,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 8232.78
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000161",
+    "0eac870d43736f51:L0:000200",
+    "460e441179bec402:L0:000023",
+    "99628090500247e3:L0:000070"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000074",
+    "0eac870d43736f51:L0:000161",
+    "0eac870d43736f51:L0:000200",
+    "460e441179bec402:L0:000023",
+    "99628090500247e3:L0:000070"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:04:44.304819+00:00",
+      "call_id": "7d750cf84e58",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "f6346a3641198349",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "de4a7ea2750041ed"
+    },
+    {
+      "ts": "2027-01-01T11:04:52.545789+00:00",
+      "call_id": "16ab1f0806f3",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "5b4e0ceb7a7e67ab",
+      "prompt_tokens": 1084,
+      "completion_tokens": 45,
+      "latency_ms": 8231.85,
+      "server_ms": 8208.42,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "de4a7ea2750041ed"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1084,
+    "generator_prompt_tokens": 1084,
+    "completion_tokens": 45,
+    "total_ms": 8242.91
+  },
+  "config_hash": "5cccf72eb250",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

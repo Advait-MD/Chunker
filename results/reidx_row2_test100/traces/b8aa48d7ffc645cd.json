@@ -1,0 +1,192 @@
+{
+  "trace_id": "b8aa48d7ffc645cd",
+  "created_at": "2027-01-01T10:09:40.559816+00:00",
+  "query": "Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Three is from?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 10.05
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 10.08
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 10548.97
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 2.2,
+      "bm25_ms": 7.66,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f59bbbdacaf7ffe4:L0:000044",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "4fcce431f5d22d1d:L0:000002",
+          "score": 0.57632338094302,
+          "fused": 0.57632338094302,
+          "dense_rank": 25,
+          "bm25_rank": 2
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000167",
+          "score": 0.4117159642441359,
+          "fused": 0.4117159642441359,
+          "dense_rank": 4,
+          "bm25_rank": 7
+        },
+        {
+          "id": "dbcbda865eee9c7b:L0:000095",
+          "score": 0.37741498237678606,
+          "fused": 0.37741498237678606,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ad4ace752e719bab:L0:000052",
+          "score": 0.35389339049348084,
+          "fused": 0.35389339049348084,
+          "dense_rank": 1,
+          "bm25_rank": 29
+        }
+      ],
+      "latency_ms": 10.01
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 448,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10538.85
+    }
+  },
+  "retrieved_ids": [
+    "f59bbbdacaf7ffe4:L0:000044",
+    "4fcce431f5d22d1d:L0:000002",
+    "e182527d2b1ecac3:L0:000167",
+    "dbcbda865eee9c7b:L0:000095",
+    "ad4ace752e719bab:L0:000052"
+  ],
+  "filtered_ids": [
+    "f59bbbdacaf7ffe4:L0:000044",
+    "4fcce431f5d22d1d:L0:000002",
+    "e182527d2b1ecac3:L0:000167",
+    "dbcbda865eee9c7b:L0:000095",
+    "ad4ace752e719bab:L0:000052"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T10:09:40.561537+00:00",
+      "call_id": "818c47322fb8",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "9b05c2f7e60cab5b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "b8aa48d7ffc645cd"
+    },
+    {
+      "ts": "2027-01-01T10:09:51.108416+00:00",
+      "call_id": "5680b8aa7398",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "8fd594deb7bc3e8b",
+      "prompt_tokens": 993,
+      "completion_tokens": 73,
+      "latency_ms": 10538.04,
+      "server_ms": 10518.65,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "b8aa48d7ffc645cd"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 993,
+    "generator_prompt_tokens": 993,
+    "completion_tokens": 73,
+    "total_ms": 10550.19
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        3,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "trace_id": "6568a080bc1d4255",
+  "created_at": "2027-01-01T09:41:33.218273+00:00",
+  "query": "When did the town WIZE is licensed in become capitol of the state where Ward Township is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 16.47
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 16.52
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 11046.93
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.54,
+      "bm25_ms": 12.61,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "66f5caec1369ebaf:L0:000010",
+          "score": 0.7406814121795987,
+          "fused": 0.7406814121795987,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ce290c1e5d5c6641:L0:000116",
+          "score": 0.7,
+          "fused": 0.7,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000150",
+          "score": 0.45373584107677756,
+          "fused": 0.45373584107677756,
+          "dense_rank": 19,
+          "bm25_rank": 5
+        },
+        {
+          "id": "cc1bdb3bf430bd0d:L0:000006",
+          "score": 0.39983384621468937,
+          "fused": 0.39983384621468937,
+          "dense_rank": null,
+          "bm25_rank": 3
+        },
+        {
+          "id": "e182527d2b1ecac3:L0:000146",
+          "score": 0.38706448838161367,
+          "fused": 0.38706448838161367,
+          "dense_rank": 41,
+          "bm25_rank": 4
+        }
+      ],
+      "latency_ms": 16.41
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 262,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11030.37
+    }
+  },
+  "retrieved_ids": [
+    "66f5caec1369ebaf:L0:000010",
+    "ce290c1e5d5c6641:L0:000116",
+    "ad11b6e85f908fb3:L0:000150",
+    "cc1bdb3bf430bd0d:L0:000006",
+    "e182527d2b1ecac3:L0:000146"
+  ],
+  "filtered_ids": [
+    "66f5caec1369ebaf:L0:000010",
+    "ce290c1e5d5c6641:L0:000116",
+    "ad11b6e85f908fb3:L0:000150",
+    "cc1bdb3bf430bd0d:L0:000006",
+    "e182527d2b1ecac3:L0:000146"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:41:33.219463+00:00",
+      "call_id": "70d3f7c83ae3",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "4a419760707b2658",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "6568a080bc1d4255"
+    },
+    {
+      "ts": "2027-01-01T09:41:44.264440+00:00",
+      "call_id": "f1b4b744b285",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "bcda42aa11670cbd",
+      "prompt_tokens": 820,
+      "completion_tokens": 99,
+      "latency_ms": 11029.3,
+      "server_ms": 11002.49,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "6568a080bc1d4255"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 820,
+    "generator_prompt_tokens": 820,
+    "completion_tokens": 99,
+    "total_ms": 11048.06
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "The town WIZE is licensed in is Springfield, Ohio, and Ward Township is located in Indiana.",
+        "There is no information provided about when Springfield, Ohio became the capital of Indiana, and there is no indication that Springfield, Ohio is the capital of any state.",
+        "Therefore, the question cannot be answered based on the given evidence."
+      ]
+    }
+  }
+}

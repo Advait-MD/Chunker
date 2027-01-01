@@ -1,0 +1,192 @@
+{
+  "trace_id": "1c2e7965456e48b4",
+  "created_at": "2027-01-01T09:15:02.936918+00:00",
+  "query": "What was Nintendo's limit on games per developer per year on the gaming platform with a three letter abbreviation that the game Bigfoot was on?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 25.49
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 25.56
+    },
+    {
+      "state": "DONE",
+      "t_ms": 14657.29
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 3.57,
+      "bm25_ms": 21.56,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ad11b6e85f908fb3:L0:000190",
+          "score": 0.932546984133195,
+          "fused": 0.932546984133195,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "178c7e3e6ef6ae87:L0:000144",
+          "score": 0.7763692967975491,
+          "fused": 0.7763692967975491,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "5a1a5bbda9db013e:L0:000011",
+          "score": 0.7244317307033653,
+          "fused": 0.7244317307033653,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "id": "8679484d23bfd3a0:L0:000167",
+          "score": 0.4909887908541583,
+          "fused": 0.4909887908541583,
+          "dense_rank": 17,
+          "bm25_rank": 4
+        },
+        {
+          "id": "ad11b6e85f908fb3:L0:000076",
+          "score": 0.46552837744189773,
+          "fused": 0.46552837744189773,
+          "dense_rank": 6,
+          "bm25_rank": 11
+        }
+      ],
+      "latency_ms": 25.42
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 728,
+      "latency_ms": 0.05
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 14631.69
+    }
+  },
+  "retrieved_ids": [
+    "ad11b6e85f908fb3:L0:000190",
+    "178c7e3e6ef6ae87:L0:000144",
+    "5a1a5bbda9db013e:L0:000011",
+    "8679484d23bfd3a0:L0:000167",
+    "ad11b6e85f908fb3:L0:000076"
+  ],
+  "filtered_ids": [
+    "ad11b6e85f908fb3:L0:000190",
+    "178c7e3e6ef6ae87:L0:000144",
+    "5a1a5bbda9db013e:L0:000011",
+    "8679484d23bfd3a0:L0:000167",
+    "ad11b6e85f908fb3:L0:000076"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T09:15:02.938920+00:00",
+      "call_id": "fd7006300661",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "5f0026521f965e59",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "1c2e7965456e48b4"
+    },
+    {
+      "ts": "2027-01-01T09:15:17.593576+00:00",
+      "call_id": "fb521d6b0820",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "6b03350da95a66b6",
+      "prompt_tokens": 1283,
+      "completion_tokens": 76,
+      "latency_ms": 14630.69,
+      "server_ms": 14603.51,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "1c2e7965456e48b4"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1283,
+    "generator_prompt_tokens": 1283,
+    "completion_tokens": 76,
+    "total_ms": 14658.6
+  },
+  "config_hash": "2e8062173131",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

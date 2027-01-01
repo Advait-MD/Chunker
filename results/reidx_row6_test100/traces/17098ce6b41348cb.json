@@ -1,0 +1,276 @@
+{
+  "trace_id": "17098ce6b41348cb",
+  "created_at": "2027-01-01T07:37:38.025100+00:00",
+  "query": "Which film has the director died earlier, Crime Against Joe or Vagabonderne På Bakkegården?",
+  "route": "MULTI_HOP",
+  "routing_tier": "L0",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "ROUTED",
+      "t_ms": 0.02
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.07
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 5.36
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 7.93
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 8.63
+    }
+  ],
+  "stages": {
+    "route": {
+      "route": "MULTI_HOP",
+      "tier": "L0",
+      "router_ms": 0.038,
+      "detail": {
+        "rules": [
+          "multihop_which_or"
+        ],
+        "rules_version": 1
+      },
+      "latency_ms": 0.04
+    },
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 1.59,
+      "bm25_ms": 3.25,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "6af2db6cb86d77e2:L0:000109",
+          "score": 8.641152381896973,
+          "fused": 0.591785345252428,
+          "dense_rank": 2,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": 8.641152381896973
+        },
+        {
+          "id": "460e441179bec402:L0:000088",
+          "score": 8.222834587097168,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.222834587097168
+        },
+        {
+          "id": "4a757779abfb4ba1:L0:000176",
+          "score": -4.325361728668213,
+          "fused": 0.06540935734890126,
+          "dense_rank": 12,
+          "bm25_rank": null,
+          "fused_rank": 16,
+          "rerank": -4.325361728668213
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000152",
+          "score": -5.266637802124023,
+          "fused": 0.11012495028118241,
+          "dense_rank": 6,
+          "bm25_rank": 24,
+          "fused_rank": 8,
+          "rerank": -5.266637802124023
+        },
+        {
+          "id": "abe982d210232c3f:L0:000151",
+          "score": -5.791445255279541,
+          "fused": 0.06968864143278035,
+          "dense_rank": 10,
+          "bm25_rank": null,
+          "fused_rank": 12,
+          "rerank": -5.791445255279541
+        }
+      ],
+      "latency_ms": 5.28
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 1075,
+      "dropped_threshold": [
+        "4a757779abfb4ba1:L0:000176",
+        "b04ce6dd2d95fb80:L0:000152",
+        "abe982d210232c3f:L0:000151"
+      ],
+      "dropped_dedup": [],
+      "sentences_in": 4,
+      "sentences_kept": 3,
+      "n_out": 2,
+      "tokens_out": 48,
+      "ms": 2.5,
+      "latency_ms": 2.54
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.641152381896973,
+      "latency_ms": 0.0
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 0.69
+    }
+  },
+  "retrieved_ids": [
+    "6af2db6cb86d77e2:L0:000109",
+    "460e441179bec402:L0:000088",
+    "4a757779abfb4ba1:L0:000176",
+    "b04ce6dd2d95fb80:L0:000152",
+    "abe982d210232c3f:L0:000151"
+  ],
+  "filtered_ids": [
+    "6af2db6cb86d77e2:L0:000109",
+    "460e441179bec402:L0:000088"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T07:37:38.026099+00:00",
+      "call_id": "268e38661f99",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "520d2f953ae8cf8b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17098ce6b41348cb"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.030302+00:00",
+      "call_id": "ebd6d313bbde",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "520d2f953ae8cf8b",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17098ce6b41348cb"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.032301+00:00",
+      "call_id": "ac5d2803d367",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "79cff99bbc7475dd",
+      "n_inputs": 3,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "17098ce6b41348cb"
+    },
+    {
+      "ts": "2027-01-01T07:37:38.033305+00:00",
+      "call_id": "3ab99ec728f4",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "4552ccc0f4c46eee",
+      "prompt_tokens": 509,
+      "completion_tokens": 45,
+      "latency_ms": 0.38,
+      "server_ms": 5838.61,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "17098ce6b41348cb"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 509,
+    "generator_prompt_tokens": 509,
+    "completion_tokens": 45,
+    "total_ms": 9.25
+  },
+  "config_hash": "c6d33bd57b40",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "route",
+        "to": "ROUTED",
+        "action": "pick a route: L0 rules, L1 prototypes, L2 model"
+      },
+      {
+        "from": "ROUTED",
+        "event": "MULTI_HOP",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "Insufficient evidence in the corpus to answer this question."
+      ]
+    }
+  }
+}

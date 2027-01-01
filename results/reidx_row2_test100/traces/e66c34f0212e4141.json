@@ -1,0 +1,191 @@
+{
+  "trace_id": "e66c34f0212e4141",
+  "created_at": "2026-12-28T06:48:13.288203+00:00",
+  "query": "What is the ratio of flow velocity past a boundary to the local speed of sound for a Saab JAS 39 Gripen?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 15.5
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 15.6
+    },
+    {
+      "state": "DONE",
+      "t_ms": 11143.56
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 8.96,
+      "bm25_ms": 6.34,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "ec3410ef955c5c93:L0:000088",
+          "score": 0.9942576444421569,
+          "fused": 0.9942576444421569,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "id": "20496f59538deb41:L0:000163",
+          "score": 0.7401864025338198,
+          "fused": 0.7401864025338198,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "id": "b120b09075017d08:L0:000171",
+          "score": 0.47148842434628807,
+          "fused": 0.47148842434628807,
+          "dense_rank": 5,
+          "bm25_rank": 3
+        },
+        {
+          "id": "5d0f6cf59ee42566:L0:000047",
+          "score": 0.43351740256671256,
+          "fused": 0.43351740256671256,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "id": "b120b09075017d08:L0:000015",
+          "score": 0.40641201899751483,
+          "fused": 0.40641201899751483,
+          "dense_rank": 7,
+          "bm25_rank": 5
+        }
+      ],
+      "latency_ms": 15.46
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 410,
+      "latency_ms": 0.08
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 11127.94
+    }
+  },
+  "retrieved_ids": [
+    "ec3410ef955c5c93:L0:000088",
+    "20496f59538deb41:L0:000163",
+    "b120b09075017d08:L0:000171",
+    "5d0f6cf59ee42566:L0:000047",
+    "b120b09075017d08:L0:000015"
+  ],
+  "filtered_ids": [
+    "ec3410ef955c5c93:L0:000088",
+    "20496f59538deb41:L0:000163",
+    "b120b09075017d08:L0:000171",
+    "5d0f6cf59ee42566:L0:000047",
+    "b120b09075017d08:L0:000015"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:48:13.296202+00:00",
+      "call_id": "291b7be9e0f0",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "54a20733abcaa5d2",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e66c34f0212e4141"
+    },
+    {
+      "ts": "2026-12-28T06:48:24.431614+00:00",
+      "call_id": "6067a95d840d",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "77ed832b41b2f671",
+      "prompt_tokens": 1030,
+      "completion_tokens": 76,
+      "latency_ms": 11127.32,
+      "server_ms": 11095.14,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e66c34f0212e4141"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1030,
+    "generator_prompt_tokens": 1030,
+    "completion_tokens": 76,
+    "total_ms": 11144.32
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

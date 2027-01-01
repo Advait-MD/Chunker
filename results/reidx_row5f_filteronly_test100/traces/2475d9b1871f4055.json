@@ -1,0 +1,257 @@
+{
+  "trace_id": "2475d9b1871f4055",
+  "created_at": "2027-01-01T11:13:48.488754+00:00",
+  "query": "Are the directors of films Who Are You, Polly Maggoo? and Mother Night (Film) both from the same country?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.09
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 34.91
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 121.25
+    },
+    {
+      "state": "DONE",
+      "t_ms": 127.59
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted|rerank",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 8.23,
+      "bm25_ms": 22.73,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "rerank": {
+        "n": 20,
+        "n_computed": 0,
+        "latency_ms": 0.0
+      },
+      "hits": [
+        {
+          "id": "460e441179bec402:L0:000165",
+          "score": 8.410684585571289,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank": 8.410684585571289
+        },
+        {
+          "id": "460e441179bec402:L0:000160",
+          "score": 7.70304012298584,
+          "fused": 0.3011532101625023,
+          "dense_rank": 2,
+          "bm25_rank": 10,
+          "fused_rank": 3,
+          "rerank": 7.70304012298584
+        },
+        {
+          "id": "c73b757f0eb66f37:L0:000101",
+          "score": -1.7223645448684692,
+          "fused": 0.19151810881010087,
+          "dense_rank": 3,
+          "bm25_rank": 15,
+          "fused_rank": 10,
+          "rerank": -1.7223645448684692
+        },
+        {
+          "id": "460e441179bec402:L0:000159",
+          "score": -3.1508820056915283,
+          "fused": 0.35258879252314934,
+          "dense_rank": null,
+          "bm25_rank": 2,
+          "fused_rank": 2,
+          "rerank": -3.1508820056915283
+        },
+        {
+          "id": "b04ce6dd2d95fb80:L0:000054",
+          "score": -3.9432756900787354,
+          "fused": 0.24241778391024174,
+          "dense_rank": null,
+          "bm25_rank": 6,
+          "fused_rank": 7,
+          "rerank": -3.9432756900787354
+        }
+      ],
+      "latency_ms": 34.72
+    },
+    "filter": {
+      "pool_k": 5,
+      "n_in": 5,
+      "tokens_in": 764,
+      "dropped_threshold": [],
+      "dropped_dedup": [],
+      "sentences_in": 33,
+      "sentences_kept": 16,
+      "n_out": 5,
+      "tokens_out": 311,
+      "ms": 86.1,
+      "latency_ms": 86.18
+    },
+    "sufficiency": {
+      "verdict": "sufficient",
+      "by": "rerank",
+      "best": 8.410684585571289,
+      "latency_ms": 0.02
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 6.23
+    }
+  },
+  "retrieved_ids": [
+    "460e441179bec402:L0:000165",
+    "460e441179bec402:L0:000160",
+    "c73b757f0eb66f37:L0:000101",
+    "460e441179bec402:L0:000159",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "filtered_ids": [
+    "460e441179bec402:L0:000165",
+    "460e441179bec402:L0:000160",
+    "c73b757f0eb66f37:L0:000101",
+    "460e441179bec402:L0:000159",
+    "b04ce6dd2d95fb80:L0:000054"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T11:13:48.492752+00:00",
+      "call_id": "7c2764276bfc",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "12b4dc832372dd1c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2475d9b1871f4055"
+    },
+    {
+      "ts": "2027-01-01T11:13:48.527782+00:00",
+      "call_id": "20557ef83fe3",
+      "kind": "embed",
+      "caller": "filter.prune_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "12b4dc832372dd1c",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2475d9b1871f4055"
+    },
+    {
+      "ts": "2027-01-01T11:13:48.601016+00:00",
+      "call_id": "fad2120f2bf8",
+      "kind": "embed",
+      "caller": "filter.prune_sentences",
+      "state": "INGEST",
+      "model": "nomic-embed-text",
+      "prompt_hash": "78d4a781cd24ed49",
+      "n_inputs": 32,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.01,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "2475d9b1871f4055"
+    },
+    {
+      "ts": "2027-01-01T11:13:48.614018+00:00",
+      "call_id": "cc658217cd35",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "c10acf3930b049b0",
+      "prompt_tokens": 898,
+      "completion_tokens": 104,
+      "latency_ms": 3.25,
+      "server_ms": 13012.9,
+      "cache_hit": true,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "2475d9b1871f4055"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 0,
+    "embed_calls": 3,
+    "prompt_tokens": 898,
+    "generator_prompt_tokens": 898,
+    "completion_tokens": 104,
+    "total_ms": 131.56
+  },
+  "config_hash": "930df5404ef0",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3,
+        2
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": [
+        "No, the directors of the films Who Are You, Polly Maggoo? and Mother Night (Film) are not from the same country."
+      ]
+    }
+  }
+}

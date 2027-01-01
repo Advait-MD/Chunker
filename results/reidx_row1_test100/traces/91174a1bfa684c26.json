@@ -1,0 +1,147 @@
+{
+  "trace_id": "91174a1bfa684c26",
+  "created_at": "2027-01-01T08:50:43.548943+00:00",
+  "query": "Who is the president of the organization Julio Maglione is located?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.03
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 85.01
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 85.08
+    },
+    {
+      "state": "DONE",
+      "t_ms": 10525.64
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "dense_hnsw",
+      "k": 5,
+      "n_hits": 5,
+      "latency_ms": 84.92
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 457,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 10440.53
+    }
+  },
+  "retrieved_ids": [
+    "4fcce431f5d22d1d:L0:000069",
+    "6bddce8aaad42fea:L0:000157",
+    "f59bbbdacaf7ffe4:L0:000065",
+    "15abb5e49dced915:L0:000099",
+    "ad4ace752e719bab:L0:000017"
+  ],
+  "filtered_ids": [
+    "4fcce431f5d22d1d:L0:000069",
+    "6bddce8aaad42fea:L0:000157",
+    "f59bbbdacaf7ffe4:L0:000065",
+    "15abb5e49dced915:L0:000099",
+    "ad4ace752e719bab:L0:000017"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2027-01-01T08:50:43.549944+00:00",
+      "call_id": "7d11e23906e5",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "74d3a9adcc4b3ced",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "91174a1bfa684c26"
+    },
+    {
+      "ts": "2027-01-01T08:50:54.072908+00:00",
+      "call_id": "7fa31c4f571a",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "1b0841ca7015f5fa",
+      "prompt_tokens": 1088,
+      "completion_tokens": 70,
+      "latency_ms": 10439.09,
+      "server_ms": 10413.12,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "91174a1bfa684c26"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1088,
+    "generator_prompt_tokens": 1088,
+    "completion_tokens": 70,
+    "total_ms": 10527.93
+  },
+  "config_hash": "1fd34b283b1a",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

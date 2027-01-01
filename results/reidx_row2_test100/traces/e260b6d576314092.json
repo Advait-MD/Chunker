@@ -1,0 +1,192 @@
+{
+  "trace_id": "e260b6d576314092",
+  "created_at": "2026-12-28T06:59:05.194312+00:00",
+  "query": "How did Penelope test the identity of Odysseus to prove he was truly her husband after slaying the suitors?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.05
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 17.16
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 17.23
+    },
+    {
+      "state": "DONE",
+      "t_ms": 17650.46
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.9,
+      "bm25_ms": 11.87,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "f9add743188fc69e:L0:000089",
+          "score": 0.9099788513982742,
+          "fused": 0.9099788513982742,
+          "dense_rank": 3,
+          "bm25_rank": 1
+        },
+        {
+          "id": "f9add743188fc69e:L0:000117",
+          "score": 0.7756357014863022,
+          "fused": 0.7756357014863022,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "id": "f9add743188fc69e:L0:000090",
+          "score": 0.6564390471932334,
+          "fused": 0.6564390471932334,
+          "dense_rank": 1,
+          "bm25_rank": 8
+        },
+        {
+          "id": "f9add743188fc69e:L0:000593",
+          "score": 0.6451378007132235,
+          "fused": 0.6451378007132235,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "id": "f9add743188fc69e:L0:000596",
+          "score": 0.5238037150102308,
+          "fused": 0.5238037150102308,
+          "dense_rank": 4,
+          "bm25_rank": 12
+        }
+      ],
+      "latency_ms": 17.05
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 1269,
+      "latency_ms": 0.04
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 17633.21
+    }
+  },
+  "retrieved_ids": [
+    "f9add743188fc69e:L0:000089",
+    "f9add743188fc69e:L0:000117",
+    "f9add743188fc69e:L0:000090",
+    "f9add743188fc69e:L0:000593",
+    "f9add743188fc69e:L0:000596"
+  ],
+  "filtered_ids": [
+    "f9add743188fc69e:L0:000089",
+    "f9add743188fc69e:L0:000117",
+    "f9add743188fc69e:L0:000090",
+    "f9add743188fc69e:L0:000593",
+    "f9add743188fc69e:L0:000596"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:59:05.196634+00:00",
+      "call_id": "0a6661072235",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "bbe56d24f1d42c87",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "e260b6d576314092"
+    },
+    {
+      "ts": "2026-12-28T06:59:22.844516+00:00",
+      "call_id": "ad35ee287562",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "d8c416c2bad72f59",
+      "prompt_tokens": 1931,
+      "completion_tokens": 75,
+      "latency_ms": 17632.46,
+      "server_ms": 17615.53,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "e260b6d576314092"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1931,
+    "generator_prompt_tokens": 1931,
+    "completion_tokens": 75,
+    "total_ms": 17651.58
+  },
+  "config_hash": "c1c07a593213",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "answered",
+        "to": "DONE",
+        "action": "return"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        2,
+        5
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}

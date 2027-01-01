@@ -1,0 +1,192 @@
+{
+  "trace_id": "030d1bc4e4d349b8",
+  "created_at": "2026-12-28T06:44:18.382337+00:00",
+  "query": "Who created the NBC sitcom that Johnny Pemberton appears in as the character Bo Thompson?",
+  "route": "SINGLE_HOP",
+  "routing_tier": "none",
+  "states": [
+    {
+      "state": "RECEIVED",
+      "t_ms": 0.0
+    },
+    {
+      "state": "RETRIEVING",
+      "t_ms": 0.02
+    },
+    {
+      "state": "FILTERING",
+      "t_ms": 9.56
+    },
+    {
+      "state": "GENERATING",
+      "t_ms": 9.61
+    },
+    {
+      "state": "ABSTAIN",
+      "t_ms": 13897.38
+    }
+  ],
+  "stages": {
+    "retrieve": {
+      "retriever": "bm25+dense_ivf|weighted",
+      "k": 5,
+      "n_hits": 5,
+      "dense_ms": 4.6,
+      "bm25_ms": 4.78,
+      "n_candidates": {
+        "dense": 50,
+        "bm25": 50
+      },
+      "n_fused": 20,
+      "hits": [
+        {
+          "id": "9794e842cc9565f0:L0:000148",
+          "score": 1.0,
+          "fused": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "id": "c8fd2b3ea47eb07f:L0:000012",
+          "score": 0.4158154953843957,
+          "fused": 0.4158154953843957,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000042",
+          "score": 0.3145311057458759,
+          "fused": 0.3145311057458759,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "id": "bc1dba3471045f02:L0:000065",
+          "score": 0.2559943076051626,
+          "fused": 0.2559943076051626,
+          "dense_rank": 20,
+          "bm25_rank": 3
+        },
+        {
+          "id": "ec3410ef955c5c93:L0:000072",
+          "score": 0.19510465866376883,
+          "fused": 0.19510465866376883,
+          "dense_rank": 14,
+          "bm25_rank": 6
+        }
+      ],
+      "latency_ms": 9.52
+    },
+    "pack": {
+      "token_budget": 2500,
+      "n_items": 5,
+      "context_tokens": 658,
+      "latency_ms": 0.03
+    },
+    "generate": {
+      "model": "qwen2.5:7b",
+      "latency_ms": 13887.75
+    }
+  },
+  "retrieved_ids": [
+    "9794e842cc9565f0:L0:000148",
+    "c8fd2b3ea47eb07f:L0:000012",
+    "ec3410ef955c5c93:L0:000042",
+    "bc1dba3471045f02:L0:000065",
+    "ec3410ef955c5c93:L0:000072"
+  ],
+  "filtered_ids": [
+    "9794e842cc9565f0:L0:000148",
+    "c8fd2b3ea47eb07f:L0:000012",
+    "ec3410ef955c5c93:L0:000042",
+    "bc1dba3471045f02:L0:000065",
+    "ec3410ef955c5c93:L0:000072"
+  ],
+  "llm_calls": [
+    {
+      "ts": "2026-12-28T06:44:18.383339+00:00",
+      "call_id": "35511ea89609",
+      "kind": "embed",
+      "caller": "retrieve.embed_query",
+      "state": "RETRIEVING",
+      "model": "nomic-embed-text",
+      "prompt_hash": "c80053ca230f8954",
+      "n_inputs": 1,
+      "n_computed": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0.0,
+      "cache_hit": true,
+      "backend": "vulkan",
+      "trace_id": "030d1bc4e4d349b8"
+    },
+    {
+      "ts": "2026-12-28T06:44:32.278078+00:00",
+      "call_id": "3974c6653917",
+      "kind": "generate",
+      "caller": "generate.answer",
+      "state": "GENERATING",
+      "model": "qwen2.5:7b",
+      "prompt_hash": "291603b18f8569ff",
+      "prompt_tokens": 1346,
+      "completion_tokens": 72,
+      "latency_ms": 13886.88,
+      "server_ms": 13859.51,
+      "cache_hit": false,
+      "temperature": 0.0,
+      "json_mode": true,
+      "backend": "vulkan",
+      "ollama_version": "0.40.16",
+      "done_reason": "stop",
+      "trace_id": "030d1bc4e4d349b8"
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "llm_calls_uncached": 1,
+    "embed_calls": 1,
+    "prompt_tokens": 1346,
+    "generator_prompt_tokens": 1346,
+    "completion_tokens": 72,
+    "total_ms": 13899.08
+  },
+  "config_hash": "fb1b6f18ffff",
+  "git_sha": "f31abb05d75594f6b40dbd0e6b738e65fef9bfbf-dirty",
+  "extra": {
+    "transitions": [
+      {
+        "from": "RECEIVED",
+        "event": "no_router",
+        "to": "RETRIEVING",
+        "action": "retrieve"
+      },
+      {
+        "from": "RETRIEVING",
+        "event": "hits",
+        "to": "FILTERING",
+        "action": "filter, dedup, prune, check sufficiency"
+      },
+      {
+        "from": "FILTERING",
+        "event": "sufficient",
+        "to": "GENERATING",
+        "action": "generate"
+      },
+      {
+        "from": "GENERATING",
+        "event": "abstained",
+        "to": "ABSTAIN",
+        "action": "return the model's abstention"
+      }
+    ],
+    "citation_check": {
+      "inline": [
+        1,
+        3
+      ],
+      "invalid": [],
+      "declared_not_inline": [],
+      "uncited_sentences": []
+    }
+  }
+}
