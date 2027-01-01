@@ -20,3 +20,5 @@ The summaries use the corrected results. The working notes for M2 to M5 keep the
 | [ROWS_AFTER_M6.md](ROWS_AFTER_M6.md) | Every metric by dataset, corrected index. **Current** |
 | [ROWS_AFTER_M5.md](ROWS_AFTER_M5.md), [RESULTS_UPTO_M5.md](RESULTS_UPTO_M5.md) | Old index, kept for the record |
 | [HANDCHECK_M5_60.csv](HANDCHECK_M5_60.csv) | 60 answers from the old M5 run, read by an AI and awaiting a human check |
+
+**About the custom set:** its questions are about four copyrighted books, so the saved results leave out the retrieved passages. Scores, answers and passage ids are still there. Rows without passages are marked `evidence_text_omitted`.
