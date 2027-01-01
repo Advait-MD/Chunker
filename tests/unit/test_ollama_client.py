@@ -83,3 +83,34 @@ def test_backend_is_part_of_generate_cache_key(cfg, fake):
 def test_embed_forwards_options(cfg, fake):
     OllamaClient(cfg, transport=fake).embed(["a"], model="e", caller="t", options={"num_batch": 2048})
     assert fake.calls[0]["payload"]["options"] == {"num_batch": 2048}
+
+
+def test_embedding_cache_is_separate_per_ollama_version(cfg, fake):
+    """Regression (28 Dec 2026): 0.13.1 passage vectors were reused after the upgrade to 0.40.16."""
+    c = OllamaClient(cfg, transport=fake)
+    c._version = "0.13.1"
+    c.embed(["same text"], model="m", caller="t")
+    n = fake.count("/api/embed")
+    c.embed(["same text"], model="m", caller="t")
+    assert fake.count("/api/embed") == n
+    c._version = "0.40.16"
+    c.embed(["same text"], model="m", caller="t")
+    assert fake.count("/api/embed") == n + 1
+
+
+def test_unfinished_reply_is_neither_stored_nor_replayed(cfg):
+    """Regression (1 Jan 2027): an empty `done: false` reply cached in November failed a question in every later run."""
+    replies = [{"response": "", "done": False}, {"response": "ok", "done": True}]
+    c = OllamaClient(cfg, transport=lambda e, p, t: {"version": "x"} if e == "/api/version" else replies.pop(0))
+    assert c.generate("p", model="m", caller="t").text == ""
+    assert c.generate("p", model="m", caller="t").text == "ok"
+    assert c.generate("p", model="m", caller="t").cache_hit
+    # an unfinished reply already on disk from before the fix is asked again
+    put, saved = c.cache.put_many, []
+    c.cache.put_many = lambda items: (saved.extend(items), put(items))
+    replies.append({"response": "fresh", "done": True})
+    c.generate("q", model="m", caller="t")
+    put({saved[0]: {"response": "", "done": False}})
+    replies.append({"response": "again", "done": True})
+    r = c.generate("q", model="m", caller="t")
+    assert r.text == "again" and not r.cache_hit

@@ -127,3 +127,23 @@ def test_truncated_generation_is_a_loud_generation_error(cfg, corpus):
     ingest_path(corpus, cfg, comps.store, comps.embedder, log=lambda *_: None)
     with pytest.raises(GenerationError, match="truncated"):
         pipe.answer("What is the capital of Freedonia?")
+
+
+def test_mismatched_index_is_refused(cfg, tmp_path):
+    """Regression (28 Dec 2026): an index embedded by another runtime must stop the pipeline, not lower recall silently."""
+    import pytest
+
+    from apex.ingest.pipeline import ingest_path
+    from apex.llm import OllamaClient
+    from apex.pipeline import Components, NaivePipeline
+    from tests.conftest import FakeOllama
+
+    d = tmp_path / "docs"; d.mkdir()
+    (d / "a.txt").write_text("The capital of Freedonia is Fredville.", encoding="utf-8")
+    comps = Components(cfg, client=OllamaClient(cfg, transport=FakeOllama()))
+    ingest_path(str(d), cfg, comps.store, comps.embedder)
+    NaivePipeline(comps)
+    got = comps.store.col.get(include=["embeddings"])
+    comps.store.col.update(ids=got["ids"], embeddings=[list(map(float, e[::-1])) for e in got["embeddings"]])
+    with pytest.raises(RuntimeError, match="does not match the current embedder"):
+        NaivePipeline(comps)

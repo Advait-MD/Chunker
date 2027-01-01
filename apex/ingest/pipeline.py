@@ -14,11 +14,11 @@ from apex.ingest.chunker import chunk_pages
 from apex.ingest.parsers import file_sha256, parse_file
 
 
-def leaf_build_hash(cfg: Dict[str, Any]) -> str:
-    """Hash of everything that changes leaf nodes: chunker params, embedder and prefix."""
+def leaf_build_hash(cfg: Dict[str, Any], runtime: str) -> str:
+    """Hash of everything that changes leaf nodes: chunker params, embedder, prefix and the Ollama version that embeds."""
     material = {"chunk": [cfg["ingest"]["chunk_target_tokens"], cfg["ingest"]["chunk_overlap_tokens"]],
                 "embedder": cfg["models"]["embedder"], "doc_prefix": cfg["embedding"]["doc_prefix"],
-                "normalize": cfg["embedding"]["normalize"], "schema": 1}
+                "normalize": cfg["embedding"]["normalize"], "runtime": runtime, "schema": 2}
     return hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -32,7 +32,7 @@ def discover(folder: str | Path, extensions: List[str]) -> List[Path]:
 
 def ingest_path(folder: str | Path, cfg: Dict[str, Any], store: NodeStore, embedder: Embedder,
                 force: bool = False, log=print) -> Dict[str, Any]:
-    build_hash = leaf_build_hash(cfg)
+    build_hash = leaf_build_hash(cfg, embedder.client.server_version)
     files = discover(folder, cfg["ingest"]["extensions"])
     if not files:
         raise FileNotFoundError(f"No ingestible files under {folder} (extensions {cfg['ingest']['extensions']})")

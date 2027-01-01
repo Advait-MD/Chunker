@@ -182,7 +182,8 @@ def aggregate(rows: List[Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]
         if any(r["cost"].get("generator_prompt_tokens") is not None for r in rows) else None,
         "latency_s_p50": M.percentile(fresh, 50), "latency_s_p95": M.percentile(fresh, 95),
         "n_latency": len(fresh),
-        "pct_routed_without_llm": None,  # no router before M6
+        "pct_routed_without_llm": sum(r["routing"]["tier"] != "L2" for r in rows) / len(rows)
+        if rows and all(r.get("routing") for r in rows) else None,  # no router before M6
     }
     hops = sorted({r["meta"].get("hops") for r in rows if r["meta"].get("hops")})
     if len(hops) > 1:
@@ -286,6 +287,8 @@ def run_eval(config_path: Optional[str], datasets: List[str], split: str = "test
                 }
                 row["scores"]["context_precision"] = context_precision([e["text"] for e in res["evidence"]],
                                                                        it.evidence_sets, cfg)
+                if res.get("routing"):
+                    row["routing"] = res["routing"]
                 if res.get("filter"):
                     row["filter"] = res["filter"]
                 if res.get("verification"):

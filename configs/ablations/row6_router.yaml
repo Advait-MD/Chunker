@@ -1,0 +1,15 @@
+# Row 6: row 5 (row5e_margin) plus the M6 router. Every value here was chosen on dev (28 Dec 2026).
+# L2 model: qwen2.5:3b routes 72.6% of the 270 dev questions correctly; llama3.2:1b 35.9% (prompt 1) and 27.0% (prompt 2).
+extends: row5e_margin.yaml
+run:
+  name: row6_router
+router:
+  enabled: true
+  rules: apex/router/rules/v1.yaml            # v2 (mined) passed the gate with "contains 'where' -> MULTI_HOP": dataset style, not used
+  prototypes: apex/router/prototypes/v1.json  # v2 (HDBSCAN clusters added) gave the same dev coverage
+  l1: {tau: 0.50, margin: 0.02}               # most dev coverage with accuracy >= 98%: 208 of 240 at 99.0%; defaults 0.80/0.05 cover 5
+  log_path: null                              # evaluation runs must not feed the rule miner
+  l2:
+    model: qwen2.5:3b
+    prompt: router_system_v2.txt
+    can_refuse: false         # the 3B model turns away 25 of the 250 real dev questions as small talk or out of scope
